@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="mobile-memory-svg" viewBox="0 0 342 535" role="img" aria-labelledby="memory-mobile-title memory-mobile-desc">
+<title id="memory-mobile-title">Three sources and their retained knowledge groups</title>
+<desc id="memory-mobile-desc">Cyber Policy, Formula Specification and Supplier Contract each ground a separate retained knowledge group. The Formula group keeps Ingredient, Formula, Sample and Test connected.</desc>
+<style>
+  .mobile-memory-svg { --ink:#172126; --paper:#fffefa; --lineage:#b8c0c2; }
+  .mobile-memory-svg text { font-family:Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; fill:var(--ink); text-rendering:geometricPrecision; }
+  .mobile-memory-svg .source-name { font-size:24px; font-weight:680; text-anchor:middle; }
+  .mobile-memory-svg .formula-source .source-name,
+  .mobile-memory-svg .memory-supplier-source .source-name { font-size:22px; }
+  .mobile-memory-svg .source-icon { fill:none; stroke-width:6; stroke-linecap:round; stroke-linejoin:round; }
+  .mobile-memory-svg .lineage { fill:none; stroke:var(--lineage); stroke-width:1.6; stroke-linecap:round; }
+  .mobile-memory-svg .relation { fill:none; stroke:var(--ink); stroke-width:7; stroke-linecap:round; stroke-linejoin:round; }
+  .mobile-memory-svg .node { fill:var(--paper); stroke-width:6; }
+  .mobile-memory-svg .label { font-size:25px; font-weight:680; text-anchor:middle; }
+  .mobile-memory-svg .small-label { font-size:23px; font-weight:650; text-anchor:middle; }
+  .mobile-memory-svg .supplier-cluster .small-label { font-size:34px; }
+  .mobile-memory-svg .cyber-cluster .label { font-size:28px; }
+  .mobile-memory-svg .formula-cluster .ingredient-label { font-size:22px; }
+  .mobile-memory-svg .memory-route { animation-duration:5s; animation-timing-function:ease-in-out; animation-iteration-count:1; animation-fill-mode:both; animation-play-state:paused; }
+  .mobile-memory-svg .route-cyber { opacity:.35; animation-name:mobile-cyber-route; }
+  .mobile-memory-svg .route-formula { opacity:1; stroke-width:3; animation-name:mobile-formula-route; }
+  .mobile-memory-svg .route-supplier { opacity:.35; animation-name:mobile-supplier-route; }
+  @keyframes mobile-formula-route { 0%,22%,80%,100%{opacity:1;stroke-width:3} 30%,70%{opacity:.35;stroke-width:1.6} }
+  @keyframes mobile-cyber-route { 0%,22%,54%,100%{opacity:.35;stroke-width:1.6} 30%,44%{opacity:1;stroke-width:3} }
+  @keyframes mobile-supplier-route { 0%,44%,80%,100%{opacity:.35;stroke-width:1.6} 54%,70%{opacity:1;stroke-width:3} }
+</style>
+<rect width="342" height="535" fill="#fffefa"/>
+<path class="lineage memory-route route-cyber" d="M50 89C50 99 50 105 50 110"/>
+<path class="lineage memory-route route-formula" d="M171 89C171 130 153 180 149 224"/>
+<path class="lineage memory-route route-supplier" d="M286 89C324 190 336 295 335 375C335 410 328 440 316 463"/>
+<g transform="translate(50 35) scale(.5)">
+    <path class="source-icon" stroke="#2770eb" d="M-42-52H18L46-24V52H-42Z M18-52V-22H46"/>
+    <path class="source-icon" stroke="#2770eb" d="M0-23C-12-13-22-15-25-16V4C-25 22-13 33 0 39C13 33 25 22 25 4V-16C22-15 12-13 0-23Z"/>
+    <text class="source-name" y="92">Cyber Policy</text>
+  </g>
+<g transform="translate(-17 -173) scale(.4)" class="cyber-cluster">
+  <path d="M54 766C58 718 106 700 156 715C199 692 256 710 268 748C304 777 309 837 290 864C287 913 225 946 164 921C118 944 57 923 55 865C39 839 36 793 54 766Z" fill="none" stroke="#9abef2" stroke-width="4"/>
+  <path class="relation" d="M126 784L226 809"/>
+  <circle class="node" cx="116" cy="781" r="39" stroke="#3478c4"/>
+  <text class="label" x="116" y="862">Control</text>
+  <circle class="node" cx="238" cy="812" r="39" stroke="#3478c4"/>
+  <text class="label" x="228" y="893">Risk</text>
+  </g>
+<g transform="translate(171 35) scale(.5)" class="formula-source">
+    <path class="source-icon" stroke="#0db99e" d="M-42-52H18L46-24V52H-42Z M18-52V-22H46"/>
+    <path class="source-icon" stroke="#0db99e" d="M-9-27H9M-4-27V-4L-27 30C-32 38-27 44-18 44H18C27 44 32 38 27 30L4-4V-27M-18 22H18"/>
+    <text class="source-name" y="92">Formula Specification</text>
+  </g>
+<g transform="translate(30 186) scale(.4)" class="formula-cluster">
+    <path d="M54 137 C54 87 111 65 170 84 C222 58 293 77 318 116 C377 59 474 48 535 72 C609 43 671 88 662 147 C691 194 663 246 622 265 C653 335 615 410 567 430 C576 492 526 542 479 535 C443 575 373 580 336 545 C281 570 217 550 196 510 C130 520 75 452 85 370 C43 324 39 193 54 137 Z" fill="none" stroke="#d9bdf2" stroke-width="4"/>
+    <path d="M158 190C203 214 239 245 271 276" fill="none" stroke="#172126" stroke-width="6" stroke-linecap="round"/>
+    <path d="M334 330C379 360 419 380 461 397" fill="none" stroke="#172126" stroke-width="6" stroke-linecap="round"/>
+    <path d="M534 358C548 301 563 244 579 195" fill="none" stroke="#172126" stroke-width="6" stroke-linecap="round"/>
+    <circle class="node" cx="132" cy="174" r="54" stroke="#167f3b"/>
+    <text class="ingredient-label" x="132" y="177" text-anchor="middle" dominant-baseline="middle" font-size="25" font-weight="680">Ingredient</text>
+    <circle class="node" cx="302" cy="305" r="64" stroke="#1296a3"/>
+    <text x="302" y="308" text-anchor="middle" dominant-baseline="middle" font-size="25" font-weight="680">Formula</text>
+    <circle class="node" cx="497" cy="414" r="59" stroke="#1296a3"/>
+    <text x="497" y="417" text-anchor="middle" dominant-baseline="middle" font-size="24" font-weight="680">Sample</text>
+    <circle class="node" cx="596" cy="146" r="54" stroke="#1296a3"/>
+    <text x="596" y="149" text-anchor="middle" dominant-baseline="middle" font-size="28" font-weight="680">Test</text>
+    <text x="292" y="472" text-anchor="middle" font-size="27" font-weight="720">Knowledge in context</text>
+  </g>
+<g transform="translate(286 35) scale(.5)" class="memory-supplier-source">
+    <path class="source-icon" stroke="#de8b00" d="M-42-52H18L46-24V52H-42Z M18-52V-22H46"/>
+    <path class="source-icon" stroke="#de8b00" d="M-28-3L-14-17L0-11L13-17L28-3L8 19C3 24-4 24-9 19Z M-16-1L-6 9M-4-6L7 5"/>
+    <text class="source-name" y="92">Supplier Contract</text>
+  </g>
+<g transform="translate(-3 -122) scale(.38)" class="supplier-cluster">
+  <path d="M94 1486C102 1439 151 1421 203 1438C249 1415 300 1433 323 1464C371 1436 420 1450 443 1483C491 1454 542 1468 566 1500C617 1474 665 1490 688 1520C742 1486 808 1501 828 1540C873 1539 907 1580 888 1621C897 1665 855 1701 808 1690C776 1725 713 1718 690 1691C642 1723 585 1708 566 1678C518 1708 462 1696 443 1668C394 1697 339 1684 321 1657C274 1687 216 1670 200 1643C148 1661 101 1628 113 1584C87 1560 81 1516 94 1486Z" fill="none" stroke="#36a8e9" stroke-width="4"/>
+  <path class="relation" d="M222 1560L333 1515L444 1560L555 1575L666 1560L755 1555"/>
+  <circle class="node" cx="222" cy="1560" r="20" stroke="#c77b05"/>
+  <circle class="node" cx="333" cy="1515" r="38" stroke="#c77b05"/>
+  <text class="small-label" x="333" y="1620">Shipment</text>
+  <circle class="node" cx="444" cy="1560" r="20" stroke="#c77b05"/>
+  <circle class="node" cx="555" cy="1575" r="38" stroke="#167f3b"/>
+  <text class="small-label" x="555" y="1657">Ingredient</text>
+  <circle class="node" cx="666" cy="1560" r="20" stroke="#c77b05"/>
+  <circle class="node" cx="755" cy="1555" r="38" stroke="#c77b05"/>
+  <text class="small-label" x="755" y="1645">Supplier</text>
+  </g>
+</svg>

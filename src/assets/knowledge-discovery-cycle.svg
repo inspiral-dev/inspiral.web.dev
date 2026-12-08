@@ -1,0 +1,237 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 620" role="img" aria-labelledby="knowledge-cycle-title knowledge-cycle-desc" preserveAspectRatio="xMidYMid meet">
+  <title id="knowledge-cycle-title">Research how a test relates to a formula</title>
+  <desc id="knowledge-cycle-desc">For the Explain purpose, a magnifying lens investigates whether Test relates to an existing knowledge cluster containing Ingredient, Formula and Sample. Ingredient remains green while Formula, Sample and Test remain teal. Two other candidates remain grey. The supported relationship becomes solid and the knowledge boundary expands to include Test.</desc>
+
+  <defs>
+    <style>
+      :root {
+        --ink: #172126;
+        --muted: #7c8589;
+        --muted-light: #c8cecf;
+        --purple: #7b2bc7;
+        --purple-soft: #d9bdf2;
+        --ingredient: #167f3b;
+        --formula: #1296a3;
+        --qualified: #172126;
+        --paper: #fffefa;
+      }
+
+      text {
+        font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        text-rendering: geometricPrecision;
+      }
+
+      .purpose {
+        fill: var(--muted);
+        font-size: 20px;
+        font-weight: 600;
+        text-anchor: middle;
+      }
+
+      .node {
+        fill: var(--paper);
+        stroke-width: 5;
+      }
+
+      .node-label {
+        fill: var(--ink);
+        font-size: 28px;
+        font-weight: 680;
+        text-anchor: middle;
+        dominant-baseline: middle;
+      }
+
+      .node-label.long {
+        font-size: 25px;
+      }
+
+      .ingredient-node { stroke: var(--ingredient); }
+      .formula-node { stroke: var(--formula); }
+
+      .research-halo {
+        fill: none;
+        stroke: var(--purple);
+        stroke-width: 3;
+        stroke-dasharray: 7 9;
+        animation: research-halo 3.4s ease-in-out 1 both;
+      }
+
+      .knowledge-link {
+        fill: none;
+        stroke: var(--ink);
+        stroke-width: 6;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+
+      .possible-link {
+        fill: none;
+        stroke: var(--purple);
+        stroke-width: 5;
+        stroke-linecap: round;
+        stroke-dasharray: 11 13;
+        animation: possible-link 3.4s ease-in-out 1 both;
+      }
+
+      .qualified-link {
+        fill: none;
+        stroke: var(--qualified);
+        stroke-width: 6;
+        stroke-linecap: round;
+        opacity: 0;
+        animation: qualified-link 3.4s ease-in-out 1 both;
+      }
+
+      .candidate-node {
+        fill: var(--paper);
+        stroke: var(--muted-light);
+        stroke-width: 3;
+      }
+
+      .candidates { animation: candidates-recede 3.4s ease-in-out 1 both; }
+
+      .boundary {
+        fill: none;
+        stroke: var(--purple-soft);
+        stroke-width: 3;
+      }
+
+      .base-boundary {
+        animation: base-boundary 3.4s ease-in-out 1 both;
+      }
+
+      .expanded-boundary {
+        stroke: var(--purple-soft);
+        opacity: 0;
+        animation: expanded-boundary 3.4s ease-in-out 1 both;
+      }
+
+      .cluster-label {
+        fill: var(--ink);
+        font-size: 27px;
+        font-weight: 720;
+        text-anchor: middle;
+      }
+
+      .lens {
+        opacity: 1;
+        transform: translate(541px, 330px);
+        animation: lens-motion 3.4s ease-in-out 1 both, lens-visibility 3.4s ease-in-out 1 both;
+      }
+
+      .lens-ring,
+      .lens-handle {
+        fill: var(--paper);
+        stroke: var(--ink);
+        stroke-width: 5;
+      }
+
+      .lens-handle {
+        fill: none;
+        stroke-linecap: round;
+      }
+
+      @keyframes possible-link {
+        0%, 65% { opacity: 1; stroke-dashoffset: 38; }
+        12%, 60% { stroke-dashoffset: 0; }
+        90%, 100% { opacity: 0; }
+      }
+
+      @keyframes qualified-link {
+        0%, 65% { opacity: 0; }
+        90%, 100% { opacity: 1; }
+      }
+
+      @keyframes research-halo {
+        0%, 65% { opacity: 1; }
+        90%, 100% { opacity: 0; }
+      }
+
+      @keyframes base-boundary {
+        0%, 65% { opacity: 1; }
+        90%, 100% { opacity: 0; }
+      }
+
+      @keyframes expanded-boundary {
+        0%, 65% { opacity: 0; stroke: var(--purple-soft); }
+        90%, 100% { opacity: 1; stroke: var(--purple-soft); }
+      }
+
+      @keyframes candidates-recede {
+        0%, 65% { opacity: 1; }
+        90%, 100% { opacity: .42; }
+      }
+
+      @keyframes lens-visibility {
+        0%, 65% { opacity: 1; }
+        85%, 100% { opacity: 0; }
+      }
+
+      @keyframes lens-motion {
+        0% { transform: translate(541px, 330px); }
+        35% { transform: translate(556px, 272px); }
+        65%, 100% { transform: translate(572px, 218px); }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .research-halo, .possible-link, .qualified-link,
+        .candidates, .base-boundary, .expanded-boundary, .lens { animation: none; }
+
+        .research-halo, .possible-link, .lens { opacity: 0; }
+        .qualified-link { opacity: 1; }
+        .candidates { opacity: .42; }
+        .base-boundary { opacity: 0; }
+        .expanded-boundary { opacity: 1; stroke: var(--purple-soft); }
+      }
+    </style>
+  </defs>
+
+  <g aria-hidden="true">
+    <text class="purpose" x="360" y="42">Purpose: Explain</text>
+
+    <path class="boundary base-boundary" d="M54 137 C54 87 111 65 170 84 C222 58 293 77 318 116 C359 91 426 101 455 139 C510 136 565 170 565 222 C615 253 615 342 575 390 C589 445 550 520 483 520 C446 565 375 570 337 535 C282 560 218 540 197 500 C130 510 75 445 85 365 C43 320 39 193 54 137 Z"/>
+
+    <path class="boundary expanded-boundary" d="M54 137 C54 87 111 65 170 84 C222 58 293 77 318 116 C377 59 474 48 535 72 C609 43 671 88 662 147 C691 194 663 246 622 265 C653 335 615 410 567 430 C576 492 526 542 479 535 C443 575 373 580 336 545 C281 570 217 550 196 510 C130 520 75 452 85 370 C43 324 39 193 54 137 Z"/>
+
+    <path class="knowledge-link" d="M158 190C203 214 239 245 271 276"/>
+    <path class="knowledge-link" d="M334 330C379 360 419 380 461 397"/>
+
+    <!-- All possible and qualified paths render behind their meaning circles. -->
+    <path class="possible-link" d="M534 358C548 301 563 244 579 195"/>
+    <path class="qualified-link" d="M534 358C548 301 563 244 579 195"/>
+
+    <g class="candidates">
+      <circle class="candidate-node" cx="696" cy="263" r="14"/>
+
+      <circle class="candidate-node" cx="673" cy="588" r="14"/>
+    </g>
+
+    <g>
+      <circle class="node ingredient-node" cx="132" cy="174" r="54"/>
+      <text class="node-label long" x="132" y="177">Ingredient</text>
+    </g>
+
+    <g>
+      <circle class="node formula-node" cx="302" cy="305" r="64"/>
+      <text class="node-label long" x="302" y="308">Formula</text>
+    </g>
+
+    <g>
+      <circle class="node formula-node" cx="497" cy="414" r="59"/>
+      <text class="node-label long" x="497" y="417">Sample</text>
+    </g>
+
+    <g>
+      <circle class="research-halo" cx="596" cy="146" r="63"/>
+      <circle class="node formula-node" cx="596" cy="146" r="54"/>
+      <text class="node-label" x="596" y="149">Test</text>
+    </g>
+
+    <g class="lens">
+      <circle class="lens-ring" cx="0" cy="0" r="24"/>
+      <path class="lens-handle" d="M17 17L35 35"/>
+    </g>
+
+    <text class="cluster-label" x="292" y="472">Knowledge in context</text>
+  </g>
+</svg>

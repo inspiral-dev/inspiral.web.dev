@@ -1,0 +1,85 @@
+const menuButton = document.querySelector<HTMLButtonElement>('.menu-toggle');
+const navigation = document.querySelector<HTMLElement>('#site-navigation');
+
+function closeMenu() {
+  if (!menuButton || !navigation) return;
+  menuButton.setAttribute('aria-expanded', 'false');
+  menuButton.querySelector('.sr-only')!.textContent = 'Open navigation';
+  navigation.classList.remove('is-open');
+  navigation.querySelectorAll<HTMLDetailsElement>('.product-menu').forEach((menu) => { menu.open = false; });
+}
+
+menuButton?.addEventListener('click', () => {
+  const open = menuButton.getAttribute('aria-expanded') !== 'true';
+  menuButton.setAttribute('aria-expanded', String(open));
+  menuButton.querySelector('.sr-only')!.textContent = open ? 'Close navigation' : 'Open navigation';
+  navigation?.classList.toggle('is-open', open);
+  if (open) navigation?.querySelector('summary, a')?.focus();
+});
+navigation?.querySelectorAll('a').forEach((link) => link.addEventListener('click', closeMenu));
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && menuButton?.getAttribute('aria-expanded') === 'true') {
+    closeMenu();
+    menuButton.focus();
+  }
+});
+
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const onceScenes = [...document.querySelectorAll<HTMLElement>('[data-once-art]')];
+const loopScenes = [...document.querySelectorAll<HTMLElement>('[data-loop-art]')];
+
+if (reducedMotion) {
+  onceScenes.forEach((scene) => scene.classList.add('is-complete'));
+} else {
+  onceScenes.forEach((scene) => scene.classList.remove('is-complete'));
+  let scheduled = false;
+  const updateScenes = () => {
+    scheduled = false;
+    for (const scene of [...onceScenes, ...loopScenes]) {
+      if (scene.classList.contains('is-complete')) continue;
+      const mobileArt = scene.classList.contains('explorer-panel') && window.matchMedia('(max-width: 1099px)').matches
+        ? scene.querySelector<HTMLElement>('.mobile-explorer-art')
+        : null;
+      const art = mobileArt ?? scene.querySelector<HTMLElement>('.svg-frame') ?? scene;
+      const bounds = art.getBoundingClientRect();
+      const inView = bounds.top + bounds.height / 2 >= 0 && bounds.top + bounds.height / 2 <= window.innerHeight;
+      if (inView && !scene.classList.contains('is-playing')) {
+        scene.classList.remove('is-playing');
+        void scene.offsetWidth;
+        scene.classList.add('is-playing');
+        if (scene.hasAttribute('data-once-art')) {
+          window.setTimeout(() => {
+            if (!scene.classList.contains('is-playing')) return;
+            scene.classList.add('is-complete');
+            scene.classList.remove('is-playing');
+          }, scene.classList.contains('explorer-panel') ? 2100
+            : scene.classList.contains('memory-art') ? 5000
+            : scene.classList.contains('agent-art') ? 3000
+            : 3400);
+        }
+      } else if (!inView && scene.classList.contains('is-playing')) {
+        scene.classList.remove('is-playing');
+        if (scene.hasAttribute('data-once-art')) scene.classList.add('is-complete');
+      }
+    }
+  };
+  const scheduleUpdate = () => {
+    if (scheduled) return;
+    scheduled = true;
+    requestAnimationFrame(updateScenes);
+  };
+  window.addEventListener('scroll', scheduleUpdate, { passive: true });
+  window.addEventListener('resize', scheduleUpdate);
+  scheduleUpdate();
+}
+
+document.querySelectorAll<HTMLButtonElement>('.motion-toggle').forEach((button) => {
+  button.addEventListener('click', () => {
+    const figure = button.closest<HTMLElement>('[data-loop-art]');
+    if (!figure) return;
+    const paused = figure.classList.toggle('is-paused');
+    button.setAttribute('aria-pressed', String(paused));
+    button.textContent = paused ? 'Play illustration' : 'Pause illustration';
+  });
+});
+

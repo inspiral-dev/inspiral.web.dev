@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 425 1024 1340" role="img" aria-labelledby="memory-title memory-desc" preserveAspectRatio="xMidYMid meet">
+  <title id="memory-title">Illustrative source groups with associated knowledge</title>
+  <desc id="memory-desc">Illustrative groups show Cyber Policy near Control and Risk, Formula Specification near Ingredient, Formula, Sample and Test, and Supplier Contract near a separate staggered six-node chain. The Formula group follows the same relationship layout as Knowledge Discovery.</desc>
+  <defs>
+    <style>
+      :root { --ink:#172126; --paper:#fffefa; --muted:#717c80; --lineage:#b8c0c2; --blue:#3478c4; --teal:#0b907f; --ingredient:#167f3b; --formula:#1296a3; --amber:#c77b05; --lavender:#d9bdf2; --supplier-blue:#36a8e9; }
+      text { font-family:Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; fill:var(--ink); text-rendering:geometricPrecision; }
+      .headline { font-size:60px; font-weight:730; letter-spacing:-1.8px; }
+      .caption { font-size:29px; fill:#374c55; }
+      .eyebrow { font-size:28px; font-weight:750; letter-spacing:1.2px; fill:#1542cb; }
+      .source-name { font-size:24px; font-weight:680; text-anchor:middle; }
+      .source-icon { fill:none; stroke-width:6; stroke-linecap:round; stroke-linejoin:round; }
+      .lineage { fill:none; stroke:var(--lineage); stroke-width:5; stroke-linecap:round; opacity:.78; }
+      .relation { fill:none; stroke:var(--ink); stroke-width:7; stroke-linecap:round; stroke-linejoin:round; }
+      .node { fill:var(--paper); stroke-width:6; }
+      .label { font-size:25px; font-weight:680; text-anchor:middle; }
+      .small-label { font-size:23px; font-weight:650; text-anchor:middle; }
+      .cta-label { fill:var(--paper); }
+      .memory-focus { animation-duration:5s; animation-timing-function:ease-in-out; animation-iteration-count:1; animation-fill-mode:both; animation-play-state:paused; }
+      .focus-cyber { opacity:.42; animation-name:cyber-focus; }
+      .focus-formula { opacity:1; animation-name:formula-focus; }
+      .focus-supplier { opacity:.42; animation-name:supplier-focus; }
+      @keyframes formula-focus { 0%,22%,80%,100%{opacity:1} 30%,70%{opacity:.42} }
+      @keyframes cyber-focus { 0%,22%,54%,100%{opacity:.42} 30%,44%{opacity:1} }
+      @keyframes supplier-focus { 0%,44%,80%,100%{opacity:.42} 54%,70%{opacity:1} }
+    </style>
+  </defs>
+
+  <rect width="1024" height="1800" fill="#fffefa"/>
+  <text x="64" y="78" font-size="52" font-weight="700">Inspiral</text>
+  <g stroke="#202326" stroke-width="6" stroke-linecap="round"><path d="M900 49h62M900 67h62M900 85h62"/></g>
+  <text class="eyebrow" x="64" y="175">ORGANIZATIONAL MEMORY</text>
+  <text class="headline" x="64" y="250">Keep understanding useful</text>
+  <text class="headline" x="64" y="318">for the next task.</text>
+  <text class="caption" x="66" y="375">Return to meanings and researched findings with</text>
+  <text class="caption" x="66" y="414">the context needed to use them.</text>
+
+  <!-- Grey source lineage sits behind the retained knowledge. -->
+  <path class="lineage" d="M174 592C170 640 160 682 158 714"/>
+  <path class="lineage" d="M512 592C512 680 492 770 487 880"/>
+  <path class="lineage" d="M850 592C866 790 902 1120 908 1380C911 1450 904 1500 890 1540"/>
+
+  <!-- The three familiar source documents. -->
+  <g transform="translate(174 476)" class="memory-focus focus-cyber">
+    <path class="source-icon" stroke="#2770eb" d="M-42-52H18L46-24V52H-42Z M18-52V-22H46"/>
+    <path class="source-icon" stroke="#2770eb" d="M0-23C-12-13-22-15-25-16V4C-25 22-13 33 0 39C13 33 25 22 25 4V-16C22-15 12-13 0-23Z"/>
+    <text class="source-name" y="92">Cyber Policy</text>
+  </g>
+  <g transform="translate(512 476)" class="memory-focus focus-formula">
+    <path class="source-icon" stroke="#0db99e" d="M-42-52H18L46-24V52H-42Z M18-52V-22H46"/>
+    <path class="source-icon" stroke="#0db99e" d="M-9-27H9M-4-27V-4L-27 30C-32 38-27 44-18 44H18C27 44 32 38 27 30L4-4V-27M-18 22H18"/>
+    <text class="source-name" y="92">Formula Specification</text>
+  </g>
+  <g transform="translate(850 476)" class="memory-focus focus-supplier">
+    <path class="source-icon" stroke="#de8b00" d="M-42-52H18L46-24V52H-42Z M18-52V-22H46"/>
+    <path class="source-icon" stroke="#de8b00" d="M-28-3L-14-17L0-11L13-17L28-3L8 19C3 24-4 24-9 19Z M-16-1L-6 9M-4-6L7 5"/>
+    <text class="source-name" y="92">Supplier Contract</text>
+  </g>
+
+  <!-- Cyber cluster: separate, compact, and source-grounded. -->
+  <g class="memory-focus focus-cyber">
+  <path d="M54 766C58 718 106 700 156 715C199 692 256 710 268 748C304 777 302 837 284 864C310 944 248 973 164 925C120 947 69 922 68 860C39 839 36 793 54 766Z" fill="none" stroke="#9abef2" stroke-width="4"/>
+  <path class="relation" d="M126 804L226 829"/>
+  <circle class="node" cx="116" cy="801" r="39" stroke="#3478c4"/>
+  <text class="label" x="116" y="862">Control</text>
+  <circle class="node" cx="238" cy="832" r="39" stroke="#3478c4"/>
+  <text class="label" x="238" y="893">Risk</text>
+  </g>
+
+  <!-- Formula cluster copied from the completed Knowledge Discovery state. -->
+  <g transform="translate(285 820) scale(.82)" class="memory-focus focus-formula">
+    <path d="M54 137 C54 87 111 65 170 84 C222 58 293 77 318 116 C377 59 474 48 535 72 C609 43 671 88 662 147 C691 194 663 246 622 265 C653 335 615 410 567 430 C576 492 526 542 479 535 C443 575 373 580 336 545 C281 570 217 550 196 510 C130 520 75 452 85 370 C43 324 39 193 54 137 Z" fill="none" stroke="#d9bdf2" stroke-width="4"/>
+    <path d="M158 190C203 214 239 245 271 276" fill="none" stroke="#172126" stroke-width="6" stroke-linecap="round"/>
+    <path d="M334 330C379 360 419 380 461 397" fill="none" stroke="#172126" stroke-width="6" stroke-linecap="round"/>
+    <path d="M534 358C548 301 563 244 579 195" fill="none" stroke="#172126" stroke-width="6" stroke-linecap="round"/>
+    <circle class="node" cx="132" cy="174" r="54" stroke="#167f3b"/>
+    <text x="132" y="177" text-anchor="middle" dominant-baseline="middle" font-size="25" font-weight="680">Ingredient</text>
+    <circle class="node" cx="302" cy="305" r="64" stroke="#1296a3"/>
+    <text x="302" y="308" text-anchor="middle" dominant-baseline="middle" font-size="25" font-weight="680">Formula</text>
+    <circle class="node" cx="497" cy="414" r="59" stroke="#1296a3"/>
+    <text x="497" y="417" text-anchor="middle" dominant-baseline="middle" font-size="24" font-weight="680">Sample</text>
+    <circle class="node" cx="596" cy="146" r="54" stroke="#1296a3"/>
+    <text x="596" y="149" text-anchor="middle" dominant-baseline="middle" font-size="28" font-weight="680">Test</text>
+    <text x="292" y="472" text-anchor="middle" font-size="27" font-weight="720">Knowledge in context</text>
+  </g>
+
+  <!-- Supplier cluster: six related objects, with three labels retained from the approved mock. -->
+  <g transform="translate(40 0)" class="memory-focus focus-supplier">
+  <path d="M94 1486C102 1439 151 1421 203 1438C249 1415 300 1433 323 1464C371 1436 420 1450 443 1483C491 1454 542 1468 566 1500C617 1474 665 1490 688 1520C742 1486 808 1501 828 1540C873 1539 907 1580 888 1621C897 1665 855 1701 808 1690C776 1725 713 1718 690 1691C642 1723 585 1708 566 1678C518 1708 462 1696 443 1668C394 1697 339 1684 321 1657C274 1687 216 1670 200 1643C148 1661 101 1628 113 1584C87 1560 81 1516 94 1486Z" fill="none" stroke="#36a8e9" stroke-width="4"/>
+  <path class="relation" d="M222 1560L333 1525L444 1585L555 1525L666 1585L777 1560"/>
+  <circle class="node" cx="222" cy="1560" r="20" stroke="#c77b05"/>
+  <circle class="node" cx="333" cy="1525" r="38" stroke="#c77b05"/>
+  <text class="small-label" x="333" y="1586">Shipment</text>
+  <circle class="node" cx="444" cy="1585" r="20" stroke="#c77b05"/>
+  <circle class="node" cx="555" cy="1525" r="38" stroke="#167f3b"/>
+  <text class="small-label" x="555" y="1586">Ingredient</text>
+  <circle class="node" cx="666" cy="1585" r="20" stroke="#c77b05"/>
+  <circle class="node" cx="777" cy="1560" r="38" stroke="#c77b05"/>
+  <text class="small-label" x="777" y="1621">Supplier</text>
+  </g>
+
+</svg>

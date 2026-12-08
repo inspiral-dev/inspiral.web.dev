@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="15 344 400 760" role="img" aria-labelledby="agent-svg-title-tall agent-svg-desc-tall" preserveAspectRatio="xMidYMid meet">
+  <title id="agent-svg-title-tall">Illustrative AI Agent answer with the Formula knowledge basis</title>
+  <desc id="agent-svg-desc-tall">The question asks how Test relates to a formula. The answer says the test is linked to the formula through its sample. The related cluster and Formula Specification remain visible. This is an illustrative example.</desc>
+  <defs>
+    <style>
+      :root { --ink:#202326; --muted:#727d81; --paper:#ffffff; --teal:#0b907f; --ingredient:#167f3b; --formula:#1296a3; --purple:#6546e8; --cluster:#d9bdf2; --question:#eef0f1; }
+      text { font-family:Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; fill:var(--ink); }
+      .eyebrow { font-size:21px; font-weight:750; letter-spacing:1px; fill:#6546e8; }
+      .headline { font-size:39px; font-weight:720; letter-spacing:-1.25px; }
+      .caption { font-size:18px; fill:#28404a; }
+      .chat-frame { fill:var(--paper); stroke:#272b2d; stroke-width:5; }
+      .question-bubble { fill:var(--question); }
+      .chat-text { font-size:17px; }
+      .typing-window { animation:question-type 3s steps(34,end) 1 both; }
+      .thinking { opacity:0; animation:thinking-pause 3s ease-in-out 1 both; }
+      .response { opacity:0; animation:response-reveal 3s ease-in-out 1 both; }
+      .answer-marker { opacity:.45; }
+      .node { fill:var(--paper); stroke-width:3; }
+      .edge { fill:none; stroke:#202326; stroke-width:3.2; stroke-linecap:round; }
+      @keyframes question-type { 0%{width:0} 35%,100%{width:260px} }
+      @keyframes thinking-pause { 0%,32%,62%,100%{opacity:0} 38%,52%{opacity:1} }
+      @keyframes response-reveal { 0%,58%{opacity:0} 83%,100%{opacity:1} }
+      @media (prefers-reduced-motion: reduce) {
+        .typing-window,.thinking,.response { animation:none; }
+        .typing-window { width:260px; }
+        .thinking { opacity:0; }
+        .response { opacity:1; }
+      }
+    </style>
+  </defs>
+
+  <rect width="430" height="1180" fill="#ffffff"/>
+  <text x="27" y="61" font-size="34" font-weight="700">Inspiral</text>
+  <g stroke="#202326" stroke-width="4" stroke-linecap="round"><path d="M371 39h36M371 50h36M371 61h36"/></g>
+
+  <text class="eyebrow" x="28" y="132">AI AGENT</text>
+  <text class="headline" x="28" y="194">Ask about the knowledge.</text>
+  <text class="headline" x="28" y="240">See its basis.</text>
+  <text class="caption" x="29" y="282">The answer keeps the researched context</text>
+  <text class="caption" x="29" y="307">and its source in view.</text>
+
+  <rect class="chat-frame" x="15" y="350" width="400" height="748" rx="28"/>
+  <path d="M18 425H412" stroke="#e2e4e5" stroke-width="2"/>
+  <circle cx="48" cy="388" r="15" fill="none" stroke="#6546e8" stroke-width="3"/>
+  <circle cx="48" cy="388" r="6" fill="#6546e8"/>
+  <text x="73" y="394" font-size="17" font-weight="700">Inspiral</text>
+  <path d="M141 375V400" stroke="#c8ccce" stroke-width="2"/>
+  <text x="155" y="394" font-size="16" fill="#697176">AI Agent</text>
+  <circle cx="380" cy="387" r="2.5" fill="#202326"/><circle cx="390" cy="387" r="2.5" fill="#202326"/><circle cx="400" cy="387" r="2.5" fill="#202326"/>
+
+  <defs>
+    <clipPath id="typed-question-tall" clipPathUnits="userSpaceOnUse">
+      <rect class="typing-window" x="120" y="446" width="0" height="57"/>
+    </clipPath>
+  </defs>
+  <g class="question">
+    <rect class="question-bubble" x="104" y="440" width="285" height="72" rx="24"/>
+    <g clip-path="url(#typed-question-tall)">
+      <text class="chat-text" x="123" y="469">How does Test relate to this</text>
+      <text class="chat-text" x="123" y="493">formula?</text>
+    </g>
+  </g>
+
+  <g class="thinking">
+    <circle cx="50" cy="540" r="4" fill="#737e82"/>
+    <circle cx="64" cy="540" r="4" fill="#737e82"/>
+    <circle cx="78" cy="540" r="4" fill="#737e82"/>
+  </g>
+
+  <g class="response">
+    <circle class="answer-marker" cx="47" cy="540" r="13" fill="none" stroke="#6546e8" stroke-width="3"/>
+    <circle cx="47" cy="540" r="5" fill="#6546e8"/>
+      <text class="chat-text" x="70" y="543">The test is linked to the formula</text>
+      <text class="chat-text" x="70" y="569" font-size="15.5">through its sample.</text>
+
+    <rect x="64" y="593" width="323" height="333" rx="18" fill="#ffffff" stroke="#d1d7d8" stroke-width="2"/>
+    <text x="82" y="620" font-size="15" font-weight="700" fill="#28404a">FORMULA KNOWLEDGE</text>
+    <g transform="translate(58 613) scale(.45)">
+      <path d="M54 137 C54 87 111 65 170 84 C222 58 293 77 318 116 C377 59 474 48 535 72 C609 43 671 88 662 147 C691 194 663 246 622 265 C653 335 615 410 567 430 C576 492 526 542 479 535 C443 575 373 580 336 545 C281 570 217 550 196 510 C130 520 75 452 85 370 C43 324 39 193 54 137 Z" fill="none" stroke="var(--cluster)" stroke-width="8"/>
+      <path class="edge" d="M158 190C203 214 239 245 271 276"/>
+      <path class="edge" d="M334 330C379 360 419 380 461 397"/>
+      <path d="M534 358C548 301 563 244 579 195" fill="none" stroke="#202326" stroke-width="8" stroke-linecap="round"/>
+      <circle class="node" cx="132" cy="174" r="54" stroke="#167f3b"/>
+      <text x="132" y="177" text-anchor="middle" dominant-baseline="middle" font-size="25" font-weight="650">Ingredient</text>
+      <circle class="node" cx="302" cy="305" r="64" stroke="#1296a3"/>
+      <text x="302" y="308" text-anchor="middle" dominant-baseline="middle" font-size="27" font-weight="650">Formula</text>
+      <circle class="node" cx="497" cy="414" r="59" stroke="#1296a3"/>
+      <text x="497" y="417" text-anchor="middle" dominant-baseline="middle" font-size="25" font-weight="650">Sample</text>
+      <circle class="node" cx="596" cy="146" r="54" stroke="#1296a3"/>
+      <text x="596" y="149" text-anchor="middle" dominant-baseline="middle" font-size="28" font-weight="650">Test</text>
+      <text x="292" y="472" text-anchor="middle" font-size="27" font-weight="720">Knowledge in context</text>
+    </g>
+    <path d="M82 881h286" stroke="#d8dcdd" stroke-width="1.5"/>
+    <path d="M87 891h14l7 7v19H87zM101 891v7h7M90 904h12M90 910h12" fill="none" stroke="#0b907f" stroke-width="1.7" stroke-linejoin="round"/>
+    <text x="117" y="907" font-size="12.5" font-weight="650" fill="#0b907f">Formula Specification</text>
+  </g>
+
+  <g transform="translate(0 94)">
+    <rect x="35" y="936" width="360" height="54" rx="27" fill="#ffffff" stroke="#d9dcde" stroke-width="2"/>
+    <text x="56" y="970" font-size="15" fill="#92999d">Message Inspiral AI Agent…</text>
+    <path d="M367 952l-20 18 13 2 4 11 3-31z" fill="none" stroke="#6546e8" stroke-width="2.5" stroke-linejoin="round"/>
+  </g>
+</svg>

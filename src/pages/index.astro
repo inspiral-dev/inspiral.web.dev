@@ -1,0 +1,162 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import heroSvg from '../assets/hero-foundation.svg?raw';
+import meaningSvg from '../assets/meaning-cycle.svg?raw';
+import discoverySvg from '../assets/knowledge-discovery-cycle.svg?raw';
+import memorySvg from '../assets/organizational-memory.svg?raw';
+import mobileMemorySvg from '../assets/organizational-memory-mobile.svg?raw';
+import agentSvg from '../assets/ai-agent-conversation.svg?raw';
+import tallAgentSvg from '../assets/ai-agent-conversation-tall.svg?raw';
+import explorerSvg from '../assets/knowledge-explorer-workspace.svg?raw';
+import mobileExplorerSvg from '../assets/knowledge-explorer-mobile.svg?raw';
+const description = 'Reusable business knowledge for people and AI agents: keep meanings, sources and researched context available for later work.';
+---
+<SiteLayout title="Inspiral — Build on what your business already knows" {description}>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="wordmark" href="/" aria-label="Inspiral home">Inspiral</a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-navigation">
+      <span class="menu-label">Menu</span><span class="sr-only">Open navigation</span><span class="menu-icon" aria-hidden="true"></span>
+    </button>
+    <nav id="site-navigation" class="site-nav" aria-label="Main navigation">
+      <details class="product-menu">
+        <summary>Product</summary>
+        <div class="product-menu-panel">
+          <div class="product-menu-group">
+            <p>Develop knowledge</p>
+            <a href="#meaning">Meaning</a>
+            <a href="#knowledge-discovery">Knowledge Discovery</a>
+          </div>
+          <div class="product-menu-group">
+            <p>Retain and reuse</p>
+            <a href="#organizational-memory">Organizational Memory</a>
+            <a href="#knowledge-explorer">Knowledge Explorer overview</a>
+            <a href="#ai-agent">AI Agent overview</a>
+          </div>
+          <div class="product-menu-group">
+            <p>Control and operate</p>
+            <a href="#controlled-ai-work">Controls overview</a>
+            <a href="#shared-operations">Shared Operations overview</a>
+          </div>
+        </div>
+      </details>
+      <a href="#meaning">How it works</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <h1 id="hero-title">Build on what your business already knows.</h1>
+        <p class="hero-intro">Reusable business knowledge for people and AI agents.</p>
+      </div>
+      <figure class="hero-art">
+        <div class="hero-svg" set:html={heroSvg}></div>
+      </figure>
+      <div class="hero-end">
+        <p>Controlled AI work · Quality · Validation · Human accountability</p>
+        <a class="button button-primary" href="#meaning">See how it works <span aria-hidden="true">↓</span></a>
+      </div>
+    </section>
+
+    <section id="meaning" class="story-section meaning-section" aria-labelledby="meaning-title">
+      <div class="section-copy">
+        <p class="eyebrow">Meaning</p>
+        <h2 id="meaning-title">One passage can carry several business meanings.</h2>
+        <p>Reuse each business meaning with its source, scope, and conditions in view.</p>
+      </div>
+      <figure class="story-art animated-art meaning-art" data-loop-art>
+        <button class="motion-toggle" type="button" aria-pressed="false">Pause illustration</button>
+        <div class="svg-frame meaning-cycle-art" set:html={meaningSvg}></div>
+        <figcaption class="sr-only">Formula Specification → one passage → Ingredient, Formula, Sample and Test.</figcaption>
+      </figure>
+    </section>
+
+    <section id="knowledge-discovery" class="story-section discovery-section" aria-labelledby="discovery-title">
+      <div class="section-copy">
+        <p class="eyebrow">Knowledge Discovery</p>
+        <h2 id="discovery-title">Research what your information means together.</h2>
+        <p>Agentic workflows investigate connections and develop reusable knowledge in context.</p>
+      </div>
+      <figure class="story-art animated-art discovery-art is-complete" data-once-art>
+        <div class="svg-frame" set:html={discoverySvg}></div>
+        <figcaption>Source: Formula Specification. Purpose: Explain. The qualified relationship is shown as an example, not a guarantee.</figcaption>
+      </figure>
+    </section>
+
+    <section id="organizational-memory" class="story-section memory-section" aria-labelledby="memory-title">
+      <div class="section-copy">
+        <p class="eyebrow">Organizational Memory</p>
+        <h2 id="memory-title">Keep understanding useful for the next task.</h2>
+        <p>Return to meanings and researched findings with the context needed to use them.</p>
+      </div>
+      <figure class="story-art animated-art memory-art is-complete" data-once-art>
+        <div class="svg-frame memory-svg-frame">
+          <div class="desktop-memory-art" set:html={memorySvg}></div>
+          <div class="mobile-memory-art" set:html={mobileMemorySvg}></div>
+        </div>
+        <figcaption>Illustrative groups show distinct sources and retained relationships.</figcaption>
+      </figure>
+    </section>
+
+    <section id="knowledge-explorer" class="story-section explorer-section" aria-labelledby="explorer-title">
+      <div class="section-copy">
+        <p class="eyebrow">Knowledge Explorer</p>
+        <h2 id="explorer-title">Explore the knowledge behind the work.</h2>
+        <p>Inspect relationships, conditions and sources before applying what was learned.</p>
+      </div>
+      <figure class="explorer-panel story-art is-complete" data-once-art>
+          <div class="desktop-explorer-art svg-frame" set:html={explorerSvg}></div>
+          <div class="mobile-explorer-art svg-frame" set:html={mobileExplorerSvg}></div>
+        <figcaption class="sr-only">Illustrative Knowledge Explorer with Test selected from the Formula cluster. Its conditions and Formula Specification source are visible.</figcaption>
+      </figure>
+    </section>
+
+    <section id="ai-agent" class="story-section agent-section" aria-labelledby="agent-title">
+      <div class="section-copy">
+        <p class="eyebrow">AI Agent</p>
+        <h2 id="agent-title">Ask about the knowledge. See its basis.</h2>
+        <p>Through a suitable integration, an AI agent can answer from selected knowledge, with its related cluster and source in view.</p>
+      </div>
+      <figure class="agent-card animated-art agent-art is-complete" data-once-art>
+        <div class="svg-frame agent-svg-frame">
+          <div class="agent-chat-compact" set:html={agentSvg}></div>
+          <div class="agent-chat-tall" set:html={tallAgentSvg}></div>
+        </div>
+        <figcaption class="sr-only">The test is linked to the formula through its sample. Source: Formula Specification.</figcaption>
+      </figure>
+    </section>
+
+    <section id="controlled-ai-work" class="story-section controls-section" aria-labelledby="controls-title">
+      <div class="section-copy">
+        <p class="across-cue">Across all Inspiral work</p>
+        <p class="eyebrow">Controlled AI Work</p>
+        <h2 id="controls-title">Defined tasks. Meaning checks. Human decisions.</h2>
+      </div>
+      <figure class="story-art controls-art">
+        <div class="art-crop"><picture><source srcset="/images/controlled-ai-work.webp" type="image/webp" /><img src="/images/controlled-ai-work.png" width="852" height="1846" loading="lazy" decoding="async" alt="An illustrative controlled AI work sequence with task rules, a meaning check, and a human review when required." /></picture></div>
+        <figcaption>Human review when required.</figcaption>
+      </figure>
+    </section>
+
+    <section id="shared-operations" class="story-section operations-section" aria-labelledby="operations-title">
+      <div class="section-copy">
+        <p class="eyebrow">Shared Operations</p>
+        <h2 id="operations-title">Manage the work behind the result.</h2>
+      </div>
+      <figure class="story-art operations-art">
+        <div class="art-crop"><picture><source srcset="/images/shared-operations.webp" type="image/webp" /><img src="/images/shared-operations.png" width="852" height="1846" loading="lazy" decoding="async" alt="Illustrative shared operations tools: a workflow board, an AI usage and cost receipt, and an activity view." /></picture></div>
+      </figure>
+    </section>
+
+    <section id="contact" class="contact-section content-wrap" aria-labelledby="contact-title">
+      <p class="eyebrow">Contact</p>
+      <h2 id="contact-title">Discuss your use case</h2>
+      <p>Tell us what you want to achieve and how we can reply.</p>
+      <p class="review-notice">Enquiry form preview only — not accepting submissions.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer content-wrap"><a class="wordmark" href="/">Inspiral</a><span>Reusable business knowledge for people and AI agents.</span></footer>
+</SiteLayout>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="25 40 685 540" role="img" aria-labelledby="title desc">
+<title id="title">Formula knowledge in context</title><desc id="desc">Ingredient connects to Formula, Formula connects to Sample, and Sample connects to Test.</desc>
+<style>svg{--cluster:#d9bdf2;--paper:#fff}text{font-family:Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;fill:#202326}.node{fill:#fff;stroke-width:3}.edge{fill:none;stroke:#202326;stroke-width:3.2;stroke-linecap:round}</style>
+    <g>
+      <path d="M54 137 C54 87 111 65 170 84 C222 58 293 77 318 116 C377 59 474 48 535 72 C609 43 671 88 662 147 C691 194 663 246 622 265 C653 335 615 410 567 430 C576 492 526 542 479 535 C443 575 373 580 336 545 C281 570 217 550 196 510 C130 520 75 452 85 370 C43 324 39 193 54 137 Z" fill="none" stroke="var(--cluster)" stroke-width="8"/>
+      <path class="edge" d="M158 190C203 214 239 245 271 276"/>
+      <path class="edge" d="M334 330C379 360 419 380 461 397"/>
+      <path d="M534 358C548 301 563 244 579 195" fill="none" stroke="#202326" stroke-width="8" stroke-linecap="round"/>
+      <circle class="node" cx="132" cy="174" r="54" stroke="#167f3b"/>
+      <text x="132" y="177" text-anchor="middle" dominant-baseline="middle" font-size="25" font-weight="650">Ingredient</text>
+      <circle class="node" cx="302" cy="305" r="64" stroke="#1296a3"/>
+      <text x="302" y="308" text-anchor="middle" dominant-baseline="middle" font-size="27" font-weight="650">Formula</text>
+      <circle class="node" cx="497" cy="414" r="59" stroke="#1296a3"/>
+      <text x="497" y="417" text-anchor="middle" dominant-baseline="middle" font-size="25" font-weight="650">Sample</text>
+      <circle class="node" cx="596" cy="146" r="54" stroke="#1296a3"/>
+      <text x="596" y="149" text-anchor="middle" dominant-baseline="middle" font-size="28" font-weight="650">Test</text>
+      <text x="292" y="472" text-anchor="middle" font-size="27" font-weight="720">Knowledge in context</text>
+    </g>
+<circle cx="596" cy="146" r="66" fill="none" stroke="#7b2bc7" stroke-width="5" stroke-dasharray="10 12"/>
+</svg>

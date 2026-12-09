@@ -13,6 +13,34 @@
       "clearanceRevisions": [],
       "reviewer": null,
       "reviewedAt": null
+    },
+    {
+      "route": "/meaning",
+      "implemented": true,
+      "preview": true,
+      "publicationRequested": false,
+      "published": false,
+      "claimsReviewed": false,
+      "clearancesReviewed": false,
+      "reviewedContentDigest": null,
+      "claimEvidenceRevisions": [],
+      "clearanceRevisions": [],
+      "reviewer": null,
+      "reviewedAt": null
+    },
+    {
+      "route": "/knowledge-discovery",
+      "implemented": true,
+      "preview": true,
+      "publicationRequested": false,
+      "published": false,
+      "claimsReviewed": false,
+      "clearancesReviewed": false,
+      "reviewedContentDigest": null,
+      "claimEvidenceRevisions": [],
+      "clearanceRevisions": [],
+      "reviewer": null,
+      "reviewedAt": null
     }
   ]
 }

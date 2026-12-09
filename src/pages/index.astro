@@ -1,5 +1,6 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
+import { eligiblePages } from '../data/publication';
 import heroSvg from '../assets/hero-foundation.svg?raw';
 import meaningSvg from '../assets/meaning-cycle.svg?raw';
 import discoverySvg from '../assets/knowledge-discovery-cycle.svg?raw';
@@ -10,6 +11,8 @@ import tallAgentSvg from '../assets/ai-agent-conversation-tall.svg?raw';
 import explorerSvg from '../assets/knowledge-explorer-workspace.svg?raw';
 import mobileExplorerSvg from '../assets/knowledge-explorer-mobile.svg?raw';
 const description = 'Reusable business knowledge for people and AI agents: keep meanings, sources and researched context available for later work.';
+const meaningHref = eligiblePages.some((page) => page.route === '/meaning') ? '/meaning' : '#meaning';
+const discoveryHref = eligiblePages.some((page) => page.route === '/knowledge-discovery') ? '/knowledge-discovery' : '#knowledge-discovery';
 ---
 <SiteLayout title="Inspiral — Build on what your business already knows" {description}>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -24,8 +27,8 @@ const description = 'Reusable business knowledge for people and AI agents: keep 
         <div class="product-menu-panel">
           <div class="product-menu-group">
             <p>Develop knowledge</p>
-            <a href="#meaning">Meaning</a>
-            <a href="#knowledge-discovery">Knowledge Discovery</a>
+            <a href={meaningHref}>Meaning</a>
+            <a href={discoveryHref}>Knowledge Discovery</a>
           </div>
           <div class="product-menu-group">
             <p>Retain and reuse</p>

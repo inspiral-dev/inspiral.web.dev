@@ -1,0 +1,229 @@
+.meaning-page {
+  --meaning-paper: #fffefa;
+  --meaning-ink: #141c1f;
+  --meaning-muted: #596366;
+  --meaning-teal: #1f6b5e;
+  --meaning-line: #d1d6d4;
+  background: var(--meaning-paper);
+  color: var(--meaning-ink);
+  font-family: 'DM Sans', Arial, sans-serif;
+  min-height: 100vh;
+}
+
+.meaning-page .meaning-header,
+.meaning-main,
+.meaning-footer {
+  width: min(100% - 48px, 1200px);
+  margin-inline: auto;
+}
+
+.meaning-page .meaning-header {
+  min-height: 76px;
+  padding: 0;
+  border: 0;
+}
+
+.meaning-page .wordmark {
+  color: var(--meaning-ink);
+  font-family: 'Newsreader', Georgia, serif;
+  font-size: 25px;
+  font-weight: 600;
+  letter-spacing: -.035em;
+}
+
+.meaning-page .menu-toggle { display: none; }
+.meaning-page .site-nav { position: static; display: flex; gap: 32px; padding: 0; border: 0; background: none; }
+.meaning-page .site-nav a { padding: 0; border: 0; color: var(--meaning-ink); font-size: 15px; }
+.meaning-page .site-nav a[aria-current] { color: var(--meaning-teal); }
+
+.meaning-page h1,
+.meaning-page h2,
+.meaning-page blockquote,
+.meaning-page .meaning-statement {
+  color: var(--meaning-ink);
+  font-family: 'Newsreader', Georgia, serif;
+  font-weight: 600;
+  letter-spacing: -.028em;
+}
+
+.meaning-page h1 { max-width: 770px; margin: 25px 0 35px; font-size: 64px; line-height: .98; }
+.meaning-page h2 { max-width: none; margin: 0; font-size: 44px; line-height: 1.08; }
+.meaning-page h3 { margin: 0; color: var(--meaning-ink); font-size: 22px; line-height: 1.35; }
+.meaning-page p { color: var(--meaning-muted); }
+.meaning-page figure { margin: 0; }
+.meaning-page figcaption { color: var(--meaning-muted); font-size: 13px; line-height: 1.4; }
+.meaning-page a { color: #0c7164; text-decoration: none; }
+.meaning-page a:hover { text-decoration: underline; }
+.meaning-page section[id] { scroll-margin-top: 24px; }
+
+.meaning-kicker,
+.meaning-page .meaning-label {
+  margin: 0;
+  color: #166d60;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.25;
+  text-transform: uppercase;
+}
+
+.meaning-opening {
+  display: grid;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  grid-template-areas: "kicker proof" "title proof" "lede proof" "cta proof";
+  grid-template-rows: auto auto auto 1fr;
+  align-items: start;
+  column-gap: 48px;
+  padding: 34px 0 48px;
+}
+.meaning-kicker { grid-area: kicker; }
+.meaning-opening h1 { grid-area: title; max-width: 560px; margin: 24px 0; font-size: clamp(46px, 4.5vw, 64px); }
+.meaning-lede { grid-area: lede; max-width: 510px; margin: 0; font-size: 22px; line-height: 1.35; }
+.meaning-opening-body { grid-area: proof; }
+.meaning-opening-signal { margin: 0 0 10px; color: var(--meaning-ink) !important; font-size: 17px; font-weight: 600; line-height: 1.35; }
+.meaning-opening-body > .meaning-label { margin-bottom: 14px; }
+.meaning-opening-pair { display: grid; grid-template-columns: 1fr; gap: 12px; }
+
+.meaning-card { min-width: 0; border: 1px solid var(--meaning-line); border-radius: 20px; }
+.meaning-opening-pair .meaning-card { display: flex; flex-direction: column; min-height: 170px; padding: 18px 22px; }
+.meaning-source-card { background: var(--meaning-paper); }
+.meaning-outcome-card { background: #f4f7f6; }
+.meaning-page blockquote { margin: 16px 0 0; font-size: 28px; line-height: 1.05; }
+.meaning-card-foot { margin: auto 0 0; color: var(--meaning-muted); font-size: 15px; }
+.meaning-card a.meaning-card-foot { font-weight: 700; }
+.meaning-statement { margin: 16px 0 0; font-size: 28px; line-height: 1.05; }
+
+.meaning-button {
+  grid-area: cta;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 300px;
+  min-height: 56px;
+  margin: 28px 0 0;
+  border-radius: 999px;
+  background: var(--meaning-teal);
+  color: white !important;
+  font-size: 16px;
+  font-weight: 700;
+}
+.meaning-button:hover { background: #175c51; text-decoration: none !important; }
+
+.meaning-beat { padding: 60px 0; }
+.meaning-beat + .meaning-beat,
+.meaning-beat + .meaning-run,
+.meaning-run + .meaning-beat { border-top: 1px solid var(--meaning-line); }
+.meaning-section-intro { max-width: 900px; margin: 24px 0 40px; font-size: 18px; line-height: 1.45; }
+.meaning-example-context { margin: 0; color: var(--meaning-muted); font-size: 15px; line-height: 1.4; }
+.meaning-product-capture { width: min(100%, 860px); margin-top: 20px !important; }
+.meaning-product-capture figcaption { margin-top: 12px; }
+.meaning-product-capture img,
+.meaning-lineage-capture img,
+.meaning-run-capture img { width: 100%; height: auto; border: 1px solid var(--meaning-line); border-radius: 18px; }
+
+.meaning-lineage-section { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, .9fr); align-items: start; gap: 48px; }
+.meaning-lineage-copy > p { max-width: 660px; margin: 28px 0 0; font-size: 18px; line-height: 1.45; }
+.meaning-lineage-copy .meaning-check-copy { margin-top: 24px; }
+.meaning-check-copy strong { color: var(--meaning-ink); }
+.meaning-lineage-steps { display: grid; gap: 9px; margin: 42px 0 0; padding: 0; list-style: none; }
+.meaning-lineage-steps li { display: grid; gap: 3px; padding: 10px 14px; border-left: 2px solid var(--meaning-line); font-size: 16px; line-height: 1.3; }
+.meaning-lineage-steps li span { color: var(--meaning-muted); font-size: 14px; }
+.meaning-lineage-steps li strong { font-weight: 600; }
+.meaning-lineage-capture { width: min(100%, 340px); justify-self: end; }
+
+.meaning-run { padding: 40px 0 48px; }
+.meaning-run > h2 { font-size: 28px; }
+.meaning-run-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 420px); gap: 36px; margin-top: 22px; }
+.meaning-run-scope { margin: 0 0 24px; color: var(--meaning-teal) !important; font-size: 16px; line-height: 1.45; text-transform: uppercase; }
+.meaning-run-card { padding: 20px 24px; border: 1px solid var(--meaning-line); border-radius: 20px; background: #f4f7f6; }
+.meaning-run-card > p { margin-bottom: 12px; }
+.meaning-run-status { color: var(--meaning-teal) !important; font-size: 19px; font-weight: 700; }
+.meaning-run-status span { font-weight: 400; }
+.meaning-run-card > p:not(.meaning-run-limit):not(.meaning-run-status) { color: var(--meaning-ink); }
+.meaning-run-limit { font-size: 15px; }
+.meaning-stage-list { margin: 16px 0 0; padding: 0; list-style: none; }
+.meaning-stage-list li { padding: 3px 0; color: var(--meaning-ink); font-size: 16px; }
+.meaning-stage-list li::before { content: '✓'; margin-right: 10px; }
+.meaning-run-capture figcaption { margin-top: 10px; }
+
+.meaning-reuse-card { padding: 28px; border: 1px solid var(--meaning-line); border-radius: 20px; background: #f4f7f6; }
+.meaning-reuse-card blockquote { margin: 18px 0 46px; font-size: 31px; }
+.meaning-reuse-card > p:not(.meaning-label) { margin-bottom: 12px; color: var(--meaning-ink); font-size: 17px; }
+.meaning-reuse-card .meaning-reuse-source { margin-bottom: 0 !important; color: var(--meaning-muted) !important; font-size: 15px !important; }
+.meaning-next { min-height: 390px; }
+.meaning-related { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px 28px; margin: 90px 0 0; }
+.meaning-related a { font-size: 17px; }
+.meaning-faq { padding-bottom: 150px; }
+.meaning-faq-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 75px 60px; margin-top: 70px; }
+.meaning-faq h3 { font-size: 20px; }
+.meaning-faq p { margin: 22px 0 0; font-size: 17px; line-height: 1.45; }
+.meaning-footer { display: flex; gap: 16px; padding: 34px 0 70px; border-top: 1px solid var(--meaning-line); font-size: 17px; }
+
+@media (max-width: 700px) {
+  .meaning-page .meaning-header,
+  .meaning-main,
+  .meaning-footer { width: min(100% - 48px, 560px); }
+  .meaning-page .meaning-header { min-height: 72px; }
+  .meaning-page .wordmark { font-size: 25px; }
+  .meaning-page .menu-toggle { display: inline-flex; }
+  .meaning-page .site-nav { position: absolute; inset: 64px 24px auto; display: none; gap: 0; padding: 8px 20px; border: 1px solid var(--meaning-line); background: var(--meaning-paper); }
+  .meaning-page .site-nav.is-open { display: grid; }
+  .meaning-page .site-nav a { padding: 12px 0; border-bottom: 1px solid var(--meaning-line); }
+  .meaning-opening { display: flex; flex-direction: column; padding: 22px 0 18px; }
+  .meaning-page h1 { max-width: 350px; margin: 12px 0 42px; font-size: 36px; line-height: 1.03; }
+  .meaning-page h2 { font-size: 28px; line-height: 1.08; }
+  .meaning-kicker,
+  .meaning-page .meaning-label { font-size: 11px; }
+  .meaning-lede { max-width: 340px; margin-bottom: 20px; font-size: 17px; line-height: 1.35; }
+  .meaning-opening-body { order: 1; width: 100%; }
+  .meaning-opening-signal { max-width: 340px; margin-bottom: 14px; font-size: 15px; }
+  .meaning-opening-body > .meaning-label { margin-bottom: 14px; }
+  .meaning-opening-pair { grid-template-columns: 1fr; gap: 12px; }
+  .meaning-opening-pair .meaning-card { min-height: 114px; padding: 13px 16px; border-radius: 16px; }
+  .meaning-opening-pair .meaning-outcome-card { min-height: 132px; }
+  .meaning-page blockquote,
+  .meaning-page .meaning-statement { margin-top: 10px; font-size: 21px; line-height: 1.06; }
+  .meaning-opening-pair .meaning-source-card .meaning-card-foot { display: none; }
+  .meaning-opening-pair .meaning-outcome-card .meaning-card-foot { font-size: 13px; }
+  .meaning-button { order: 2; width: 100%; margin: 25px 0 0; }
+  .meaning-beat { padding: 40px 0; }
+  .meaning-section-intro { margin: 20px 0 24px; font-size: 16px; }
+  .meaning-example-context { font-size: 13px; }
+  .meaning-product-capture img { border-radius: 12px; }
+  .meaning-lineage-section { display: block; }
+  .meaning-lineage-copy > p { margin-top: 20px; font-size: 16px; }
+  .meaning-lineage-copy .meaning-check-copy { margin-top: 20px; }
+  .meaning-lineage-steps { gap: 5px; margin-top: 26px; }
+  .meaning-lineage-steps li { padding: 8px 12px; font-size: 15px; }
+  .meaning-lineage-steps li span { font-size: 12px; }
+  .meaning-lineage-capture { width: min(100%, 270px); justify-self: start; margin-top: 24px !important; }
+  .meaning-run { padding: 34px 0 38px; }
+  .meaning-run > h2 { font-size: 16px; font-family: 'DM Sans', Arial, sans-serif; text-transform: uppercase; color: var(--meaning-teal); }
+  .meaning-run-grid { display: block; margin-top: 24px; }
+  .meaning-run-scope { font-size: 17px; line-height: 1.35; }
+  .meaning-run-card { min-height: 0; padding: 18px; border-radius: 16px; }
+  .meaning-run-status { font-size: 18px; }
+  .meaning-run-card > p { margin-bottom: 16px; }
+  .meaning-run-limit { font-size: 13px; }
+  .meaning-stage-list { margin-top: 18px; }
+  .meaning-stage-list li { padding: 9px 0; border-top: 1px solid var(--meaning-line); font-size: 15px; }
+  .meaning-run-capture { width: min(100%, 270px); margin-top: 16px !important; }
+  .meaning-run-image { max-height: 170px; overflow: hidden; border: 1px solid var(--meaning-line); border-radius: 14px; }
+  .meaning-run-image img { border: 0; border-radius: 0; }
+  .meaning-reuse { padding-top: 38px; }
+  .meaning-reuse-card { padding: 18px; border-radius: 16px; }
+  .meaning-reuse-card blockquote { margin: 18px 0 30px; font-size: 24px; }
+  .meaning-reuse-card > p:not(.meaning-label) { font-size: 15px; }
+  .meaning-next { min-height: 0; }
+  .meaning-related { display: grid; gap: 5px; margin-top: 28px; }
+  .meaning-related a { font-size: 16px; }
+  .meaning-faq { padding-bottom: 50px; }
+  .meaning-faq-grid { display: grid; grid-template-columns: 1fr; gap: 36px; margin-top: 32px; }
+  .meaning-faq h3 { font-size: 17px; }
+  .meaning-faq p { margin-top: 12px; font-size: 15px; }
+  .meaning-footer { padding: 30px 0 55px; font-size: 15px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .meaning-page { scroll-behavior: auto; }
+}

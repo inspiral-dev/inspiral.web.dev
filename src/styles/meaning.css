@@ -224,10 +224,6 @@
     min-height: 100svh;
   }
   .passage-cascade { align-self: center; min-width: 0; }
-  .meaning-main :is(.meaning-opening, #lineage, .meaning-validation) {
-    background-color: color-mix(in srgb, var(--paper) 68%, var(--line));
-  }
-  .meaning-main :is(.meaning-passage, .meaning-decision) { background-color: var(--paper); }
   .meaning-main .meaning-decision {
     display: flex;
     flex-direction: column;

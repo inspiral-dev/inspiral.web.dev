@@ -59,7 +59,6 @@
 }
 
 .om-page { position: relative; }
-.om-page > .site-header { position: absolute; inset: 0 0 auto; background: #fbfaf6; border-bottom: 1px solid var(--line); }
 .om-story { color: #17211f; background: #fffefa; font: 18px/1.5 var(--sans); }
 .om-story section { min-height: 100svh; position: relative; padding: 92px 6vw 60px; display: grid; grid-template-columns: .92fr 1.08fr; align-content: center; align-items: center; gap: 6vw; border-bottom: 1px solid #dadfd9; }
 .om-story section:nth-child(odd) { background: #fbfaf6; }
@@ -91,7 +90,6 @@
 @media(max-width:820px) {
 .om-story { font-size: 16px; }
 .om-story section { grid-template-columns: 1fr; gap: 24px; padding: 34px 18px; min-height: 100svh; }
-.om-story section:first-child { padding-top: 80px; }
 .om-story .card { padding: 18px; }
 .om-story .card h3 { font-size: 20px; }
 .om-story .layer { padding: 10px; align-items: start; }

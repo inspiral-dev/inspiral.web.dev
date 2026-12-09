@@ -25,11 +25,10 @@ const memoryHref = hasPage('/organizational-memory') ? '/organizational-memory' 
           <p>Develop knowledge</p>
           <a href={meaningHref} aria-current={currentPage === 'meaning' ? 'page' : undefined}>{hasPage('/meaning') ? 'Meaning' : 'Meaning overview'}</a>
           <a href={discoveryHref} aria-current={currentPage === 'knowledge-discovery' ? 'page' : undefined}>{hasPage('/knowledge-discovery') ? 'Knowledge Discovery' : 'Knowledge Discovery overview'}</a>
+          <a href={memoryHref} aria-current={currentPage === 'organizational-memory' ? 'page' : undefined}>{hasPage('/organizational-memory') ? 'Organizational Memory' : 'Organizational Memory overview'}</a>
         </div>
         <div class="product-menu-group">
-          <p>Retain and reuse</p>
-          <a href={memoryHref} aria-current={currentPage === 'organizational-memory' ? 'page' : undefined}>{hasPage('/organizational-memory') ? 'Organizational Memory' : 'Organizational Memory overview'}</a>
-          <p class="product-menu-subgroup">Use the knowledge</p>
+          <p>Use the knowledge</p>
           <a href={homeSection('knowledge-explorer')}>Knowledge Explorer overview</a>
           <a href={homeSection('contentstudio')}>ContentStudio overview</a>
         </div>

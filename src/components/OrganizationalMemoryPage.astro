@@ -6,13 +6,13 @@ import '../styles/organizational-memory.css';
 const description = 'Organizational Memory is an organization’s ability to preserve, connect, recover and responsibly reuse significant knowledge and the context needed to understand it across time and change.';
 ---
 <SiteLayout title="Organizational Memory — Inspiral" {description}>
-  <div class="om-page">
+  <div class="om-page capability-page">
     <a class="skip-link" href="#main">Skip to content</a>
     <SiteHeader currentPage="organizational-memory" />
 
     <main id="main" class="om-main">
       <div class="om-story">
-        <section>
+        <section class="capability-section">
           <div>
             <small class="label">Organizational Memory</small>
             <h1>Preserve knowledge and the context to reuse it.</h1>
@@ -25,7 +25,7 @@ const description = 'Organizational Memory is an organization’s ability to pre
               alt="People, apps and AI agents can trace clusters through validated meanings to their original source passages." />
           </picture>
         </section>
-        <section id="retained-work">
+        <section class="capability-section" id="retained-work">
           <div>
             <small class="label">Recorded cluster · Explain</small>
             <h2>See what this cluster connects.</h2>
@@ -49,7 +49,7 @@ const description = 'Organizational Memory is an organization’s ability to pre
             </details>
           </div>
         </section>
-        <section class="editorial">
+        <section class="capability-section editorial">
           <div>
             <small class="label">ContentStudio · Separate recorded example</small>
             <h2>One retained cluster can support several articles.</h2>
@@ -57,7 +57,7 @@ const description = 'Organizational Memory is an organization’s ability to pre
             <a class="button" href="/#contentstudio">ContentStudio overview <span aria-hidden="true">→</span></a>
           </div>
           <div class="card">
-            <small>Article titles · Explain collection</small>
+            <small>Example titles from the Explain collection</small>
             <a class="titles" href="/images/contentstudio-articles.png" aria-label="Inspect the original Explain asset-set screenshot">
               <svg viewBox="116 92 680 205" role="img" aria-label="What a retrieved record can tell you—and what it can’t authorize. Explain.">
                 <image href="/images/contentstudio-articles.png" width="2672" height="1406"/>
@@ -72,7 +72,7 @@ const description = 'Organizational Memory is an organization’s ability to pre
             </div>
           </div>
         </section>
-        <section>
+        <section class="capability-section">
           <div>
             <small class="label">Knowledge Explorer · Proposed use</small>
             <h2>How could an agent answer from a qualified path?</h2>
@@ -92,7 +92,7 @@ const description = 'Organizational Memory is an organization’s ability to pre
         </section>
       </div>
 
-      <section class="om-section om-related" aria-labelledby="related-title">
+      <section class="capability-section om-section om-related" aria-labelledby="related-title">
         <div class="om-section-heading">
           <p class="om-eyebrow">Keep exploring</p>
           <h2 id="related-title">Follow the work back to its source.</h2>
@@ -104,13 +104,13 @@ const description = 'Organizational Memory is an organization’s ability to pre
         </nav>
       </section>
 
-      <section class="om-section om-faq" aria-labelledby="om-faq-title">
+      <section class="capability-section om-section om-faq" aria-labelledby="om-faq-title">
         <div class="om-section-heading">
           <p class="om-eyebrow">FAQ</p>
           <h2 id="om-faq-title">Common questions.</h2>
         </div>
         <div class="om-faq-list">
-          <article><h3>What does Organizational Memory retain?</h3><p>Inspiral retains supplied sources and passages, validated meanings, researched relationships and clusters with their purpose, context, qualifications, status and development references where recorded. A later task can start with an individual meaning or a cluster.</p></article>
+          <article><h3>What does Organizational Memory retain?</h3><p>Inspiral retains supplied sources and passages, validated meanings, researched relationships and clusters with their purpose, context, qualifications, status and development references where recorded. A later task can start with an individual meaning or a cluster. Apps and AI agents can reuse selected meanings and clusters through suitable integrations.</p></article>
           <article><h3>Can I return to the original passages?</h3><p>Yes. Retained meanings and clusters keep source references and supporting passage material available for inspection. The source and its assessment help a reader check the basis of an interpretation; they do not prove that the source claim is true or still current.</p></article>
           <article><h3>Can retained knowledge become stale?</h3><p>Yes. Conditions, circumstances and source information can change. A person or agent must check fit for the new task and may need further research. Retention does not automatically update or requalify a cluster when a source changes.</p></article>
           <article><h3>Can I reuse a meaning without a cluster?</h3><p>Yes. A validated meaning is a reusable starting point with its source, scope and status. Knowledge Discovery can research eligible meanings further when the task needs a cluster; it is not a prerequisite for direct inspection or reuse.</p></article>

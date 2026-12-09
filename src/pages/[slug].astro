@@ -5,6 +5,7 @@ import KnowledgeDiscoveryPage from '../components/KnowledgeDiscoveryPage.astro';
 import OrganizationalMemoryPage from '../components/OrganizationalMemoryPage.astro';
 import { eligiblePages } from '../data/publication';
 import '../styles/meaning.css';
+import '../styles/capability-layout.css';
 
 export function getStaticPaths() {
   return eligiblePages
@@ -22,12 +23,12 @@ const description = 'See a recorded Organizational Memory passage, a separately 
 {isKnowledgeDiscovery && <KnowledgeDiscoveryPage />}
 {isOrganizationalMemory && <OrganizationalMemoryPage />}
 {!isKnowledgeDiscovery && !isOrganizationalMemory && <SiteLayout title="Meaning — Inspiral" {description}>
-  <div class="meaning-page">
+  <div class="meaning-page capability-page">
     <a class="skip-link" href="#main">Skip to content</a>
     <SiteHeader currentPage="meaning" />
 
     <main id="main" class="meaning-main">
-      <section class="meaning-opening" aria-labelledby="meaning-heading">
+      <section class="capability-section meaning-opening" aria-labelledby="meaning-heading">
         <div>
           <small>MEANING</small>
           <h1 id="meaning-heading">Use a business meaning with its source in view.</h1>
@@ -51,7 +52,7 @@ const description = 'See a recorded Organizational Memory passage, a separately 
         </div>
       </section>
 
-      <section class="meaning-passage" aria-labelledby="meaning-example">
+      <section class="capability-section meaning-passage" aria-labelledby="meaning-example">
         <h2 id="meaning-example">Trace this Outcome to its passage.</h2>
         <div class="passage-cascade">
           <div>
@@ -77,7 +78,7 @@ const description = 'See a recorded Organizational Memory passage, a separately 
         </div>
       </section>
 
-      <section id="lineage" class="meaning-split" aria-labelledby="lineage-heading">
+      <section id="lineage" class="capability-section meaning-split" aria-labelledby="lineage-heading">
         <h2 id="lineage-heading">See where this Outcome came from.</h2>
         <div class="lineage-panel">
           <img src="/meaning-assets/lineage.png" width="744" height="772" alt="Outcome lineage from Shiftby.sg through Organizational Memory and Passage 1." />
@@ -93,7 +94,7 @@ const description = 'See a recorded Organizational Memory passage, a separately 
         </div>
       </section>
 
-      <section class="meaning-decision meaning-split" aria-labelledby="reuse-heading">
+      <section class="capability-section meaning-decision meaning-split" aria-labelledby="reuse-heading">
         <h2 id="reuse-heading">Does this Outcome still apply?</h2>
         <div>
           <figure>
@@ -110,7 +111,7 @@ const description = 'See a recorded Organizational Memory passage, a separately 
         </div>
       </section>
 
-      <section class="meaning-validation meaning-split" aria-labelledby="validation-heading">
+      <section class="capability-section meaning-validation meaning-split" aria-labelledby="validation-heading">
         <div>
           <h2 id="validation-heading">Meaning checks whether an interpretation fits its source.</h2>
           <p>Source Readiness prepares the passage. Meaning’s AI agentic workflow interprets the passage, then separately checks whether the interpretation preserves its meaning and fits the assigned business category.</p>
@@ -124,7 +125,7 @@ const description = 'See a recorded Organizational Memory passage, a separately 
         </div>
       </section>
 
-      <section class="meaning-beat meaning-faq" aria-labelledby="faq-heading">
+      <section class="capability-section meaning-beat meaning-faq" aria-labelledby="faq-heading">
         <h2 id="faq-heading">Common questions</h2>
         <div class="meaning-faq-grid">
           <article><h3>Can I use a business meaning without Knowledge Discovery?</h3><p>Yes. A meaning can be inspected and used on its own when its category, supporting source, assessment and qualifications fit the task. Knowledge Discovery is for researching what eligible meanings support together.</p></article>

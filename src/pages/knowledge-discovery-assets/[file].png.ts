@@ -3,7 +3,7 @@ import { join } from 'node:path';
 import type { APIRoute } from 'astro';
 import { eligiblePages } from '../../data/publication';
 
-const files = ['finding', 'finding-relationship-mobile', 'finding-claim-mobile', 'run', 'run-info', 'lineage', 'origins'] as const;
+const files = ['cluster-list', 'cluster-list-light', 'cluster-detail', 'cluster-detail-path', '02-claim', '03-path', '03-capability', 'selected-cluster-row', '05-workflow'] as const;
 
 export function getStaticPaths() {
   return eligiblePages.some((page) => page.route === '/knowledge-discovery')

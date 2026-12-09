@@ -3,7 +3,7 @@ import { join } from 'node:path';
 import type { APIRoute } from 'astro';
 import { eligiblePages } from '../../data/publication';
 
-const files = ['passage-outcome', 'lineage', 'run'] as const;
+const files = ['passage-rows', 'hero-types', 'source-context', 'lineage', 'retained-outcome', 'meaning-workflow'] as const;
 
 export function getStaticPaths() {
   return eligiblePages.some((page) => page.route === '/meaning')

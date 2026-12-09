@@ -1,132 +1,125 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
+import SiteHeader from '../components/SiteHeader.astro';
 import KnowledgeDiscoveryPage from '../components/KnowledgeDiscoveryPage.astro';
+import OrganizationalMemoryPage from '../components/OrganizationalMemoryPage.astro';
 import { eligiblePages } from '../data/publication';
 import '../styles/meaning.css';
 
 export function getStaticPaths() {
   return eligiblePages
-    .filter((page) => page.route === '/meaning' || page.route === '/knowledge-discovery')
+    .filter((page) => page.route === '/meaning' || page.route === '/knowledge-discovery' || page.route === '/organizational-memory')
     .map((page) => ({ params: { slug: page.route.slice(1) } }));
 }
 
 const isKnowledgeDiscovery = Astro.params.slug === 'knowledge-discovery';
+const isOrganizationalMemory = Astro.params.slug === 'organizational-memory';
 const discoveryHref = eligiblePages.some((page) => page.route === '/knowledge-discovery') ? '/knowledge-discovery' : '/#knowledge-discovery';
+const memoryAvailable = eligiblePages.some((page) => page.route === '/organizational-memory');
+const memoryHref = memoryAvailable ? '/organizational-memory' : '/#organizational-memory';
 const description = 'See a recorded Organizational Memory passage, a separately inspectable Outcome, its Lineage, and how a business meaning may be reused with its source in view.';
-const passageOutcomeImage = '/meaning-assets/passage-outcome.png';
-const lineageImage = '/meaning-assets/lineage.png';
-const runImage = '/meaning-assets/run.png';
 ---
 {isKnowledgeDiscovery && <KnowledgeDiscoveryPage />}
-{!isKnowledgeDiscovery && <SiteLayout title="Meaning — Inspiral" {description}>
+{isOrganizationalMemory && <OrganizationalMemoryPage />}
+{!isKnowledgeDiscovery && !isOrganizationalMemory && <SiteLayout title="Meaning — Inspiral" {description}>
   <div class="meaning-page">
     <a class="skip-link" href="#main">Skip to content</a>
-    <header class="site-header meaning-header">
-      <a class="wordmark" href="/" aria-label="Inspiral home">Inspiral</a>
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-navigation">
-        <span class="menu-label">Menu</span><span class="sr-only">Open navigation</span><span class="menu-icon" aria-hidden="true"></span>
-      </button>
-      <nav id="site-navigation" class="site-nav" aria-label="Main navigation">
-        <a href="/">Product</a>
-        <a href="/#meaning">How it works</a>
-        <a href="/meaning" aria-current="page">Meaning</a>
-      </nav>
-    </header>
+    <SiteHeader currentPage="meaning" />
 
     <main id="main" class="meaning-main">
       <section class="meaning-opening" aria-labelledby="meaning-heading">
-        <p class="meaning-kicker">Meaning</p>
-        <h1 id="meaning-heading">Use a business meaning with its source in view.</h1>
-        <p class="meaning-lede">See what supports an interpretation before using it.</p>
-        <div class="meaning-opening-body">
-          <p class="meaning-opening-signal">One passage can carry several business meanings.</p>
-          <p class="meaning-label">Recorded product example · Organizational Memory</p>
-          <div class="meaning-opening-pair">
-            <article class="meaning-card meaning-source-card">
-              <p class="meaning-label">Original passage · Organizational Memory</p>
-              <blockquote>“Execution changes. Understanding preserves confidence.”</blockquote>
-              <p class="meaning-card-foot">1. Governing theme: Understanding</p>
-            </article>
-            <article class="meaning-card meaning-outcome-card">
-              <p class="meaning-label">Selected · Outcome (2)</p>
-              <p class="meaning-statement">Understanding preserves confidence as execution changes.</p>
-              <a class="meaning-card-foot" href="#lineage">Lineage <span aria-hidden="true">→</span></a>
-            </article>
-          </div>
+        <div>
+          <small>MEANING</small>
+          <h1 id="meaning-heading">Use a business meaning with its source in view.</h1>
+          <a class="meaning-button" href="#meaning-example">Inspect the source passage ↓</a>
         </div>
-        <a class="meaning-button" href="#meaning-example">Inspect an example <span aria-hidden="true">↓</span></a>
-      </section>
-
-      <section class="meaning-beat meaning-example" id="meaning-example" aria-labelledby="example-heading">
-        <h2 id="example-heading">A meaning can stand on its own.</h2>
-        <p class="meaning-section-intro">The selected Outcome can be inspected and reused with its source and applicable conditions.</p>
-        <p class="meaning-example-context">Passage 1 · 1. Governing theme: Understanding <span aria-hidden="true">·</span> Organizational Memory · Shiftby.sg</p>
-        <figure class="meaning-product-capture">
-          <img src={passageOutcomeImage} width="2346" height="1206" loading="lazy" decoding="async" alt="Recorded product view of Organizational Memory's named passage alongside two Outcomes; the first Outcome is selected for this page." />
-          <figcaption>Recorded product screen · the passage and selected Outcome in interface context. <a href={passageOutcomeImage} target="_blank" rel="noopener">Open full size</a></figcaption>
-        </figure>
-      </section>
-
-      <section class="meaning-beat meaning-lineage-section" id="lineage" aria-labelledby="lineage-heading">
-        <div class="meaning-lineage-copy">
-          <h2 id="lineage-heading">Check the meaning against its source.</h2>
-          <p>The selected Outcome’s Lineage returns to its named passage, Organizational Memory and Shiftby.sg. “Valid” is the visible status; detailed assessment and human approval are not shown.</p>
-          <p class="meaning-check-copy"><strong>How Meaning works generally.</strong> Meaning checks whether an interpretation fits its business definition and remains faithful to the supplied material. A meaning’s source and assessment give a reviewer a basis to examine that judgment.</p>
-          <ol class="meaning-lineage-steps" aria-label="Lineage for the selected Outcome">
-            <li><span>System</span><strong>Shiftby.sg</strong></li>
-            <li><span>Source + Capability</span><strong>Organizational Memory</strong></li>
-            <li><span>Passage</span><strong>Passage 1: 1. Governing theme: Understanding</strong></li>
-            <li><span>Meaning · Outcome</span><strong>Understanding preserves confidence as execution changes.</strong></li>
-          </ol>
-        </div>
-        <figure class="meaning-lineage-capture">
-          <img src={lineageImage} width="744" height="772" loading="lazy" decoding="async" alt="Recorded Lineage panel: Shiftby.sg, Organizational Memory, Passage 1, and the Outcome Understanding preserves confidence as execution changes." />
-        </figure>
-      </section>
-
-      <section class="meaning-beat meaning-reuse" aria-labelledby="reuse-heading">
-        <h2 id="reuse-heading">Return to a meaning when work changes.</h2>
-        <p class="meaning-section-intro">A later handover could return to this same Outcome with its source and applicable conditions in view. This is a possible use, not a completed task.</p>
-        <div class="meaning-reuse-card">
-          <p class="meaning-label">Possible reuse scenario · later handover</p>
-          <blockquote>“What understanding should this handover preserve as execution changes?”</blockquote>
-          <p>Same Outcome · Understanding preserves confidence as execution changes.</p>
-          <p class="meaning-reuse-source">Organizational Memory · inspect its source and fit for this task</p>
-        </div>
-      </section>
-
-      <aside class="meaning-run" aria-labelledby="meaning-run-heading">
-        <h2 id="meaning-run-heading">Recorded Meaning run · supporting evidence</h2>
-        <div class="meaning-run-grid">
-          <div>
-            <p class="meaning-run-scope"><strong>One passage: 41 meanings</strong><br /><strong>Whole run: 792 semantic objects</strong></p>
-            <div class="meaning-run-card">
-              <p class="meaning-run-status">Completed <span>· run status</span></p>
-              <p><strong>70 review findings → Inbox</strong></p>
-              <p class="meaning-run-limit">The capture does not show those findings approved.</p>
-              <ol class="meaning-stage-list">
-                <li>Meaning extraction</li>
-                <li>Structural validation</li>
-                <li>Semantic validation</li>
-                <li>Confirmation</li>
-              </ol>
+        <div class="meaning-proof">
+          <article class="meaning-card source-card">
+            <small>Organizational Memory · Passage 1</small>
+            <div class="source-context" aria-hidden="true"></div>
+            <blockquote>“Execution changes. Understanding preserves confidence.”</blockquote>
+          </article>
+          <article class="meaning-card types-card">
+            <small>41 meanings in this passage</small>
+            <img src="/meaning-assets/hero-types.png" alt="Ten meaning types, with Outcome (2) selected." />
+            <div class="selected-outcome">
+              <small>Selected Outcome</small>
+              <p>Understanding preserves confidence as execution changes.</p>
             </div>
-          </div>
-          <figure class="meaning-run-capture">
-            <div class="meaning-run-image"><img src={runImage} width="2054" height="1424" loading="lazy" decoding="async" alt="Recorded Meaning run showing Completed status, 792 semantic objects, 70 review findings sent to Inbox, and four completed workflow stages." /></div>
-            <figcaption>Recorded run · status, findings and four stages. Status does not establish approval.</figcaption>
-          </figure>
+          </article>
         </div>
-      </aside>
+      </section>
 
-      <section class="meaning-beat meaning-next" aria-labelledby="next-heading">
-        <h2 id="next-heading">Use it now, or research what it supports.</h2>
-        <p class="meaning-section-intro">An individual meaning can be reused with its source and applicable conditions. Knowledge Discovery is available when the task calls for researching relationships across eligible meanings.</p>
-        <div class="meaning-related" aria-label="Related pages">
-          <a href={discoveryHref}>Knowledge Discovery <span aria-hidden="true">→</span></a>
-          <a href="/#organizational-memory">Organizational Memory overview <span aria-hidden="true">→</span></a>
-          <a href="/#knowledge-explorer">Knowledge Explorer overview <span aria-hidden="true">→</span></a>
-          <a href="/#controlled-ai-work">Controls overview <span aria-hidden="true">→</span></a>
+      <section class="meaning-passage" aria-labelledby="meaning-example">
+        <h2 id="meaning-example">Trace this Outcome to its passage.</h2>
+        <div class="passage-cascade">
+          <div>
+            <p class="source-label">Organizational Memory · Passage 1 of 11 · <span>41 meanings</span></p>
+            <img class="passage-rows" src="/meaning-assets/passage-rows.png" width="922" height="442" alt="Passage 1 selected with passages 2 through 5 visible." />
+          </div>
+          <article class="meaning-card passage-detail">
+            <h3>1. Governing theme: Understanding</h3>
+            <p class="passage-lead">…so understanding can survive changes in people, projects, systems, suppliers, operating conditions, and time.</p>
+            <p class="passage-highlight">Execution changes. Understanding preserves confidence.</p>
+            <details>
+              <summary>Read passage in context</summary>
+              <p>Enterprise Understanding is the ability to preserve, connect, retrieve, apply, and govern the context required to understand, decide, act, adapt, and remain accountable through change.</p>
+              <p>Organizational Memory contributes the historical and contextual dimension. It preserves connected, recoverable organizational context so understanding can survive changes in people, projects, systems, suppliers, operating conditions, and time.</p>
+              <p>Execution changes. Understanding preserves confidence.</p>
+            </details>
+          </article>
+          <article class="meaning-card passage-result">
+            <strong>Selected Outcome</strong>
+            <p>Understanding preserves confidence as execution changes.</p>
+            <a href="#lineage">Lineage</a>
+          </article>
+        </div>
+      </section>
+
+      <section id="lineage" class="meaning-split" aria-labelledby="lineage-heading">
+        <h2 id="lineage-heading">See where this Outcome came from.</h2>
+        <div class="lineage-panel">
+          <img src="/meaning-assets/lineage.png" width="744" height="772" alt="Outcome lineage from Shiftby.sg through Organizational Memory and Passage 1." />
+          <details>
+            <summary>Read lineage details</summary>
+            <ol>
+              <li>System · Shiftby.sg</li>
+              <li>Source + Capability · Organizational Memory</li>
+              <li>Passage 1 · Governing theme: Understanding</li>
+              <li>Meaning · Outcome · Understanding preserves confidence as execution changes.</li>
+            </ol>
+          </details>
+        </div>
+      </section>
+
+      <section class="meaning-decision meaning-split" aria-labelledby="reuse-heading">
+        <h2 id="reuse-heading">Does this Outcome still apply?</h2>
+        <div>
+          <figure>
+            <figcaption>Retained Outcome</figcaption>
+            <img class="outcome-desktop" src="/meaning-assets/retained-outcome.png" width="1148" height="248" alt="Outcome. Understanding preserves confidence as execution changes. Valid. Lineage." />
+            <div class="outcome-mobile" role="img" aria-label="Outcome. Understanding preserves confidence as execution changes. Valid. Lineage.">
+              <span class="crop-title"></span>
+              <span class="crop-first"></span>
+              <span class="crop-second"></span>
+              <div><span class="crop-valid"></span><span class="crop-lineage"></span></div>
+            </div>
+          </figure>
+          <a href="#meaning-example">Compare with Passage 1</a>
+        </div>
+      </section>
+
+      <section class="meaning-validation meaning-split" aria-labelledby="validation-heading">
+        <div>
+          <h2 id="validation-heading">Meaning checks whether an interpretation fits its source.</h2>
+          <p>Source Readiness prepares the passage. Meaning checks the interpretation against the wording of that passage and the definition of its business category.</p>
+        </div>
+        <div>
+          <figure>
+            <figcaption>Organizational Memory · Meaning run</figcaption>
+            <div class="validation-crop" role="img" aria-label="Structural validation, 792 objects validated. Semantic validation, 122 calls completed."></div>
+          </figure>
+          <a class="meaning-button" href={discoveryHref}>Explore Knowledge Discovery →</a>
         </div>
       </section>
 
@@ -134,12 +127,12 @@ const runImage = '/meaning-assets/run.png';
         <h2 id="faq-heading">Common questions</h2>
         <div class="meaning-faq-grid">
           <article><h3>Can I use a business meaning without Knowledge Discovery?</h3><p>Yes. A meaning can be inspected and used on its own when its category, supporting source, assessment and qualifications fit the task. Knowledge Discovery is for researching what eligible meanings support together.</p></article>
-          <article><h3>Is Meaning just extraction?</h3><p>It makes an interpretation separately inspectable under a defined business category. Structural and semantic checks assess its source correspondence and category fit, so a reader can examine what was interpreted and why.</p></article>
+          <article><h3>Is Meaning just extraction?</h3><p>Meaning records an interpretation under a business category. Structural checks confirm that the required information and source references are present and consistent. Semantic checks assess whether the interpretation preserves the passage’s meaning and fits the category.</p></article>
           <article><h3>What does validation establish?</h3><p>It checks whether the interpretation is faithful to the supplied material and fits its assigned business definition. It does not independently prove that the source claim is true or guarantee that a later use preserves every qualification.</p></article>
-          <article><h3>Can Meaning find every important idea in any domain?</h3><p>Coverage depends on the supplied material, the active business definitions and the selected scope. A category may have no supported match. The present content-management configuration should not be presented as a universal ontology.</p></article>
+          <article><h3>Can Meaning find every important idea in any domain?</h3><p>Coverage depends on the material you supply, the categories in use, and the scope of the review. The current categories are configured for content management. A category can return no result when the passage provides no support for it.</p></article>
         </div>
       </section>
     </main>
-    <footer class="meaning-footer"><a href="/">Product overview</a><span aria-hidden="true">·</span><a href="/#contact">Discuss your use case</a></footer>
+    <footer class="meaning-footer"><a href={memoryHref}>Organizational Memory</a><a href="/#knowledge-explorer">Knowledge Explorer</a><a href="/#controlled-ai-work">Quality &amp; Control overview</a><a href="/">Product overview</a><span aria-hidden="true">·</span><a href="/#contact">Discuss your use case</a></footer>
   </div>
 </SiteLayout>}

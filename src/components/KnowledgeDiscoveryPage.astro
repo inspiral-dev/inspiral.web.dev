@@ -1,127 +1,86 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
+import SiteHeader from './SiteHeader.astro';
 import '../styles/knowledge-discovery.css';
-
-const description = 'Inspect a recorded Explain finding connecting Organizational Memory to a claim about possible AI assistance, with its source basis, qualifications and human authority limit in view.';
-const capturePath = '/knowledge-discovery-assets';
+const asset = '/knowledge-discovery-assets';
+const clusterTitle = 'Possible AI assistance with Organizational Memory under continuing human or organizational authority';
 ---
-<SiteLayout title="Knowledge Discovery — Inspiral" {description}>
-  <div class="kd-page">
-    <a class="skip-link" href="#main">Skip to content</a>
-    <header class="site-header kd-header">
-      <a class="wordmark" href="/" aria-label="Inspiral home">Inspiral</a>
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-navigation">
-        <span class="menu-label">Menu</span><span class="sr-only">Open navigation</span><span class="menu-icon" aria-hidden="true"></span>
-      </button>
-      <nav id="site-navigation" class="site-nav" aria-label="Main navigation">
-        <a href="/">Product overview</a>
-        <a href="/#meaning">How it works</a>
-        <a href="/meaning">Meaning</a>
-        <a href="/knowledge-discovery" aria-current="page">Knowledge Discovery</a>
-      </nav>
-    </header>
-
-    <main id="main" class="kd-main">
-      <section class="kd-opening" aria-labelledby="kd-heading">
-        <div class="kd-opening-copy">
-          <p class="kd-eyebrow">Knowledge Discovery</p>
-          <h1 id="kd-heading">See what separate meanings support together.</h1>
-          <p class="kd-lede">Research develops a finding with its purpose, basis and limits in view.</p>
-        </div>
-        <div class="kd-opening-proof">
-          <article class="kd-card kd-finding-card">
-            <p class="kd-label">Recorded Shiftby.sg example · Purpose: Explain</p>
-            <p class="kd-finding">AI may assist Organizational Memory while human or organizational authority remains responsible.</p>
-          </article>
-          <div class="kd-card kd-relationship-card" aria-label="Recorded relationship: Capability has claim Claim">
-            <p class="kd-relationship">Capability <span aria-hidden="true">→</span> <strong>HAS CLAIM</strong> <span aria-hidden="true">→</span> Claim</p>
-            <p>Evidence: supported · Qualification: sufficient</p>
-          </div>
-          <p class="kd-opening-boundary">AI has no independent authority for consequential action. The source does not establish deployment or successful performance.</p>
-        </div>
-        <a class="kd-button" href="#recorded-finding">Inspect the finding <span aria-hidden="true">→</span></a>
-      </section>
-
-      <section class="kd-beat" id="recorded-finding" aria-labelledby="finding-heading">
-        <h2 id="finding-heading">A finding explains what the source claim supports.</h2>
-        <p class="kd-intro">The recorded finding connects Organizational Memory's capability definition to a source claim about possible AI assistance. It keeps the source's boundary in view: human or organizational authority remains responsible.</p>
-        <article class="kd-card kd-example-card">
-          <p class="kd-label">Recorded product example · Shiftby.sg</p>
-          <h3>Possible AI assistance with Organizational Memory under continuing human or organizational authority.</h3>
-          <p class="kd-example-status">Purpose: Explain · Cluster: Accepted</p>
-          <p>The Claim describes possible roles including discovery, comparison, context assembly and review preparation. These are possibilities; the recorded example does not show deployment or performance.</p>
-        </article>
-        <figure class="kd-product-capture kd-primary-capture">
-          <div class="kd-capture-viewport kd-desktop-capture"><img src={`${capturePath}/finding.png`} width="1370" height="1526" loading="lazy" decoding="async" alt="Recorded Explain cluster showing Evidence supported, Qualification sufficient, the Capability to Claim relationship, and the selected Claim with its Passage 6 origin." /></div>
-          <div class="kd-mobile-captures">
-            <img src={`${capturePath}/finding-relationship-mobile.png`} width="1080" height="160" loading="lazy" decoding="async" alt="Recorded relationship: Capability to HAS CLAIM to Claim." />
-            <img src={`${capturePath}/finding-claim-mobile.png`} width="1270" height="340" loading="lazy" decoding="async" alt="Selected Claim from Passage 6 with its Organizational Memory and Meaning object origin shown in the app." />
-          </div>
-          <p class="kd-claim-transcript"><strong>Selected Claim · Passage 6</strong><br />AI may assist the Organizational Memory capability through discovery, candidate extraction, semantic analysis, comparison, context assembly, reconstruction, summarisation, duplicate/conflict detection, stale-evidence detection, gap identification, monitoring, evaluation, and review preparation; these are assistance roles.</p>
-          <figcaption>Recorded Inspiral capture · selected Claim and its HAS CLAIM relationship.</figcaption>
-        </figure>
-      </section>
-
-      <section class="kd-beat" aria-labelledby="relationship-heading">
-        <h2 id="relationship-heading">See why the meanings belong together.</h2>
-        <p class="kd-intro">Knowledge Discovery investigates possible relationships and checks what the supplied meanings support together. A plausible association alone is not a finding.</p>
-        <div class="kd-card kd-basis-card">
-          <p class="kd-relationship kd-basis-path">Capability <span aria-hidden="true">→</span> <strong>HAS CLAIM</strong> <span aria-hidden="true">→</span> Claim</p>
-          <div class="kd-basis-row">
-            <div><h3>Capability definition</h3><p>Organizational Memory is the capability being described.</p></div>
-            <div><h3>Passage 6</h3><p>The source claim describes possible AI assistance with Organizational Memory.</p></div>
-          </div>
-          <p class="kd-lineage"><strong>Source lineage</strong> · Shiftby.sg → Organizational Memory → Capability definition / Passage 6</p>
-        </div>
-      </section>
-
-      <section class="kd-beat" aria-labelledby="limits-heading">
-        <h2 id="limits-heading">Know its scope and limits.</h2>
-        <p class="kd-intro">Purpose guides the research. The source and its qualifications show what the finding can support—and where human or organizational authority remains.</p>
-        <div class="kd-card kd-limits-card">
-          <p class="kd-label">Purpose: Explain</p>
-          <p class="kd-status"><strong>Evidence: supported</strong><span aria-hidden="true"> · </span><strong>Qualification: sufficient</strong><span aria-hidden="true"> · </span><strong>Cluster: Accepted</strong></p>
-          <p>The source says AI may assist through identified roles. Human or organizational authority remains responsible; AI has no independent authority for consequential action.</p>
-          <p class="kd-limit">The source does not establish actual deployment, successful performance, capability attainment, or a specific timing for possible assistance.</p>
-        </div>
-      </section>
-
-      <section class="kd-beat" aria-labelledby="retention-heading">
-        <h2 id="retention-heading">Return to the finding with its basis.</h2>
-        <p class="kd-intro">The accepted cluster is retained in Organizational Memory for inspection and possible later reuse. A later user still checks whether its purpose, context and source limits fit the task.</p>
-        <article class="kd-card kd-retained-card">
-          <p class="kd-label">Organizational Memory · retained cluster</p>
-          <p class="kd-retained-finding">AI may assist Organizational Memory while human or organizational authority remains responsible.</p>
-          <p class="kd-retained-path"><strong>Purpose: Explain</strong> · Capability → HAS CLAIM → Claim</p>
-          <p>Sources: Capability definition · Passage 6</p>
-          <p>Evidence: supported · Qualification: sufficient · Cluster: Accepted</p>
-          <p class="kd-limit">Accepted is the cluster status. The separate run is Completed, with 0 of 162 scopes processed and 162 retained for future discovery. Neither status establishes human approval, which is not shown in the recorded material.</p>
-        </article>
-        <div class="kd-supporting-captures" aria-label="Supporting recorded product captures">
-          <details><summary>Completed run and workflow</summary><figure class="kd-product-capture"><div class="kd-support-viewport"><img src={`${capturePath}/run.png`} width="2330" height="1296" loading="lazy" decoding="async" alt="Recorded Knowledge Discovery run showing Completed status, one of one clusters confirmed, and 0 of 162 scopes processed with 162 retained for future discovery." /></div></figure></details>
-          <details><summary>Run information</summary><figure class="kd-product-capture"><div class="kd-support-viewport"><img src={`${capturePath}/run-info.png`} width="894" height="562" loading="lazy" decoding="async" alt="Recorded run information panel with Completed status, source and run timing." /></div></figure></details>
-          <details><summary>Cluster lineage</summary><figure class="kd-product-capture"><div class="kd-support-viewport"><img src={`${capturePath}/lineage.png`} width="1508" height="1638" loading="lazy" decoding="async" alt="Recorded cluster lineage showing Shiftby.sg, Organizational Memory, Explain purpose, run and cluster path." /></div></figure></details>
-          <details><summary>Meaning origins and supporting passages</summary><figure class="kd-product-capture"><div class="kd-support-viewport"><img src={`${capturePath}/origins.png`} width="1498" height="1414" loading="lazy" decoding="async" alt="Recorded Capability definition origin and Claim meaning from Passage 6, with supporting passages distinguished from meaning origins." /></div></figure></details>
-        </div>
-        <a class="kd-button kd-onward" href="/#organizational-memory">Explore Organizational Memory <span aria-hidden="true">→</span></a>
-        <p class="kd-planned">Planned destinations: <span>Use the knowledge</span> · <span>Quality &amp; Control</span></p>
-        <p class="kd-related">Related: <a href="/meaning">Meaning</a> · <a href="/">Product overview</a></p>
-      </section>
-
-      <section class="kd-beat kd-faq" aria-labelledby="faq-heading">
-        <h2 id="faq-heading">Common questions</h2>
-        <div class="kd-faq-list">
-          <article class="kd-card"><h3>What does Knowledge Discovery add beyond a connection?</h3><p>It assesses what related meanings support together for a purpose. Beyond checking a relationship, it checks whether the combined interpretation is supported, its conditions are compatible, and it fits the selected purpose. A confirmed link alone is insufficient.</p></article>
-          <article class="kd-card"><h3>How can a contextual finding be reused?</h3><p>A person, or an agent with suitable access, can return to the finding's purpose, supporting meanings, source material and limitations, then check whether they fit the new task. Changed circumstances or a different purpose may require new research; reuse does not make the finding universally applicable.</p></article>
-          <article class="kd-card"><h3>How is a researched relationship different from lineage?</h3><p>A relationship connects meanings to show what they support together, such as Capability → HAS CLAIM → Claim. Lineage shows where a meaning or finding came from and how it was developed. Both help a reviewer inspect the result.</p></article>
-          <article class="kd-card"><h3>Which research purposes have demonstrated examples?</h3><p>Diagnose, Explain, Decide and Assure are configured purposes. The retained example on this page is an Explain case; it does not demonstrate completed work under the other three.</p></article>
-        </div>
-      </section>
-    </main>
-    <footer class="kd-footer">
-      <h2>Discuss your use case</h2>
-      <a href="/#contact">Discuss your use case <span aria-hidden="true">→</span></a>
-      <p><a href="/">Product overview</a> · <a href="/meaning">Meaning</a></p>
-    </footer>
+<SiteLayout title="Knowledge Discovery — Inspiral" description="Discover what connected business meanings support. Explore a selected cluster, trace its sources and inspect its qualifications.">
+<div class="kd-page"><a class="skip-link" href="#main">Skip to content</a><SiteHeader currentPage="knowledge-discovery" /><main id="main" class="kd-main">
+<section class="kd-section kd-hero" aria-labelledby="kd-title">
+  <div>
+    <small>KNOWLEDGE DISCOVERY</small>
+    <h1 id="kd-title">Discover what business meanings support together.</h1>
+    <a class="kd-button" href="#recorded-finding">Inspect the selected cluster ↓</a>
   </div>
-</SiteLayout>
+  <figure class="kd-native">
+    <img src={`${asset}/cluster-list-light.png`} width="850" height="775" alt={`Knowledge Discovery cluster list. Third row selected: ${clusterTitle}.`} />
+  </figure>
+</section>
+<section class="kd-section kd-claim" id="recorded-finding" aria-labelledby="kd-finding-title">
+  <div>
+    <h2 id="kd-finding-title">What did this cluster reveal?</h2>
+  </div>
+  <figure class="kd-native kd-detail">
+    <figcaption>Selected cluster · Third row</figcaption>
+    <img class="kd-detail-desktop" src={`${asset}/cluster-detail.png`} width="1340" height="359" alt={`Purpose: Explain. ${clusterTitle}. Capability has Claim.`} />
+    <div class="kd-mobile-detail"><span>Purpose: Explain</span>{clusterTitle}</div>
+  </figure>
+</section>
+<section class="kd-section kd-origins" aria-labelledby="kd-origins-title"><h2 id="kd-origins-title">Which meanings support this finding?</h2><div class="kd-path"><img class="kd-path-desktop" src={`${asset}/03-path.png`} width="1036" height="100" loading="lazy" alt="Capability has Claim relationship" /><div class="kd-path-mobile" aria-label="Capability has claim Claim"><span>Capability</span><b>─ HAS CLAIM →</b><span>Claim</span></div></div><div class="kd-origin-cards">
+  <figure>
+    <figcaption>
+      <strong>Capability · Capability definition</strong>
+      <p>Organizational Memory helps preserve context across change.</p>
+    </figcaption>
+    <img src={`${asset}/03-capability.png`} width="1280" height="310" loading="lazy" alt="Capability definition in Organizational Memory." />
+  </figure>
+  <figure>
+    <figcaption>
+      <strong>Claim · Passage 6</strong>
+      <p>AI may assist with comparison and context assembly.</p>
+    </figcaption>
+    <img src={`${asset}/02-claim.png`} width="1280" height="326" loading="lazy" alt="Claim Meaning origin in Passage 6." />
+  </figure>
+</div>
+<details class="kd-lineage"><summary>View cluster lineage</summary><div class="kd-detail-copy"><p>Shiftby.sg → Organizational Memory → Explain</p><p><strong>Knowledge Cluster Run</strong><br />27875359-F219-4BCC-8779-6AA0617F2074</p><p><strong>Cluster</strong><br />{clusterTitle}</p><p><strong>Meaning origins</strong><br />Capability · Capability definition<br />Claim · Passage 6</p><p><strong>Selected supporting passages</strong><br />2 · Capability identity and state model<br />6 · AI / agentic-AI transformation lens</p></div></details></section>
+<section class="kd-section kd-qualification" aria-labelledby="kd-qualification-title">
+  <div>
+    <h2 id="kd-qualification-title">How was this finding qualified?</h2>
+    <p class="kd-answer">Knowledge Discovery checked whether the connected meanings support this explanation and where its limits lie.</p>
+  </div>
+  <div class="kd-qualified-finding">
+    <p class="kd-status">Qualification: <b>Sufficient</b></p>
+    <h3>{clusterTitle}</h3>
+    <details>
+      <summary>View qualification details</summary>
+      <ol>
+        <li>The assistance claim is attributed to the Organizational Memory source, not independently endorsed as effective.</li>
+        <li>AI may assist; actual deployment, successful performance, and capability attainment are not established.</li>
+        <li>The listed roles concern assistance with Organizational Memory work, not AI replacing or constituting the capability.</li>
+        <li>Human or organizational authority and responsibility remain in place; AI assistance confers no independent authority or permission for consequential action.</li>
+        <li>No specific timing is supplied.</li>
+      </ol>
+    </details>
+  </div>
+</section>
+<section class="kd-section kd-retention" aria-labelledby="kd-retention-title"><div class="kd-retention-copy"><h2 id="kd-retention-title">Return to a qualified finding.</h2><p class="kd-lede">Revisit its purpose, source and qualifications in Organizational Memory.</p><a class="kd-button" href="/organizational-memory">Explore Organizational Memory <span aria-hidden="true">→</span></a></div><div class="kd-retention-evidence"><article class="kd-editorial-card"><h3>{clusterTitle}</h3><p>Organizational Memory · Explain · <strong>Accepted</strong></p></article><a class="kd-button kd-retention-mobile-cta" href="/organizational-memory">Explore Organizational Memory <span aria-hidden="true">→</span></a><details><summary>View original cluster capture</summary><img src={`${asset}/selected-cluster-row.png`} width="811" height="169" loading="lazy" alt="Recorded selected cluster with Accepted status." /></details><details class="kd-workflow-detail"><summary>View another Organizational Memory run</summary><div class="kd-evidence-scroll"><img src={`${asset}/05-workflow.png`} width="1000" height="800" loading="lazy" alt="Separate Organizational Memory workflow showing traversal, one path qualified and one cluster confirmed." /></div><p>This recorded run qualified one path and confirmed one cluster.</p><p>It processed 0 of 162 scopes; 162 were retained for future discovery.</p><a href={`${asset}/05-workflow.png`} target="_blank" rel="noopener">Open full-size capture</a></details></div></section>
+<section class="kd-section kd-questions" aria-labelledby="kd-faq-title">
+  <h2 id="kd-faq-title">Common questions</h2>
+  <div class="kd-question-grid">
+    <article><h3>What does a finding add to a connection?</h3><p>A finding explains what the connected meanings support for a particular purpose, under what conditions, and where the evidence stops.</p></article>
+    <article><h3>When can I reuse a finding?</h3><p>Check whether its purpose, sources, and qualifications still fit your task.</p></article>
+    <article><h3>How does lineage help me check a relationship?</h3><p>The relationship shows how two meanings connect. Lineage lets you trace each one back to its source.</p></article>
+    <article><h3>Which purpose does this example show?</h3><p>This recorded finding uses Explain. Diagnose, Decide, and Assure are also configured purposes.</p></article>
+  </div>
+</section>
+</main>
+<footer class="kd-footer">
+  <a href="/meaning">Meaning</a>
+  <a href="/#knowledge-explorer">Knowledge Explorer</a>
+  <a href="/#controlled-ai-work">Quality &amp; Control overview</a>
+  <a href="/">Product overview</a>
+  <span aria-hidden="true">·</span>
+  <a href="/#contact">Discuss your use case</a>
+</footer>
+</div></SiteLayout>

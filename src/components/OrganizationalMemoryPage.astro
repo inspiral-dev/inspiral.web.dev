@@ -1,0 +1,165 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import SiteHeader from './SiteHeader.astro';
+import '../styles/organizational-memory.css';
+
+const description = 'Return to a business meaning or researched finding with its source, context, qualifications and status in view. Check fit before using retained knowledge in a new task.';
+---
+<SiteLayout title="Organizational Memory — Inspiral" {description}>
+  <div class="om-page">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <SiteHeader currentPage="organizational-memory" />
+
+    <main id="main" class="om-main">
+      <section class="om-opening" aria-labelledby="om-title">
+        <div class="om-opening-copy">
+          <p class="om-eyebrow">Organizational Memory</p>
+          <h1 id="om-title">Return to what the work established.</h1>
+          <p class="om-lede">Find a meaning or researched finding with its source and context in view.</p>
+          <a class="om-button" href="#retained-work">See what is retained <span aria-hidden="true">↓</span></a>
+        </div>
+
+        <div class="om-preview" role="group" aria-label="Two retained starting points for a possible later task">
+          <p class="om-preview-prompt"><span>Possible next task</span>What context might this handover lose?</p>
+          <div class="om-choice-grid">
+            <article class="om-choice">
+              <p class="om-choice-type">Problem</p>
+              <p>Context is often dispersed.</p>
+            </article>
+            <article class="om-choice">
+              <p class="om-choice-type">Explain finding</p>
+              <p>Preserving context can address fading meaning.</p>
+            </article>
+          </div>
+          <p class="om-shared-source"><span aria-hidden="true" class="om-source-mark"></span><span><strong>One retained source</strong><br />Organizational Memory · Shiftby.sg</span></p>
+          <p class="om-record-label">Recorded results · Possible later use</p>
+        </div>
+      </section>
+
+      <section class="om-section om-retained" id="retained-work" aria-labelledby="retained-title">
+        <div class="om-section-heading">
+          <p class="om-eyebrow">01 · Choose</p>
+          <h2 id="retained-title">Start with what is retained.</h2>
+          <p>A later task can begin with one business meaning or a focused finding. Knowledge Discovery is not required before a meaning can be inspected or used.</p>
+        </div>
+        <div class="om-retained-grid">
+          <article class="om-record om-problem">
+            <p class="om-record-kicker">Problem · recorded meaning</p>
+            <h3>Usable context is often dispersed.</h3>
+            <blockquote>“Organizations preserve records, but the meaning needed to use those records is often dispersed across people, informal conversations, local workarounds, systems, assumptions, and historical experience rather than retained with the records.”</blockquote>
+            <p class="om-record-note">This meaning can frame a handover discussion. It does not describe the facts of a particular handover.</p>
+            <a class="om-text-link" href="/meaning">How Meaning makes business statements inspectable <span aria-hidden="true">→</span></a>
+          </article>
+
+          <article class="om-record om-finding">
+            <p class="om-record-kicker">Explain · recorded finding</p>
+            <h3>Preserving significant context can help address meaning lost behind records.</h3>
+            <p class="om-record-note">A focused finding developed from related meanings, with its purpose and qualifications retained.</p>
+            <p class="om-record-status"><span>Outcome</span> Sufficient <span aria-hidden="true">·</span> <span>Fidelity</span> Supported</p>
+            <p class="om-record-note">Human approval is not recorded.</p>
+            <a class="om-text-link" href="/knowledge-discovery#recorded-finding">See the Knowledge Discovery finding <span aria-hidden="true">→</span></a>
+          </article>
+        </div>
+        <p class="om-two-starts">These are separate starting points from the same supplied source. The relationship developed by research is shown below; the choices are not connected to each other.</p>
+      </section>
+
+      <section class="om-section" id="basis" aria-labelledby="basis-title">
+        <div class="om-section-heading">
+          <p class="om-eyebrow">02 · Inspect</p>
+          <h2 id="basis-title">See the basis before using it.</h2>
+          <p>Source lineage identifies where an interpretation came from. A researched relationship explains how a capability addresses a stated problem.</p>
+        </div>
+        <div class="om-evidence-grid">
+          <article class="om-evidence-card">
+            <p class="om-record-kicker">Shared source</p>
+            <h3>Organizational Memory · Shiftby.sg</h3>
+            <p>Supplied material describes records whose usable context may be dispersed across people, workarounds, systems and time.</p>
+            <p class="om-lineage-text">Source material <span aria-hidden="true">→</span> retained passage <span aria-hidden="true">→</span> meaning or finding</p>
+          </article>
+          <article class="om-evidence-card om-relation-card">
+            <p class="om-record-kicker">One researched relationship · Explain</p>
+            <div class="om-relation" role="group" aria-label="Organizational Memory addresses Problem">
+              <span class="om-node">Organizational Memory</span>
+              <span class="om-relation-link"><i aria-hidden="true"></i><strong>ADDRESSES</strong><i aria-hidden="true"></i></span>
+              <span class="om-node">Problem</span>
+            </div>
+            <blockquote>“Organizational Memory addresses the dispersal and potential loss of meaning needed to use retained records by helping preserve, connect, contextualise and recover significant organizational context across people, projects, systems and time.”</blockquote>
+            <p class="om-limit">It supports continuity of understanding; it does not itself create understanding, guarantee correct interpretation or guarantee resolution of the problem.</p>
+            <a class="om-text-link" href="/knowledge-discovery#recorded-finding">Inspect the finding and its qualifications <span aria-hidden="true">→</span></a>
+          </article>
+        </div>
+        <p class="om-boundary">The retained source and its assessment help a reader examine the basis of an interpretation. They do not establish that a source claim is true or current.</p>
+      </section>
+
+      <section class="om-section om-fit" id="fit" aria-labelledby="fit-title">
+        <div class="om-section-heading">
+          <p class="om-eyebrow">03 · Judge fit</p>
+          <h2 id="fit-title">Check whether it still applies.</h2>
+          <p>Retained knowledge gives later work a prepared starting point. The person or agent using it still checks whether its context fits the new situation.</p>
+        </div>
+        <div class="om-fit-card">
+          <p class="om-fit-label">Before reuse</p>
+          <ul>
+            <li>Keep the Problem’s “often” qualification and the conditions around dispersed meaning.</li>
+            <li>Keep the finding’s Explain purpose and its limit on correct interpretation.</li>
+            <li>Check for changed circumstances, source information or task purpose.</li>
+          </ul>
+          <p>Further research or renewed inspection may be needed. Retention does not automatically update a source, requalify a finding or complete a downstream decision. Missing historical reasons cannot be reconstructed from a retained result alone.</p>
+        </div>
+      </section>
+
+      <section class="om-section om-use" id="continue" aria-labelledby="continue-title">
+        <div class="om-section-heading">
+          <p class="om-eyebrow">04 · Continue</p>
+          <h2 id="continue-title">Use the foundation where work happens.</h2>
+          <p>People can inspect a selected result. An agent may use one through a suitable integration, with its own task-specific judgment.</p>
+        </div>
+        <div class="om-use-grid">
+          <article class="om-use-card">
+            <p class="om-record-kicker">Inspiral product</p>
+            <h3>Knowledge Explorer</h3>
+            <p>Open a selected result and inspect its source, context and qualifications in the product.</p>
+            <p class="om-product-handoff">Open Knowledge Explorer <span aria-hidden="true">→</span></p>
+          </article>
+          <article class="om-use-card om-agent-card">
+            <p class="om-record-kicker">Possible agent use</p>
+            <h3>Ask through an AI Agent</h3>
+            <p>A possible use through a suitable integration. The agent still needs task-specific judgment and gains no authority or approval to act.</p>
+          </article>
+        </div>
+        <p class="om-use-boundary">An external agent does not inherit Inspiral’s execution controls. Human or organizational authority and responsibility remain in place.</p>
+      </section>
+
+      <section class="om-section om-related" aria-labelledby="related-title">
+        <div class="om-section-heading">
+          <p class="om-eyebrow">Keep exploring</p>
+          <h2 id="related-title">Follow the work back to its source.</h2>
+        </div>
+        <nav aria-label="Related product pages" class="om-related-links">
+          <a href="/meaning">Meaning <span>Inspect a business interpretation and its basis.</span><b aria-hidden="true">→</b></a>
+          <a href="/knowledge-discovery">Knowledge Discovery <span>See how related meanings form a qualified finding.</span><b aria-hidden="true">→</b></a>
+          <a href="/">Home <span>Return to the full product story.</span><b aria-hidden="true">→</b></a>
+        </nav>
+      </section>
+
+      <section class="om-section om-faq" aria-labelledby="om-faq-title">
+        <div class="om-section-heading">
+          <p class="om-eyebrow">FAQ</p>
+          <h2 id="om-faq-title">Common questions.</h2>
+        </div>
+        <div class="om-faq-list">
+          <article><h3>What does Organizational Memory retain?</h3><p>Inspiral retains supplied sources and passages, assessed business meanings, researched relationships and focused findings with their purpose, context, qualifications, status and development references where recorded. A later task can start with an individual meaning or a finding.</p></article>
+          <article><h3>Can I return to the original passages?</h3><p>Yes. Retained meanings and findings keep source references and supporting passage material available for inspection. The source and its assessment help a reader check the basis of an interpretation; they do not prove that the source claim is true or still current.</p></article>
+          <article><h3>Can retained knowledge become stale?</h3><p>Yes. Conditions, circumstances and source information can change. A person or agent must check fit for the new task and may need further research. Retention does not automatically update or requalify a finding when a source changes.</p></article>
+          <article><h3>Can I reuse a meaning without a cluster?</h3><p>Yes. An assessed business meaning is a reusable starting point with its source, scope and status. Knowledge Discovery can research eligible meanings further when the task needs a combined finding; it is not a prerequisite for direct inspection or reuse.</p></article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="om-footer">
+      <div><p class="om-eyebrow">Next step</p><h2>What context does your work need to carry forward?</h2></div>
+      <a class="om-button" href="/#contact">Discuss your use case <span aria-hidden="true">→</span></a>
+      <a class="om-home-link" href="/">Product overview</a>
+    </footer>
+  </div>
+</SiteLayout>

@@ -1,10 +1,10 @@
 # Inspiral Public Website — Implementation Plan
 
-**Status:** WP-WEB-01 baseline recorded with publication and provenance gates open; WP-WEB-02 design review delivered and Direction A Editorial selected; WP-WEB-04 Home implemented for private review; WP-WEB-05 corrections implemented and verified, with human design acceptance pending.  
-**Date:** 8 December 2026  
+**Status:** WP-WEB-01 baseline recorded with publication and provenance gates open; WP-WEB-02 design review delivered and Direction A Editorial selected; WP-WEB-04 Home implemented for private review; WP-WEB-05 Home design accepted for the next detail-page design pass; WP-WEB-06 Figma frames delivered for review, website implementation pending.
+**Date:** 9 December 2026
 **Repository:** `inspiral-web`  
 **Packet prefix:** `WP-WEB`  
-**Current authorized work:** Review the corrected private-review Home under WP-WEB-05 and record design acceptance. No detail pages, articles, public publication or deployment are authorized in this increment.
+**Current authorized work:** Design the standalone Meaning detail page in Figma at 390 px and 1440 px using the recorded Outcome, Lineage, and Meaning run captures. Website implementation, public publication, and deployment are separate follow-ups.
 
 ## 1. Objective and delivery boundaries
 
@@ -162,7 +162,7 @@ Provide a separate private-review build mode/output for implemented preview-elig
 
 ## 6. Work-packet sequence and status
 
-Statuses reflect evidenced work as of 8 December 2026: WP-WEB-01's source and claims baseline is recorded, with evidence/clearance gates still open; WP-WEB-02's design review is delivered and Direction A Editorial is selected; WP-WEB-03 is **Partially complete — remaining unframed choices remain proposals**; WP-WEB-04 is **Implemented for private review**; WP-WEB-05 is **Corrections implemented and verified; human design acceptance pending**. WP-WEB-09 is **Deferred — later increment**; its ID is retained for traceability. See [`wp-web-04-home-review.md`](wp-web-04-home-review.md) for rendered review and build evidence.
+Statuses reflect evidenced work as of 9 December 2026: WP-WEB-01's source and claims baseline is recorded, with evidence/clearance gates still open; WP-WEB-02's design review is delivered and Direction A Editorial is selected; WP-WEB-03 is **Partially complete — remaining unframed choices remain proposals**; WP-WEB-04 is **Implemented for private review**; WP-WEB-05 Home design was accepted for the Meaning detail-page design pass; WP-WEB-06 is **Implemented for private review**, with visual and editorial acceptance pending. WP-WEB-09 is **Deferred — later increment**; its ID is retained for traceability. See [`wp-web-06-meaning-review.md`](wp-web-06-meaning-review.md) for the Meaning implementation evidence, [`wp-web-05-final-home-review.md`](wp-web-05-final-home-review.md) for Home evidence and [`wp-web-04-home-review.md`](wp-web-04-home-review.md) for earlier history.
 
 | Packet | Goal | Depends on | Status |
 | --- | --- | --- | --- |
@@ -170,8 +170,8 @@ Statuses reflect evidenced work as of 8 December 2026: WP-WEB-01's source and cl
 | WP-WEB-02 | Two revised visual directions and design review | 01 design inputs | Delivered; Direction A Editorial selected and refined in Figma |
 | WP-WEB-03 | Selected design system and full Home specification | 02 review delivered; user selects direction and revisions | Partially complete; remaining specification is carried into 04 as reviewable proposals |
 | WP-WEB-04 | Static foundation and responsive Home | 02 delivered and direction selected; record remaining 03 decisions alongside implementation | Implemented for private review; WP-WEB-05 acceptance pending |
-| WP-WEB-05 | Home review and acceptance gate | 04 | Corrections implemented and verified; human design acceptance pending |
-| WP-WEB-06 | Meaning detail page | 05; reconciled recorded example or reviewed illustrative fallback | Not started |
+| WP-WEB-05 | Home review and acceptance gate | 04 | Home design accepted for WP-WEB-06 |
+| WP-WEB-06 | Meaning detail page | 05; reconciled recorded example or reviewed illustrative fallback | Implemented for private review; visual/editorial acceptance pending |
 | WP-WEB-07 | Knowledge Discovery detail page | 06 implementation acceptance; same reconciled example or reviewed fallback | Not started |
 | WP-WEB-08 | Organizational Memory detail page | 07 | Not started |
 | WP-WEB-09 | Future article infrastructure (specification retained) | Separate later-increment authorization; accepted shared site foundation | Deferred — later increment |
@@ -340,23 +340,23 @@ Acceptance:
 
 ### WP-WEB-05 — Direction A visual corrections and Home acceptance
 
-**Goal:** correct the measured visual drift in the rendered Home, then review and accept it before extending the site. Direction A's exact values govern the navigation, hero, and Meaning frames only. Do not treat those frame values as approval of a sitewide design system. The storyboard still governs copy, order, and motion. Sections without Figma frames remain visual proposals for review.
+**Goal:** review the corrected private-review Home and record design acceptance before extending the site. Direction A remains the visual reference for navigation, hero, and Meaning typography and colour. Later user-directed Hero layout, SVG, motion, and lower-section copy changes are the current review target; record their differences from the frozen frames explicitly. The storyboard governs the remaining copy, order, and motion except for those recorded changes. Sections without Figma frames remain visual proposals for review.
 
 **Execution order:**
 
-1. **Lock the comparison baseline.** Keep the current private-review build as the before state. Compare it with Direction A at exactly 390 × 844 and 1440 × 844. Record frame-controlled differences separately from lower-page design proposals. Do not change approved copy or artwork to solve layout problems.
+1. **Lock the comparison baseline.** Compare the current committed private-review Home with the frozen Direction A frames at 390 × 844 and 1440 × 844. Treat the frame coordinates below as historical comparison evidence, not current placement targets where later user direction changed the layout. Record the later decisions and any remaining proposals separately. Preserve prior captures as before evidence.
 2. **Apply only the frame-specific type and colour values.** Verify Newsreader and DM Sans font files and their serving/licence requirements. For the designed frames, use paper `#fffefa`, ink `#141c1f`, body `#596366`, teal `#1f6b5e`, and divider `#d1d6d4`. Use Newsreader SemiBold for the hero heading (36 px mobile, 62 px desktop) and Meaning heading (27 px mobile, 44 px desktop); use DM Sans for supporting copy and controls. Do not propagate these values as approved tokens to unframed sections; those remain proposals.
-3. **Match navigation and reference-frame geometry.** At 390 px: nav x24/y18, 342 × 42; wordmark and plain “Menu” label; hero heading x24/y82, width 342, 36 px; supporting copy x24/y195, 18 px; artwork x0/y244, 390 × 342; accountability line x28/y600, width 334; CTA x26/y658, 338 × 56; divider x24/y746, width 342; Meaning label x24/y784; Meaning heading x24/y808, width 342, 27 px; supporting copy x24/y912, width 342, 16 px; Meaning crop x25/y996, 340 × 254. At 1440 px: nav x120/y28, 1200 × 56; hero heading x120/y148, width 610, 62 px; supporting copy x120/y356, width 600, 21 px; accountability line x120/y405, width 620, 16 px; CTA x120/y448, 300 × 56; divider x120/y652, width 1200; Meaning label x120/y704; Meaning heading x120/y730, width 540, 44 px, two-line target. Treat these as comparison coordinates in the Figma frames and translate them into responsive layout; do not implement the page with absolute positioning. Preserve keyboard behaviour and working destinations. Reconcile any interim label or Product destination change with section 5 before implementing it.
-4. **Correct the hero composition.** Match the 390 px artwork's full-bleed slot, copy wraps, accountability line, CTA, and divider to the mobile frame. At 1440 px match the desktop frame's title and artwork alignment, artwork scale/proportions, and 300 × 56 CTA. Keep the approved art; the small mobile labels remain a visual overview as the user directed.
+3. **Review navigation and current Hero geometry.** Preserve the Direction A type hierarchy and working navigation. On mobile, keep the copy above the SVG, the principle line above the CTA, and the full-height Hero below the 60 px header. On desktop, keep copy and SVG side by side, the CTA beneath the headline, and the principle line centered across the Hero 24–32 px above its divider. The desktop Hero fills the available first screen below navigation. At 1024 × 768 and 1440 × 900, Meaning begins after that first screen. Check intermediate widths, line wrapping, keyboard behaviour, and section links. Earlier Figma coordinates remain in the comparison evidence rather than acting as current acceptance coordinates.
+4. **Review the revised Hero illustration and motion.** The website uses the three-sheet SVG rather than the earlier cropped PNG. Verify its labels, larger sheets, fixed Apps and Agents sizing on mobile, and clear bracket connections. The Meaning and Knowledge Discovery sheet outlines settle upward once over about 900 ms with a short stagger; their bracket arms follow. All objects are visible on first paint, dots and labels remain still, and reduced motion shows the completed frame. Check the full composition at 390 × 844, 440 × 956, 1024 × 768, and desktop widths without cropping or horizontal overflow.
 5. **Correct the Meaning composition.** Match the mobile heading wrap and approved Formula Specification crop to its frame slot. On desktop, match the 44 px heading and two-line wrap beside the source → passage → four meanings diagram. Formula Specification remains the only active source; preserve four separate meanings and add no relationships between meaning nodes. Resolve the caption before acceptance: retain crawlable explanation in HTML, but remove or de-emphasize any visible duplicate that disrupts the designed sequence.
 6. **Fix desktop alignment for tall sections.** At 1440 px, top-align the Organizational Memory and AI Agent section copy with their artwork so the heading and explanation appear with the first meaningful part of each illustration, instead of midway down a tall graphic. Preserve the full artwork and storyboard order; do not compress a section to fit the 844 px viewport. Review the headings and eyebrow wraps for Explorer, Memory, and Agent as proposals; avoid a stranded final word on a label and bring any preferred lower-page scale to review rather than treating it as approved.
-7. **Fit Explorer artwork to its source ratio.** The source SVG has a 1440 × 900 viewBox (1.6:1). Set the desktop slot to the same 1.6:1 ratio and render the complete SVG at its natural proportions. Do not use `cover`, crop the source, or cap the image height in a way that restores horizontal letterboxing. The panel may continue below the fold, but no artwork or content should be clipped by its own container.
-8. **Review the remaining Home sections.** Check that all lower sections preserve storyboard sequence, approved copy, asset proportions, and qualifications. Keep unframed typography, cards, spacing, and illustration treatments marked as proposals; do not create detail-page routes.
-9. **Verify and record.** Review fresh 390 × 844 and 1440 × 844 renders and scroll each desktop section from its heading through its full artwork. Check line breaks, copy-to-art alignment, horizontal overflow, image crops, section handoffs, interim links, keyboard operation, reduced motion, and image loading. Run the private-review build and applicable Lighthouse/accessibility checks. Record before/after evidence and separate automated results from human visual acceptance.
+7. **Fit Explorer artwork to its current source ratio.** The reviewed desktop SVG now has a `0 220 1440 635` viewBox (about 2.27:1); the earlier 1440 × 900 viewBox is historical. Match the desktop slot to the current SVG ratio and render the complete visible workspace at its natural proportions. Do not use `cover` or cap the image height in a way that restores horizontal letterboxing. The panel may continue below the fold, but no artwork or content should be clipped by its own container.
+8. **Review the remaining Home sections.** Check storyboard sequence, qualifications, asset proportions, and the later user-directed scope cue “Across all Inspiral work” in Controlled AI Work. Confirm that it introduces controls across developing meanings and findings and their reuse. Keep unframed typography, cards, spacing, and illustration treatments marked as proposals; do not create detail-page routes.
+9. **Verify and record.** Capture fresh complete-page renders at 390 × 844 and 1440 × 844, plus Hero checks at 440 × 956, 1024 × 768, and 1440 × 900. Scroll each desktop section from its heading through its full artwork and inspect final animation states. Check line breaks, copy-to-art alignment, horizontal overflow, image crops, section handoffs, interim links, keyboard operation, reduced motion, image loading, and the AI Agent → Controlled AI Work transition. Run the private-review build and current Lighthouse/accessibility checks. Record before/after evidence, current code revision, resolved issues, remaining proposals, automated results, and human visual acceptance as separate facts.
 
-**Deliverables:** corrected private-review Home; before/after screenshots at both reference sizes; desktop section screenshots showing heading-to-art alignment and complete Explorer artwork; updated review record with resolved and remaining proposal decisions; build and Lighthouse evidence; explicit user acceptance. Playwright captures and viewport measurements are stored in `artifacts/playwright-review/wp-web-05/`; Lighthouse reports are stored in `artifacts/lighthouse/wp-web-05-mobile.json` and `artifacts/lighthouse/wp-web-05-desktop.json`.
+**Deliverables:** corrected private-review Home; before/after screenshots at both reference sizes; desktop section screenshots showing heading-to-art alignment and complete Explorer artwork; updated review record with resolved and remaining proposal decisions; fresh build and Lighthouse evidence; explicit user acceptance. Local Playwright captures and Lighthouse reports may remain under ignored `artifacts/`, but the final review record must include the measurements, results, and a durable copy or review link for selected acceptance screenshots so the committed record can be audited later.
 
-**Acceptance:** the hero and Meaning frames match their specified type, colours, hierarchy, reference geometry, and story at both viewport sizes; responsive layouts between them remain readable. At 1440 px, Memory and Agent copy begins alongside the first meaningful part of its artwork, and the complete Explorer SVG is visible at a legible size with no crop or excessive letterboxing. Lower Home scenes follow the storyboard; all visible actions resolve; no blocking claims, readability, accessibility, or motion issue remains. This is design/product acceptance only: claims approval, public-display clearances, and publication eligibility remain separate gates. User acceptance permits detail-page implementation.
+**Acceptance:** the hero and Meaning preserve the specified type, colours, hierarchy, and story while the recorded user-directed Hero changes govern its current geometry and motion. The first screen contains the complete Hero and CTA at the checked mobile and desktop sizes; the desktop principle line is centered near the divider and the mobile line stays above the CTA. At 1440 px, Memory and Agent copy begins alongside the first meaningful part of its artwork, and the complete Explorer SVG is visible at a legible size with no crop or excessive letterboxing. Lower Home scenes follow the storyboard and the recorded copy changes; all visible actions resolve; no blocking claims, readability, accessibility, or motion issue remains. This is design/product acceptance only: claims approval, public-display clearances, and publication eligibility remain separate gates. Explicit user acceptance permits detail-page implementation.
 
 ### WP-WEB-06 — Meaning detail page
 
@@ -367,7 +367,7 @@ Tasks:
 - Use H1 “Use a business meaning with its source in view.”
 - Implement the four beats: standalone meaning; check against source; later reuse; direct use or further research.
 - Make Inspect an example target `#meaning-example`.
-- For the recorded version, preserve “Usable context is often dispersed,” the exact reconciled retained statement and the source qualification “often.” Public-display clearance may remain pending in an eligible private preview. Apply the reviewed fallback decision explicitly if the recorded version cannot be used.
+- The Figma design pass uses the user-provided recorded Outcome example from Organizational Memory. Preserve the passage wording “Execution changes. Understanding preserves confidence.” and the selected Outcome “Understanding preserves confidence as execution changes.” as distinct statements, followed by that Outcome's Lineage. The earlier storyboard Problem example remains historical storyboard text, not a second example on this page. Public-display clearance remains a separate gate.
 - Distinguish recorded assessment from human approval. Do not add graph relationships or a cluster boundary.
 - Keep the later handover a possible reuse scenario.
 - Add the four storyboard FAQs, related links, Product overview and enquiry action.
@@ -507,7 +507,7 @@ Acceptance: only approved pages are public; pending detail pages and articles re
 | Knowledge Discovery | Finding → one supporting relationship → purpose/limits → retained basis | Inspect the finding → `#recorded-finding`; Explore Organizational Memory. |
 | Organizational Memory | Later task → two retained choices → basis/status → fit → reuse | See what is retained → `#retained-work`; human inspection primary, suitable agent use secondary. |
 
-Home Agent has no CTA; scrolling hands off to “Across this work” in Controlled AI Work. The enquiry is not the Home hero action. Do not describe the eight scenes as eight mandatory processing stages.
+Home Agent has no CTA; scrolling hands off to “Across all Inspiral work” in Controlled AI Work. The enquiry is not the Home hero action. Do not describe the eight scenes as eight mandatory processing stages.
 
 ## 8. Design and motion proposals
 
@@ -525,7 +525,7 @@ Semantic illustration identity remains consistent: Ingredient green; Formula/Sam
 
 | Scene | Playback contract |
 | --- | --- |
-| Hero | Static; all objects present at first paint. |
+| Hero | All objects present at first paint; Meaning and Knowledge Discovery sheets and bracket settle once over about 900 ms; static reduced-motion state. |
 | Meaning | 12-second Formula → Supplier → Cyber loop only while visible; restart Formula on entry; accessible pause; static Formula fallback. |
 | Discovery | Investigate Sample–Test; qualify around 4.9–5.7 seconds; hold completed cluster. |
 | Memory | Show all groups; Formula emphasis first, then Cyber and Supplier, then Formula held. |
@@ -554,7 +554,7 @@ Initial inventory: 20 files, comprising 13 PNGs and seven SVGs, approximately 16
 | `ui/people-knowledge-explorer.svg` | Seven-second loop and immediately visible details differ from one-click reveal/hold; recompose for mobile legibility. |
 | `ui/ai-agent-conversation.svg` | Earlier caption/reply and 16-second loop; answer appears around 6.9 seconds. Use current suitable-integration caption and reply, complete by seconds 3–4. |
 | `ui/mobile-ai-agent-v2.png` | Older reply and bright cyan boundary; current boundary is lavender and geometry must be canonical. |
-| `ui/mobile-controlled-ai-work-final.png` | Preserve illustration labels; add “Across this work” in HTML; keep “when required” legible. |
+| `ui/mobile-controlled-ai-work-final.png` | Preserve illustration labels; use the current “Across all Inspiral work” scope cue in HTML; keep “when required” legible. |
 | `ui/mobile-shared-operations-final.png` | Preserve equal weight of workflow, AI usage/cost and visibility; isolate artwork. |
 | Remaining older hero/v1 PNGs | Historical alternatives; do not copy into production by default. |
 

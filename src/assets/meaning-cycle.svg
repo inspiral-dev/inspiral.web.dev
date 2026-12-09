@@ -93,9 +93,9 @@
         pointer-events: none;
       }
 
-      .state-formula { animation: state-formula 6s ease-in-out infinite; }
-      .state-cyber { animation: state-cyber 6s ease-in-out infinite; }
-      .state-supplier { animation: state-supplier 6s ease-in-out infinite; }
+      .state-formula { animation: state-formula 6s steps(1, end) infinite; }
+      .state-cyber { animation: state-cyber 6s steps(1, end) infinite; }
+      .state-supplier { animation: state-supplier 6s steps(1, end) infinite; }
 
       .source-formula { animation: source-formula 6s ease-in-out infinite; }
       .source-cyber { animation: source-cyber 6s ease-in-out infinite; }
@@ -117,18 +117,18 @@
       }
 
       @keyframes state-formula {
-        0%, 25%, 90%, 100% { opacity: 1; }
-        30%, 85% { opacity: 0; }
+        0%, 29%, 90%, 100% { opacity: 1; }
+        30%, 89% { opacity: 0; }
       }
 
       @keyframes state-cyber {
-        0%, 55%, 90%, 100% { opacity: 0; }
-        60%, 85% { opacity: 1; }
+        0%, 59%, 90%, 100% { opacity: 0; }
+        60%, 89% { opacity: 1; }
       }
 
       @keyframes state-supplier {
-        0%, 25%, 60%, 100% { opacity: 0; }
-        30%, 55% { opacity: 1; }
+        0%, 29%, 60%, 100% { opacity: 0; }
+        30%, 59% { opacity: 1; }
       }
 
       .source-formula .source-underline,

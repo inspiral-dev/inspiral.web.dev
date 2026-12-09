@@ -1,6 +1,6 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
-import { eligiblePages } from '../data/publication';
+import SiteHeader from '../components/SiteHeader.astro';
 import heroSvg from '../assets/hero-foundation.svg?raw';
 import meaningSvg from '../assets/meaning-cycle.svg?raw';
 import discoverySvg from '../assets/knowledge-discovery-cycle.svg?raw';
@@ -11,42 +11,10 @@ import tallAgentSvg from '../assets/ai-agent-conversation-tall.svg?raw';
 import explorerSvg from '../assets/knowledge-explorer-workspace.svg?raw';
 import mobileExplorerSvg from '../assets/knowledge-explorer-mobile.svg?raw';
 const description = 'Reusable business knowledge for people and AI agents: keep meanings, sources and researched context available for later work.';
-const meaningHref = eligiblePages.some((page) => page.route === '/meaning') ? '/meaning' : '#meaning';
-const discoveryHref = eligiblePages.some((page) => page.route === '/knowledge-discovery') ? '/knowledge-discovery' : '#knowledge-discovery';
 ---
 <SiteLayout title="Inspiral — Build on what your business already knows" {description}>
   <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header">
-    <a class="wordmark" href="/" aria-label="Inspiral home">Inspiral</a>
-    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-navigation">
-      <span class="menu-label">Menu</span><span class="sr-only">Open navigation</span><span class="menu-icon" aria-hidden="true"></span>
-    </button>
-    <nav id="site-navigation" class="site-nav" aria-label="Main navigation">
-      <details class="product-menu">
-        <summary>Product</summary>
-        <div class="product-menu-panel">
-          <div class="product-menu-group">
-            <p>Develop knowledge</p>
-            <a href={meaningHref}>Meaning</a>
-            <a href={discoveryHref}>Knowledge Discovery</a>
-          </div>
-          <div class="product-menu-group">
-            <p>Retain and reuse</p>
-            <a href="#organizational-memory">Organizational Memory</a>
-            <a href="#knowledge-explorer">Knowledge Explorer overview</a>
-            <a href="#ai-agent">AI Agent overview</a>
-          </div>
-          <div class="product-menu-group">
-            <p>Control and operate</p>
-            <a href="#controlled-ai-work">Controls overview</a>
-            <a href="#shared-operations">Shared Operations overview</a>
-          </div>
-        </div>
-      </details>
-      <a href="#meaning">How it works</a>
-      <a href="#contact">Contact</a>
-    </nav>
-  </header>
+  <SiteHeader currentPage="home" />
 
   <main id="main">
     <section class="hero" aria-labelledby="hero-title">
@@ -123,6 +91,7 @@ const discoveryHref = eligiblePages.some((page) => page.route === '/knowledge-di
         <p>Through a suitable integration, an AI agent can answer from selected knowledge, with its related cluster and source in view.</p>
       </div>
       <figure class="agent-card animated-art agent-art is-complete" data-once-art>
+        <p class="agent-example-cue">Illustrative example</p>
         <div class="svg-frame agent-svg-frame">
           <div class="agent-chat-compact" set:html={agentSvg}></div>
           <div class="agent-chat-tall" set:html={tallAgentSvg}></div>
@@ -139,7 +108,7 @@ const discoveryHref = eligiblePages.some((page) => page.route === '/knowledge-di
       </div>
       <figure class="story-art controls-art">
         <div class="art-crop"><picture><source srcset="/images/controlled-ai-work.webp" type="image/webp" /><img src="/images/controlled-ai-work.png" width="852" height="1846" loading="lazy" decoding="async" alt="An illustrative controlled AI work sequence with task rules, a meaning check, and a human review when required." /></picture></div>
-        <figcaption>Human review when required.</figcaption>
+        <figcaption class="sr-only">Human review when required.</figcaption>
       </figure>
     </section>
 

@@ -1,0 +1,46 @@
+---
+import { eligiblePages } from '../data/publication';
+
+type CurrentPage = 'home' | 'meaning' | 'knowledge-discovery' | 'organizational-memory';
+interface Props { currentPage?: CurrentPage }
+
+const { currentPage = 'home' } = Astro.props;
+const isHome = currentPage === 'home';
+const hasPage = (route: string) => eligiblePages.some((page) => page.route === route);
+const homeSection = (id: string) => `${isHome ? '' : '/'}#${id}`;
+const meaningHref = hasPage('/meaning') ? '/meaning' : homeSection('meaning');
+const discoveryHref = hasPage('/knowledge-discovery') ? '/knowledge-discovery' : homeSection('knowledge-discovery');
+const memoryHref = hasPage('/organizational-memory') ? '/organizational-memory' : homeSection('organizational-memory');
+---
+<header class="site-header">
+  <a class="wordmark" href="/" aria-label="Inspiral home" aria-current={isHome ? 'page' : undefined}>Inspiral</a>
+  <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-navigation">
+    <span class="menu-label">Menu</span><span class="sr-only">Open navigation</span><span class="menu-icon" aria-hidden="true"></span>
+  </button>
+  <nav id="site-navigation" class="site-nav" aria-label="Main navigation">
+    <details class="product-menu">
+      <summary>Product</summary>
+      <div class="product-menu-panel">
+        <div class="product-menu-group">
+          <p>Develop knowledge</p>
+          <a href={meaningHref} aria-current={currentPage === 'meaning' ? 'page' : undefined}>{hasPage('/meaning') ? 'Meaning' : 'Meaning overview'}</a>
+          <a href={discoveryHref} aria-current={currentPage === 'knowledge-discovery' ? 'page' : undefined}>{hasPage('/knowledge-discovery') ? 'Knowledge Discovery' : 'Knowledge Discovery overview'}</a>
+        </div>
+        <div class="product-menu-group">
+          <p>Retain and reuse</p>
+          <a href={memoryHref} aria-current={currentPage === 'organizational-memory' ? 'page' : undefined}>{hasPage('/organizational-memory') ? 'Organizational Memory' : 'Organizational Memory overview'}</a>
+          <p class="product-menu-subgroup">Use the knowledge</p>
+          <a href={homeSection('knowledge-explorer')}>Knowledge Explorer overview</a>
+          <a href={homeSection('ai-agent')}>AI Agent overview</a>
+        </div>
+        <div class="product-menu-group">
+          <p>Control and operate</p>
+          <a href={homeSection('controlled-ai-work')}>Quality &amp; Control overview</a>
+          <a href={homeSection('shared-operations')}>Shared Operations overview</a>
+        </div>
+      </div>
+    </details>
+    <a href={homeSection('meaning')}>How it works</a>
+    <a href={homeSection('contact')}>Contact</a>
+  </nav>
+</header>

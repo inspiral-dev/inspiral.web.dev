@@ -1,11 +1,18 @@
 const menuButton = document.querySelector<HTMLButtonElement>('.menu-toggle');
 const navigation = document.querySelector<HTMLElement>('#site-navigation');
+const productMenu = document.querySelector<HTMLDetailsElement>('.product-menu');
+const siteHeader = document.querySelector<HTMLElement>('.site-header');
+
+productMenu?.addEventListener('toggle', () => {
+  siteHeader?.classList.toggle('product-menu-open', productMenu.open);
+});
 
 function closeMenu() {
   if (!menuButton || !navigation) return;
   menuButton.setAttribute('aria-expanded', 'false');
   menuButton.querySelector('.sr-only')!.textContent = 'Open navigation';
   navigation.classList.remove('is-open');
+  siteHeader?.classList.remove('mobile-nav-open');
   navigation.querySelectorAll<HTMLDetailsElement>('.product-menu').forEach((menu) => { menu.open = false; });
 }
 
@@ -14,13 +21,21 @@ menuButton?.addEventListener('click', () => {
   menuButton.setAttribute('aria-expanded', String(open));
   menuButton.querySelector('.sr-only')!.textContent = open ? 'Close navigation' : 'Open navigation';
   navigation?.classList.toggle('is-open', open);
+  siteHeader?.classList.toggle('mobile-nav-open', open);
   if (open) navigation?.querySelector('summary, a')?.focus();
 });
 navigation?.querySelectorAll('a').forEach((link) => link.addEventListener('click', closeMenu));
+document.addEventListener('click', (event) => {
+  if (productMenu?.open && !siteHeader?.contains(event.target as Node)) productMenu.open = false;
+});
 document.addEventListener('keydown', (event) => {
-  if (event.key === 'Escape' && menuButton?.getAttribute('aria-expanded') === 'true') {
+  if (event.key !== 'Escape') return;
+  if (menuButton?.getAttribute('aria-expanded') === 'true') {
     closeMenu();
     menuButton.focus();
+  } else if (productMenu?.open) {
+    productMenu.open = false;
+    productMenu.querySelector('summary')?.focus();
   }
 });
 

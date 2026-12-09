@@ -243,3 +243,8 @@
 @media (max-width: 390px) {
   .meaning-main .meaning-validation { padding-block-start: 30px; }
 }
+
+@media (max-width: 400px) {
+  .meaning-main .meaning-opening { padding-top: 18px; }
+  .meaning-opening .meaning-proof { margin-top: 16px; }
+}

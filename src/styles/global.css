@@ -387,3 +387,13 @@ h1 { max-width: 12ch; margin-bottom: .25rem; color: #141c1f; font-family: 'Newsr
 /* Detail pages share one responsive display scale; Home keeps its frame-specific scale. */
 .meaning-page h1, .kd-page h1, .om-page h1 { font-size: var(--detail-h1); line-height: 1.04; }
 .meaning-page h2, .kd-page h2, .om-page h2 { font-size: var(--detail-h2); line-height: 1.08; }
+
+:is(.meaning-page .meaning-opening, .kd-page .kd-hero) h1 {
+  margin-bottom: 12px;
+}
+:is(.meaning-opening, .kd-hero) p.capability-hero-intro {
+  max-width: 44ch;
+  margin: 0 0 18px;
+  color: var(--ink);
+  font: 400 16px/1.45 var(--sans);
+}

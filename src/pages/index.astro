@@ -10,7 +10,12 @@ import agentSvg from '../assets/ai-agent-conversation.svg?raw';
 import tallAgentSvg from '../assets/ai-agent-conversation-tall.svg?raw';
 import explorerSvg from '../assets/knowledge-explorer-workspace.svg?raw';
 import mobileExplorerSvg from '../assets/knowledge-explorer-mobile.svg?raw';
+import { eligiblePages } from '../data/publication';
+
 const description = 'Reusable business knowledge for people and AI agents: keep meanings, sources and researched context available for later work.';
+const aiRoles = 'Assess passages · Extract meanings · Validate meanings · Assess links · Qualify paths · Describe clusters';
+const embeddingUses = 'Passages · Statements · Discovery queries · Confirmed paths';
+const qualityControlAvailable = eligiblePages.some((page) => page.route === '/quality-control');
 ---
 <SiteLayout title="Inspiral — Build on what your business already knows" {description}>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -35,7 +40,8 @@ const description = 'Reusable business knowledge for people and AI agents: keep 
       <div class="section-copy">
         <p class="eyebrow">Meaning</p>
         <h2 id="meaning-title">One passage can carry several business meanings.</h2>
-        <p>Reuse each business meaning with its source, scope, and conditions in view.</p>
+        <p class="capability-intro">Reuse each business meaning with its source, scope, and conditions in view.</p>
+        {eligiblePages.some((page) => page.route === '/meaning') && <a class="capability-explore" href="/meaning">Explore Meaning <span aria-hidden="true">→</span></a>}
       </div>
       <figure class="story-art animated-art meaning-art" data-loop-art>
         <button class="motion-toggle" type="button" aria-pressed="false">Pause illustration</button>
@@ -47,8 +53,9 @@ const description = 'Reusable business knowledge for people and AI agents: keep 
     <section id="knowledge-discovery" class="story-section discovery-section" aria-labelledby="discovery-title">
       <div class="section-copy">
         <p class="eyebrow">Knowledge Discovery</p>
-        <h2 id="discovery-title">Research what your information means together.</h2>
-        <p>Agentic workflows investigate connections and develop reusable knowledge in context.</p>
+        <h2 id="discovery-title">Discover what business meanings support together.</h2>
+        <p class="capability-intro">Agentic workflows investigate connections and develop reusable knowledge in context.</p>
+        {eligiblePages.some((page) => page.route === '/knowledge-discovery') && <a class="capability-explore" href="/knowledge-discovery">Explore Knowledge Discovery <span aria-hidden="true">→</span></a>}
       </div>
       <figure class="story-art animated-art discovery-art is-complete" data-once-art>
         <div class="svg-frame" set:html={discoverySvg}></div>
@@ -63,8 +70,9 @@ const description = 'Reusable business knowledge for people and AI agents: keep 
         <p>Return to meanings and researched findings with the context needed to use them.</p>
         <section id="contentstudio" aria-labelledby="contentstudio-title">
           <h3 id="contentstudio-title">ContentStudio</h3>
-          <p>ContentStudio uses a retained knowledge cluster to develop articles for different readers. Each editorial opportunity has its own audience, brief and article.</p>
+          <p>ContentStudio reuses a retained knowledge cluster to develop articles for different readers.</p>
         </section>
+        {eligiblePages.some((page) => page.route === '/organizational-memory') && <a class="capability-explore" href="/organizational-memory">Explore Organizational Memory <span aria-hidden="true">→</span></a>}
       </div>
       <figure class="story-art animated-art memory-art is-complete" data-once-art>
         <div class="svg-frame memory-svg-frame">
@@ -106,14 +114,39 @@ const description = 'Reusable business knowledge for people and AI agents: keep 
 
     <section id="controlled-ai-work" class="story-section controls-section" aria-labelledby="controls-title">
       <div class="section-copy">
-        <p class="across-cue">Across all Inspiral work</p>
-        <p class="eyebrow">Controlled AI Work</p>
-        <h2 id="controls-title">Defined tasks. Meaning checks. Human decisions.</h2>
+        <p class="eyebrow">Quality &amp; Control</p>
+        <p class="control-intro">Before knowledge is reused</p>
+        <h2 id="controls-title">Defined tasks. Evidence checks. Human decisions.</h2>
+        <p class="control-topics"><span>Bounded AI</span> | <span>Security</span> | <span>Quality</span> | <span>Human review</span></p>
+        {qualityControlAvailable && <a class="button button-primary" href="/quality-control">Explore Quality &amp; Control <span aria-hidden="true">→</span></a>}
       </div>
       <figure class="story-art controls-art">
-        <div class="art-crop"><picture><source srcset="/images/controlled-ai-work.webp" type="image/webp" /><img src="/images/controlled-ai-work.png" width="852" height="1846" loading="lazy" decoding="async" alt="An illustrative controlled AI work sequence with task rules, a meaning check, and a human review when required." /></picture></div>
-        <figcaption class="sr-only">Human review when required.</figcaption>
+        <img src="/images/controlled-ai-work.svg" width="720" height="480" loading="lazy" decoding="async" alt="Task rules bound the AI work. A meaning check links evidence to a finding for human review when required." />
       </figure>
+      <div class="control-counts" role="group" aria-label="Quality and Control in numbers">
+        <div><strong><b>4</b> Flows</strong></div>
+        <div>
+          <strong><b>6</b> AI roles</strong>
+          <small>{aiRoles}</small>
+        </div>
+        <div>
+          <strong><b>4</b> AI embedding uses</strong>
+          <small>{embeddingUses}</small>
+        </div>
+        <div class="explain-count">
+          <strong><b>17</b> Quality checks for Explain</strong>
+          <div class="check-split">
+            <span><b>6</b> Meaning structure</span>
+            <span><b>5</b> Passage, meaning &amp; links</span>
+            <span><b>6</b> Path &amp; cluster</span>
+          </div>
+        </div>
+        <details class="control-count-details">
+          <summary>Where AI is used</summary>
+          <p><b>AI roles</b><br />{aiRoles}</p>
+          <p><b>AI embedding uses</b><br />{embeddingUses}</p>
+        </details>
+      </div>
     </section>
 
     <section id="shared-operations" class="story-section operations-section" aria-labelledby="operations-title">

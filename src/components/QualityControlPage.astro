@@ -18,15 +18,21 @@ const evidence = '/quality-control-assets';
         <div class="quality-heading">
           <small>QUALITY &amp; CONTROL</small>
           <h1 id="quality-heading">What gets checked before knowledge can be reused?</h1>
-          <p>Inspiral checks what the source supports. Here, the evidence supports saying that preserving context can help people understand records.</p>
+          <p>Inspiral’s agentic workflows check what the source evidence supports. Here, preserving context can help people interpret records.</p>
           <a class="cta" href="#bounded-execution">See what gets checked <span aria-hidden="true">↓</span></a>
         </div>
         <article class="quality-card">
           <img class="claim" src={lensUrl} width="520" height="290" alt="Magnifying glass highlighting “can help” in the cluster interpretation" />
-          <div class="quality-count"><strong>17 quality checks across the Explain workflow</strong></div>
+          <div class="quality-count"><strong>17 quality checks for the Explain purpose</strong></div>
           <details>
             <summary>How the checks are counted</summary>
-            <p>The Explain workflow defines 6 structural rules and 11 content judgments. Calls repeat according to the passages, meanings, relationships and paths processed. Execution controls, security families and review routes have separate units.</p>
+            <p>The 17 checks comprise 6 structural rules and 11 content judgments.</p>
+            <ul>
+              <li><strong>6 Meaning structural rules</strong> check each candidate against its recorded inputs and extraction task.</li>
+              <li><strong>5 passage, Meaning and relationship judgments</strong> cover passage suitability (1), Meaning fidelity and type fit (2), and relationship fidelity and predicate fit (2).</li>
+              <li><strong>6 path and cluster judgments</strong> cover whole-path qualification (5) and cluster-description fidelity (1).</li>
+            </ul>
+            <p>Several checks can share one AI call. The number of calls depends on the work processed and reused. Execution controls, security controls and review routes are counted separately.</p>
           </details>
         </article>
       </section>
@@ -35,6 +41,7 @@ const evidence = '/quality-control-assets';
         <header class="quality-heading">
           <small>Bounded AI execution and security</small>
           <h2 id="bounded-execution-heading">What is this AI task allowed to do?</h2>
+          <p class="quality-desktop-summary">The task can use only its assigned evidence and must return a result that passes the application’s checks.</p>
         </header>
         <div>
           <figure class="workbench quality-card" role="img" aria-label="An assigned source passage goes in. AI runs within defined limits. A structured result is checked before acceptance.">
@@ -53,7 +60,9 @@ const evidence = '/quality-control-assets';
             <p>A Meaning task receives its assigned passage and permitted business types. A request that differs from its destination or privacy approval is blocked before dispatch. The response must match the expected format and pass application checks.</p>
             <p><strong>8 shared execution control families</strong> cover task registration, input admission, prepared-request verification, token and context limits, attempt limits, deadlines, response format, and output acceptance.</p>
             <p><strong>2 shared security families</strong> cover destination and privacy approval and authorized evidence references. <strong>5 more on the OpenAI route</strong> cover protected credential retrieval, fixed HTTPS endpoints, redirect refusal, ephemeral sessions, and <code>store: false</code> on generation requests.</p>
-            <p>Source Readiness assesses passages on device. Meaning, Relationship Discovery, and Path Qualification and Clustering use the reviewed OpenAI route. Response format constrains structure, while semantic assessments check support. Inspiral can retain internal request evidence, including source text. Embeddings, databases, and deployment security have separate boundaries.</p>
+            <p><strong>6 AI roles across four flows.</strong> Apple Foundation Models assesses passages on device. The reviewed OpenAI route handles five roles: extract meanings, validate meanings, assess relationships, qualify whole paths, and describe clusters while checking fidelity to the qualified path.</p>
+            <p><strong>4 AI embedding uses.</strong> Inspiral embeds source passages and admitted Meaning statements for retrieval, discovery queries to find candidates, and confirmed paths for search. Each embedding call counts as an AI call.</p>
+            <p>The response format constrains structure, and semantic assessments check what the evidence supports. Inspiral can retain internal request evidence, including source text. The security counts above cover language-model requests. Embeddings, databases and deployment have separate security boundaries.</p>
           </details>
         </div>
       </section>
@@ -62,6 +71,7 @@ const evidence = '/quality-control-assets';
         <header class="quality-heading">
           <small>Source Readiness and Meaning</small>
           <h2 id="source-fidelity">Does the meaning fit its source and type?</h2>
+          <p class="quality-desktop-summary">Each meaning must fit its assigned business type and stay faithful to its source passage.</p>
         </header>
         <div>
           <article class="quality-card">
@@ -98,6 +108,7 @@ const evidence = '/quality-control-assets';
         <header class="quality-heading">
           <small>Relationship discovery</small>
           <h2 id="relationship-discovery">What addresses lost context around retained records?</h2>
+          <p class="quality-desktop-summary">The evidence links Organizational Memory to the problem of records outlasting their context.</p>
         </header>
         <div>
           <small class="cluster-label">{clusterLabel}</small>
@@ -157,6 +168,7 @@ const evidence = '/quality-control-assets';
         <header class="quality-heading">
           <small>Human review and approval</small>
           <h2 id="human-review">When does a person need to decide?</h2>
+          <p class="quality-desktop-summary">When a passage needs a decision, the affected work waits for a reviewer.</p>
         </header>
         <div>
           <div class="review-outcomes">

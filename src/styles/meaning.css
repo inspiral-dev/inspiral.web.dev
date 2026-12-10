@@ -71,7 +71,7 @@
 .proof-passages { position: relative; z-index: 1; width: 76%; padding: 13px; }
 .proof-passages img { display: block; margin-top: 8px; border-radius: 8px; }
 .proof-detail { position: relative; z-index: 2; width: 88%; margin: -54px 0 0 12%; padding: 18px 22px 20px; }
-.proof-detail h3 { margin: 3px 0 8px; font: 600 clamp(25px, 2.3vw, 34px)/1.04 var(--serif); letter-spacing: -.035em; }
+.proof-detail h2 { margin: 3px 0 8px; font: 600 clamp(25px, 2.3vw, 34px)/1.04 var(--serif); letter-spacing: -.035em; }
 .proof-detail p { margin: 0 0 10px; color: #485550; }
 .proof-detail strong { display: block; padding: 9px 12px; border-left: 3px solid var(--teal); background: #edf3e9; font-size: 15px; line-height: 1.35; }
 .proof-detail-copy-mobile { display: none; }
@@ -155,7 +155,7 @@
   .meaning-page .meaning-button { padding: 11px 17px; }
   .proof-passages { width: 96%; padding: 11px; }
   .proof-detail { width: 96%; margin: -16px 0 0 4%; padding: 14px 15px 16px; }
-  .proof-detail h3 { font-size: 24px; }
+  .proof-detail h2 { font-size: 24px; }
   .proof-detail p { font-size: 15px; margin-bottom: 8px; }
   .proof-detail-copy-desktop { display: none; }
   .proof-detail-copy-mobile { display: inline; }

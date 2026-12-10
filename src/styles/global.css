@@ -120,7 +120,7 @@ h1 { max-width: 12ch; margin-bottom: .25rem; color: #141c1f; font-family: 'Newsr
 .meaning-section { padding: 2.25rem 1.5rem 4.25rem; border-color: #d1d6d4; background: #fffefa; color: #141c1f; }
 .section-copy { max-width: var(--reading-width); margin: 0 auto 2rem; }
 .capability-explore { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; margin-top: .75rem; font-size: 1rem; font-weight: 700; }
-.section-copy h2, .contact-section h2 { max-width: 15ch; margin-bottom: 1rem; font-size: clamp(2.5rem, 10vw, 4.5rem); }
+.section-copy h2 { max-width: 15ch; margin-bottom: 1rem; font-size: clamp(2.5rem, 10vw, 4.5rem); }
 .meaning-section .eyebrow { margin-bottom: .25rem; color: #1f6b5e; font-family: 'DM Sans', Arial, sans-serif; font-size: .75rem; letter-spacing: .08em; }
 .meaning-section .section-copy { max-width: none; margin: 0 auto 1.5rem; }
 .meaning-section .section-copy h2 { max-width: none; margin-bottom: 2.5rem; color: #141c1f; font-family: 'Newsreader', Georgia, serif; font-size: 1.6875rem; font-weight: 600; letter-spacing: -.025em; line-height: 1.18; }
@@ -257,12 +257,9 @@ h1 { max-width: 12ch; margin-bottom: .25rem; color: #141c1f; font-family: 'Newsr
   .control-counts small { margin: 5px 0 0; }
   .control-counts strong b { font-size: 2.125rem; }
 }
-.controls-section .control-intro { color: var(--muted); margin: 0 0 .75rem; font: 700 1.1rem/1.35 'DM Sans', Arial, sans-serif; }
+.controls-section .control-intro { color: #596366; margin: 0 0 .75rem; font: 700 1.1rem/1.35 'DM Sans', Arial, sans-serif; }
+.controls-section .control-count-details summary { color: #1f6b5e; }
 .operations-art .art-crop img { object-position: center 55%; }
-.contact-section { padding-block: clamp(4rem, 10vw, 7rem); }
-.contact-section h2 { margin-bottom: .7rem; }
-.contact-section > p:not(.eyebrow) { color: var(--body); }
-.review-notice { padding: .9rem 1rem; border-left: 3px solid var(--teal); background: #eaf4f1; font-size: .9rem; }
 .site-footer { display: flex; flex-direction: column; gap: .4rem; padding-block: 1.6rem 2.5rem; border-top: 1px solid var(--line); color: #667176; font-size: .85rem; }
 
 @media (min-width: 1100px) {
@@ -296,7 +293,7 @@ h1 { max-width: 12ch; margin-bottom: .25rem; color: #141c1f; font-family: 'Newsr
   .button-primary { width: 18.75rem; }
   .story-section { display: grid; grid-template-columns: minmax(16rem, .72fr) minmax(28rem, 1.28fr); align-items: center; gap: clamp(2rem, 6vw, 7rem); }
   .section-copy { width: 100%; margin: 0; }
-  .section-copy h2, .contact-section h2 { max-width: 18ch; font-size: clamp(2.75rem, 4.2vw, 3.75rem); }
+  .section-copy h2 { max-width: 18ch; font-size: clamp(2.75rem, 4.2vw, 3.75rem); }
   .story-art { width: 100%; }
   .discovery-section { padding-block: 5.5rem; }
   .memory-section { padding-top: 2.5rem; padding-bottom: 2.5rem; }

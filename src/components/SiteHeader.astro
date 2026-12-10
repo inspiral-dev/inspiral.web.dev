@@ -1,7 +1,7 @@
 ---
 import { eligiblePages } from '../data/publication';
 
-type CurrentPage = 'home' | 'meaning' | 'knowledge-discovery' | 'organizational-memory';
+type CurrentPage = 'home' | 'meaning' | 'knowledge-discovery' | 'organizational-memory' | 'quality-control';
 interface Props { currentPage?: CurrentPage }
 
 const { currentPage = 'home' } = Astro.props;
@@ -29,13 +29,13 @@ const memoryHref = hasPage('/organizational-memory') ? '/organizational-memory' 
         </div>
         <div class="product-menu-group">
           <p>Use the knowledge</p>
-          <a href={homeSection('knowledge-explorer')}>Knowledge Explorer overview</a>
-          <a href={homeSection('contentstudio')}>ContentStudio overview</a>
+          <a href={homeSection('ai-agent')}>Inspiral AI Agent</a>
+          <a href={homeSection('contentstudio')}>ContentStudio</a>
         </div>
         <div class="product-menu-group">
           <p>Control and operate</p>
-          <a href={homeSection('controlled-ai-work')}>Quality &amp; Control overview</a>
-          <a href={homeSection('shared-operations')}>Shared Operations overview</a>
+          <a href={hasPage('/quality-control') ? '/quality-control' : homeSection('controlled-ai-work')} aria-current={currentPage === 'quality-control' ? 'page' : undefined}>Quality &amp; Control</a>
+          <a href={homeSection('shared-operations')}>Shared Operations</a>
         </div>
       </div>
     </details>

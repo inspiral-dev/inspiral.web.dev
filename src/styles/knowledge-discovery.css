@@ -100,13 +100,11 @@
   scroll-margin-top: 0;
   min-height: auto;
 }
-.kd-origins,
-.kd-retention {
+.kd-origins {
   min-height: 86svh;
   align-content: center;
 }
 .kd-origins { display: grid; grid-template-columns: minmax(0, 1fr); }
-.kd-retention { min-height: 90svh; }
 .kd-closing { min-height: 90svh; align-content: center; }
 
 @media (max-width: 820px) {
@@ -134,6 +132,10 @@
   }
   .kd-retention,
   .kd-closing { justify-content: center; }
+}
+
+@media (max-width: 600px) {
+  .kd-hero { row-gap: 40px; }
 }
 
 .kd-questions { border-block: 1px solid var(--line); }

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="290" viewBox="0 0 520 290" role="img" aria-labelledby="title">
+<title id="title">Magnifying glass emphasizing the words can help</title>
+<g transform="rotate(-5 246 137)">
+<rect x="96" y="39" width="307" height="208" rx="9" fill="#edf2ed"/>
+<rect x="91" y="32" width="307" height="208" rx="9" fill="#fbfaf6" stroke="#aebfb6" stroke-width="2"/>
+<g stroke-linecap="round" fill="none">
+<path d="M119 65h61" stroke="#82998e" stroke-width="6"/>
+<path d="M119 93h218m-218 24h229m-229 24h206m-206 24h227m-227 24h183m-183 24h108" stroke="#cbd6cf" stroke-width="5"/>
+</g></g>
+<path d="m337 180 57 54" stroke="#1e554b" stroke-width="21" stroke-linecap="round"/>
+<path d="m349 191 45 43" stroke="#347365" stroke-width="13" stroke-linecap="round"/>
+<circle cx="283" cy="130" r="79" fill="#fffefa" stroke="#1e554b" stroke-width="7"/>
+<circle cx="283" cy="130" r="72" fill="none" stroke="#c9dcd3" stroke-width="1.5"/>
+<text x="283" y="139" text-anchor="middle" fill="#173e36" font-family="Georgia,serif" font-size="32">can help</text>
+<path d="M227 151q54 -4 110 -1" fill="none" stroke="#278674" stroke-width="4" stroke-linecap="round"/>
+</svg>

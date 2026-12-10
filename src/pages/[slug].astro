@@ -2,6 +2,7 @@
 import SiteLayout from '../layouts/SiteLayout.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import KnowledgeDiscoveryPage from '../components/KnowledgeDiscoveryPage.astro';
+import QualityControlPage from '../components/QualityControlPage.astro';
 import OrganizationalMemoryPage from '../components/OrganizationalMemoryPage.astro';
 import { eligiblePages } from '../data/publication';
 import '../styles/meaning.css';
@@ -9,10 +10,11 @@ import '../styles/capability-layout.css';
 
 export function getStaticPaths() {
   return eligiblePages
-    .filter((page) => page.route === '/meaning' || page.route === '/knowledge-discovery' || page.route === '/organizational-memory')
+    .filter((page) => page.route === '/meaning' || page.route === '/knowledge-discovery' || page.route === '/organizational-memory' || page.route === '/quality-control')
     .map((page) => ({ params: { slug: page.route.slice(1) } }));
 }
 
+const isQualityControl = Astro.params.slug === 'quality-control';
 const isKnowledgeDiscovery = Astro.params.slug === 'knowledge-discovery';
 const isOrganizationalMemory = Astro.params.slug === 'organizational-memory';
 const discoveryHref = eligiblePages.some((page) => page.route === '/knowledge-discovery') ? '/knowledge-discovery' : '/#knowledge-discovery';
@@ -20,9 +22,10 @@ const memoryAvailable = eligiblePages.some((page) => page.route === '/organizati
 const memoryHref = memoryAvailable ? '/organizational-memory' : '/#organizational-memory';
 const description = 'See a recorded Organizational Memory passage, a separately inspectable Outcome, its Lineage, and how a business meaning may be reused with its source in view.';
 ---
+{isQualityControl && <QualityControlPage />}
 {isKnowledgeDiscovery && <KnowledgeDiscoveryPage />}
 {isOrganizationalMemory && <OrganizationalMemoryPage />}
-{!isKnowledgeDiscovery && !isOrganizationalMemory && <SiteLayout title="Meaning — Inspiral" {description}>
+{!isQualityControl && !isKnowledgeDiscovery && !isOrganizationalMemory && <SiteLayout title="Meaning — Inspiral" {description}>
   <div class="meaning-page capability-page">
     <a class="skip-link" href="#main">Skip to content</a>
     <SiteHeader currentPage="meaning" />
@@ -114,7 +117,7 @@ const description = 'See a recorded Organizational Memory passage, a separately 
       <section class="capability-section meaning-validation meaning-split" aria-labelledby="validation-heading">
         <div>
           <h2 id="validation-heading">Meaning checks whether an interpretation fits its source.</h2>
-          <p>Source Readiness prepares the passage. Meaning’s AI agentic workflow interprets the passage, then separately checks whether the interpretation preserves its meaning and fits the assigned business category.</p>
+          <p>Source Readiness prepares the passage. The passage supplies the evidence, and the approved taxonomy defines which business types the AI agentic workflow can extract. Meaning then checks whether each interpretation preserves the passage’s meaning and fits its assigned business type.</p>
         </div>
         <div>
           <figure>
@@ -135,6 +138,6 @@ const description = 'See a recorded Organizational Memory passage, a separately 
         </div>
       </section>
     </main>
-    <footer class="meaning-footer"><a href={memoryHref}>Organizational Memory</a><a href="/#knowledge-explorer">Knowledge Explorer</a><a href="/#controlled-ai-work">Quality &amp; Control overview</a><a href="/">Product overview</a><span aria-hidden="true">·</span><a href="/#contact">Discuss your use case</a></footer>
+    <footer class="meaning-footer"><a href={memoryHref}>Organizational Memory</a><a href="/#knowledge-explorer">Knowledge Explorer</a><a href={eligiblePages.some((page) => page.route === '/quality-control') ? '/quality-control' : '/#controlled-ai-work'}>Quality &amp; Control</a><a href="/">Product overview</a><span aria-hidden="true">·</span><a href="/#contact">Discuss your use case</a></footer>
   </div>
 </SiteLayout>}

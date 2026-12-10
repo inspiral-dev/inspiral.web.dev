@@ -55,6 +55,20 @@
       "clearanceRevisions": [],
       "reviewer": null,
       "reviewedAt": null
+    },
+    {
+      "route": "/quality-control",
+      "implemented": true,
+      "preview": true,
+      "publicationRequested": false,
+      "published": false,
+      "claimsReviewed": false,
+      "clearancesReviewed": false,
+      "reviewedContentDigest": null,
+      "claimEvidenceRevisions": [],
+      "clearanceRevisions": [],
+      "reviewer": null,
+      "reviewedAt": null
     }
   ]
 }

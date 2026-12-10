@@ -105,7 +105,7 @@
   gap: 7vw;
   padding-inline: max(5vw, calc((100% - 1340px) / 2));
 }
-.meaning-main .meaning-decision { padding-block: 28px; background: #fbfaf6; }
+.meaning-main .meaning-decision { min-height: 0; padding-block: 28px; background: #fbfaf6; }
 .meaning-page .meaning-decision h2 { font-size: clamp(34px, 3.2vw, 48px); }
 .meaning-main figcaption { font-weight: 600; font-size: 15px; margin-bottom: 12px; color: #47554f; }
 .outcome-desktop, .outcome-mobile, .validation-crop { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
@@ -126,7 +126,6 @@
 .meaning-footer { display: flex; padding: 28px var(--page-gutter); }
 
 @media (min-width: 821px) {
-  .meaning-main .meaning-decision { min-height: 60svh; }
   .meaning-main .meaning-opening {
     /* Lift the composition within the opening screen while preserving the next section's position. */
     padding-bottom: calc(8svh + 54px);
@@ -229,7 +228,6 @@
     flex-direction: column;
     align-items: stretch;
     justify-content: center;
-    min-height: 75svh;
     gap: 24px;
   }
   .meaning-decision figure { margin-top: 0; }

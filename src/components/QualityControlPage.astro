@@ -1,0 +1,206 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import SiteHeader from './SiteHeader.astro';
+import lensUrl from '../assets/quality-control-lens.svg?url';
+import { eligiblePages } from '../data/publication';
+import '../styles/quality-control.css';
+
+const clusterLabel = 'Organizational Memory · Explain · 41495C50';
+const memoryAvailable = eligiblePages.some((page) => page.route === '/organizational-memory');
+const evidence = '/quality-control-assets';
+---
+<SiteLayout title="Quality & Control — Inspiral" description="See how Inspiral checks the evidence, bounds AI execution, and routes decisions for human review.">
+  <div class="quality-page capability-page">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <SiteHeader currentPage="quality-control" />
+    <main id="main">
+      <section class="capability-section quality-hero" aria-labelledby="quality-heading">
+        <div class="quality-heading">
+          <small>QUALITY &amp; CONTROL</small>
+          <h1 id="quality-heading">What gets checked before knowledge can be reused?</h1>
+          <p>Inspiral checks what the source supports. Here, the evidence supports saying that preserving context can help people understand records.</p>
+          <a class="cta" href="#bounded-execution">See what gets checked <span aria-hidden="true">↓</span></a>
+        </div>
+        <article class="quality-card">
+          <img class="claim" src={lensUrl} width="520" height="290" alt="Magnifying glass highlighting “can help” in the cluster interpretation" />
+          <div class="quality-count"><strong>17 quality checks across the Explain workflow</strong></div>
+          <details>
+            <summary>How the checks are counted</summary>
+            <p>The Explain workflow defines 6 structural rules and 11 content judgments. Calls repeat according to the passages, meanings, relationships and paths processed. Execution controls, security families and review routes have separate units.</p>
+          </details>
+        </article>
+      </section>
+
+      <section class="capability-section" id="bounded-execution" aria-labelledby="bounded-execution-heading">
+        <header class="quality-heading">
+          <small>Bounded AI execution and security</small>
+          <h2 id="bounded-execution-heading">What is this AI task allowed to do?</h2>
+        </header>
+        <div>
+          <figure class="workbench quality-card" role="img" aria-label="An assigned source passage goes in. AI runs within defined limits. A structured result is checked before acceptance.">
+            <div class="workbench-flow" aria-hidden="true">
+              <div class="source-sheet"><span></span><span></span><span></span><span></span></div>
+              <div class="flow-arrow"></div>
+              <div class="execution"><span class="ai-mark"></span><span class="timer"></span></div>
+              <div class="flow-arrow"></div>
+              <div class="result-sheet">
+                <span><i></i><b></b></span><span><i></i><b></b></span><span><i></i><b></b></span>
+              </div>
+            </div>
+          </figure>
+          <details>
+            <summary>Inspect controls and security scope</summary>
+            <p>A Meaning task receives its assigned passage and permitted business types. A request that differs from its destination or privacy approval is blocked before dispatch. The response must match the expected format and pass application checks.</p>
+            <p><strong>8 shared execution control families</strong> cover task registration, input admission, prepared-request verification, token and context limits, attempt limits, deadlines, response format, and output acceptance.</p>
+            <p><strong>2 shared security families</strong> cover destination and privacy approval and authorized evidence references. <strong>5 more on the OpenAI route</strong> cover protected credential retrieval, fixed HTTPS endpoints, redirect refusal, ephemeral sessions, and <code>store: false</code> on generation requests.</p>
+            <p>Source Readiness assesses passages on device. Meaning, Relationship Discovery, and Path Qualification and Clustering use the reviewed OpenAI route. Response format constrains structure, while semantic assessments check support. Inspiral can retain internal request evidence, including source text. Embeddings, databases, and deployment security have separate boundaries.</p>
+          </details>
+        </div>
+      </section>
+
+      <section class="capability-section" aria-labelledby="source-fidelity">
+        <header class="quality-heading">
+          <small>Source Readiness and Meaning</small>
+          <h2 id="source-fidelity">Does the meaning fit its source and type?</h2>
+        </header>
+        <div>
+          <article class="quality-card">
+            <small>Source passage</small>
+            <blockquote>“Records may remain while meaning fades.”</blockquote>
+            <hr />
+            <small>Problem</small>
+            <p>Records can survive while the context needed to use them becomes scattered.</p>
+          </article>
+          <figure class="run-proof">
+            <figcaption>Separate recorded Meaning run · Bounded AI</figcaption>
+            <div class="run-cards">
+              <img src={`${evidence}/structural-validation.png`} width="358" height="104" alt="Structural validation, 591 objects validated" loading="lazy" />
+              <img src={`${evidence}/semantic-validation.png`} width="358" height="104" alt="Semantic validation, 91 calls completed" loading="lazy" />
+            </div>
+          </figure>
+          <details class="run-details">
+            <summary>See the 9 checks</summary>
+            <p>The approved taxonomy defines the business types Meaning can extract. Inspiral rejects candidates outside the types assigned to the task.</p>
+            <p>Source Readiness assesses passage suitability. Meaning assesses source fidelity and type fit and applies six structural rules.</p>
+            <ul>
+              <li>Required fields and identifiers are present and valid.</li>
+              <li>The business type and version match the recorded assignment.</li>
+              <li>The extraction task and its assigned types match the retained registration.</li>
+              <li>The source and passage reference match the retained input.</li>
+              <li>The passage text matches the original source bytes exactly.</li>
+              <li>The candidate matches the recorded extraction run, invocation, and receipt.</li>
+            </ul>
+          </details>
+        </div>
+      </section>
+
+      <section class="capability-section" aria-labelledby="relationship-discovery">
+        <header class="quality-heading">
+          <small>Relationship discovery</small>
+          <h2 id="relationship-discovery">What addresses lost context around retained records?</h2>
+        </header>
+        <div>
+          <small class="cluster-label">{clusterLabel}</small>
+          <figure class="relationship-example" role="img" aria-label="Organizational Memory addresses the loss of context around retained records">
+            <div class="relationship-capability" aria-hidden="true">
+              <span class="memory-mark"><i></i><i></i><i></i></span>
+              <strong>Organizational Memory</strong>
+            </div>
+            <div class="relationship-link" aria-hidden="true">
+              <small>addresses</small><span class="flow-arrow"></span>
+            </div>
+            <div class="relationship-problem" aria-hidden="true">
+              <div class="context-scene">
+                <div class="context-record"><i></i><i></i><i></i></div>
+                <span class="context-piece ochre"></span>
+                <span class="context-piece green"></span>
+                <span class="context-piece violet"></span>
+              </div>
+              <strong>Loss of context</strong>
+            </div>
+          </figure>
+          <details>
+            <summary>See the relationship checks</summary>
+            <p>The relationship catalogue defines permitted predicates, endpoint types, and direction. Purpose policy guides retrieval for Explain, and traversal policy governs which permitted connections Discovery can follow.</p>
+            <p>Connection fidelity checks whether the source supports the link in this direction. Predicate fit checks whether “addresses” expresses that link.</p>
+          </details>
+        </div>
+      </section>
+
+      <section class="capability-section quality-qualification" aria-labelledby="path-qualification">
+        <header class="quality-heading">
+          <small>Path qualification</small>
+          <h2 id="path-qualification">What does this path explain?</h2>
+          <p>Preserving context <strong>can help</strong> people interpret records.</p>
+        </header>
+        <div>
+          <small class="cluster-label">{clusterLabel}</small>
+          <div class="qualification-cards">
+            <span>
+              <img src={`${evidence}/evidence-supported.png`} width="295" height="38" alt="Evidence: supported" loading="lazy" />
+            </span>
+            <span>
+              <img src={`${evidence}/qualification-sufficient.png`} width="329" height="38" alt="Qualification: Sufficient" loading="lazy" />
+            </span>
+          </div>
+          <p>Correct interpretation is never guaranteed by preservation alone.</p>
+          <details>
+            <summary>See the qualification checks</summary>
+            <p>Explain checks interpretation support, compatibility, coherence, supported connections, and visible limits. A separate assessment checks whether the description preserves the qualified path.</p>
+            <p>An accepted path can proceed to clustering. Inspiral verifies the saved graph and operational records before confirming the cluster for reuse.</p>
+          </details>
+          {memoryAvailable && <p><a href="/organizational-memory#retained-work">Inspect the qualified path</a></p>}
+        </div>
+      </section>
+
+      <section class="capability-section quality-review" aria-labelledby="human-review">
+        <header class="quality-heading">
+          <small>Human review and approval</small>
+          <h2 id="human-review">When does a person need to decide?</h2>
+        </header>
+        <div>
+          <div class="review-outcomes">
+            <article class="quality-card">
+              <span class="outcome-icon pause" aria-hidden="true"></span>
+              <div><small>Passage review required</small><strong>Affected work waits</strong></div>
+            </article>
+            <article class="quality-card">
+              <span class="outcome-icon proceed" aria-hidden="true"></span>
+              <div><small>Meaning flagged</small><strong>Other work can continue</strong></div>
+            </article>
+          </div>
+          <figure class="capture inbox">
+            <figcaption>Separate completed Meaning run · Bounded AI</figcaption>
+            <img src={`${evidence}/review-inbox.png`} width="331" height="52" alt="74 review findings → Inbox" loading="lazy" />
+          </figure>
+          <details>
+            <summary>See all review and approval routes</summary>
+            <p><strong>Passage.</strong> A reviewer accepts or rejects the passage before affected readiness work continues.</p>
+            <p><strong>Meaning.</strong> The flagged object stays out of Knowledge Discovery while other work continues.</p>
+            <p><strong>Relationship.</strong> A reviewer can inspect a concern about the pair and predicate. Discovery can continue with supported connections.</p>
+            <p><strong>Budget.</strong> The Inbox and run view lead to the same spending decision. Work that would exceed the allowance waits for approval. Path qualification has no routine human sign-off.</p>
+          </details>
+        </div>
+      </section>
+      <section class="capability-section quality-faq" aria-labelledby="quality-faq-title">
+        <h2 id="quality-faq-title">Common questions</h2>
+        <article>
+          <h3>How does Inspiral limit what an AI task can do?</h3>
+          <p>Task instructions guide the model. Input and output contracts, execution limits, and application checks constrain what the task can receive, return, and pass along. The business taxonomy limits which types Meaning can extract, and discovery policies govern which connections the workflow can follow.</p>
+        </article>
+        <article>
+          <h3>Do the checks guarantee the result is correct?</h3>
+          <p>The checks assess whether a meaning fits its source and whether the complete path supports a conclusion for its stated purpose. People can inspect the evidence and its limits. Whether the source is accurate and current requires separate judgment.</p>
+        </article>
+        <article>
+          <h3>What source information can be sent to an AI provider?</h3>
+          <p>Some tasks run on-device. Authorized external tasks can receive passage text, statements, or path evidence needed for the task. Inspiral checks the destination and which evidence the task is authorized to use.</p>
+        </article>
+        <article>
+          <h3>When does work wait for a person’s decision?</h3>
+          <p>A required passage review pauses the affected readiness work. Meaning and relationship concerns can reach the Inbox while other work continues. Work that would exceed its allowance waits for a separate spending approval.</p>
+        </article>
+      </section>
+    </main>
+  </div>
+</SiteLayout>

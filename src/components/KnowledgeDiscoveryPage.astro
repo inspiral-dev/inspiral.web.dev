@@ -1,4 +1,5 @@
 ---
+import { eligiblePages } from "../data/publication";
 import SiteLayout from '../layouts/SiteLayout.astro';
 import SiteHeader from './SiteHeader.astro';
 import '../styles/knowledge-discovery.css';
@@ -44,18 +45,20 @@ const clusterTitle = 'Possible AI assistance with Organizational Memory under co
     <img src={`${asset}/02-claim.png`} width="1280" height="326" loading="lazy" alt="Claim Meaning origin in Passage 6." />
   </figure>
 </div>
-<details class="kd-lineage"><summary>View cluster lineage</summary><div class="kd-detail-copy"><p>Shiftby.sg → Organizational Memory → Explain</p><p><strong>Knowledge Cluster Run</strong><br />27875359-F219-4BCC-8779-6AA0617F2074</p><p><strong>Cluster</strong><br />{clusterTitle}</p><p><strong>Meaning origins</strong><br />Capability · Capability definition<br />Claim · Passage 6</p><p><strong>Selected supporting passages</strong><br />2 · Capability identity and state model<br />6 · AI / agentic-AI transformation lens</p></div></details></section>
+<details class="kd-lineage"><summary>View cluster lineage</summary><div class="kd-detail-copy"><p>Shiftby.sg → Organizational Memory → Explain</p><p><strong>Knowledge Cluster Run</strong><br />27875359-F219-4BCC-8779-6AA0617F2074</p><p><strong>Cluster</strong><br />{clusterTitle}</p><p><strong>Meaning origins</strong><br />Capability · Capability definition<br />Claim · Passage 6</p><p>The relationship catalogue permits <strong>HAS CLAIM</strong> from Capability to Claim. Traversal rules govern which permitted connections Discovery can follow.</p><p><strong>Selected supporting passages</strong><br />2 · Capability identity and state model<br />6 · AI / agentic-AI transformation lens</p></div></details></section>
 <section class="capability-section kd-section kd-qualification" aria-labelledby="kd-qualification-title">
   <div>
     <h2 id="kd-qualification-title">How was this cluster qualified?</h2>
-    <p class="kd-answer">For this Explain cluster, the AI agentic workflow assessed the connection between the capability and the claim. It checked which parts of the explanation the source supports and where that support ends.</p>
+    <p class="kd-answer">For Explain, Discovery checked what the complete path supports. It then checked whether the cluster description preserves that interpretation and its limits.</p>
   </div>
   <div class="kd-qualified-finding">
     <p class="kd-status">Qualification: <b>Sufficient</b></p>
     <h3>{clusterTitle}</h3>
     <details>
       <summary>View qualification details</summary>
-      <ol>
+      <p>Whole-path qualification checks interpretation support, compatibility, and whether the path meets the three Explain criteria: a coherent explanation, supported connections, and visible limits.</p>
+      <p id="kd-recorded-qualifications"><strong>Five recorded qualifications</strong></p>
+      <ol aria-labelledby="kd-recorded-qualifications">
         <li>The assistance claim is attributed to the Organizational Memory source, not independently endorsed as effective.</li>
         <li>AI may assist; actual deployment, successful performance, and capability attainment are not established.</li>
         <li>The listed roles concern assistance with Organizational Memory work, not AI replacing or constituting the capability.</li>
@@ -79,7 +82,7 @@ const clusterTitle = 'Possible AI assistance with Organizational Memory under co
 <footer class="kd-footer">
   <a href="/meaning">Meaning</a>
   <a href="/#knowledge-explorer">Knowledge Explorer</a>
-  <a href="/#controlled-ai-work">Quality &amp; Control overview</a>
+  <a href={eligiblePages.some((page) => page.route === '/quality-control') ? '/quality-control' : '/#controlled-ai-work'}>Quality &amp; Control</a>
   <a href="/">Product overview</a>
   <span aria-hidden="true">·</span>
   <a href="/#contact">Discuss your use case</a>

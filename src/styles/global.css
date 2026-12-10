@@ -87,7 +87,8 @@ main { font-family: var(--sans); }
 .product-menu-group { display: grid; align-content: start; }
 .product-menu-group p { margin: 0 0 .25rem; color: var(--muted); font-size: .72rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
 .product-menu-group .product-menu-subgroup { margin-top: .7rem; }
-.product-menu-group a { padding: .45rem 0; }
+.site-nav .product-menu-group a { padding: .45rem 0; color: var(--teal); }
+.site-nav .product-menu-group a:is(:hover, :focus-visible) { text-decoration: underline; text-underline-offset: .2em; }
 .site-nav a[aria-current='page'] { color: var(--teal); font-weight: 700; }
 .site-nav a:hover, .product-menu > summary:hover { color: var(--teal); }
 .product-menu-panel { min-width: 0; }

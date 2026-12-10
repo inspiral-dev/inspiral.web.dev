@@ -64,6 +64,8 @@
 
 .quality-page .cta {
   display: inline-flex;
+  min-height: 56px;
+  box-sizing: border-box;
   align-items: center;
   gap: .3em;
   margin-top: .5rem;

@@ -26,6 +26,8 @@
 }
 .meaning-page .meaning-button {
   display: inline-block;
+  min-height: 56px;
+  box-sizing: border-box;
   border-radius: var(--radius-control);
   padding: 13px 22px;
   background: var(--teal);

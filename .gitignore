@@ -18,6 +18,9 @@ pnpm-debug.log*
 .env.*
 !.env.example
 
+# local archive (review material, unused assets, previous release gate)
+zarchive/
+
 # local review output
 artifacts/
 playwright-report/

@@ -1,9 +1,16 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
 import SiteHeader from './SiteHeader.astro';
+import { getImage } from 'astro:assets';
+import memoryHeroDesktop from '../assets/org-memory-hero-desktop.webp';
+import memoryHeroMobile from '../assets/org-memory-hero-mobile.webp';
 import '../styles/organizational-memory.css';
 
 const description = 'Organizational Memory is an organization’s ability to preserve, connect, recover and responsibly reuse significant knowledge and the context needed to understand it across time and change.';
+const [memoryHeroDesktopWebp, memoryHeroMobileWebp] = await Promise.all([
+  getImage({ src: memoryHeroDesktop, format: 'webp' }),
+  getImage({ src: memoryHeroMobile, format: 'webp' }),
+]);
 ---
 <SiteLayout title="Organizational Memory — Inspiral" {description}>
   <div class="om-page capability-page">
@@ -20,8 +27,9 @@ const description = 'Organizational Memory is an organization’s ability to pre
             <a class="button" href="#retained-work">Inspect a retained cluster ↓</a>
           </div>
           <picture>
-            <source media="(max-width: 820px)" srcset="/images/org-memory-hero-mobile.png" />
-            <img src="/images/org-memory-hero-desktop.png" width="756" height="502"
+            <source media="(max-width: 820px)" srcset={memoryHeroMobileWebp.src} type="image/webp" width="756" height="502" />
+            <source srcset={memoryHeroDesktopWebp.src} type="image/webp" />
+            <img src={memoryHeroDesktopWebp.src} width="756" height="502" decoding="async"
               alt="People, apps and AI agents can trace clusters through validated meanings to their original source passages." />
           </picture>
         </section>
@@ -59,14 +67,30 @@ const description = 'Organizational Memory is an organization’s ability to pre
           </div>
           <div class="card">
             <small>Example titles from the Explain collection</small>
-            <a class="titles" href="/images/contentstudio-articles.png" aria-label="Inspect the original Explain asset-set screenshot">
-              <svg viewBox="116 92 680 205" role="img" aria-label="What a retrieved record can tell you—and what it can’t authorize. Explain.">
-                <image href="/images/contentstudio-articles.png" width="2672" height="1406"/>
+            <div class="titles" aria-label="Two article ideas from one retained Explain cluster">
+              <svg viewBox="0 0 420 190" role="img" aria-labelledby="article-one-title">
+                <title id="article-one-title">What a retrieved record can tell you—and what it can’t authorize.</title>
+                <rect x="1" y="1" width="418" height="188" rx="12" fill="#fffefa" stroke="#d8dfdb" />
+                <text x="22" y="34" fill="#21695e" font-family="sans-serif" font-size="13" font-weight="700" letter-spacing="1.2">EXPLAIN · ARTICLE IDEA</text>
+                <path d="M22 53h68" stroke="#1f6b5e" stroke-width="3" stroke-linecap="round" />
+                <text x="22" y="91" fill="#17211f" font-family="Georgia,serif" font-size="25" font-weight="600">What a retrieved record</text>
+                <text x="22" y="121" fill="#17211f" font-family="Georgia,serif" font-size="25" font-weight="600">can tell you—and what it</text>
+                <text x="22" y="151" fill="#17211f" font-family="Georgia,serif" font-size="25" font-weight="600">can’t authorize.</text>
+                <circle cx="386" cy="160" r="13" fill="#eaf4f1" />
+                <path d="M380 160h12m-5-5 5 5-5 5" fill="none" stroke="#1f6b5e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
               </svg>
-              <svg viewBox="880 92 680 205" role="img" aria-label="Recovering Context Without Rewriting the Record. Explain.">
-                <image href="/images/contentstudio-articles.png" width="2672" height="1406"/>
+              <svg viewBox="0 0 420 190" role="img" aria-labelledby="article-two-title">
+                <title id="article-two-title">Recovering context without rewriting the record.</title>
+                <rect x="1" y="1" width="418" height="188" rx="12" fill="#fffefa" stroke="#d8dfdb" />
+                <text x="22" y="34" fill="#21695e" font-family="sans-serif" font-size="13" font-weight="700" letter-spacing="1.2">EXPLAIN · ARTICLE IDEA</text>
+                <path d="M22 53h68" stroke="#1f6b5e" stroke-width="3" stroke-linecap="round" />
+                <text x="22" y="98" fill="#17211f" font-family="Georgia,serif" font-size="25" font-weight="600">Recovering context</text>
+                <text x="22" y="128" fill="#17211f" font-family="Georgia,serif" font-size="25" font-weight="600">without rewriting the</text>
+                <text x="22" y="158" fill="#17211f" font-family="Georgia,serif" font-size="25" font-weight="600">record.</text>
+                <circle cx="386" cy="160" r="13" fill="#eaf4f1" />
+                <path d="M380 160h12m-5-5 5 5-5 5" fill="none" stroke="#1f6b5e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
               </svg>
-            </a>
+            </div>
             <div class="rule">
               <small>One recorded article run</small>
               <p class="steps">Opportunity → Audience → Brief → Article</p>
@@ -105,12 +129,11 @@ const description = 'Organizational Memory is an organization’s ability to pre
         </nav>
       </section>
 
-      <section class="capability-section om-section om-faq" aria-labelledby="om-faq-title">
+      <section class="capability-section om-section om-faq capability-faq" aria-labelledby="om-faq-title">
         <div class="om-section-heading">
-          <p class="om-eyebrow">FAQ</p>
-          <h2 id="om-faq-title">Common questions.</h2>
+          <h2 id="om-faq-title">Common questions</h2>
         </div>
-        <div class="om-faq-list">
+        <div class="om-faq-list capability-faq-grid">
           <article><h3>What does Organizational Memory retain?</h3><p>Inspiral retains supplied sources and passages, validated meanings, researched relationships and clusters with their purpose, context, qualifications, status and development references where recorded. A later task can start with an individual meaning or a cluster. Apps and AI agents can reuse selected meanings and clusters through suitable integrations.</p></article>
           <article><h3>Can I return to the original passages?</h3><p>Yes. Retained meanings and clusters keep source references and supporting passage material available for inspection. The source and its assessment help a reader check the basis of an interpretation; they do not prove that the source claim is true or still current.</p></article>
           <article><h3>Can retained knowledge become stale?</h3><p>Yes. Conditions, circumstances and source information can change. A person or agent must check fit for the new task and may need further research. Retention does not automatically update or requalify a cluster when a source changes.</p></article>

@@ -1,16 +1,11 @@
 ---
-import { eligiblePages } from '../data/publication';
 
-type CurrentPage = 'home' | 'meaning' | 'knowledge-discovery' | 'organizational-memory' | 'quality-control';
+type CurrentPage = 'home' | 'meaning' | 'knowledge-discovery' | 'organizational-memory' | 'quality-control' | 'shared-operations';
 interface Props { currentPage?: CurrentPage }
 
 const { currentPage = 'home' } = Astro.props;
 const isHome = currentPage === 'home';
-const hasPage = (route: string) => eligiblePages.some((page) => page.route === route);
 const homeSection = (id: string) => `${isHome ? '' : '/'}#${id}`;
-const meaningHref = hasPage('/meaning') ? '/meaning' : homeSection('meaning');
-const discoveryHref = hasPage('/knowledge-discovery') ? '/knowledge-discovery' : homeSection('knowledge-discovery');
-const memoryHref = hasPage('/organizational-memory') ? '/organizational-memory' : homeSection('organizational-memory');
 ---
 <header class="site-header">
   <a class="wordmark" href="/" aria-label="Inspiral home" aria-current={isHome ? 'page' : undefined}>Inspiral</a>
@@ -23,9 +18,9 @@ const memoryHref = hasPage('/organizational-memory') ? '/organizational-memory' 
       <div class="product-menu-panel">
         <div class="product-menu-group">
           <p>Develop knowledge</p>
-          <a href={meaningHref} aria-current={currentPage === 'meaning' ? 'page' : undefined}>{hasPage('/meaning') ? 'Meaning' : 'Meaning overview'}</a>
-          <a href={discoveryHref} aria-current={currentPage === 'knowledge-discovery' ? 'page' : undefined}>{hasPage('/knowledge-discovery') ? 'Knowledge Discovery' : 'Knowledge Discovery overview'}</a>
-          <a href={memoryHref} aria-current={currentPage === 'organizational-memory' ? 'page' : undefined}>{hasPage('/organizational-memory') ? 'Organizational Memory' : 'Organizational Memory overview'}</a>
+          <a href="/meaning" aria-current={currentPage === 'meaning' ? 'page' : undefined}>Meaning</a>
+          <a href="/knowledge-discovery" aria-current={currentPage === 'knowledge-discovery' ? 'page' : undefined}>Knowledge Discovery</a>
+          <a href="/organizational-memory" aria-current={currentPage === 'organizational-memory' ? 'page' : undefined}>Organizational Memory</a>
         </div>
         <div class="product-menu-group">
           <p>Use the knowledge</p>
@@ -34,8 +29,8 @@ const memoryHref = hasPage('/organizational-memory') ? '/organizational-memory' 
         </div>
         <div class="product-menu-group">
           <p>Control and operate</p>
-          <a href={hasPage('/quality-control') ? '/quality-control' : homeSection('controlled-ai-work')} aria-current={currentPage === 'quality-control' ? 'page' : undefined}>Quality &amp; Control</a>
-          <a href={homeSection('shared-operations')}>Shared Operations</a>
+          <a href="/quality-control" aria-current={currentPage === 'quality-control' ? 'page' : undefined}>Quality &amp; Control</a>
+          <a href="/shared-operations" aria-current={currentPage === 'shared-operations' ? 'page' : undefined}>Shared Operations</a>
         </div>
       </div>
     </details>

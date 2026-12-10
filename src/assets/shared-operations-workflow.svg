@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" role="img" aria-labelledby="title desc">
+  <title id="title">Knowledge Discovery workflow</title>
+  <desc id="desc">A vector rendering of the recorded cluster request: admission completed for 792 objects, 162 discovery scopes retained, one path qualified and clustered, and one cluster confirmed.</desc>
+  <defs>
+    <g id="done">
+      <path d="m0-7 7 7-7 7" fill="none" stroke="#8b9290" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+      <circle cx="36" r="13" fill="#2ec45c"/>
+      <path d="m30 0 4 4 8-9" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.7"/>
+    </g>
+    <path id="sparkle" d="M0-12 3-3 12 0 3 3 0 12-3 3-12 0-3-3Z" fill="#c62be1"/>
+  </defs>
+  <rect x="1" y="1" width="898" height="598" rx="20" fill="#fff" stroke="#d7ddda" stroke-width="2"/>
+  <path d="M1 120h898M1 210h898M1 330h898M1 420h898M1 510h898" stroke="#dce1de" stroke-width="1.5"/>
+  <g fill="#202625" font-family="Arial, Helvetica, sans-serif">
+    <text x="32" y="52" font-size="25" font-weight="700">Workflow</text>
+    <text x="165" y="52" fill="#66706c" font-size="20">Cluster request completed</text>
+    <text x="32" y="91" fill="#66706c" font-size="18">Grouped Knowledge Discovery phases</text>
+    <use href="#done" x="36" y="164"/>
+    <text x="104" y="164" font-size="22" font-weight="700">Admission</text>
+    <text x="104" y="192" fill="#66706c" font-size="18">792/792 objects</text>
+    <use href="#done" x="36" y="255"/>
+    <text x="104" y="255" font-size="22" font-weight="700">Relationship discovery and traversal</text>
+    <use href="#sparkle" x="510" y="248"/>
+    <text x="104" y="284" fill="#66706c" font-size="18">Request complete · 0 of 162 scopes processed</text>
+    <text x="104" y="310" fill="#66706c" font-size="18">162 retained for future discovery</text>
+    <use href="#done" x="36" y="374"/>
+    <text x="104" y="374" font-size="22" font-weight="700">Path qualification</text>
+    <use href="#sparkle" x="310" y="367"/>
+    <text x="104" y="402" fill="#66706c" font-size="18">1/1 paths</text>
+    <use href="#done" x="36" y="464"/>
+    <text x="104" y="464" font-size="22" font-weight="700">Clustering</text>
+    <use href="#sparkle" x="225" y="457"/>
+    <text x="104" y="492" fill="#66706c" font-size="18">1/1 paths</text>
+    <use href="#done" x="36" y="554"/>
+    <text x="104" y="554" font-size="22" font-weight="700">Confirmation</text>
+    <text x="104" y="582" fill="#66706c" font-size="18">1/1 clusters</text>
+  </g>
+</svg>

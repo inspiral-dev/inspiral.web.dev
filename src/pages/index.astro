@@ -1,5 +1,6 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
+import MeaningRunReplay from '../components/MeaningRunReplay.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import heroSvg from '../assets/hero-foundation.svg?raw';
 import meaningSvg from '../assets/meaning-cycle.svg?raw';
@@ -10,12 +11,10 @@ import agentSvg from '../assets/ai-agent-conversation.svg?raw';
 import tallAgentSvg from '../assets/ai-agent-conversation-tall.svg?raw';
 import explorerSvg from '../assets/knowledge-explorer-workspace.svg?raw';
 import mobileExplorerSvg from '../assets/knowledge-explorer-mobile.svg?raw';
-import { eligiblePages } from '../data/publication';
 
 const description = 'Reusable business knowledge for people and AI agents: keep meanings, sources and researched context available for later work.';
 const aiRoles = 'Assess passages · Extract meanings · Validate meanings · Assess links · Qualify paths · Describe clusters';
 const embeddingUses = 'Passages · Statements · Discovery queries · Confirmed paths';
-const qualityControlAvailable = eligiblePages.some((page) => page.route === '/quality-control');
 ---
 <SiteLayout title="Inspiral — Build on what your business already knows" {description}>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -41,7 +40,7 @@ const qualityControlAvailable = eligiblePages.some((page) => page.route === '/qu
         <p class="eyebrow">Meaning</p>
         <h2 id="meaning-title">One passage can carry several business meanings.</h2>
         <p class="capability-intro">Reuse each business meaning with its source, scope, and conditions in view.</p>
-        {eligiblePages.some((page) => page.route === '/meaning') && <a class="capability-explore" href="/meaning">Explore Meaning <span aria-hidden="true">→</span></a>}
+        <a class="capability-explore" href="/meaning">Explore Meaning <span aria-hidden="true">→</span></a>
       </div>
       <figure class="story-art animated-art meaning-art" data-loop-art>
         <button class="motion-toggle" type="button" aria-pressed="false">Pause illustration</button>
@@ -55,7 +54,7 @@ const qualityControlAvailable = eligiblePages.some((page) => page.route === '/qu
         <p class="eyebrow">Knowledge Discovery</p>
         <h2 id="discovery-title">Discover what business meanings support together.</h2>
         <p class="capability-intro">Agentic workflows investigate connections and develop reusable knowledge in context.</p>
-        {eligiblePages.some((page) => page.route === '/knowledge-discovery') && <a class="capability-explore" href="/knowledge-discovery">Explore Knowledge Discovery <span aria-hidden="true">→</span></a>}
+        <a class="capability-explore" href="/knowledge-discovery">Explore Knowledge Discovery <span aria-hidden="true">→</span></a>
       </div>
       <figure class="story-art animated-art discovery-art is-complete" data-once-art>
         <div class="svg-frame" set:html={discoverySvg}></div>
@@ -72,7 +71,7 @@ const qualityControlAvailable = eligiblePages.some((page) => page.route === '/qu
           <h3 id="contentstudio-title">ContentStudio</h3>
           <p>ContentStudio reuses a retained knowledge cluster to develop articles for different readers.</p>
         </section>
-        {eligiblePages.some((page) => page.route === '/organizational-memory') && <a class="capability-explore" href="/organizational-memory">Explore Organizational Memory <span aria-hidden="true">→</span></a>}
+        <a class="capability-explore" href="/organizational-memory">Explore Organizational Memory <span aria-hidden="true">→</span></a>
       </div>
       <figure class="story-art animated-art memory-art is-complete" data-once-art>
         <div class="svg-frame memory-svg-frame">
@@ -117,8 +116,10 @@ const qualityControlAvailable = eligiblePages.some((page) => page.route === '/qu
         <p class="eyebrow">Quality &amp; Control</p>
         <p class="control-intro">Before knowledge is reused</p>
         <h2 id="controls-title">Defined tasks. Evidence checks. Human decisions.</h2>
-        <p class="control-topics"><span>Bounded AI</span> | <span>Security</span> | <span>Quality</span> | <span>Human review</span></p>
-        {qualityControlAvailable && <a class="button button-primary" href="/quality-control">Explore Quality &amp; Control <span aria-hidden="true">→</span></a>}
+        <ul class="operations-capabilities" aria-label="Quality &amp; Control capabilities" role="list">
+          {['Bounded AI execution', 'Validation & qualification', 'Source traceability', 'Human review'].map(label => <li>{label}</li>)}
+        </ul>
+        <a class="button button-primary" href="/quality-control">Explore Quality &amp; Control <span aria-hidden="true">→</span></a>
       </div>
       <figure class="story-art controls-art">
         <img src="/images/controlled-ai-work.svg" width="720" height="480" loading="lazy" decoding="async" alt="Task rules bound the AI work. A meaning check links evidence to a finding for human review when required." />
@@ -153,10 +154,12 @@ const qualityControlAvailable = eligiblePages.some((page) => page.route === '/qu
       <div class="section-copy">
         <p class="eyebrow">Shared Operations</p>
         <h2 id="operations-title">Manage the work behind the result.</h2>
+        <ul class="operations-capabilities" aria-label="Shared Operations capabilities" role="list">
+          {['Durable workflows', 'AI FinOps', 'Human approvals', 'Run recovery', 'Performance'].map(label => <li>{label}</li>)}
+        </ul>
+        <a class="button button-primary" href="/shared-operations">Explore Shared Operations <span aria-hidden="true">→</span></a>
       </div>
-      <figure class="story-art operations-art">
-        <div class="art-crop"><picture><source srcset="/images/shared-operations.webp" type="image/webp" /><img src="/images/shared-operations.png" width="852" height="1846" loading="lazy" decoding="async" alt="Illustrative shared operations tools: a workflow board, an AI usage and cost receipt, and an activity view." /></picture></div>
-      </figure>
+      <MeaningRunReplay />
     </section>
 
     <section id="contact" class="contact-section content-wrap" aria-labelledby="contact-title">

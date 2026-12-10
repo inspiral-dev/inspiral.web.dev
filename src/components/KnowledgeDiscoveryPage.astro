@@ -1,5 +1,4 @@
 ---
-import { eligiblePages } from "../data/publication";
 import SiteLayout from '../layouts/SiteLayout.astro';
 import SiteHeader from './SiteHeader.astro';
 import '../styles/knowledge-discovery.css';
@@ -16,7 +15,13 @@ const clusterTitle = 'Possible AI assistance with Organizational Memory under co
     <a class="kd-button" href="#recorded-finding">Inspect the selected cluster ↓</a>
   </div>
   <figure class="kd-native">
-    <img src={`${asset}/cluster-list-light.png`} width="850" height="775" alt={`Knowledge Discovery cluster list. Third row selected: ${clusterTitle}.`} />
+    <picture>
+      <source media="(max-width: 820px)" srcset={`${asset}/selected-cluster-row.webp`} width="811" height="169" />
+      <source media="(min-width: 821px)" srcset={`${asset}/cluster-list-light.webp`} width="850" height="775" />
+      <img src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" width="850" height="775" alt={`Selected third cluster in the Knowledge Discovery list: ${clusterTitle}.`} />
+    </picture>
+    <figcaption class="kd-mobile-row-label"><strong>{clusterTitle}</strong><span>Selected third cluster · Explain · Accepted</span></figcaption>
+    <details class="kd-full-list"><summary>View the full cluster list</summary><img src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" data-lazy-src={`${asset}/cluster-list-light.webp`} data-load-on-open width="850" height="775" loading="lazy" decoding="async" alt="Three Knowledge Discovery clusters with the third selected." /><a href={`${asset}/cluster-list-light.webp`} target="_blank" rel="noopener">Open full-size capture</a></details>
   </figure>
 </section>
 <section class="capability-section kd-section kd-claim" id="recorded-finding" aria-labelledby="kd-finding-title">
@@ -25,24 +30,28 @@ const clusterTitle = 'Possible AI assistance with Organizational Memory under co
   </div>
   <figure class="kd-native kd-detail">
     <figcaption>Selected cluster · Third row</figcaption>
-    <img class="kd-detail-desktop" src={`${asset}/cluster-detail.png`} width="1340" height="359" alt={`Purpose: Explain. ${clusterTitle}. Capability has Claim.`} />
+    <picture class="kd-detail-desktop-picture" data-defer-srcset>
+      <source media="(max-width: 820px)" srcset="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" width="1" height="1" />
+      <source media="(min-width: 821px)" srcset="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" data-lazy-srcset={`${asset}/cluster-detail.webp`} width="1340" height="359" />
+      <img class="kd-detail-desktop" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" width="1340" height="359" loading="lazy" decoding="async" alt={`Purpose: Explain. ${clusterTitle}. Capability has Claim.`} />
+    </picture>
     <div class="kd-mobile-detail"><span>Purpose: Explain</span>{clusterTitle}</div>
   </figure>
 </section>
-<section class="capability-section kd-section kd-origins" aria-labelledby="kd-origins-title"><h2 id="kd-origins-title">Which meanings does this cluster connect?</h2><div class="kd-path"><img class="kd-path-desktop" src={`${asset}/03-path.png`} width="1036" height="100" loading="lazy" alt="Capability has Claim relationship" /><div class="kd-path-mobile" aria-label="Capability has claim Claim"><span>Capability</span><b>─ HAS CLAIM →</b><span>Claim</span></div></div><div class="kd-origin-cards">
+<section class="capability-section kd-section kd-origins" aria-labelledby="kd-origins-title"><h2 id="kd-origins-title">Which meanings does this cluster connect?</h2><div class="kd-path"><img class="kd-path-desktop" src={`${asset}/03-path.webp`} width="1036" height="100" loading="lazy" alt="Capability has Claim relationship" /><div class="kd-path-mobile" aria-label="Capability has claim Claim"><span>Capability</span><b>─ HAS CLAIM →</b><span>Claim</span></div></div><div class="kd-origin-cards">
   <figure>
     <figcaption>
       <strong>Capability · Capability definition</strong>
       <p>Organizational Memory helps preserve context across change.</p>
     </figcaption>
-    <img src={`${asset}/03-capability.png`} width="1280" height="310" loading="lazy" alt="Capability definition in Organizational Memory." />
+    <a href={`${asset}/03-capability.webp`} target="_blank" rel="noopener" aria-label="Open full-size Capability definition capture"><img src={`${asset}/03-capability.webp`} width="1280" height="310" loading="lazy" alt="Capability definition in Organizational Memory." /><span class="kd-origin-source-link" aria-hidden="true">Open capture ↗</span></a>
   </figure>
   <figure>
     <figcaption>
       <strong>Claim · Passage 6</strong>
       <p>AI may assist with comparison and context assembly.</p>
     </figcaption>
-    <img src={`${asset}/02-claim.png`} width="1280" height="326" loading="lazy" alt="Claim Meaning origin in Passage 6." />
+    <a href={`${asset}/02-claim.webp`} target="_blank" rel="noopener" aria-label="Open full-size Claim Meaning capture"><img src={`${asset}/02-claim.webp`} width="1280" height="326" loading="lazy" alt="Claim Meaning origin in Passage 6." /><span class="kd-origin-source-link" aria-hidden="true">Open capture ↗</span></a>
   </figure>
 </div>
 <details class="kd-lineage"><summary>View cluster lineage</summary><div class="kd-detail-copy"><p>Shiftby.sg → Organizational Memory → Explain</p><p><strong>Knowledge Cluster Run</strong><br />27875359-F219-4BCC-8779-6AA0617F2074</p><p><strong>Cluster</strong><br />{clusterTitle}</p><p><strong>Meaning origins</strong><br />Capability · Capability definition<br />Claim · Passage 6</p><p>The relationship catalogue permits <strong>HAS CLAIM</strong> from Capability to Claim. Traversal rules govern which permitted connections Discovery can follow.</p><p><strong>Selected supporting passages</strong><br />2 · Capability identity and state model<br />6 · AI / agentic-AI transformation lens</p></div></details></section>
@@ -68,10 +77,10 @@ const clusterTitle = 'Possible AI assistance with Organizational Memory under co
     </details>
   </div>
 </section>
-<section class="capability-section kd-section kd-retention" aria-labelledby="kd-retention-title"><div class="kd-retention-copy"><h2 id="kd-retention-title">Return to a qualified cluster.</h2><p class="kd-lede">Revisit its purpose, source and qualifications in Organizational Memory.</p><a class="kd-button" href="/organizational-memory">Explore Organizational Memory <span aria-hidden="true">→</span></a></div><div class="kd-retention-evidence"><article class="kd-editorial-card"><h3>{clusterTitle}</h3><p>Organizational Memory · Explain · <strong>Accepted</strong></p></article><a class="kd-button kd-retention-mobile-cta" href="/organizational-memory">Explore Organizational Memory <span aria-hidden="true">→</span></a><details><summary>View original cluster capture</summary><img src={`${asset}/selected-cluster-row.png`} width="811" height="169" loading="lazy" alt="Recorded selected cluster with Accepted status." /></details><details class="kd-workflow-detail"><summary>View another Organizational Memory run</summary><div class="kd-evidence-scroll"><img src={`${asset}/05-workflow.png`} width="1000" height="800" loading="lazy" alt="Separate Organizational Memory workflow showing traversal, one path qualified and one cluster confirmed." /></div><p>This recorded run qualified one path and confirmed one cluster.</p><p>It processed 0 of 162 scopes; 162 were retained for future discovery.</p><a href={`${asset}/05-workflow.png`} target="_blank" rel="noopener">Open full-size capture</a></details></div></section>
-<section class="capability-section kd-section kd-questions" aria-labelledby="kd-faq-title">
+<section class="capability-section kd-section kd-retention" aria-labelledby="kd-retention-title"><div class="kd-retention-copy"><h2 id="kd-retention-title">Return to a qualified cluster.</h2><p class="kd-lede">Revisit its purpose, source and qualifications in Organizational Memory.</p><a class="kd-button" href="/organizational-memory">Explore Organizational Memory <span aria-hidden="true">→</span></a></div><div class="kd-retention-evidence"><article class="kd-editorial-card"><h3>{clusterTitle}</h3><p>Organizational Memory · Explain · <strong>Accepted</strong></p></article><a class="kd-button kd-retention-mobile-cta" href="/organizational-memory">Explore Organizational Memory <span aria-hidden="true">→</span></a><details><summary>View original cluster capture</summary><img src={`${asset}/selected-cluster-row.webp`} width="811" height="169" loading="lazy" alt="Recorded selected cluster with Accepted status." /></details><details class="kd-workflow-detail"><summary>View another Organizational Memory run</summary><div class="kd-evidence-scroll"><img src={`${asset}/05-workflow.webp`} width="1000" height="800" loading="lazy" alt="Separate Organizational Memory workflow showing traversal, one path qualified and one cluster confirmed." /></div><p>This recorded run qualified one path and confirmed one cluster.</p><p>It processed 0 of 162 scopes; 162 were retained for future discovery.</p><a href={`${asset}/05-workflow.webp`} target="_blank" rel="noopener">Open full-size capture</a></details></div></section>
+<section class="capability-section kd-section kd-questions capability-faq" aria-labelledby="kd-faq-title">
   <h2 id="kd-faq-title">Common questions</h2>
-  <div class="kd-question-grid">
+  <div class="kd-question-grid capability-faq-grid">
     <article><h3>What does a cluster tell me about its connections?</h3><p>A cluster shows what its connected meanings support for a particular purpose, under what conditions, and where the evidence stops.</p></article>
     <article><h3>When can I reuse a cluster?</h3><p>Check whether its purpose, sources, and qualifications still fit your task.</p></article>
     <article><h3>How does lineage help me check a relationship?</h3><p>The relationship shows how two meanings connect. Lineage lets you trace each one back to its source.</p></article>
@@ -82,7 +91,7 @@ const clusterTitle = 'Possible AI assistance with Organizational Memory under co
 <footer class="kd-footer">
   <a href="/meaning">Meaning</a>
   <a href="/#knowledge-explorer">Knowledge Explorer</a>
-  <a href={eligiblePages.some((page) => page.route === '/quality-control') ? '/quality-control' : '/#controlled-ai-work'}>Quality &amp; Control</a>
+  <a href="/quality-control">Quality &amp; Control</a>
   <a href="/">Product overview</a>
   <span aria-hidden="true">·</span>
   <a href="/#contact">Discuss your use case</a>

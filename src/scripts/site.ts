@@ -39,6 +39,47 @@ document.addEventListener('keydown', (event) => {
   }
 });
 
+const deferredBackgrounds = [...document.querySelectorAll<HTMLElement>('[data-defer-bg]')];
+const deferredImages = [...document.querySelectorAll<HTMLImageElement>('img[data-lazy-src]:not([data-load-on-open])')];
+const deferredPictures = [...document.querySelectorAll<HTMLElement>('[data-defer-srcset]')];
+if ('IntersectionObserver' in window) {
+  const backgroundObserver = new IntersectionObserver((entries, observer) => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      const element = entry.target as HTMLElement;
+      const imageUrl = element.dataset.deferBg;
+      if (imageUrl) element.style.setProperty('--deferred-background-image', `url("${imageUrl}")`);
+      const image = element as HTMLImageElement;
+      if (image.dataset.lazySrc) image.src = image.dataset.lazySrc;
+      const lazySource = element.querySelector<HTMLSourceElement>('source[data-lazy-srcset]');
+      if (lazySource && window.matchMedia(lazySource.media).matches) lazySource.srcset = lazySource.dataset.lazySrcset!;
+      if (element.hasAttribute('data-defer-srcset') && !lazySource) observer.unobserve(element);
+      if (element.hasAttribute('data-defer-srcset') && lazySource && !window.matchMedia(lazySource.media).matches) continue;
+      observer.unobserve(element);
+    }
+  }, { rootMargin: '250px 0px' });
+  [...deferredBackgrounds, ...deferredImages, ...deferredPictures].forEach((element) => backgroundObserver.observe(element));
+} else {
+  deferredBackgrounds.forEach((element) => {
+    const imageUrl = element.dataset.deferBg;
+    if (imageUrl) element.style.setProperty('--deferred-background-image', `url("${imageUrl}")`);
+  });
+  deferredImages.forEach((image) => { image.src = image.dataset.lazySrc!; });
+  deferredPictures.forEach((picture) => {
+    const source = picture.querySelector<HTMLSourceElement>('source[data-lazy-srcset]');
+    if (source && window.matchMedia(source.media).matches) source.srcset = source.dataset.lazySrcset!;
+  });
+}
+
+document.querySelectorAll<HTMLDetailsElement>('details').forEach((details) => {
+  details.addEventListener('toggle', () => {
+    if (!details.open) return;
+    details.querySelectorAll<HTMLImageElement>('img[data-load-on-open][data-lazy-src]').forEach((image) => {
+      image.src = image.dataset.lazySrc!;
+    });
+  });
+});
+
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const onceScenes = [...document.querySelectorAll<HTMLElement>('[data-once-art]')];
 const loopScenes = [...document.querySelectorAll<HTMLElement>('[data-loop-art]')];

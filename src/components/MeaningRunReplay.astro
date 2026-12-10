@@ -1,0 +1,112 @@
+---
+const stages = [
+  ['Meaning extraction', '40 calls completed', '4m 50s · US$0.72'],
+  ['Structural validation', '591 objects validated', '23m 25s'],
+  ['Semantic validation', '91 calls completed', '12m 10s · US$2.23'],
+  ['Confirmation', '591 objects confirmed', 'Time unmeasured'],
+];
+---
+<figure class="story-art run-replay" aria-label="Recorded Meaning workflow for Bounded AI">
+  <header>
+    <div><small>Bounded AI · Recorded workflow</small><strong>Meaning</strong></div>
+    <b class="replay-status">✓ Completed</b>
+  </header>
+  <ol aria-label="Workflow stages">
+    {stages.map(([name, detail, measurement]) => (
+      <li class="stage is-complete">
+        <span class="stage-check" aria-hidden="true">
+          <svg viewBox="0 0 20 20" focusable="false"><path d="m4 10 4 4 8-9" /></svg>
+        </span>
+        <div class="stage-copy">
+          <strong>{name}</strong>
+          <span class="stage-detail">{detail}</span>
+        </div>
+        <span class="stage-measurement">{measurement}</span>
+      </li>
+    ))}
+  </ol>
+  <footer>
+    <div class="run-totals"><span>Run time <b>41m 46s</b></span><span>Run cost <b>US$2.95</b></span></div>
+    <span class="inbox-handoff">74 review findings <span aria-hidden="true">→</span> Inbox</span>
+  </footer>
+</figure>
+<style>
+  .run-replay { width:100%; max-width:40rem; margin-inline:auto; border:1px solid var(--line); background:white; border-radius:1rem; overflow:hidden; }
+  .run-replay header,.stage,.run-replay footer { padding:.8rem 1rem; }
+  .run-replay header,.stage { display:flex; align-items:center; justify-content:space-between; gap:.9rem; }
+  .run-replay header small { color:var(--muted); }
+  .run-replay header strong { display:block; font:600 1.6rem Georgia,serif; }
+  .replay-status { color:#22834a; font-size:.9rem; white-space:nowrap; }
+  .run-replay ol { list-style:none; padding:0; margin:0; }
+  .stage,.run-replay footer { border-top:1px solid var(--line); }
+  .stage { min-height:4.8rem; }
+  .stage-check { display:grid; place-items:center; flex:0 0 1.6rem; width:1.6rem; height:1.6rem; border:1.5px solid #a6b1ad; border-radius:50%; color:transparent; background:white; transition:background-color .18s ease,border-color .18s ease,color .18s ease; }
+  .stage-check svg { width:.85rem; height:.85rem; fill:none; stroke:currentColor; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round; }
+  .stage-copy { display:grid; gap:.18rem; flex:1; min-width:0; }
+  .stage-copy strong { font-size:.96rem; line-height:1.25; }
+  .stage-detail { color:var(--muted); font-size:.86rem; line-height:1.35; }
+  .stage-measurement { color:var(--teal); font-size:.9rem; font-weight:700; text-align:right; white-space:nowrap; }
+  .run-replay footer { font-size:.93rem; }
+  .run-totals { display:flex; flex-wrap:wrap; gap:.35rem 1rem; }
+  .run-totals span { white-space:nowrap; }
+  .inbox-handoff { display:inline-block; margin-top:.55rem; padding:.3rem .65rem; border-radius:.4rem; background:#efefee; }
+  .run-replay.is-replaying .stage-detail,.run-replay.is-replaying .stage-measurement,.run-replay.is-replaying .run-totals,.run-replay.is-replaying .inbox-handoff { visibility:hidden; }
+  .run-replay.is-replaying .stage-check { border-color:#a6b1ad; color:transparent; }
+  .stage.is-complete .stage-detail { visibility:visible; animation:result-arrive .2s ease-out both; }
+  .stage.is-complete .stage-check { border-color:#238448; color:white; background:#238448; }
+  .stage.is-complete .stage-measurement { visibility:visible; animation:result-arrive .2s ease-out both; }
+  .run-replay.is-finished .run-totals,.run-replay.is-finished .inbox-handoff { visibility:visible; animation:result-arrive .2s ease-out both; }
+  @keyframes result-arrive { from { opacity:0; transform:translateY(3px); } to { opacity:1; transform:translateY(0); } }
+  @media(max-width:600px) {
+    .run-replay header,.stage,.run-replay footer { padding:.75rem .85rem; }
+    .stage { display:grid; grid-template-columns:1.6rem minmax(0,1fr); column-gap:.7rem; row-gap:.25rem; }
+    .stage-check { grid-row:1 / span 2; }
+    .stage-measurement { grid-column:2; text-align:left; white-space:normal; }
+    .run-totals { gap:.35rem .8rem; }
+  }
+  @media(prefers-reduced-motion:reduce) {
+    .stage-check { transition:none; }
+    .stage.is-complete .stage-measurement,.run-replay.is-finished .run-totals,.run-replay.is-finished .inbox-handoff { animation:none; }
+  }
+</style>
+<script>
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      const replay = entry.target;
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        replay.classList.remove('is-replaying');
+        replay.querySelectorAll('.stage').forEach(row => row.classList.add('is-complete'));
+        replay.classList.add('is-finished');
+        const status = replay.querySelector('.replay-status');
+        if (status) status.textContent = '✓ Completed';
+        observer.unobserve(replay);
+        continue;
+      }
+      const status = replay.querySelector('.replay-status');
+      const rows = [...replay.querySelectorAll('.stage')];
+      rows.forEach(row => row.classList.remove('is-complete'));
+      replay.classList.add('is-replaying');
+      if (status) status.textContent = 'In progress';
+      rows.forEach((row, index) => {
+        window.setTimeout(() => row.classList.add('is-complete'), (index + 1) * 750);
+      });
+      window.setTimeout(() => {
+        replay.classList.add('is-finished');
+        replay.classList.remove('is-replaying');
+        if (status) status.textContent = '✓ Completed';
+      }, 3000);
+      observer.unobserve(replay);
+    }
+  }, { threshold:.45 });
+  const replayMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('.run-replay').forEach(replay => {
+    if (!replayMotion) {
+      replay.querySelectorAll('.stage').forEach(row => row.classList.remove('is-complete'));
+      replay.classList.add('is-replaying');
+      const status = replay.querySelector('.replay-status');
+      if (status) status.textContent = 'Recorded run';
+    }
+    observer.observe(replay);
+  });
+</script>

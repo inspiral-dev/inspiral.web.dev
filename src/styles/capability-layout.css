@@ -26,7 +26,8 @@
 
 .capability-page main .capability-section:has(h1) {
   padding-block-start: var(--hero-inset);
-  min-height: calc(100dvh - var(--header-space));
+  min-height: 0;
+  padding-block-end: clamp(48px, 6vw, 84px);
 }
 
 .capability-page .capability-section:has(h1) > div:first-child > small {
@@ -45,6 +46,42 @@
   font: 600 clamp(38px, 3.65vw, 52px)/1.04 var(--serif);
   letter-spacing: -.035em;
   margin-block-start: 0;
+}
+
+/* Repeated FAQ anatomy; each page keeps its own questions and answers. */
+.capability-page main .capability-section.capability-faq {
+  display: block;
+  min-height: 0;
+  padding-block: clamp(52px, 6vw, 84px);
+}
+.capability-page .capability-faq > h2,
+.capability-page .capability-faq .om-section-heading h2 {
+  margin: 0;
+}
+.capability-page .capability-faq .capability-faq-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 60px;
+  margin-top: 36px;
+}
+.capability-page .capability-faq .capability-faq-grid article {
+  min-width: 0;
+  padding: 20px 0;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  background: transparent;
+}
+.capability-page .capability-faq .capability-faq-grid h3 {
+  margin: 0;
+  color: var(--ink);
+  font: 700 20px/1.35 var(--sans);
+  letter-spacing: normal;
+}
+.capability-page .capability-faq .capability-faq-grid p {
+  margin: 12px 0 0;
+  color: var(--muted);
+  font: 400 18px/1.48 var(--sans);
 }
 
 /* Put optional context labels in the space above the shared heading line. */
@@ -101,7 +138,12 @@
     --heading-inset: 52px;
   }
   .capability-page main .capability-section { align-items: stretch; }
-  .capability-page main .capability-section:has(h1) { padding-bottom: 8px; }
+  .capability-page main .capability-section:has(h1) { padding-bottom: 36px; }
   .capability-page main .capability-section h1 { font-size: 43px; }
   .capability-page main .capability-section h2 { font-size: 35px; }
+  .capability-page main .capability-section.capability-faq { padding-block: 52px; }
+  .capability-page .capability-faq .capability-faq-grid { grid-template-columns: 1fr; gap: 0; margin-top: 24px; }
+  .capability-page .capability-faq .capability-faq-grid article { padding-block: 18px; }
+  .capability-page .capability-faq .capability-faq-grid h3 { font-size: 18px; }
+  .capability-page .capability-faq .capability-faq-grid p { font-size: 16px; }
 }

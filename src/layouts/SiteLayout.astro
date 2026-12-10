@@ -1,6 +1,5 @@
 ---
 import '../styles/global.css';
-import { publication } from '../data/publication';
 const { title, description } = Astro.props;
 ---
 <!doctype html>
@@ -10,7 +9,6 @@ const { title, description } = Astro.props;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#fffefa" />
     <meta name="description" content={description} />
-    <meta name="robots" content={publication.mode === 'review' ? 'noindex,nofollow' : 'index,follow'} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>{title}</title>
   </head>

@@ -2,11 +2,9 @@
 import SiteLayout from '../layouts/SiteLayout.astro';
 import SiteHeader from './SiteHeader.astro';
 import lensUrl from '../assets/quality-control-lens.svg?url';
-import { eligiblePages } from '../data/publication';
 import '../styles/quality-control.css';
 
 const clusterLabel = 'Organizational Memory · Explain · 41495C50';
-const memoryAvailable = eligiblePages.some((page) => page.route === '/organizational-memory');
 const evidence = '/quality-control-assets';
 ---
 <SiteLayout title="Quality & Control — Inspiral" description="See how Inspiral checks the evidence, bounds AI execution, and routes decisions for human review.">
@@ -17,7 +15,7 @@ const evidence = '/quality-control-assets';
       <section class="capability-section quality-hero" aria-labelledby="quality-heading">
         <div class="quality-heading">
           <small>QUALITY &amp; CONTROL</small>
-          <h1 id="quality-heading">What gets checked before knowledge can be reused?</h1>
+          <h1 id="quality-heading">Evidence checked before knowledge is reused.</h1>
           <p>Inspiral’s agentic workflows check what the source evidence supports. Here, preserving context can help people interpret records.</p>
           <a class="cta" href="#bounded-execution">See what gets checked <span aria-hidden="true">↓</span></a>
         </div>
@@ -40,7 +38,7 @@ const evidence = '/quality-control-assets';
       <section class="capability-section" id="bounded-execution" aria-labelledby="bounded-execution-heading">
         <header class="quality-heading">
           <small>Bounded AI execution and security</small>
-          <h2 id="bounded-execution-heading">What is this AI task allowed to do?</h2>
+          <h2 id="bounded-execution-heading">Defined limits for each AI task.</h2>
           <p class="quality-desktop-summary">The task can use only its assigned evidence and must return a result that passes the application’s checks.</p>
         </header>
         <div>
@@ -70,7 +68,7 @@ const evidence = '/quality-control-assets';
       <section class="capability-section" aria-labelledby="source-fidelity">
         <header class="quality-heading">
           <small>Source Readiness and Meaning</small>
-          <h2 id="source-fidelity">Does the meaning fit its source and type?</h2>
+          <h2 id="source-fidelity">Check meaning against its source and type.</h2>
           <p class="quality-desktop-summary">Each meaning must fit its assigned business type and stay faithful to its source passage.</p>
         </header>
         <div>
@@ -84,8 +82,8 @@ const evidence = '/quality-control-assets';
           <figure class="run-proof">
             <figcaption>Separate recorded Meaning run · Bounded AI</figcaption>
             <div class="run-cards">
-              <img src={`${evidence}/structural-validation.png`} width="358" height="104" alt="Structural validation, 591 objects validated" loading="lazy" />
-              <img src={`${evidence}/semantic-validation.png`} width="358" height="104" alt="Semantic validation, 91 calls completed" loading="lazy" />
+              <img src={`${evidence}/structural-validation.webp`} width="358" height="104" alt="Structural validation, 591 objects validated" loading="lazy" />
+              <img src={`${evidence}/semantic-validation.webp`} width="358" height="104" alt="Semantic validation, 91 calls completed" loading="lazy" />
             </div>
           </figure>
           <details class="run-details">
@@ -107,7 +105,7 @@ const evidence = '/quality-control-assets';
       <section class="capability-section" aria-labelledby="relationship-discovery">
         <header class="quality-heading">
           <small>Relationship discovery</small>
-          <h2 id="relationship-discovery">What addresses lost context around retained records?</h2>
+          <h2 id="relationship-discovery">Check what each relationship claims.</h2>
           <p class="quality-desktop-summary">The evidence links Organizational Memory to the problem of records outlasting their context.</p>
         </header>
         <div>
@@ -141,17 +139,17 @@ const evidence = '/quality-control-assets';
       <section class="capability-section quality-qualification" aria-labelledby="path-qualification">
         <header class="quality-heading">
           <small>Path qualification</small>
-          <h2 id="path-qualification">What does this path explain?</h2>
+          <h2 id="path-qualification">Qualify the full path.</h2>
           <p>Preserving context <strong>can help</strong> people interpret records.</p>
         </header>
         <div>
           <small class="cluster-label">{clusterLabel}</small>
           <div class="qualification-cards">
             <span>
-              <img src={`${evidence}/evidence-supported.png`} width="295" height="38" alt="Evidence: supported" loading="lazy" />
+              <img src={`${evidence}/evidence-supported.webp`} width="295" height="38" alt="Evidence: supported" loading="lazy" />
             </span>
             <span>
-              <img src={`${evidence}/qualification-sufficient.png`} width="329" height="38" alt="Qualification: Sufficient" loading="lazy" />
+              <img src={`${evidence}/qualification-sufficient.webp`} width="329" height="38" alt="Qualification: Sufficient" loading="lazy" />
             </span>
           </div>
           <p>Correct interpretation is never guaranteed by preservation alone.</p>
@@ -160,14 +158,14 @@ const evidence = '/quality-control-assets';
             <p>Explain checks interpretation support, compatibility, coherence, supported connections, and visible limits. A separate assessment checks whether the description preserves the qualified path.</p>
             <p>An accepted path can proceed to clustering. Inspiral verifies the saved graph and operational records before confirming the cluster for reuse.</p>
           </details>
-          {memoryAvailable && <p><a href="/organizational-memory#retained-work">Inspect the qualified path</a></p>}
+          <p><a href="/organizational-memory#retained-work">Inspect the qualified path</a></p>
         </div>
       </section>
 
       <section class="capability-section quality-review" aria-labelledby="human-review">
         <header class="quality-heading">
           <small>Human review and approval</small>
-          <h2 id="human-review">When does a person need to decide?</h2>
+          <h2 id="human-review">Human decisions when required.</h2>
           <p class="quality-desktop-summary">When a passage needs a decision, the affected work waits for a reviewer.</p>
         </header>
         <div>
@@ -183,7 +181,7 @@ const evidence = '/quality-control-assets';
           </div>
           <figure class="capture inbox">
             <figcaption>Separate completed Meaning run · Bounded AI</figcaption>
-            <img src={`${evidence}/review-inbox.png`} width="331" height="52" alt="74 review findings → Inbox" loading="lazy" />
+            <img src={`${evidence}/review-inbox.webp`} width="331" height="52" alt="74 review findings → Inbox" loading="lazy" />
           </figure>
           <details>
             <summary>See all review and approval routes</summary>
@@ -194,8 +192,9 @@ const evidence = '/quality-control-assets';
           </details>
         </div>
       </section>
-      <section class="capability-section quality-faq" aria-labelledby="quality-faq-title">
+      <section class="capability-section quality-faq capability-faq" aria-labelledby="quality-faq-title">
         <h2 id="quality-faq-title">Common questions</h2>
+        <div class="capability-faq-grid">
         <article>
           <h3>How does Inspiral limit what an AI task can do?</h3>
           <p>Task instructions guide the model. Input and output contracts, execution limits, and application checks constrain what the task can receive, return, and pass along. The business taxonomy limits which types Meaning can extract, and discovery policies govern which connections the workflow can follow.</p>
@@ -212,6 +211,7 @@ const evidence = '/quality-control-assets';
           <h3>When does work wait for a person’s decision?</h3>
           <p>A required passage review pauses the affected readiness work. Meaning and relationship concerns can reach the Inbox while other work continues. Work that would exceed its allowance waits for a separate spending approval.</p>
         </article>
+        </div>
       </section>
     </main>
   </div>

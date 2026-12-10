@@ -2,30 +2,28 @@
 import SiteLayout from '../layouts/SiteLayout.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import KnowledgeDiscoveryPage from '../components/KnowledgeDiscoveryPage.astro';
+import SharedOperationsPage from '../components/SharedOperationsPage.astro';
 import QualityControlPage from '../components/QualityControlPage.astro';
 import OrganizationalMemoryPage from '../components/OrganizationalMemoryPage.astro';
-import { eligiblePages } from '../data/publication';
 import '../styles/meaning.css';
 import '../styles/capability-layout.css';
 
 export function getStaticPaths() {
-  return eligiblePages
-    .filter((page) => page.route === '/meaning' || page.route === '/knowledge-discovery' || page.route === '/organizational-memory' || page.route === '/quality-control')
-    .map((page) => ({ params: { slug: page.route.slice(1) } }));
+  return ['meaning', 'knowledge-discovery', 'organizational-memory', 'quality-control', 'shared-operations']
+    .map((slug) => ({ params: { slug } }));
 }
 
+const isSharedOperations = Astro.params.slug === 'shared-operations';
 const isQualityControl = Astro.params.slug === 'quality-control';
 const isKnowledgeDiscovery = Astro.params.slug === 'knowledge-discovery';
 const isOrganizationalMemory = Astro.params.slug === 'organizational-memory';
-const discoveryHref = eligiblePages.some((page) => page.route === '/knowledge-discovery') ? '/knowledge-discovery' : '/#knowledge-discovery';
-const memoryAvailable = eligiblePages.some((page) => page.route === '/organizational-memory');
-const memoryHref = memoryAvailable ? '/organizational-memory' : '/#organizational-memory';
 const description = 'See a recorded Organizational Memory passage, a separately inspectable Outcome, its Lineage, and how a business meaning may be reused with its source in view.';
 ---
+{isSharedOperations && <SharedOperationsPage />}
 {isQualityControl && <QualityControlPage />}
 {isKnowledgeDiscovery && <KnowledgeDiscoveryPage />}
 {isOrganizationalMemory && <OrganizationalMemoryPage />}
-{!isQualityControl && !isKnowledgeDiscovery && !isOrganizationalMemory && <SiteLayout title="Meaning — Inspiral" {description}>
+{!isSharedOperations && !isQualityControl && !isKnowledgeDiscovery && !isOrganizationalMemory && <SiteLayout title="Meaning — Inspiral" {description}>
   <div class="meaning-page capability-page">
     <a class="skip-link" href="#main">Skip to content</a>
     <SiteHeader currentPage="meaning" />
@@ -38,19 +36,21 @@ const description = 'See a recorded Organizational Memory passage, a separately 
           <p class="capability-hero-intro">An AI agentic workflow traces each interpretation back to its passage.</p>
           <a class="meaning-button" href="#meaning-example">Inspect the source passage ↓</a>
         </div>
-        <div class="meaning-proof">
-          <article class="meaning-card source-card">
-            <small>Organizational Memory · Passage 1</small>
-            <div class="source-context" aria-hidden="true"></div>
-            <blockquote>“Execution changes. Understanding preserves confidence.”</blockquote>
+        <div class="meaning-proof" aria-label="Organizational Memory passage and selected meaning">
+          <article class="meaning-card proof-passages">
+            <small>Organizational Memory · Passage 1 of 11 · 41 meanings</small>
+            <img src="/meaning-assets/passage-rows.webp" width="922" height="442" alt="The product’s passage list with Passage 1, Governing theme: Understanding, selected." />
           </article>
-          <article class="meaning-card types-card">
-            <small>41 meanings in this passage</small>
-            <img src="/meaning-assets/hero-types.png" alt="Ten meaning types, with Outcome (2) selected." />
-            <div class="selected-outcome">
-              <small>Selected Outcome</small>
-              <p>Understanding preserves confidence as execution changes.</p>
-            </div>
+          <article class="meaning-card proof-detail">
+            <small>Passage 1 · Governing theme</small>
+            <h3>Understanding</h3>
+            <p><span class="proof-detail-copy-desktop">…so understanding can survive changes in people, projects, systems, suppliers, operating conditions, and time.</span><span class="proof-detail-copy-mobile">…so understanding can survive changes…</span></p>
+            <strong>Execution changes. Understanding preserves confidence.</strong>
+          </article>
+          <article class="meaning-card proof-outcome">
+            <small>Selected Outcome</small>
+            <p>Understanding preserves confidence as execution changes.</p>
+            <a href="#lineage">Lineage ↗</a>
           </article>
         </div>
       </section>
@@ -60,7 +60,7 @@ const description = 'See a recorded Organizational Memory passage, a separately 
         <div class="passage-cascade">
           <div>
             <p class="source-label">Organizational Memory · Passage 1 of 11 · <span>41 meanings</span></p>
-            <img class="passage-rows" src="/meaning-assets/passage-rows.png" width="922" height="442" alt="Passage 1 selected with passages 2 through 5 visible." />
+            <img class="passage-rows" src="/meaning-assets/passage-rows.webp" width="922" height="442" alt="Passage 1 selected with passages 2 through 5 visible." />
           </div>
           <article class="meaning-card passage-detail">
             <h3>1. Governing theme: Understanding</h3>
@@ -84,7 +84,7 @@ const description = 'See a recorded Organizational Memory passage, a separately 
       <section id="lineage" class="capability-section meaning-split" aria-labelledby="lineage-heading">
         <h2 id="lineage-heading">See where this Outcome came from.</h2>
         <div class="lineage-panel">
-          <img src="/meaning-assets/lineage.png" width="744" height="772" alt="Outcome lineage from Shiftby.sg through Organizational Memory and Passage 1." />
+          <img src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" data-lazy-src="/meaning-assets/lineage.webp" width="744" height="772" loading="lazy" decoding="async" alt="Outcome lineage from Shiftby.sg through Organizational Memory and Passage 1." />
           <details>
             <summary>Read lineage details</summary>
             <ol>
@@ -102,8 +102,12 @@ const description = 'See a recorded Organizational Memory passage, a separately 
         <div>
           <figure>
             <figcaption>Retained Outcome</figcaption>
-            <img class="outcome-desktop" src="/meaning-assets/retained-outcome.png" width="1148" height="248" alt="Outcome. Understanding preserves confidence as execution changes. Valid. Lineage." />
-            <div class="outcome-mobile" role="img" aria-label="Outcome. Understanding preserves confidence as execution changes. Valid. Lineage.">
+            <picture data-defer-srcset>
+              <source media="(max-width: 820px)" srcset="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" width="1" height="1" />
+              <source media="(min-width: 821px)" srcset="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" data-lazy-srcset="/meaning-assets/retained-outcome.webp" width="1148" height="248" />
+              <img class="outcome-desktop" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" width="1148" height="248" loading="lazy" decoding="async" alt="Outcome. Understanding preserves confidence as execution changes. Valid. Lineage." />
+            </picture>
+            <div class="outcome-mobile" data-defer-bg="/meaning-assets/retained-outcome.webp" role="img" aria-label="Outcome. Understanding preserves confidence as execution changes. Valid. Lineage.">
               <span class="crop-title"></span>
               <span class="crop-first"></span>
               <span class="crop-second"></span>
@@ -122,15 +126,15 @@ const description = 'See a recorded Organizational Memory passage, a separately 
         <div>
           <figure>
             <figcaption>Organizational Memory · Meaning run</figcaption>
-            <div class="validation-crop" role="img" aria-label="Structural validation, 792 objects validated. Semantic validation, 122 calls completed."></div>
+            <div class="validation-crop" data-defer-bg="/meaning-assets/meaning-workflow.webp" role="img" aria-label="Structural validation, 792 objects validated. Semantic validation, 122 calls completed."></div>
           </figure>
-          <a class="meaning-button" href={discoveryHref}>Explore Knowledge Discovery →</a>
+          <a class="meaning-button" href="/knowledge-discovery">Explore Knowledge Discovery →</a>
         </div>
       </section>
 
-      <section class="capability-section meaning-beat meaning-faq" aria-labelledby="faq-heading">
+      <section class="capability-section meaning-beat meaning-faq capability-faq" aria-labelledby="faq-heading">
         <h2 id="faq-heading">Common questions</h2>
-        <div class="meaning-faq-grid">
+        <div class="meaning-faq-grid capability-faq-grid">
           <article><h3>Can I use a business meaning without Knowledge Discovery?</h3><p>Yes. A meaning can be inspected and used on its own when its category, supporting source, assessment and qualifications fit the task. Knowledge Discovery is for researching what eligible meanings support together.</p></article>
           <article><h3>Is Meaning just extraction?</h3><p>Meaning records an interpretation under a business category. Structural checks confirm that the required information and source references are present and consistent. Semantic checks assess whether the interpretation preserves the passage’s meaning and fits the category.</p></article>
           <article><h3>What does validation establish?</h3><p>It checks whether the interpretation is faithful to the supplied material and fits its assigned business definition. It does not independently prove that the source claim is true or guarantee that a later use preserves every qualification.</p></article>
@@ -138,6 +142,6 @@ const description = 'See a recorded Organizational Memory passage, a separately 
         </div>
       </section>
     </main>
-    <footer class="meaning-footer"><a href={memoryHref}>Organizational Memory</a><a href="/#knowledge-explorer">Knowledge Explorer</a><a href={eligiblePages.some((page) => page.route === '/quality-control') ? '/quality-control' : '/#controlled-ai-work'}>Quality &amp; Control</a><a href="/">Product overview</a><span aria-hidden="true">·</span><a href="/#contact">Discuss your use case</a></footer>
+    <footer class="meaning-footer"><a href="/organizational-memory">Organizational Memory</a><a href="/#knowledge-explorer">Knowledge Explorer</a><a href="/quality-control">Quality &amp; Control</a><a href="/">Product overview</a><span aria-hidden="true">·</span><a href="/#contact">Discuss your use case</a></footer>
   </div>
 </SiteLayout>}

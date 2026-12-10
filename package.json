@@ -8,7 +8,6 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "build:review": "SITE_MODE=review astro build --mode review",
     "preview": "astro preview",
     "astro": "astro"
   },
@@ -16,6 +15,7 @@
     "astro": "^7.4.14"
   },
   "devDependencies": {
-    "playwright": "^1.65.2"
+    "playwright": "^1.65.2",
+    "sharp": "^0.35.6"
   }
 }

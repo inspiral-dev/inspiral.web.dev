@@ -1,14 +1,11 @@
-# Inspiral public website
+# Inspiral website
 
-Astro and TypeScript static site for the Inspiral public website. The current increment implements the Home page as a private review build; product detail pages and article routes are not published.
+Astro static site with six routes: Home, Meaning, Knowledge Discovery, Organizational Memory, Quality & Control, and Shared Operations. Articles have not been developed.
 
 ## Commands
 
-- `pnpm dev` — start the local development server.
-- `pnpm build:review` — build the private review site with `noindex,nofollow` metadata.
-- `pnpm build` — build for production only after the Home publication and clearance approvals are recorded in `src/data/publication.json`.
-- `pnpm preview` — preview the most recent build.
+- `pnpm astro dev --background` — start the local server. Use `pnpm astro dev status`, `pnpm astro dev logs`, and `pnpm astro dev stop` to manage it.
+- `pnpm build` — build all six routes into `dist/`.
+- `pnpm preview` — preview the build.
 
-Review evidence and the current implementation status are in [`docs/wp-web-04-home-review.md`](docs/wp-web-04-home-review.md) and [`docs/inspiral-web-implementation-plan.md`](docs/inspiral-web-implementation-plan.md).
-
-# inspiral.web.dev
+Current page images live in `src/assets/`, `public/images/`, and `private-assets/` (which supplies the generated screenshot endpoints). See `IMAGE-INVENTORY.md` for image sizes. Superseded design captures, review documents, the former release gate, and unused assets are kept locally in the ignored `zarchive/` folder.

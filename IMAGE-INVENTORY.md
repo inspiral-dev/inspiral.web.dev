@@ -1,6 +1,6 @@
 # Images used by the six routes
 
-Active route assets only. Sizes are on-disk source sizes; dimensions are intrinsic pixels for raster files and viewBox units for SVGs. Meaning, Knowledge Discovery, Quality & Control, and Shared Operations serve product captures as WebP from static endpoints. Astro optimizes the Organizational Memory hero WebP sources at build time. Retained PNG originals that are no longer used by a route are excluded.
+Active route assets only. Sizes are on-disk source sizes; dimensions are intrinsic pixels for raster files and viewBox units for SVGs. Meaning, Knowledge Discovery, Quality & Control, and Shared Operations serve product captures as WebP from static endpoints. Astro optimizes the Organizational Memory hero WebP sources at build time. Unused PNG originals are archived locally in the ignored `zarchive/unused-png-originals/` folder and are excluded.
 
 | Route | File | Format | Dimensions | Size |
 | --- | --- | --- | ---: | ---: |
@@ -43,7 +43,7 @@ Active route assets only. Sizes are on-disk source sizes; dimensions are intrins
 
 ## Inventory notes
 
-- No active page/component image reference uses `.png`. PNG originals retained in the source folders are not requested by these routes.
+- No active page/component image reference uses `.png`. Unused PNG originals are kept locally under the ignored `zarchive/unused-png-originals/` folder.
 - The Meaning hero uses the authentic passage-list capture as WebP; the passage detail and selected Outcome are HTML/CSS, so they need no additional image payload.
 - The Organizational Memory hero is currently a WebP illustration, not a product capture. It is the clear candidate to redraw as SVG.
 - Astro emits the Organizational Memory source WebPs as optimized WebPs: desktop 24.0 KiB and mobile 17.0 KiB in the current build. The table records the source WebP sizes.

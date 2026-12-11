@@ -111,6 +111,7 @@ h1 { max-width: 12ch; margin-bottom: .25rem; color: #141c1f; font-family: 'Newsr
 .hero-svg svg { width: 100%; height: auto; }
 .hero-caption { width: min(calc(100% - 3.5rem), 36rem); margin: .25rem auto 0; color: #596366; font-family: 'DM Sans', Arial, sans-serif; font-size: 1rem; line-height: 1.4; text-align: center; }
 .hero-caption--desktop { display: none; }
+.caption-final { white-space: nowrap; }
 .hero-cta { align-self: center; margin-top: .25rem; }
 .button.hero-cta--desktop { display: none; }
 .button { min-height: 3.5rem; display: inline-flex; align-items: center; justify-content: center; gap: .65rem; padding: .75rem 1.4rem; border-radius: 999px; font-family: 'DM Sans', Arial, sans-serif; font-weight: 700; text-decoration: none; }

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" class="hero-foundation-svg" viewBox="0 0 390 346" role="img" aria-labelledby="hero-foundation-title hero-foundation-desc">
   <title id="hero-foundation-title">Business knowledge available to people, apps, and agents</title>
-  <desc id="hero-foundation-desc">Organizational Memory retains enterprise source passages such as a formula spec, cyber policy, supplier contract, process SOP, and additional records, validated business meanings, and bounded knowledge clusters shown as linear paths through meanings connected by qualified relationships for reuse by people, apps, and AI agents.</desc>
+  <desc id="hero-foundation-desc">Organizational Memory retains enterprise source passages such as a formula spec, cyber policy, supplier contract, process SOP, and additional records, represents one capability connected to three meanings and two capabilities connected to two meanings each, alongside other unconnected meanings, and shows bounded knowledge clusters as linear paths through qualified relationships for reuse by people, apps, and AI agents.</desc>
   <defs>
     <style>
       .hero-foundation-svg .sheet-top { fill: #fffefa; stroke: #b8c0c4; stroke-width: 1; stroke-linejoin: round; }
@@ -130,27 +130,32 @@
     <g class="meaning-sheet">
       <path class="sheet-depth" d="M26 203 L188 275 L354 203 L354 199 L188 271 L26 199 Z" />
       <path class="sheet-top" d="M26 199 L188 145 L354 199 L188 271 Z" />
+      <g class="meaning-relationships" fill="none" stroke="#aeb9bd" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M100 198 L80 215 M100 198 L120 215" />
+        <path d="M165 232 L188 213 M165 232 L188 251 M165 232 L140 220" />
+        <path d="M266 218 L248 198 M266 218 L248 238" />
+      </g>
       <g class="meaning-dots">
-        <circle cx="83" cy="188" r="3.2" fill="#704a27" />
-        <circle cx="65" cy="208" r="3.0" fill="#a9afb2" />
-        <circle cx="102" cy="220" r="3.2" fill="#10c8c2" />
-        <circle cx="125" cy="210" r="3.2" fill="#561269" />
-        <circle cx="148" cy="201" r="3.2" fill="#3999db" />
-        <circle cx="152" cy="233" r="3.2" fill="#abb1b4" />
-        <circle cx="185" cy="241" r="3.3" fill="#561269" />
+        <circle cx="80" cy="215" r="3.2" fill="#704a27" />
+        <circle cx="50" cy="205" r="3.0" fill="#3999db" />
+        <circle cx="100" cy="198" r="4.1" fill="#315f6f" />
+        <circle cx="120" cy="215" r="3.2" fill="#561269" />
+        <circle cx="188" cy="213" r="3.2" fill="#3999db" />
+        <circle cx="140" cy="220" r="3.2" fill="#10c8c2" />
+        <circle cx="188" cy="251" r="3.3" fill="#561269" />
         <circle cx="209" cy="242" r="3.2" fill="#704a27" />
-        <circle cx="240" cy="197" r="3.2" fill="#10c8c2" />
-        <circle cx="230" cy="221" r="3.2" fill="#a8afb2" />
-        <circle cx="265" cy="220" r="3.3" fill="#3999db" />
-        <circle cx="284" cy="205" r="3.2" fill="#12c9c1" />
-        <circle cx="93" cy="219" r="3.3" fill="#10c8c2" />
-        <circle cx="132" cy="228" r="3.2" fill="#10c8c2" />
-        <circle cx="190" cy="216" r="3.2" fill="#10c8c2" />
-        <circle cx="270" cy="192" r="3.2" fill="#10c8c2" />
-        <circle cx="117" cy="193" r="3.2" fill="#3999db" />
-        <circle cx="218" cy="204" r="3.2" fill="#3999db" />
-        <circle cx="172" cy="217" r="3.2" fill="#561269" />
-        <circle cx="204" cy="256" r="3.2" fill="#704a27" />
+        <circle cx="248" cy="198" r="3.2" fill="#10c8c2" />
+        <circle cx="220" cy="220" r="3.2" fill="#561269" />
+        <circle cx="266" cy="218" r="4.1" fill="#315f6f" />
+        <circle cx="248" cy="238" r="3.2" fill="#12c9c1" />
+        <circle cx="70" cy="190" r="3.3" fill="#10c8c2" />
+        <circle cx="145" cy="193" r="3.2" fill="#10c8c2" />
+        <circle cx="165" cy="232" r="4.1" fill="#315f6f" />
+        <circle cx="222" cy="198" r="3.2" fill="#10c8c2" />
+        <circle cx="306" cy="190" r="3.2" fill="#3999db" />
+        <circle cx="211" cy="213" r="3.2" fill="#3999db" />
+        <circle cx="285" cy="183" r="3.2" fill="#561269" />
+        <circle cx="211" cy="251" r="3.2" fill="#704a27" />
       </g>
       <text class="hero-layer-label" text-anchor="end" transform="translate(337 200) rotate(-22.5)">MEANINGS</text>
     </g>

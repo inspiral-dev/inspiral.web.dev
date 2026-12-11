@@ -9,26 +9,26 @@
   </defs>
 
   <!-- Consumers -->
-  <g fill="#344047" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="650" text-anchor="middle">
+  <g fill="#344047" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="650" text-anchor="middle">
     <text x="82" y="20">People</text><text x="195" y="20">Apps</text><text x="308" y="20">Agents</text>
   </g>
   <g stroke="#7295a3" stroke-width="2" fill="#fff">
-    <rect x="46" y="32" width="72" height="42" rx="9"/>
-    <rect x="159" y="32" width="72" height="42" rx="9"/>
-    <rect x="272" y="32" width="72" height="42" rx="9"/>
+    <rect x="50" y="34" width="64" height="38" rx="8"/>
+    <rect x="163" y="34" width="64" height="38" rx="8"/>
+    <rect x="276" y="34" width="64" height="38" rx="8"/>
   </g>
   <!-- Person -->
-  <g transform="translate(12.3 7.95) scale(.85)" fill="#dfe9eb" stroke="#235a70" stroke-width="1.7">
+  <g transform="translate(15.6 10.6) scale(.8)" fill="#dfe9eb" stroke="#235a70" stroke-width="1.7">
     <circle cx="82" cy="45" r="6.5"/><path d="M68 69c1.8-8 7.2-12 14-12s12.2 4 14 12"/>
   </g>
   <!-- App -->
-  <g transform="translate(29.25 7.95) scale(.85)" stroke="#235a70" stroke-width="1.5" fill="none">
+  <g transform="translate(39 10.6) scale(.8)" stroke="#235a70" stroke-width="1.5" fill="none">
     <path d="M154 40h82" stroke="#c8d5d9"/><circle cx="161" cy="35" r="1.2" fill="#235a70"/><circle cx="167" cy="35" r="1.2" fill="#235a70"/><circle cx="173" cy="35" r="1.2" fill="#235a70"/>
   </g>
-  <g transform="translate(29.25 7.95) scale(.85)" fill="#cbd6da"><rect x="160" y="47" width="15" height="3.2" rx="1.6"/><rect x="160" y="55" width="12" height="3" rx="1.5"/><rect x="160" y="63" width="15" height="3" rx="1.5"/><rect x="182" y="47" width="43" height="12" rx="3" fill="#dbe4e7"/><rect x="182" y="63" width="35" height="3" rx="1.5"/></g>
+  <g transform="translate(39 10.6) scale(.8)" fill="#cbd6da"><rect x="160" y="47" width="15" height="3.2" rx="1.6"/><rect x="160" y="55" width="12" height="3" rx="1.5"/><rect x="160" y="63" width="15" height="3" rx="1.5"/><rect x="182" y="47" width="43" height="12" rx="3" fill="#dbe4e7"/><rect x="182" y="63" width="35" height="3" rx="1.5"/></g>
   <!-- Agent: a working agent symbol, not an unknown state -->
-  <g transform="translate(46.2 7.95) scale(.85)" fill="none" stroke="#9db4bd" stroke-width="1.4"><circle cx="308" cy="53" r="11"/><path d="m299 47 9 11 9-11"/></g>
-  <g transform="translate(46.2 7.95) scale(.85)" stroke="#235a70" stroke-width="1.5"><circle cx="299" cy="47" r="3.2" fill="#fff"/><circle cx="317" cy="47" r="3.2" fill="#13bdb7"/><circle cx="308" cy="58" r="3.2" fill="#3998d5"/></g>
+  <g transform="translate(61.6 10.6) scale(.8)" fill="none" stroke="#9db4bd" stroke-width="1.4"><circle cx="308" cy="53" r="11"/><path d="m299 47 9 11 9-11"/></g>
+  <g transform="translate(61.6 10.6) scale(.8)" stroke="#235a70" stroke-width="1.5"><circle cx="299" cy="47" r="3.2" fill="#fff"/><circle cx="317" cy="47" r="3.2" fill="#13bdb7"/><circle cx="308" cy="58" r="3.2" fill="#3998d5"/></g>
 
   <!-- Three consumers connect to the discovery layer. -->
   <g stroke="#557f8d" stroke-width="1.4" fill="none" marker-end="url(#mobile-arrow)">
@@ -43,11 +43,11 @@
     <path d="M17 191H373M17 287H373" stroke="#cbd6d7" stroke-width="1.2"/>
   </g>
   <rect x="17" y="95" width="356" height="236" rx="20" fill="none" stroke="#bfcaca" stroke-width="1.4"/>
-  <g fill="#226c60" font-family="Inter, Arial, sans-serif" font-size="11.5" font-weight="750" letter-spacing=".4">
+  <g fill="#226c60" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="750" letter-spacing=".35">
     <text x="32" y="115">KNOWLEDGE DISCOVERY</text>
     <text x="32" y="211">MEANINGS</text>
   </g>
-  <text x="32" y="303" fill="#71807f" font-family="Inter, Arial, sans-serif" font-size="9.8" font-weight="650" letter-spacing=".3">SOURCES</text>
+  <text x="32" y="321" fill="#71807f" font-family="Inter, Arial, sans-serif" font-size="9.8" font-weight="650" letter-spacing=".3">SOURCES</text>
 
   <!-- Three separate bounded clusters; each contains a short qualified path. -->
   <g fill="#fff" fill-opacity=".78" stroke="#cbd8d9" stroke-width="1.2">
@@ -84,12 +84,12 @@
 
   <!-- Unnamed source documents: quiet symbols only, with no invented evidence labels. -->
   <g fill="#f6f8f6" stroke="#cbd5d4" stroke-width="1.15" stroke-linejoin="round">
-    <path d="M99 310h8l4 4v12H99zM107 310v4h4"/>
-    <path d="M159 310h8l4 4v12h-12zM167 310v4h4"/>
-    <path d="M219 310h8l4 4v12h-12zM227 310v4h4"/>
-    <path d="M279 310h8l4 4v12h-12zM287 310v4h4"/>
+    <path d="M122 310h8l4 4v12h-12zM130 310v4h4"/>
+    <path d="M182 310h8l4 4v12h-12zM190 310v4h4"/>
+    <path d="M242 310h8l4 4v12h-12zM250 310v4h4"/>
+    <path d="M302 310h8l4 4v12h-12zM310 310v4h4"/>
   </g>
   <g stroke="#d1dad9" stroke-width="1" stroke-linecap="round">
-    <path d="M102 319h6m-6 3h6M162 319h6m-6 3h6M222 319h6m-6 3h6M282 319h6m-6 3h6"/>
+    <path d="M125 319h6m-6 3h6M185 319h6m-6 3h6M245 319h6m-6 3h6M305 319h6m-6 3h6"/>
   </g>
 </svg>

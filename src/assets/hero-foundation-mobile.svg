@@ -1,34 +1,34 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 370" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 348" role="img" aria-labelledby="title desc">
   <title id="title">Business knowledge becomes usable by people, apps, and agents</title>
   <desc id="desc">Three connected layers show source documents informing meanings, which are qualified into three bounded knowledge discovery clusters for people, apps, and agents.</desc>
   <defs>
-    <clipPath id="mobile-stack-clip"><rect x="17" y="95" width="356" height="259" rx="20"/></clipPath>
+    <clipPath id="mobile-stack-clip"><rect x="17" y="95" width="356" height="236" rx="20"/></clipPath>
     <marker id="mobile-arrow" markerWidth="7" markerHeight="7" refX="5.5" refY="3.5" orient="auto">
       <path d="M1 1 5.5 3.5 1 6" fill="none" stroke="#557f8d" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
     </marker>
   </defs>
 
   <!-- Consumers -->
-  <g fill="#344047" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="650" text-anchor="middle">
+  <g fill="#344047" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="650" text-anchor="middle">
     <text x="82" y="20">People</text><text x="195" y="20">Apps</text><text x="308" y="20">Agents</text>
   </g>
   <g stroke="#7295a3" stroke-width="2" fill="#fff">
-    <rect x="40" y="29" width="84" height="48" rx="10"/>
-    <rect x="153" y="29" width="84" height="48" rx="10"/>
-    <rect x="266" y="29" width="84" height="48" rx="10"/>
+    <rect x="46" y="32" width="72" height="42" rx="9"/>
+    <rect x="159" y="32" width="72" height="42" rx="9"/>
+    <rect x="272" y="32" width="72" height="42" rx="9"/>
   </g>
   <!-- Person -->
-  <g fill="#dfe9eb" stroke="#235a70" stroke-width="1.7">
+  <g transform="translate(12.3 7.95) scale(.85)" fill="#dfe9eb" stroke="#235a70" stroke-width="1.7">
     <circle cx="82" cy="45" r="6.5"/><path d="M68 69c1.8-8 7.2-12 14-12s12.2 4 14 12"/>
   </g>
   <!-- App -->
-  <g stroke="#235a70" stroke-width="1.5" fill="none">
+  <g transform="translate(29.25 7.95) scale(.85)" stroke="#235a70" stroke-width="1.5" fill="none">
     <path d="M154 40h82" stroke="#c8d5d9"/><circle cx="161" cy="35" r="1.2" fill="#235a70"/><circle cx="167" cy="35" r="1.2" fill="#235a70"/><circle cx="173" cy="35" r="1.2" fill="#235a70"/>
   </g>
-  <g fill="#cbd6da"><rect x="160" y="47" width="15" height="3.2" rx="1.6"/><rect x="160" y="55" width="12" height="3" rx="1.5"/><rect x="160" y="63" width="15" height="3" rx="1.5"/><rect x="182" y="47" width="43" height="12" rx="3" fill="#dbe4e7"/><rect x="182" y="63" width="35" height="3" rx="1.5"/></g>
+  <g transform="translate(29.25 7.95) scale(.85)" fill="#cbd6da"><rect x="160" y="47" width="15" height="3.2" rx="1.6"/><rect x="160" y="55" width="12" height="3" rx="1.5"/><rect x="160" y="63" width="15" height="3" rx="1.5"/><rect x="182" y="47" width="43" height="12" rx="3" fill="#dbe4e7"/><rect x="182" y="63" width="35" height="3" rx="1.5"/></g>
   <!-- Agent: a working agent symbol, not an unknown state -->
-  <g fill="none" stroke="#9db4bd" stroke-width="1.4"><circle cx="308" cy="53" r="11"/><path d="m299 47 9 11 9-11"/></g>
-  <g stroke="#235a70" stroke-width="1.5"><circle cx="299" cy="47" r="3.2" fill="#fff"/><circle cx="317" cy="47" r="3.2" fill="#13bdb7"/><circle cx="308" cy="58" r="3.2" fill="#3998d5"/></g>
+  <g transform="translate(46.2 7.95) scale(.85)" fill="none" stroke="#9db4bd" stroke-width="1.4"><circle cx="308" cy="53" r="11"/><path d="m299 47 9 11 9-11"/></g>
+  <g transform="translate(46.2 7.95) scale(.85)" stroke="#235a70" stroke-width="1.5"><circle cx="299" cy="47" r="3.2" fill="#fff"/><circle cx="317" cy="47" r="3.2" fill="#13bdb7"/><circle cx="308" cy="58" r="3.2" fill="#3998d5"/></g>
 
   <!-- Three consumers connect to the discovery layer. -->
   <g stroke="#557f8d" stroke-width="1.4" fill="none" marker-end="url(#mobile-arrow)">
@@ -38,16 +38,16 @@
   <!-- One continuous, connected knowledge stack. -->
   <g clip-path="url(#mobile-stack-clip)">
     <rect x="17" y="95" width="356" height="96" fill="#f5faf8"/>
-    <rect x="17" y="191" width="356" height="108" fill="#fbfcfb"/>
-    <rect x="17" y="299" width="356" height="55" fill="#fffdf9"/>
-    <path d="M17 191H373M17 299H373" stroke="#cbd6d7" stroke-width="1.2"/>
+    <rect x="17" y="191" width="356" height="96" fill="#fbfcfb"/>
+    <rect x="17" y="287" width="356" height="44" fill="#fffdf9"/>
+    <path d="M17 191H373M17 287H373" stroke="#cbd6d7" stroke-width="1.2"/>
   </g>
-  <rect x="17" y="95" width="356" height="259" rx="20" fill="none" stroke="#bfcaca" stroke-width="1.4"/>
-  <g fill="#226c60" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="750" letter-spacing=".45">
+  <rect x="17" y="95" width="356" height="236" rx="20" fill="none" stroke="#bfcaca" stroke-width="1.4"/>
+  <g fill="#226c60" font-family="Inter, Arial, sans-serif" font-size="11.5" font-weight="750" letter-spacing=".4">
     <text x="32" y="115">KNOWLEDGE DISCOVERY</text>
     <text x="32" y="211">MEANINGS</text>
   </g>
-  <text x="32" y="316" fill="#71807f" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="650" letter-spacing=".35">SOURCES</text>
+  <text x="32" y="303" fill="#71807f" font-family="Inter, Arial, sans-serif" font-size="9.8" font-weight="650" letter-spacing=".3">SOURCES</text>
 
   <!-- Three separate bounded clusters; each contains a short qualified path. -->
   <g fill="#fff" fill-opacity=".78" stroke="#cbd8d9" stroke-width="1.2">
@@ -84,12 +84,12 @@
 
   <!-- Unnamed source documents: quiet symbols only, with no invented evidence labels. -->
   <g fill="#f6f8f6" stroke="#cbd5d4" stroke-width="1.15" stroke-linejoin="round">
-    <path d="M91 322h11l6 6v16H91zM102 322v6h6"/>
-    <path d="M151 322h11l6 6v16h-17zM162 322v6h6"/>
-    <path d="M217 322h11l6 6v16h-17zM228 322v6h6"/>
-    <path d="M277 322h11l6 6v16h-17zM288 322v6h6"/>
+    <path d="M99 310h8l4 4v12H99zM107 310v4h4"/>
+    <path d="M159 310h8l4 4v12h-12zM167 310v4h4"/>
+    <path d="M219 310h8l4 4v12h-12zM227 310v4h4"/>
+    <path d="M279 310h8l4 4v12h-12zM287 310v4h4"/>
   </g>
   <g stroke="#d1dad9" stroke-width="1" stroke-linecap="round">
-    <path d="M95 333h9m-9 4h9M155 333h9m-9 4h9M221 333h9m-9 4h9M281 333h9m-9 4h9"/>
+    <path d="M102 319h6m-6 3h6M162 319h6m-6 3h6M222 319h6m-6 3h6M282 319h6m-6 3h6"/>
   </g>
 </svg>

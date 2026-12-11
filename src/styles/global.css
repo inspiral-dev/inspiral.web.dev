@@ -396,7 +396,7 @@ h1 { max-width: 12ch; margin-bottom: .25rem; color: #141c1f; font-family: 'Newsr
     padding-bottom: calc(2rem + env(safe-area-inset-bottom, 0px));
   }
   .hero-art--desktop { display: none; }
-  .hero-art--mobile { display: block; align-self: center; width: min(calc(100vw - 1.5rem), 26rem); margin: 1rem auto .875rem; }
+  .hero-art--mobile { display: block; align-self: center; width: min(calc(100vw - 1.5rem), 26rem); margin: 1rem auto .375rem; }
   .hero-caption { max-width: 19rem; font-size: .75rem; }
   .explorer-section, .memory-section, .agent-section { padding: 2rem 1.5rem; }
   .explorer-section { display: block; padding-block: 4rem; }

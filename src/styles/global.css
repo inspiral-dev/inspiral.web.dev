@@ -106,6 +106,7 @@ h1, h2 { font-family: var(--serif); font-weight: 500; letter-spacing: -.035em; l
 h1 { max-width: 12ch; margin-bottom: .25rem; color: #141c1f; font-family: 'Newsreader', Georgia, serif; font-size: 2.25rem; font-weight: 600; letter-spacing: -.035em; line-height: 1.06; }
 .hero-intro { max-width: 38rem; margin-bottom: 0; color: #1f6b5e; font-family: 'DM Sans', Arial, sans-serif; font-size: 1.125rem; line-height: 1.33; }
 .hero-art { width: 100vw; margin: 0 0 .875rem calc(50% - 50vw); }
+.hero-art--mobile { display: none; }
 .hero-art img { width: 100%; height: auto; }
 .hero-svg svg { width: 100%; height: auto; }
 .hero-caption { width: min(calc(100% - 3.5rem), 36rem); margin: .25rem auto 0; color: #596366; font-family: 'DM Sans', Arial, sans-serif; font-size: 1rem; line-height: 1.4; text-align: center; }
@@ -394,7 +395,9 @@ h1 { max-width: 12ch; margin-bottom: .25rem; color: #141c1f; font-family: 'Newsr
     row-gap: 0;
     padding-bottom: calc(2rem + env(safe-area-inset-bottom, 0px));
   }
-  .hero-art { align-self: center; margin: 1rem auto .875rem; }
+  .hero-art--desktop { display: none; }
+  .hero-art--mobile { display: block; align-self: center; width: min(calc(100vw - 1.5rem), 26rem); margin: 1rem auto .875rem; }
+  .hero-caption { max-width: 19rem; font-size: .875rem; }
   .explorer-section, .memory-section, .agent-section { padding: 2rem 1.5rem; }
   .explorer-section { display: block; padding-block: 4rem; }
   .agent-section { padding-top: 1.5rem; padding-bottom: 2rem; }

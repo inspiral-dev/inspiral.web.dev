@@ -3,6 +3,7 @@ import SiteLayout from '../layouts/SiteLayout.astro';
 import MeaningRunReplay from '../components/MeaningRunReplay.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import heroSvg from '../assets/hero-foundation.svg?raw';
+import heroMobileSvg from '../assets/hero-foundation-mobile.svg?raw';
 import meaningSvg from '../assets/meaning-cycle.svg?raw';
 import discoverySvg from '../assets/knowledge-discovery-cycle.svg?raw';
 import memorySvg from '../assets/organizational-memory.svg?raw';
@@ -26,8 +27,12 @@ const embeddingUses = 'Passages · Statements · Discovery queries · Confirmed 
         <h1 id="hero-title">Build on what your business already knows.</h1>
         <p class="hero-intro">Reusable business knowledge for people and AI agents.</p>
       </div>
-      <figure class="hero-art">
+      <figure class="hero-art hero-art--desktop">
         <div class="hero-svg" set:html={heroSvg}></div>
+        <figcaption class="hero-caption">Controlled AI work · Quality · Validation · Human accountability</figcaption>
+      </figure>
+      <figure class="hero-art hero-art--mobile">
+        <div class="hero-svg" set:html={heroMobileSvg}></div>
         <figcaption class="hero-caption">Controlled AI work · Quality · Validation · Human accountability</figcaption>
       </figure>
       <a class="button button-primary hero-cta" href="#meaning">See how it works <span aria-hidden="true">↓</span></a>

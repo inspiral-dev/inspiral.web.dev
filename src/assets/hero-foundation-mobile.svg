@@ -9,26 +9,26 @@
   </defs>
 
   <!-- Consumers -->
-  <g fill="#344047" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="650" text-anchor="middle">
+  <g fill="#344047" font-family="Inter, Arial, sans-serif" font-size="11.5" font-weight="650" text-anchor="middle">
     <text x="82" y="20">People</text><text x="195" y="20">Apps</text><text x="308" y="20">Agents</text>
   </g>
   <g stroke="#7295a3" stroke-width="2" fill="#fff">
-    <rect x="40" y="29" width="84" height="48" rx="10"/>
-    <rect x="153" y="29" width="84" height="48" rx="10"/>
-    <rect x="266" y="29" width="84" height="48" rx="10"/>
+    <rect x="46" y="32" width="72" height="42" rx="9"/>
+    <rect x="159" y="32" width="72" height="42" rx="9"/>
+    <rect x="272" y="32" width="72" height="42" rx="9"/>
   </g>
   <!-- Person -->
-  <g fill="#dfe9eb" stroke="#235a70" stroke-width="1.7">
+  <g transform="translate(12.3 7.95) scale(.85)" fill="#dfe9eb" stroke="#235a70" stroke-width="1.7">
     <circle cx="82" cy="45" r="6.5"/><path d="M68 69c1.8-8 7.2-12 14-12s12.2 4 14 12"/>
   </g>
   <!-- App -->
-  <g stroke="#235a70" stroke-width="1.5" fill="none">
+  <g transform="translate(29.25 7.95) scale(.85)" stroke="#235a70" stroke-width="1.5" fill="none">
     <path d="M154 40h82" stroke="#c8d5d9"/><circle cx="161" cy="35" r="1.2" fill="#235a70"/><circle cx="167" cy="35" r="1.2" fill="#235a70"/><circle cx="173" cy="35" r="1.2" fill="#235a70"/>
   </g>
-  <g fill="#cbd6da"><rect x="160" y="47" width="15" height="3.2" rx="1.6"/><rect x="160" y="55" width="12" height="3" rx="1.5"/><rect x="160" y="63" width="15" height="3" rx="1.5"/><rect x="182" y="47" width="43" height="12" rx="3" fill="#dbe4e7"/><rect x="182" y="63" width="35" height="3" rx="1.5"/></g>
+  <g transform="translate(29.25 7.95) scale(.85)" fill="#cbd6da"><rect x="160" y="47" width="15" height="3.2" rx="1.6"/><rect x="160" y="55" width="12" height="3" rx="1.5"/><rect x="160" y="63" width="15" height="3" rx="1.5"/><rect x="182" y="47" width="43" height="12" rx="3" fill="#dbe4e7"/><rect x="182" y="63" width="35" height="3" rx="1.5"/></g>
   <!-- Agent: a working agent symbol, not an unknown state -->
-  <g fill="none" stroke="#9db4bd" stroke-width="1.4"><circle cx="308" cy="53" r="11"/><path d="m299 47 9 11 9-11"/></g>
-  <g stroke="#235a70" stroke-width="1.5"><circle cx="299" cy="47" r="3.2" fill="#fff"/><circle cx="317" cy="47" r="3.2" fill="#13bdb7"/><circle cx="308" cy="58" r="3.2" fill="#3998d5"/></g>
+  <g transform="translate(46.2 7.95) scale(.85)" fill="none" stroke="#9db4bd" stroke-width="1.4"><circle cx="308" cy="53" r="11"/><path d="m299 47 9 11 9-11"/></g>
+  <g transform="translate(46.2 7.95) scale(.85)" stroke="#235a70" stroke-width="1.5"><circle cx="299" cy="47" r="3.2" fill="#fff"/><circle cx="317" cy="47" r="3.2" fill="#13bdb7"/><circle cx="308" cy="58" r="3.2" fill="#3998d5"/></g>
 
   <!-- Three consumers connect to the discovery layer. -->
   <g stroke="#557f8d" stroke-width="1.4" fill="none" marker-end="url(#mobile-arrow)">
@@ -82,18 +82,14 @@
   <!-- Unconnected meanings remain visibly separate from the recorded graphs. -->
   <g stroke="#fff" stroke-width="1"><circle cx="185" cy="224" r="4.3" fill="#12bdb7"/><circle cx="206" cy="269" r="4.3" fill="#5c176f"/><circle cx="236" cy="270" r="4.3" fill="#3998d5"/></g>
 
-  <!-- Four quiet source-document rows support the meaning layer without competing with it. -->
-  <g fill="#f6f7f4" stroke="#e2e7e4" stroke-width=".7">
-    <rect x="32" y="324" width="156" height="20" rx="5"/><rect x="202" y="324" width="156" height="20" rx="5"/>
-    <rect x="32" y="350" width="156" height="20" rx="5"/><rect x="202" y="350" width="156" height="20" rx="5"/>
+  <!-- Unnamed source documents: quiet symbols only, with no invented evidence labels. -->
+  <g fill="#f6f8f6" stroke="#cbd5d4" stroke-width="1.15" stroke-linejoin="round">
+    <path d="M91 333h11l6 6v16H91zM102 333v6h6"/>
+    <path d="M151 333h11l6 6v16h-17zM162 333v6h6"/>
+    <path d="M217 333h11l6 6v16h-17zM228 333v6h6"/>
+    <path d="M277 333h11l6 6v16h-17zM288 333v6h6"/>
   </g>
-  <g fill="none" stroke="#9aa9a8" stroke-width=".9" stroke-linejoin="round">
-    <path d="M40 329h6l3 3v8h-9zM46 329v3h3"/><path d="M210 329h6l3 3v8h-9zM216 329v3h3"/>
-    <path d="M40 355h6l3 3v8h-9zM46 355v3h3"/><path d="M210 355h6l3 3v8h-9zM216 355v3h3"/>
+  <g stroke="#d1dad9" stroke-width="1" stroke-linecap="round">
+    <path d="M95 344h9m-9 4h9M155 344h9m-9 4h9M221 344h9m-9 4h9M281 344h9m-9 4h9"/>
   </g>
-  <g fill="#667270" font-family="Inter, Arial, sans-serif" font-size="9.2" font-weight="500">
-    <text x="54" y="337">Formula Spec</text><text x="224" y="337">Cyber Policy</text>
-    <text x="54" y="363">Supplier Contract</text><text x="224" y="363">Process SOP</text>
-  </g>
-  <g fill="#e4e9e7"><rect x="67" y="378" width="20" height="2.5" rx="1.25"/><rect x="185" y="378" width="27" height="2.5" rx="1.25"/><rect x="307" y="378" width="20" height="2.5" rx="1.25"/></g>
 </svg>

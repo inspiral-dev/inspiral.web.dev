@@ -1,0 +1,79 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+---
+
+<SiteLayout
+  title="About | Inspiral"
+  description="Meet Ananda Krishna Marri, founder of ShiftBy and Inspiral, and learn how decades of enterprise experience led to building AI grounded in organizational understanding."
+>
+  <main id="main" class="about-page">
+    <section class="about-hero content-wrap" aria-labelledby="about-title">
+      <p class="about-eyebrow">About Inspiral</p>
+      <h1 id="about-title">A career spent understanding change. Now building for what comes next.</h1>
+      <p class="about-lede">Ananda Krishna Marri has spent his career working where technology, operations, data, governance, and people meet. That experience led him to a question at the center of Inspiral: how can organizations help understanding endure as the work changes?</p>
+    </section>
+
+    <section class="about-story content-wrap" aria-labelledby="experience-title">
+      <div>
+        <p class="about-eyebrow">The experience behind the question</p>
+        <h2 id="experience-title">Different environments. The same need for context.</h2>
+      </div>
+      <div class="about-copy">
+        <p>Across enterprise environments including SAP, Johnson &amp; Johnson, and Kenvue, Ananda saw how decisions move through technology, architecture, cybersecurity, operational resilience, manufacturing, supply chains, data, and governance. The systems and operating models changed. The questions that mattered kept returning.</p>
+        <p>What had been decided? What evidence supported it? Which assumptions shaped it? Who understood the context, and how would accountability carry forward?</p>
+        <p>Organizations were preserving more information than ever. Yet the relationships that explain why information matters could still be difficult to recover.</p>
+      </div>
+    </section>
+
+    <section class="about-pivot" aria-labelledby="pivot-title">
+      <div class="content-wrap">
+        <p class="about-eyebrow">A shift in focus</p>
+        <h2 id="pivot-title">AI did not create this challenge. It made it harder to ignore.</h2>
+        <p>As work extends across people, systems, automation, and AI, preserving context becomes essential to trustworthy decisions. Ananda turned that observation into a new chapter of hands-on building: developing AI products and systems around source-grounded knowledge, traceable relationships, and human judgment.</p>
+      </div>
+    </section>
+
+    <section class="about-story content-wrap" aria-labelledby="inspiral-title">
+      <div>
+        <p class="about-eyebrow">Why Inspiral</p>
+        <h2 id="inspiral-title">Build on what an organization already knows.</h2>
+      </div>
+      <div class="about-copy">
+        <p>Inspiral is the product expression of that work. It connects source material to qualified meaning and relationships, so people and AI can work with knowledge in context.</p>
+        <p>The aim is not to replace professional judgment. It is to make the evidence, decisions, and context behind work easier to inspect, carry forward, and use.</p>
+        <p>Inspiral is being built from the practical questions Ananda encountered across enterprise work and continues to explore through ShiftBy.</p>
+        <a class="about-link" href="/organizational-memory">Explore how knowledge stays in context <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+
+    <section class="about-credentials content-wrap" aria-label="Founder">
+      <div><strong>Ananda Krishna Marri</strong><span>Founder, ShiftBy and Inspiral</span><span>IAPP Certified AI Governance Professional (AIGP)</span></div>
+      <div class="about-contact-links"><a href="mailto:anandakrishnam@shiftby.sg">anandakrishnam@shiftby.sg</a><a href="https://www.linkedin.com/in/anandakrishnam/" target="_blank" rel="noreferrer">LinkedIn profile <span aria-hidden="true">↗</span></a></div>
+    </section>
+  </main>
+</SiteLayout>
+
+<style>
+  .about-page { color: var(--ink); }
+  .about-hero { padding-block: clamp(3.5rem, 9vw, 7rem) clamp(3rem, 7vw, 5.5rem); }
+  .about-eyebrow { margin: 0 0 .8rem; color: var(--teal); font-size: .78rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+  .about-hero h1 { max-width: 15ch; margin: 0 0 1.4rem; font-family: var(--serif); font-size: clamp(2.75rem, 6.2vw, 5rem); font-weight: 600; letter-spacing: -.04em; line-height: 1.02; }
+  .about-lede { max-width: 48rem; margin: 0; color: var(--body); font-size: clamp(1.1rem, 2vw, 1.35rem); line-height: 1.55; }
+  .about-story { display: grid; grid-template-columns: minmax(15rem, .8fr) minmax(0, 1.2fr); gap: clamp(2rem, 7vw, 7rem); padding-block: clamp(3rem, 7vw, 5.5rem); border-top: 1px solid var(--line); }
+  .about-story h2, .about-pivot h2 { max-width: 18ch; margin: 0; font-family: var(--serif); font-size: clamp(2rem, 4vw, 3.25rem); font-weight: 500; letter-spacing: -.035em; line-height: 1.08; }
+  .about-copy { max-width: 42rem; color: var(--body); font-size: 1.06rem; line-height: 1.7; }
+  .about-copy p { margin: 0 0 1rem; }
+  .about-pivot { padding-block: clamp(3.5rem, 8vw, 6.5rem); background: #edf4f0; }
+  .about-pivot .content-wrap > p:last-child { max-width: 48rem; margin: 1.3rem 0 0; color: var(--body); font-size: 1.1rem; line-height: 1.7; }
+  .about-link { display: inline-flex; gap: .5rem; margin-top: .8rem; color: var(--teal); font-weight: 700; text-underline-offset: .25em; }
+  .about-credentials { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 2.2rem 3rem; border-top: 1px solid var(--line); }
+  .about-credentials div { display: grid; gap: .2rem; color: var(--body); font-size: .9rem; }
+  .about-credentials strong { color: var(--ink); font-size: 1rem; }
+  .about-credentials a { color: var(--teal); font-weight: 700; }
+  .about-contact-links { display: grid; gap: .55rem; justify-items: end; }
+  @media (max-width: 700px) {
+    .about-story { grid-template-columns: 1fr; gap: 1.2rem; }
+    .about-credentials { align-items: flex-start; flex-direction: column; }
+    .about-contact-links { justify-items: start; }
+  }
+</style>

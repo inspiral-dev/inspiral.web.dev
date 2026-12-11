@@ -31,6 +31,8 @@
 .site-header.mega-menu-open::after { content: ''; position: fixed; z-index: 19; inset: 0; background: rgb(23 29 31 / 20%); pointer-events: none; }
 .site-footer--global { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 2fr); gap: 2rem; padding-block: 2.5rem 3rem; }
 .site-footer-brand { display: grid; align-content: start; gap: .4rem; }
+.site-footer-brand .wordmark { font-size: 3rem; }
+.site-footer-brand > span { color: var(--body); font-size: 1.25rem; line-height: 1.5; }
 .site-footer--global nav { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
 .site-footer--global nav div { display: grid; align-content: start; gap: .35rem; }
 .site-footer--global nav strong { color: var(--ink); font-size: .83rem; }

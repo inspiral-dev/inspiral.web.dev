@@ -1,4 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="16" fill="#171d1f" />
-  <path d="M27 14h10v36H27z" fill="#fffefa" />
+  <title>Inspiral</title>
+  <style>
+    @media (prefers-color-scheme: dark) {
+      .dot { stroke: #81a6a2; stroke-width: 1.25; }
+    }
+  </style>
+  <circle class="dot" cx="32" cy="9" r="8" fill="#0f5a53"/>
+  <path fill="#81a6a2" d="M29.5 19.8 Q32 18.8 34.5 19.8 L53.5 26.5 Q58 28.3 53.5 31 L34.3 38.1 Q32 39 29.7 38.1 L10.5 31 Q6 28.3 10.5 26.5Z"/>
+  <path fill="#b78cce" d="M12 35.7 L29.5 42.2 Q32 43.2 34.5 42.2 L52 35.7 C56.4 34 58 41 53.3 43 L34.3 50.1 Q32 51 29.7 50.1 L10.7 43 C6 41 7.6 34 12 35.7Z"/>
+  <path fill="#adcbd6" d="M12 47.7 L29.5 54.2 Q32 55.2 34.5 54.2 L52 47.7 C56.4 46 58 53 53.3 55 L34.3 62.1 Q32 63 29.7 62.1 L10.7 55 C6 53 7.6 46 12 47.7Z"/>
 </svg>

@@ -62,7 +62,8 @@ main { font-family: var(--sans); }
 .skip-link:focus { transform: translateY(0); }
 .content-wrap { width: min(100% - 2 * var(--page-gutter), 78rem); margin-inline: auto; }
 .site-header { position: relative; z-index: 20; width: 100%; height: 3.75rem; min-height: 3.75rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin: 0; padding: 0 1.5rem; border-bottom: 0; }
-.wordmark { color: var(--ink); font-family: var(--serif); font-size: 1.5625rem; font-weight: 600; letter-spacing: -.035em; text-decoration: none; }
+.wordmark { display: inline-flex; align-items: center; gap: .75rem; color: var(--ink); font-family: var(--sans); font-size: 2rem; font-weight: 700; letter-spacing: -.045em; text-decoration: none; }
+.wordmark-icon { display: block; width: 3.5rem; height: 3.5rem; flex: none; }
 .menu-toggle { min-width: 2.75rem; min-height: 2.75rem; display: inline-flex; align-items: center; justify-content: flex-end; gap: .55rem; padding: 0; border: 0; background: transparent; color: var(--ink); cursor: pointer; font-family: 'DM Sans', Arial, sans-serif; }
 .menu-label { font-size: .9rem; }
 .menu-icon, .menu-icon::before, .menu-icon::after { width: 1.15rem; height: 2px; display: block; background: currentColor; transition: transform .2s ease; }

@@ -397,7 +397,7 @@ h1 { max-width: 12ch; margin-bottom: .25rem; color: #141c1f; font-family: 'Newsr
   }
   .hero-art--desktop { display: none; }
   .hero-art--mobile { display: block; align-self: center; width: min(calc(100vw - 1.5rem), 26rem); margin: 1rem auto .375rem; }
-  .hero-caption { max-width: 19rem; font-size: .75rem; }
+  .hero-caption { max-width: 19rem; font-size: .8125rem; }
   .explorer-section, .memory-section, .agent-section { padding: 2rem 1.5rem; }
   .explorer-section { display: block; padding-block: 4rem; }
   .agent-section { padding-top: 1.5rem; padding-bottom: 2rem; }

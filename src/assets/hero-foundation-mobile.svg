@@ -77,7 +77,7 @@
   </g>
   <g transform="translate(0 -5) scale(.91)">
     <!-- Unnamed source documents: quiet symbols only, with no invented evidence labels. -->
-      <g fill="#f6f8f6" stroke="#cbd5d4" stroke-width="1.15" stroke-linejoin="round">
+      <g fill="#f6f8f6" stroke="#98aaa8" stroke-width="1.15" stroke-linejoin="round">
         <path d="M123 298h7l3 3v10h-10zM130 298v3h3"/>
         <path d="M183 298h7l3 3v10h-10zM190 298v3h3"/>
         <path d="M243 298h7l3 3v10h-10zM250 298v3h3"/>

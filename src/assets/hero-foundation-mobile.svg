@@ -49,7 +49,7 @@
   </g>
   <text x="32" y="309" fill="#71807f" font-family="Inter, Arial, sans-serif" font-size="9.8" font-weight="650" letter-spacing=".3">SOURCES</text>
 
-  <!-- Three bounded clusters contain connected, qualified traversal paths. -->
+  <!-- Three bounded clusters contain connected, qualified relationship groups. -->
   <g fill="#fff" fill-opacity=".78" stroke="#cbd8d9" stroke-width="1.2">
     <ellipse cx="87" cy="158" rx="45" ry="28"/>
     <ellipse cx="195" cy="158" rx="50" ry="28"/>
@@ -57,8 +57,8 @@
   </g>
   <g fill="none" stroke="#9cafb5" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
     <path d="M72 152 91 162 108 153"/>
-    <path d="M170 160 183 148 194 165 207 151 220 159"/>
-    <path d="M280 151 293 164 307 148 322 159"/>
+    <path d="M170 160 183 148 194 165M183 148 207 151 220 159"/>
+    <path d="M280 151 307 148M293 164 307 148M307 148 322 159"/>
   </g>
   <g stroke="#fff" stroke-width="1">
     <circle cx="72" cy="152" r="4.5" fill="#12bdb7"/><circle cx="91" cy="162" r="4.5" fill="#3998d5"/><circle cx="108" cy="153" r="4.5" fill="#5c176f"/>

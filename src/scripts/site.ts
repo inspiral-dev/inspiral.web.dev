@@ -1,11 +1,16 @@
 const menuButton = document.querySelector<HTMLButtonElement>('.menu-toggle');
 const navigation = document.querySelector<HTMLElement>('#site-navigation');
-const productMenu = document.querySelector<HTMLDetailsElement>('.product-menu');
 const siteHeader = document.querySelector<HTMLElement>('.site-header');
+const menuTriggers = [...document.querySelectorAll<HTMLButtonElement>('[data-menu-trigger]')];
+const menuPanels = [...document.querySelectorAll<HTMLElement>('.mega-panel')];
+let activeMenu: string | null = null;
 
-productMenu?.addEventListener('toggle', () => {
-  siteHeader?.classList.toggle('product-menu-open', productMenu.open);
-});
+function showPanel(name: string | null) {
+  activeMenu = name;
+  menuTriggers.forEach((trigger) => trigger.setAttribute('aria-expanded', String(trigger.dataset.menuTrigger === name)));
+  menuPanels.forEach((panel) => { panel.hidden = panel.id !== `${name}-panel`; });
+  siteHeader?.classList.toggle('mega-menu-open', name !== null);
+}
 
 function closeMenu() {
   if (!menuButton || !navigation) return;
@@ -13,29 +18,43 @@ function closeMenu() {
   menuButton.querySelector('.sr-only')!.textContent = 'Open navigation';
   navigation.classList.remove('is-open');
   siteHeader?.classList.remove('mobile-nav-open');
-  navigation.querySelectorAll<HTMLDetailsElement>('.product-menu').forEach((menu) => { menu.open = false; });
+  showPanel(null);
 }
 
 menuButton?.addEventListener('click', () => {
   const open = menuButton.getAttribute('aria-expanded') !== 'true';
+  if (!open) { closeMenu(); return; }
   menuButton.setAttribute('aria-expanded', String(open));
   menuButton.querySelector('.sr-only')!.textContent = open ? 'Close navigation' : 'Open navigation';
   navigation?.classList.toggle('is-open', open);
   siteHeader?.classList.toggle('mobile-nav-open', open);
-  if (open) navigation?.querySelector('summary, a')?.focus();
+  showPanel('product');
+  menuTriggers[0]?.focus();
 });
+menuTriggers.forEach((trigger) => trigger.addEventListener('click', () => {
+  showPanel(activeMenu === trigger.dataset.menuTrigger ? null : trigger.dataset.menuTrigger ?? null);
+}));
+navigation?.querySelectorAll<HTMLButtonElement>('[data-menu-close]').forEach((button) => button.addEventListener('click', () => {
+  const oldMenu = activeMenu;
+  showPanel(null);
+  menuTriggers.find((trigger) => trigger.dataset.menuTrigger === oldMenu)?.focus();
+}));
 navigation?.querySelectorAll('a').forEach((link) => link.addEventListener('click', closeMenu));
 document.addEventListener('click', (event) => {
-  if (productMenu?.open && !siteHeader?.contains(event.target as Node)) productMenu.open = false;
+  if (siteHeader?.contains(event.target as Node)) return;
+  if (menuButton?.getAttribute('aria-expanded') === 'true') closeMenu();
+  else if (activeMenu) showPanel(null);
 });
+window.matchMedia('(min-width: 1100px)').addEventListener('change', closeMenu);
 document.addEventListener('keydown', (event) => {
   if (event.key !== 'Escape') return;
   if (menuButton?.getAttribute('aria-expanded') === 'true') {
     closeMenu();
     menuButton.focus();
-  } else if (productMenu?.open) {
-    productMenu.open = false;
-    productMenu.querySelector('summary')?.focus();
+  } else if (activeMenu) {
+    const oldMenu = activeMenu;
+    showPanel(null);
+    menuTriggers.find((trigger) => trigger.dataset.menuTrigger === oldMenu)?.focus();
   }
 });
 

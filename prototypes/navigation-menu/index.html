@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inspiral navigation studies</title>
+  <style>
+    @font-face{font-family:DM Sans;src:url(../../public/fonts/dm-sans-latin.woff2) format('woff2');font-weight:400 700;font-display:swap}
+    @font-face{font-family:Newsreader;src:url(../../public/fonts/newsreader-latin-600.woff2) format('woff2');font-weight:600;font-display:swap}
+    :root{font-family:'DM Sans',Arial,sans-serif;color:#141c1f;background:#e9eeeb;font-synthesis:none}
+    *{box-sizing:border-box}body{margin:0}button{font:inherit;cursor:pointer}button:focus-visible{outline:3px solid #146eaf;outline-offset:3px}a{color:inherit}h1,h2,h3,p{margin:0}
+    .workbench{max-width:1540px;margin:auto;padding:28px clamp(16px,3vw,48px) 64px}
+    .bench-top{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:24px;flex-wrap:wrap}
+    .eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:#1f6b5e}
+    h1{font:600 clamp(32px,4vw,52px)/1.05 Newsreader,Georgia,serif;letter-spacing:-.035em;margin-top:5px}
+    .sub{font-size:14px;color:#596366;max-width:630px;margin-top:7px;line-height:1.45}
+    .controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+    .control{border:1px solid #c6d1cb;background:#fffefa;border-radius:999px;padding:8px 14px;color:#305d54;font-size:13px;font-weight:700}
+    .control[aria-pressed=true]{background:#1f6b5e;color:white;border-color:#1f6b5e}
+    .device-sep{width:1px;height:25px;background:#bdcbc4;margin:0 3px}
+    .stage-wrap{min-height:740px;display:flex;justify-content:center;align-items:flex-start}
+    .stage{container-type:inline-size;position:relative;width:100%;min-height:690px;background:#fffefa;border:1px solid #c8d0cc;border-radius:16px;box-shadow:0 22px 65px #1b39301c;overflow:hidden;transition:width .25s ease}
+    body[data-device=mobile] .stage{width:390px;max-width:100%;min-height:760px}
+    .site-header{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:18px;min-height:72px;padding:0 clamp(22px,4vw,64px);border-bottom:1px solid #e3e8e4;background:#fffefa}
+    .logo{font:600 29px/.9 Newsreader,Georgia,serif;letter-spacing:-.04em;text-decoration:none;color:inherit}
+    .site-nav{display:flex;gap:24px;align-items:center}
+    .nav-trigger,.nav-link{border:0;background:transparent;font-size:14px;font-weight:700;padding:12px 0;color:#283433;text-decoration:none}
+    .nav-trigger[aria-expanded=true],.nav-trigger:hover,.nav-link:hover{color:#1f6b5e}
+    .nav-trigger::after{content:'⌄';font-size:16px;margin-left:6px;color:#71847d}
+    .nav-trigger[aria-expanded=true]::after{content:'⌃'}
+    .mobile-trigger{display:none;border:0;background:transparent;font-weight:700;color:#1f6b5e}
+    .menu-panel{position:absolute;z-index:4;inset-inline:clamp(20px,4vw,64px);top:80px;background:#fffefa;border:1px solid #d1d6d4;border-radius:18px;box-shadow:0 20px 60px #1b30252b;max-height:min(600px,calc(100dvh - 130px));overflow:auto;overscroll-behavior:contain}
+    .menu-panel[hidden]{display:none}
+    .menu-head{display:flex;justify-content:space-between;align-items:start;gap:16px;padding:24px 28px 14px;border-bottom:1px solid #e6ebe7}
+    .mobile-menu-switch{display:none}
+    .menu-head h2{font:600 27px/1.05 Newsreader,Georgia,serif;letter-spacing:-.025em}
+    .menu-head p{font-size:13px;color:#596366;margin-top:5px}
+    .close{border:0;background:#f0f4f0;color:#435c53;border-radius:50%;width:32px;height:32px;font-size:20px;line-height:1}
+    .menu-content{padding:24px 28px 28px}
+    .menu-grid{display:grid;grid-template-columns:1fr 1.55fr 1fr;gap:28px}
+    .menu-group{min-width:0}
+    .group-title{font-size:11px;font-weight:700;color:#61736b;text-transform:uppercase;letter-spacing:.11em;margin-bottom:12px}
+    .subgroup{font-size:12px;font-weight:700;color:#1f6b5e;margin:13px 0 4px}
+    .menu-item{display:block;width:100%;text-align:left;text-decoration:none;background:none;border:0;border-radius:10px;padding:9px 10px;margin:0 -10px 2px;color:#152622}
+    .menu-item:hover,.menu-item:focus-visible,.menu-item[data-selected=true]{background:#edf5ef}
+    .item-line{display:flex;align-items:center;justify-content:space-between;gap:8px}
+    .item-name{font-size:15px;font-weight:700;line-height:1.25}
+    .item-desc{display:block;font-size:12px;line-height:1.36;color:#60706b;margin-top:3px;font-weight:400}
+    .status{flex:none;font-size:10px;font-weight:700;line-height:1.3;color:#61736b;background:#eff2ef;border-radius:999px;padding:4px 7px;white-space:nowrap}
+    .status.example{color:#1f6b5e;background:#e5f1eb}.status.dev{color:#795a20;background:#fbf1da}.status.need{color:#596366;background:#ecf0ee}
+    .feature-list{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}.feature-chip{display:inline-block;border-radius:999px;background:#eaf2ec;color:#305d51;padding:3px 7px;font-size:10px;font-weight:700;line-height:1.25}
+    .menu-item.has-features .item-desc{display:none}
+    .menu-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 28px;background:#f3f6f3;border-top:1px solid #dce6df;font-size:12px;color:#576b61}
+    .menu-foot strong{color:#1f6b5e}.menu-foot .foot-link{color:#1f6b5e;font-weight:700}
+    .hero{padding:clamp(40px,6vw,85px) clamp(22px,6vw,90px);max-width:850px}
+    .hero .eyebrow{margin-bottom:15px}.hero h2{font:600 clamp(42px,5.4vw,76px)/1 Newsreader,Georgia,serif;letter-spacing:-.04em;max-width:11ch}
+    .hero p{font-size:18px;color:#1f6b5e;margin-top:23px;line-height:1.4;max-width:540px}
+    .hero-rule{width:100%;height:1px;background:#e1e9e2;margin-top:80px}
+    .meta{margin-top:16px;color:#697a70;font-size:13px}
+    .variant-note{max-width:850px;margin:18px auto 0;display:flex;gap:12px;align-items:start;font-size:13px;color:#52655c;line-height:1.45}
+    .variant-note strong{color:#1d5147}
+    /* B: category rail, detail pane */
+    .variant-b .menu-content{padding:0;display:grid;grid-template-columns:220px 1fr}
+    .variant-b .rail{display:grid;align-content:start;gap:4px;background:#f3f6f2;padding:20px 12px;border-right:1px solid #e1e8e2}
+    .variant-b .rail button{border:0;background:none;text-align:left;border-radius:8px;padding:11px 13px;font-size:14px;font-weight:700;color:#45564e}
+    .variant-b .rail button[aria-pressed=true]{color:#1f6b5e;background:white;box-shadow:0 1px 5px #243e2818}
+    .variant-b .rail-content{padding:20px 24px;min-height:380px}
+    .variant-b .rail-content h3{font:600 26px Newsreader,Georgia,serif;margin-bottom:5px}
+    .variant-b .rail-content>p{font-size:13px;color:#66766d;margin-bottom:14px}
+    .variant-b .rail-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 16px}
+    /* C: evidence-forward cards */
+    .variant-c .menu-grid{grid-template-columns:1fr 1.5fr 1fr;gap:14px}
+    .variant-c .menu-group{border:1px solid #e0e7e1;border-radius:14px;padding:18px;background:#fbfdfb}
+    .variant-c .menu-group:nth-child(2){background:#f1f7f1;border-color:#cbdcd0}
+    .variant-c .menu-item{margin-left:-8px;width:calc(100% + 16px)}
+    .variant-c .menu-head{border-bottom:0}
+    /* D: compact editorial index */
+    .variant-d .menu-content{padding-top:12px}
+    .variant-d .menu-grid{grid-template-columns:1fr 1.55fr 1fr;gap:28px}
+    .variant-d .menu-group{border-top:3px solid #1f6b5e;padding-top:14px}
+    .variant-d .menu-group:nth-child(2){border-color:#a8d1b1}
+    .variant-d .menu-item{border-radius:0;border-bottom:1px solid #e6ebe7;margin:0;width:100%;padding:11px 1px}
+    .variant-d .menu-item:hover,.variant-d .menu-item[data-selected=true]{background:transparent;color:#1f6b5e}
+    .variant-d .item-desc{display:none}.variant-d .status{background:none;padding:0;color:#67776e;font-weight:600}
+    .variant-d .feature-list{display:none}.variant-d .menu-item.has-features .item-desc{display:block}
+    .variant-d .menu-foot{background:#fffefa}
+    .resources{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+    .resources .menu-item{border:1px solid #dfe8e1;border-radius:12px;padding:17px;margin:0;width:100%;min-height:110px}
+    @container (max-width: 730px){
+      .site-header{min-height:64px;padding-inline:20px}.site-nav{display:none}.mobile-trigger{display:block}
+      .menu-panel{top:70px;inset-inline:12px;max-height:min(640px,calc(100dvh - 100px));border-radius:15px}
+      .menu-head{min-height:54px;align-items:center;padding:10px 16px}.menu-head h2{font-size:23px}.menu-head p{display:none}.menu-content{padding:8px 16px 12px}
+      .mobile-menu-switch{display:flex;gap:6px;padding:8px 16px;border-bottom:1px solid #e6ebe7}.mobile-menu-switch button{border:1px solid #d4dfd7;border-radius:999px;background:transparent;padding:6px 12px;color:#31584b;font-weight:700;font-size:12px}.mobile-menu-switch button[aria-pressed=true]{background:#1f6b5e;border-color:#1f6b5e;color:white}
+      .menu-grid,.variant-c .menu-grid,.variant-d .menu-grid{display:block}
+      .menu-group,.variant-c .menu-group{border:0;border-radius:0;background:transparent;padding:10px 0;border-top:1px solid #dce6df}
+      .menu-group:first-child,.variant-c .menu-group:nth-child(2){background:transparent}
+      .menu-group:first-child{border-top:0;padding-top:0}
+      .group-title{margin-bottom:5px;font-size:10px}.subgroup{margin:9px 0 2px;font-size:11px}
+      .menu-item,.variant-d .menu-item{padding-block:7px}.item-name{font-size:14px}.item-desc,.variant-d .menu-item.has-features .item-desc{display:none}
+      .feature-list{gap:4px;margin-top:4px}.feature-chip{padding:2px 6px}
+      .menu-foot{padding:7px 16px;font-size:11px}.menu-foot span:last-child{display:none}
+      .variant-b .menu-content{display:block}.variant-b .rail{display:flex;overflow-x:auto;gap:4px;padding:12px 14px;border:0;border-bottom:1px solid #e1e8e2}
+      .variant-b .rail button{white-space:nowrap;font-size:12px;padding:7px 9px}.variant-b .rail-content{min-height:0;padding:14px 16px}.variant-b .rail-content>p{display:none}
+      .variant-b .rail-list{grid-template-columns:1fr}.resources{grid-template-columns:1fr;gap:7px}.resources .menu-item{min-height:auto;padding:11px}
+      .hero{padding:48px 25px}.hero h2{font-size:50px}.hero p{font-size:16px}
+    }
+    @media(max-width:600px){.workbench{padding-inline:12px}.controls{gap:6px}.control{font-size:12px;padding:7px 10px}.variant-note{padding-inline:5px}.stage-wrap{min-height:0}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important}}
+  </style>
+</head>
+<body data-device="desktop">
+<div class="workbench">
+  <div class="bench-top">
+    <div><p class="eyebrow">Navigation studies · mock only</p><h1>Inspiral Product menu</h1><p class="sub">Four CSS directions using the current site’s type and palette. Switch layouts and open the Product or Resources menu. Existing page links open the local site; planned items preview their destination here. The live navigation is unchanged.</p></div>
+    <div class="controls" aria-label="Mock controls">
+      <button class="control" data-variant="a" aria-pressed="true">01 · Columns</button>
+      <button class="control" data-variant="b" aria-pressed="false">02 · Selector</button>
+      <button class="control" data-variant="c" aria-pressed="false">03 · Cards</button>
+      <button class="control" data-variant="d" aria-pressed="false">04 · Index</button>
+      <span class="device-sep" aria-hidden="true"></span>
+      <button class="control" data-device="desktop" aria-pressed="true">Desktop</button>
+      <button class="control" data-device="mobile" aria-pressed="false">Mobile</button>
+    </div>
+  </div>
+  <div class="stage-wrap">
+    <div class="stage variant-a" id="stage">
+      <header class="site-header">
+        <a class="logo" data-site-link="/" href="http://localhost:4321/">Inspiral</a>
+        <nav class="site-nav" aria-label="Primary preview">
+          <button class="nav-trigger" data-menu="product" aria-expanded="true" aria-controls="menu-panel">Product</button>
+          <a class="nav-link" data-site-link="/#meaning" href="http://localhost:4321/#meaning">How it works</a>
+          <button class="nav-trigger" data-menu="resources" aria-expanded="false" aria-controls="menu-panel">Resources</button>
+        </nav>
+        <button class="mobile-trigger" data-menu="product" aria-expanded="true" aria-controls="menu-panel">Menu ☰</button>
+      </header>
+      <div class="menu-panel" id="menu-panel"><div class="menu-head"><div><h2 id="panel-title">Product</h2><p id="panel-subtitle">Understand the knowledge, then see how it can be used.</p></div><button class="close" id="close-menu" aria-label="Close menu">×</button></div><div class="mobile-menu-switch" aria-label="Menu sections"><button data-menu-section="product" aria-pressed="true">Product</button><button data-menu-section="resources" aria-pressed="false">Resources</button></div><div class="menu-content" id="menu-content"></div><div class="menu-foot"><span id="selection"><strong>Links:</strong> Existing pages open; planned items preview here.</span><span>Examples, development, and later phases are labelled explicitly</span></div></div>
+      <main class="hero"><p class="eyebrow">Build on what your business already knows</p><h2>Knowledge people and AI can use.</h2><p>Reusable business knowledge, grounded in its sources and ready for the next task.</p><div class="hero-rule"></div><p class="meta">Homepage preview behind the menu</p></main>
+    </div>
+  </div>
+  <div class="variant-note"><strong id="note-title">Columns</strong><span id="note-body">A familiar wide mega menu. The middle column carries the extra hierarchy; descriptions and selective status labels explain maturity without a wall of badges.</span></div>
+</div>
+<script>
+  const items={
+    develop:[
+      ['Meaning','Capability page','Source passages become qualified meanings','/meaning'],
+      ['Knowledge Discovery','Capability page','Find and qualify relationships','/knowledge-discovery'],
+      ['Organizational Memory','Capability page','Retain meaning and relationships in context','/organizational-memory']
+    ],
+    apps:[
+      ['Knowledge Explorer','In development','Homepage example now; dedicated brief page planned','/#knowledge-explorer'],
+      ['ContentStudio','In development','Recorded example now; dedicated brief page planned','/organizational-memory#contentstudio']
+    ],
+    agents:[['Inspiral AI Agent','Planned','Homepage illustration of the intended experience','/#ai-agent']],
+    integrations:[
+      ['Inspiral MCP','Planned','Later adapter to the same Explorer answer service','/roadmap#integrations'],
+      ['ChatGPT integration','Planned','Later adapter to the same Explorer answer service','/roadmap#integrations']
+    ],
+    control:[
+      ['Quality & Control','','Bounded AI execution · Validation & qualification · Source traceability · Human review','/quality-control',['Bounded AI execution','Validation & qualification','Source traceability','Human review']],
+      ['Shared Operations','','Durable workflows · AI FinOps · Human approvals · Run recovery · Performance','/shared-operations',['Durable workflows','AI FinOps','Human approvals','Run recovery','Performance']]
+    ],
+    resources:[
+      ['Roadmap','New page','AI Knowledge Search · Inspiral MCP · ChatGPT integration','/roadmap',['AI Knowledge Search','Inspiral MCP','ChatGPT integration']],
+      ['Articles','New page','Publish only with useful articles','/articles'],
+      ['Architecture','New page','Current-product architecture, not historical V7','/architecture']
+    ]
+  };
+  const notes={
+    a:['Columns','A familiar wide mega menu. The middle column carries the extra hierarchy; descriptions and selective status labels explain maturity without a wall of badges.'],
+    b:['Selector','A category rail keeps the panel shorter. Visitors choose a category before seeing its destinations; mobile turns the rail into scrollable category chips.'],
+    c:['Cards','Distinct surfaces give each product chapter a clear boundary. This emphasizes “Use the Knowledge” but creates a taller, more visual menu.'],
+    d:['Index','A quieter editorial index with a strong reading path. Compact rows make the whole structure fast to scan, while giving up most descriptive context.']
+  };
+  const siteBase=location.protocol==='file:'?'http://localhost:4321':location.origin;
+  const liveTargets=new Set(['/meaning','/knowledge-discovery','/organizational-memory','/quality-control','/shared-operations','/#knowledge-explorer','/#ai-agent','/organizational-memory#contentstudio']);
+  const stage=document.querySelector('#stage'),panel=document.querySelector('#menu-panel'),content=document.querySelector('#menu-content'),selection=document.querySelector('#selection');
+  let variant='a', menu='product', rail='use';
+  const badgeType=s=>s==='In development'||s==='Planned'?'dev':s==='New page'?'need':'';
+  function row(item){const [name,status,desc,target,features]=item;const live=liveTargets.has(target);const tag=live?'a':'button';const attrs=live?`href="${siteBase}${target}"`:`type="button" data-preview="${name.replaceAll('&','&amp;')}|${status}|${desc.replaceAll('&','&amp;')}|${target}"`;return `<${tag} class="menu-item ${features?'has-features':''}" ${attrs}><span class="item-line"><span class="item-name">${name}</span>${status?`<span class="status ${badgeType(status)}">${status}</span>`:''}</span><span class="item-desc">${desc}</span>${features?`<span class="feature-list">${features.map(f=>`<span class="feature-chip">${f}</span>`).join('')}</span>`:''}</${tag}>`}
+  function group(label,parts){return `<section class="menu-group"><h3 class="group-title">${label}</h3>${parts.map(([sub,key])=>`${sub?`<p class="subgroup">${sub}</p>`:''}${items[key].map(row).join('')}`).join('')}</section>`}
+  const productGroups=()=>`${group('Develop knowledge',[['','develop']])}${group('Use the Knowledge',[['Apps','apps'],['AI Agents','agents'],['Integrations','integrations']])}${group('Control and operate',[['','control']])}`;
+  function render(){
+    stage.className=`stage variant-${variant}`;
+    document.querySelector('#panel-title').textContent=menu==='product'?'Product':'Resources';
+    document.querySelector('#panel-subtitle').textContent=menu==='product'?'Understand the knowledge, then see how it can be used.':'Read what is available and what is coming next.';
+    if(menu==='resources')content.innerHTML=`<div class="resources">${items.resources.map(row).join('')}</div>`;
+    else if(variant==='b'){
+      const tabs=[['develop','Develop knowledge'],['use','Use the Knowledge'],['control','Control and operate']];
+      const entries=rail==='develop'?items.develop:rail==='control'?items.control:[...items.apps,...items.agents,...items.integrations];
+      content.innerHTML=`<div class="rail" aria-label="Product categories">${tabs.map(([key,label])=>`<button data-rail="${key}" aria-pressed="${rail===key}">${label}</button>`).join('')}</div><section class="rail-content"><h3>${tabs.find(t=>t[0]===rail)[1]}</h3><p>${rail==='use'?'Apps, AI Agents, and Integrations with clear maturity cues.':'Explore the current capability explainers.'}</p><div class="rail-list">${entries.map(row).join('')}</div></section>`;
+    }else content.innerHTML=`<div class="menu-grid">${productGroups()}</div>`;
+    document.querySelectorAll('[data-menu]').forEach(b=>b.setAttribute('aria-expanded',String(b.dataset.menu===menu&&!panel.hidden)));
+    document.querySelectorAll('[data-menu-section]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.menuSection===menu)));
+    document.querySelector('#note-title').textContent=notes[variant][0];document.querySelector('#note-body').textContent=notes[variant][1];
+  }
+  document.addEventListener('click',e=>{
+    const v=e.target.closest('[data-variant]');if(v){variant=v.dataset.variant;document.querySelectorAll('[data-variant]').forEach(b=>b.setAttribute('aria-pressed',String(b===v)));panel.hidden=false;render();return}
+    const d=e.target.closest('button[data-device]');if(d){document.body.dataset.device=d.dataset.device;document.querySelectorAll('button[data-device]').forEach(b=>b.setAttribute('aria-pressed',String(b===d)));panel.hidden=false;render();return}
+    const m=e.target.closest('[data-menu]');if(m){if(menu===m.dataset.menu&&!panel.hidden)panel.hidden=true;else{menu=m.dataset.menu;panel.hidden=false}render();return}
+    const ms=e.target.closest('[data-menu-section]');if(ms){menu=ms.dataset.menuSection;panel.hidden=false;render();return}
+    const r=e.target.closest('[data-rail]');if(r){rail=r.dataset.rail;render();return}
+    const p=e.target.closest('[data-preview]');if(p){const [name,status,desc,target]=p.dataset.preview.split('|');selection.innerHTML=`<strong>${name}</strong> · ${status} · ${target||'—'}`;content.querySelectorAll('.menu-item').forEach(b=>b.dataset.selected=String(b===p));return}
+    if(e.target.closest('#close-menu')){panel.hidden=true;render();return}
+  });
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden){panel.hidden=true;render();document.querySelector(`[data-menu="${menu}"]`)?.focus()}});
+  document.querySelectorAll('[data-site-link]').forEach(a=>a.href=siteBase+a.dataset.siteLink);
+  render();
+</script>
+</body>
+</html>

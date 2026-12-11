@@ -1,16 +1,13 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
-import SiteHeader from './SiteHeader.astro';
 import lensUrl from '../assets/quality-control-lens.svg?url';
 import '../styles/quality-control.css';
 
 const clusterLabel = 'Organizational Memory · Explain · 41495C50';
 const evidence = '/quality-control-assets';
 ---
-<SiteLayout title="Quality & Control — Inspiral" description="See how Inspiral checks the evidence, bounds AI execution, and routes decisions for human review.">
+<SiteLayout title="Quality & Control — Inspiral" description="See how Inspiral checks the evidence, bounds AI execution, and routes decisions for human review." currentPage="quality-control">
   <div class="quality-page capability-page">
-    <a class="skip-link" href="#main">Skip to content</a>
-    <SiteHeader currentPage="quality-control" />
     <main id="main">
       <section class="capability-section quality-hero" aria-labelledby="quality-heading">
         <div class="quality-heading">

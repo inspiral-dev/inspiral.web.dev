@@ -1,0 +1,53 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+---
+<SiteLayout title="ContentStudio — Inspiral" description="ContentStudio turns qualified knowledge into a traceable, reviewable Article. Learn about its current workflow and planned review and publication capabilities." currentPage="contentstudio">
+  <main id="main" class="brief-page product-page">
+    <a class="brief-back" href="/">← Product overview</a>
+    <p class="brief-eyebrow">Use the Knowledge · Apps</p>
+    <span class="brief-status">In development</span>
+    <h1>ContentStudio</h1>
+    <p class="brief-lead">Turn qualified knowledge into an Article a person can review, with its reader need, decisions, and source evidence in view.</p>
+    <p class="product-page-intro">ContentStudio connects a selected Knowledge Cluster path to a specific editorial purpose. Its current engine prepares one grounded Article candidate for a qualified Opportunity; human approval and publication are separate, planned steps.</p>
+
+    <section class="product-section" aria-labelledby="cs-flow-heading">
+      <div class="product-section-heading"><p class="brief-eyebrow">Current Article flow</p><h2 id="cs-flow-heading">One eligible branch per Create Asset run.</h2></div>
+      <ol class="product-steps product-steps--five">
+        <li><strong>Start from Knowledge</strong><span>Select a qualified Cluster and retained traversal path with usable source grounding.</span></li>
+        <li><strong>Qualify an opportunity</strong><span>Review candidate Proposals, choose an eligible Opportunity, and assign one primary and two genuinely relevant supporting audiences for the same reader question.</span></li>
+        <li><strong>Write one Article</strong><span>Create one canonical Brief and Article for that Opportunity. Repeated clicks and technical retries do not create duplicate Articles.</span></li>
+        <li><strong>Check quality and source</strong><span>Separate Article QA and final source grounding decisions determine whether the Article can advance.</span></li>
+        <li><strong>Hand off for human review</strong><span>A grounded Article becomes eligible for approval. Eligibility is not an approval or a publication.</span></li>
+      </ol>
+    </section>
+
+    <section class="product-section" aria-labelledby="cs-inspect-heading">
+      <div class="product-section-heading"><p class="brief-eyebrow">Review with context</p><h2 id="cs-inspect-heading">See the output and why it reached this point.</h2></div>
+      <div class="brief-grid">
+        <article class="brief-card"><h3>Content first</h3><p>The Article is the main reading surface. Its reader, purpose, QA results, grounding outcome, and next action belong to that exact Article version.</p></article>
+        <article class="brief-card"><h3>Source lineage</h3><p>Trace the selected source path through Proposal, Opportunity, audience assignment, and Brief to the Article. Inspect the evidence and material qualifications without turning every cited object into a content topic.</p></article>
+        <article class="brief-card"><h3>Visible stops</h3><p>A rejected branch, failed check, or negative grounding result stays inspectable with its owning stage and reason. Technical run completion never stands in for content approval.</p></article>
+      </div>
+    </section>
+
+    <section class="product-section product-section--split" aria-labelledby="cs-workspace-heading">
+      <div class="product-section-heading"><p class="brief-eyebrow">Workspace direction</p><h2 id="cs-workspace-heading">Find, review, and understand each asset.</h2></div>
+      <div class="product-section-copy"><p>The product direction brings together an Assets Library for creating and finding outputs, an Article review surface, Runs for execution and recovery, and Knowledge for inspecting source meaning and lineage. Opening a record does not start another generation run.</p><p>Purpose, capability, audience, and status are distinct ways to find content. Future enterprise-topic categories and AI-topic filters depend on reviewed source mappings; missing taxonomy is not invented to fill a filter.</p></div>
+    </section>
+
+    <section class="product-section product-section--status" aria-labelledby="cs-next-heading">
+      <div class="product-section-heading"><p class="brief-eyebrow">Planned next phases</p><h2 id="cs-next-heading">Review and distribution remain separate decisions.</h2></div>
+      <div class="brief-grid">
+        <article class="brief-card"><h3>Richer review and lineage</h3><p>Planned work adds better Article discovery, version-aware topic decisions, selected-branch lineage, evidence inspection, and a clear view of why work advanced or stopped.</p></article>
+        <article class="brief-card"><h3>Human approval and publication</h3><p>A person may approve an exact output version for internal use. Public distribution needs a separate approved package, source-state checks, and verified delivery. Publishing to shiftby.sg is planned, not part of the current baseline.</p></article>
+        <article class="brief-card"><h3>More formats and retrieval</h3><p>Additional reports need their own evidence and quality rules. Permission-aware agent retrieval is a later pilot, evaluated against a concrete user need.</p></article>
+      </div>
+    </section>
+
+    <section class="product-section product-section--example" aria-labelledby="cs-example-heading">
+      <div><p class="brief-eyebrow">Illustrated context</p><h2 id="cs-example-heading">See how reusable knowledge can support content work.</h2><p>The Organizational Memory page shows a ContentStudio example. It helps explain the relationship between retained knowledge and content creation; it is not a released ContentStudio screen.</p></div>
+      <a class="brief-action" href="/organizational-memory#contentstudio">View the illustrated example →</a>
+    </section>
+    <p class="brief-meta">Based on the ContentStudio Product Intent and Product Requirements V2. The current baseline ends at Article eligibility for human approval; the later capabilities above are planned.</p>
+  </main>
+</SiteLayout>

@@ -1,6 +1,5 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
-import SiteHeader from './SiteHeader.astro';
 import { getImage } from 'astro:assets';
 import memoryHeroDesktop from '../assets/org-memory-hero-desktop.webp';
 import memoryHeroMobile from '../assets/org-memory-hero-mobile.webp';
@@ -12,10 +11,8 @@ const [memoryHeroDesktopWebp, memoryHeroMobileWebp] = await Promise.all([
   getImage({ src: memoryHeroMobile, format: 'webp' }),
 ]);
 ---
-<SiteLayout title="Organizational Memory — Inspiral" {description}>
+<SiteLayout title="Organizational Memory — Inspiral" {description} currentPage="organizational-memory">
   <div class="om-page capability-page">
-    <a class="skip-link" href="#main">Skip to content</a>
-    <SiteHeader currentPage="organizational-memory" />
 
     <main id="main" class="om-main">
       <div class="om-story">
@@ -116,18 +113,6 @@ const [memoryHeroDesktopWebp, memoryHeroMobileWebp] = await Promise.all([
         </section>
       </div>
 
-      <section class="capability-section om-section om-related" aria-labelledby="related-title">
-        <div class="om-section-heading">
-          <p class="om-eyebrow">Keep exploring</p>
-          <h2 id="related-title">Follow the work back to its source.</h2>
-        </div>
-        <nav aria-label="Related product pages" class="om-related-links">
-          <a href="/meaning">Meaning <span>Inspect a business interpretation and its basis.</span><b aria-hidden="true">→</b></a>
-          <a href="/knowledge-discovery">Knowledge Discovery <span>See how related meanings form a cluster.</span><b aria-hidden="true">→</b></a>
-          <a href="/">Home <span>Return to the full product story.</span><b aria-hidden="true">→</b></a>
-        </nav>
-      </section>
-
       <section class="capability-section om-section om-faq capability-faq" aria-labelledby="om-faq-title">
         <div class="om-section-heading">
           <h2 id="om-faq-title">Common questions</h2>
@@ -141,8 +126,5 @@ const [memoryHeroDesktopWebp, memoryHeroMobileWebp] = await Promise.all([
       </section>
     </main>
 
-    <footer class="om-footer">
-      <a class="om-home-link" href="/">Product overview</a>
-    </footer>
   </div>
 </SiteLayout>

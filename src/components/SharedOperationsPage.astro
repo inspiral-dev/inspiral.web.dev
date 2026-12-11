@@ -1,6 +1,5 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
-import SiteHeader from './SiteHeader.astro';
 import workflowVectorUrl from '../assets/shared-operations-workflow.svg?url';
 const related = [
   { route: '/meaning', label: 'Meaning' },
@@ -8,10 +7,8 @@ const related = [
   { route: '/quality-control', label: 'Quality & Control' },
 ];
 ---
-<SiteLayout title="Shared Operations — Inspiral" description="Follow agentic work across Meaning and Knowledge Discovery. Inspect run progress, AI spending, decisions and recovery.">
+<SiteLayout title="Shared Operations — Inspiral" description="Follow agentic work across Meaning and Knowledge Discovery. Inspect run progress, AI spending, decisions and recovery." currentPage="shared-operations">
   <div class="operations-page capability-page">
-    <a class="skip-link" href="#main">Skip to content</a>
-    <SiteHeader currentPage="shared-operations" />
     <main id="main">
       <section class="capability-section operations-row" id="overview" aria-labelledby="overview-title">
         <div>
@@ -267,10 +264,6 @@ const related = [
         </div>
       </section>
     </main>
-    {related.length > 0 && <footer class="operations-footer"><nav aria-label="Related capabilities">
-          <h3>See how managed work develops reusable knowledge.</h3>
-          {related.map(({route, label}) => <a href={route}>Explore {label} →</a>)}
-    </nav></footer>}
   </div>
 </SiteLayout>
 <style>
@@ -460,9 +453,6 @@ const related = [
   details p { margin: 0 0 16px; max-width: 70ch; }
   .disclosure-points { display: grid; gap: 10px; max-width: 70ch; margin: 4px 0 16px; padding-left: 20px; }
   .disclosure-points li { padding-left: 2px; }
-  .operations-footer { padding: 28px var(--capability-gutter); background: var(--alternate-paper); }
-  .operations-footer h3 { margin: 0 0 12px; font: 700 18px/1.35 var(--sans); }
-  .operations-footer a { display: inline-block; margin: 0 20px 8px 0; }
   @media (max-width: 820px) {
   }
   @media (max-width: 1000px) {

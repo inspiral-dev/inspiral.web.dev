@@ -1,12 +1,11 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
-import SiteHeader from './SiteHeader.astro';
 import '../styles/knowledge-discovery.css';
 const asset = '/knowledge-discovery-assets';
 const clusterTitle = 'Possible AI assistance with Organizational Memory under continuing human or organizational authority';
 ---
-<SiteLayout title="Knowledge Discovery — Inspiral" description="Discover what connected business meanings support. Explore a selected cluster, trace its sources and inspect its qualifications.">
-<div class="kd-page capability-page"><a class="skip-link" href="#main">Skip to content</a><SiteHeader currentPage="knowledge-discovery" /><main id="main" class="kd-main">
+<SiteLayout title="Knowledge Discovery — Inspiral" description="Discover what connected business meanings support. Explore a selected cluster, trace its sources and inspect its qualifications." currentPage="knowledge-discovery">
+<div class="kd-page capability-page"><main id="main" class="kd-main">
 <section class="capability-section kd-section kd-hero" aria-labelledby="kd-title">
   <div>
     <small>KNOWLEDGE DISCOVERY</small>
@@ -88,10 +87,4 @@ const clusterTitle = 'Possible AI assistance with Organizational Memory under co
   </div>
 </section>
 </main>
-<footer class="kd-footer">
-  <a href="/meaning">Meaning</a>
-  <a href="/#knowledge-explorer">Knowledge Explorer</a>
-  <a href="/quality-control">Quality &amp; Control</a>
-  <a href="/">Product overview</a>
-</footer>
 </div></SiteLayout>

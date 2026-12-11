@@ -1,6 +1,5 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
-import SiteHeader from '../components/SiteHeader.astro';
 import KnowledgeDiscoveryPage from '../components/KnowledgeDiscoveryPage.astro';
 import SharedOperationsPage from '../components/SharedOperationsPage.astro';
 import QualityControlPage from '../components/QualityControlPage.astro';
@@ -23,10 +22,8 @@ const description = 'See a recorded Organizational Memory passage, a separately 
 {isQualityControl && <QualityControlPage />}
 {isKnowledgeDiscovery && <KnowledgeDiscoveryPage />}
 {isOrganizationalMemory && <OrganizationalMemoryPage />}
-{!isSharedOperations && !isQualityControl && !isKnowledgeDiscovery && !isOrganizationalMemory && <SiteLayout title="Meaning — Inspiral" {description}>
+{!isSharedOperations && !isQualityControl && !isKnowledgeDiscovery && !isOrganizationalMemory && <SiteLayout title="Meaning — Inspiral" {description} currentPage="meaning">
   <div class="meaning-page capability-page">
-    <a class="skip-link" href="#main">Skip to content</a>
-    <SiteHeader currentPage="meaning" />
 
     <main id="main" class="meaning-main">
       <section class="capability-section meaning-opening" aria-labelledby="meaning-heading">
@@ -142,6 +139,5 @@ const description = 'See a recorded Organizational Memory passage, a separately 
         </div>
       </section>
     </main>
-    <footer class="meaning-footer"><a href="/organizational-memory">Organizational Memory</a><a href="/#knowledge-explorer">Knowledge Explorer</a><a href="/quality-control">Quality &amp; Control</a><a href="/">Product overview</a></footer>
   </div>
 </SiteLayout>}

@@ -1,0 +1,51 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+---
+<SiteLayout title="Knowledge Explorer — Inspiral" description="Ask a question, receive one grounded response from qualified Knowledge Cluster paths, and inspect its evidence and limits. Product intent; in development." currentPage="knowledge-explorer">
+  <main id="main" class="brief-page product-page">
+    <a class="brief-back" href="/">← Product overview</a>
+    <p class="brief-eyebrow">Use the Knowledge · Apps</p>
+    <span class="brief-status">In development</span>
+    <h1>Knowledge Explorer</h1>
+    <p class="brief-lead">Ask a question. Get one grounded response. See the exact knowledge path and evidence behind it.</p>
+    <p class="product-page-intro">Important business knowledge is connected across statements and qualified relationships. Knowledge Explorer is designed to find the relevant path for a question, apply it without losing its conditions, and let a person inspect the basis of the answer.</p>
+
+    <section class="product-section" aria-labelledby="ke-flow-heading">
+      <div class="product-section-heading"><p class="brief-eyebrow">The experience</p><h2 id="ke-flow-heading">From a question to a supported answer.</h2></div>
+      <ol class="product-steps">
+        <li><strong>Ask and narrow the scope</strong><span>Enter a question, optionally limited by system, source, capability, or purpose.</span></li>
+        <li><strong>Find a qualified path</strong><span>Search existing Knowledge Cluster paths and resolve candidates against the retained path and its current qualification.</span></li>
+        <li><strong>Receive one response</strong><span>Get a concise answer based on what the complete path supports. Any interpretation beyond those facts is marked as inference.</span></li>
+        <li><strong>Inspect the basis</strong><span>Open the ordered relationships, conditions, source passages, and lineage that support the answer.</span></li>
+      </ol>
+    </section>
+
+    <section class="product-section" aria-labelledby="ke-trust-heading">
+      <div class="product-section-heading"><p class="brief-eyebrow">Why the path matters</p><h2 id="ke-trust-heading">The answer stays connected to the knowledge.</h2></div>
+      <div class="brief-grid">
+        <article class="brief-card"><h3>Complete relationships</h3><p>A path keeps its ordered statements and each qualified relationship between them. A similar object from another cluster is not substituted to make a connection.</p></article>
+        <article class="brief-card"><h3>Evidence and conditions</h3><p>Factual claims point to supporting path elements and relevant source evidence. Qualifications, boundaries, and unresolved gaps remain visible.</p></article>
+        <article class="brief-card"><h3>Honest limits</h3><p>If a path cannot support a useful answer, the result says so. Limited or unknown search coverage is not treated as proof that no relevant knowledge exists.</p></article>
+      </div>
+    </section>
+
+    <section class="product-section product-section--split" aria-labelledby="ke-scope-heading">
+      <div class="product-section-heading"><p class="brief-eyebrow">Product scope</p><h2 id="ke-scope-heading">One answer at a time, with a route back to its source.</h2></div>
+      <div class="product-section-copy"><p>The first planned experience is in the Inspiral macOS app: a question, optional scope, progress and cancel controls, one response, and navigation to exact path evidence. It is a single response per submission, rather than an open-ended chat.</p><p>Explorer reads existing qualified Knowledge. It does not create or approve Meaning objects, relationships, or clusters. Later Inspiral MCP and ChatGPT adapters are planned to use the same answer service.</p></div>
+    </section>
+
+    <section class="product-section product-section--status" aria-labelledby="ke-status-heading">
+      <div class="product-section-heading"><p class="brief-eyebrow">Current maturity</p><h2 id="ke-status-heading">What the plan establishes.</h2></div>
+      <div class="brief-grid">
+        <article class="brief-card"><h3>Foundation and search</h3><p>Recorded work covers the qualified path contract, a first publication and readback, and a typed search API with focused offline checks. Broader path coverage and live end-to-end search remain to be verified.</p></article>
+        <article class="brief-card"><h3>Answer experience</h3><p>The one-response service and macOS user experience are proposed. This page describes their product intent; it does not present them as a released app.</p></article>
+      </div>
+    </section>
+
+    <section class="product-section product-section--example" aria-labelledby="ke-example-heading">
+      <div><p class="brief-eyebrow">Illustrated example</p><h2 id="ke-example-heading">See the idea in context.</h2><p>The homepage uses a simple Test → Sample → Formula relationship to show how a selected item could reveal its path, conditions, and Formula Specification source. It is an illustration of the intended experience.</p></div>
+      <a class="brief-action" href="/#knowledge-explorer">View the homepage example →</a>
+    </section>
+    <p class="brief-meta">Based on the Knowledge Explorer product intent and implementation plan. Scope and maturity can change as live validation proceeds.</p>
+  </main>
+</SiteLayout>

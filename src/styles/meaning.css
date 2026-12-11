@@ -131,7 +131,6 @@
   background-repeat: no-repeat;
 }
 .meaning-validation .meaning-button { margin-top: 28px; }
-.meaning-footer { display: flex; padding: 28px var(--page-gutter); }
 
 @media (min-width: 821px) {
   .meaning-main .meaning-opening {

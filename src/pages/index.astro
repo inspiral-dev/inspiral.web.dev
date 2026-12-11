@@ -1,7 +1,6 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
 import MeaningRunReplay from '../components/MeaningRunReplay.astro';
-import SiteHeader from '../components/SiteHeader.astro';
 import heroSvg from '../assets/hero-foundation.svg?raw';
 import heroMobileSvg from '../assets/hero-foundation-mobile.svg?raw';
 import meaningSvg from '../assets/meaning-cycle.svg?raw';
@@ -15,9 +14,7 @@ const description = 'Reusable business knowledge for people and AI agents: keep 
 const aiRoles = 'Assess passages · Extract meanings · Validate meanings · Assess links · Qualify paths · Describe clusters';
 const embeddingUses = 'Passages · Statements · Discovery queries · Confirmed paths';
 ---
-<SiteLayout title="Inspiral — Build on what your business already knows" {description}>
-  <a class="skip-link" href="#main">Skip to content</a>
-  <SiteHeader currentPage="home" />
+<SiteLayout title="Inspiral — Build on what your business already knows" {description} currentPage="home">
 
   <main id="main">
     <section class="hero" aria-labelledby="hero-title">
@@ -176,7 +173,6 @@ const embeddingUses = 'Passages · Statements · Discovery queries · Confirmed 
 
   </main>
 
-  <footer class="site-footer content-wrap"><a class="wordmark" href="/">Inspiral</a><span>Reusable business knowledge for people and AI agents.</span></footer>
 </SiteLayout>
 
 <style>

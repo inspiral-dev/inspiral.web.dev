@@ -51,19 +51,19 @@
 
   <!-- Three bounded clusters contain connected, qualified traversal paths. -->
   <g fill="#fff" fill-opacity=".78" stroke="#cbd8d9" stroke-width="1.2">
-    <ellipse cx="87" cy="158" rx="48" ry="20"/>
-    <ellipse cx="195" cy="158" rx="54" ry="20"/>
-    <ellipse cx="303" cy="158" rx="48" ry="20"/>
+    <ellipse cx="87" cy="158" rx="48" ry="24"/>
+    <ellipse cx="195" cy="158" rx="54" ry="24"/>
+    <ellipse cx="303" cy="158" rx="48" ry="24"/>
   </g>
   <g fill="none" stroke="#9cafb5" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
     <path d="M72 152 91 162 108 153"/>
-    <path d="M174 158 190 150 201 166 216 155"/>
-    <path d="M283 154 302 164 321 152"/>
+    <path d="M170 160 183 148 194 165 207 151 220 159"/>
+    <path d="M280 151 293 164 307 148 322 159"/>
   </g>
   <g stroke="#fff" stroke-width="1">
     <circle cx="72" cy="152" r="4.5" fill="#12bdb7"/><circle cx="91" cy="162" r="4.5" fill="#3998d5"/><circle cx="108" cy="153" r="4.5" fill="#5c176f"/>
-    <circle cx="174" cy="158" r="4.5" fill="#12bdb7"/><circle cx="190" cy="150" r="4.5" fill="#3998d5"/><circle cx="201" cy="166" r="4.5" fill="#76502e"/><circle cx="216" cy="155" r="4.5" fill="#5c176f"/>
-    <circle cx="283" cy="154" r="4.5" fill="#3998d5"/><circle cx="302" cy="164" r="4.5" fill="#12bdb7"/><circle cx="321" cy="152" r="4.5" fill="#5c176f"/>
+    <circle cx="170" cy="160" r="4.5" fill="#12bdb7"/><circle cx="183" cy="148" r="4.5" fill="#3998d5"/><circle cx="194" cy="165" r="4.5" fill="#76502e"/><circle cx="207" cy="151" r="4.5" fill="#5c176f"/><circle cx="220" cy="159" r="4.5" fill="#13bdb7"/>
+    <circle cx="280" cy="151" r="4.5" fill="#3998d5"/><circle cx="293" cy="164" r="4.5" fill="#12bdb7"/><circle cx="307" cy="148" r="4.5" fill="#5c176f"/><circle cx="322" cy="159" r="4.5" fill="#76502e"/>
   </g>
 
   <!-- Meaning graph A: one capability node (deep teal) qualifies three meanings. -->

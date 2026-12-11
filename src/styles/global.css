@@ -340,7 +340,7 @@ h1 { max-width: 12ch; margin-bottom: .25rem; color: #141c1f; font-family: 'Newsr
   .hero-intro { font-size: 1.125rem; }
   .hero-art { width: min(100vw, 39rem); margin: .0625rem auto .875rem; }
   .hero-caption { width: min(calc(100% - 3.5rem), 36rem); max-width: 19rem; margin: .25rem auto 0; }
-  .hero-cta { width: min(calc(100vw - 3.25rem), 21.125rem); margin: .25rem auto 0; }
+  .hero-cta { width: min(calc(100vw - 3.25rem), 21.125rem); margin: .5rem auto 0; }
   .meaning-section { display: block; padding: 2.3125rem 1.5rem 4.25rem; }
   .meaning-section .eyebrow { margin-bottom: .3125rem; }
   .meaning-section .section-copy { margin-bottom: 1.75rem; }

@@ -572,6 +572,9 @@ main#main > .story-section .section-copy .eyebrow {
 
 @media (max-width: 600px) {
   .controls-section .operations-capabilities { display: none; }
+  main#main > .controls-section { padding-block: 1.5rem; }
+  .controls-section .section-copy { margin-bottom: .75rem; }
+  .controls-section .control-counts { margin-top: .5rem; }
 }
 
 @media (max-width: 600px) and (max-height: 850px) {

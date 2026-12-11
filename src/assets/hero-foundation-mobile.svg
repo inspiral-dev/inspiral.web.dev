@@ -57,8 +57,8 @@
   </g>
   <g fill="none" stroke="#9cafb5" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
     <path d="M72 152 91 162 108 153"/>
-    <path d="M164 160 178 150 193 155 208 166 226 154"/>
-    <path d="M278 151 292 164 307 148 325 160"/>
+    <path d="M170 160 183 148 194 165 207 151 220 159"/>
+    <path d="M280 151 293 164 307 148 322 159"/>
   </g>
   <g stroke="#fff" stroke-width="1">
     <circle cx="72" cy="152" r="4.5" fill="#12bdb7"/><circle cx="91" cy="162" r="4.5" fill="#3998d5"/><circle cx="108" cy="153" r="4.5" fill="#5c176f"/>

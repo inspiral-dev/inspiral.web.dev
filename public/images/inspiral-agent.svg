@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <title>Inspiral AI agent</title>
+  <g stroke="#235a70" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path fill="#dcd2eb" d="M14 4c-3-3-7-1-7 3-4 0-6 4-4 7-3 3-1 7 2 8-1 5 5 8 9 4 3 3 7 0 7-3V9c0-4-4-7-7-5Z"/>
+    <path d="M14 5v20M7 8c0 3 1 4 4 4m-6 9c3 0 4-2 4-4m8-2h12m-3.8-4 4 4-4 4"/>
+  </g>
+</svg>

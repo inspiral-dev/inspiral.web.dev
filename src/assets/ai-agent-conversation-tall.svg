@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="15 344 400 760" role="img" aria-labelledby="agent-svg-title-tall agent-svg-desc-tall" preserveAspectRatio="xMidYMid meet">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="15 344 400 676" role="img" aria-labelledby="agent-svg-title-tall agent-svg-desc-tall" preserveAspectRatio="xMidYMid meet">
   <title id="agent-svg-title-tall">Illustrative AI Agent answer with the Formula knowledge basis</title>
   <desc id="agent-svg-desc-tall">The question asks how Test relates to a formula. The answer says the test is linked to the formula through its sample. The related cluster and Formula Specification remain visible. This is an illustrative example.</desc>
   <defs>
@@ -39,7 +39,7 @@
   <text class="caption" x="29" y="282">The answer keeps the researched context</text>
   <text class="caption" x="29" y="307">and its source in view.</text>
 
-  <rect class="chat-frame" x="15" y="350" width="400" height="748" rx="28"/>
+  <rect class="chat-frame" x="15" y="350" width="400" height="664" rx="28"/>
   <path d="M18 425H412" stroke="#e2e4e5" stroke-width="2"/>
   <circle cx="48" cy="388" r="15" fill="none" stroke="#6546e8" stroke-width="3"/>
   <circle cx="48" cy="388" r="6" fill="#6546e8"/>
@@ -95,7 +95,7 @@
     <text x="117" y="907" font-size="12.5" font-weight="650" fill="#0b907f">Formula Specification</text>
   </g>
 
-  <g transform="translate(0 94)">
+  <g transform="translate(0 10)">
     <rect x="35" y="936" width="360" height="54" rx="27" fill="#ffffff" stroke="#d9dcde" stroke-width="2"/>
     <text x="56" y="970" font-size="15" fill="#92999d">Message Inspiral AI Agent…</text>
     <path d="M367 952l-20 18 13 2 4 11 3-31z" fill="none" stroke="#6546e8" stroke-width="2.5" stroke-linejoin="round"/>

@@ -1,0 +1,29 @@
+<svg class="explorer-cluster" role="img" aria-label="Ingredient connects to Formula, Formula to Sample, and Sample to Test." xmlns="http://www.w3.org/2000/svg" viewBox="32 43 662 540">
+  <style>
+    .explorer-cluster { --ink:#172126; --paper:#fffefa; --ingredient:#167f3b; --formula:#1296a3; }
+    .explorer-cluster text { font-family:Arial,sans-serif; fill:var(--ink); }
+    .explorer-cluster .boundary { fill:none; stroke:#d9bdf2; stroke-width:3; }
+    .explorer-cluster .knowledge-link, .explorer-cluster .explorer-qualified-link { fill:none; stroke:var(--ink); stroke-width:6; stroke-linecap:round; }
+    .explorer-cluster .node { fill:var(--paper); stroke-width:5; }
+    .explorer-cluster .selected { fill:#dff3ed; stroke:#126c60; }
+    .explorer-cluster .node-label { font-size:28px; font-weight:680; text-anchor:middle; dominant-baseline:middle; }
+    .explorer-cluster .node-label.long { font-size:23px; }
+  </style>
+  <path class="boundary" d="M54 137 C54 87 111 65 170 84 C222 58 293 77 318 116 C377 59 474 48 535 72 C609 43 671 88 662 147 C691 194 663 246 622 265 C653 335 615 410 567 430 C576 492 526 542 479 535 C443 575 373 580 336 545 C281 570 217 550 196 510 C130 520 75 452 85 370 C43 324 39 193 54 137 Z"/>
+
+    <path class="knowledge-link" d="M158 190C203 214 239 245 271 276"/>
+    <path class="knowledge-link" d="M334 330C379 360 419 380 461 397"/>
+    <path class="explorer-qualified-link" d="M534 358C548 301 563 244 579 195"/>
+
+    <circle class="node" cx="132" cy="174" r="54" stroke="var(--ingredient)"/>
+    <text class="node-label long" x="132" y="177">Ingredient</text>
+    <circle class="node" cx="302" cy="305" r="64" stroke="var(--formula)"/>
+    <text class="node-label long" x="302" y="308">Formula</text>
+    <circle class="node" cx="497" cy="414" r="59" stroke="var(--formula)"/>
+    <text class="node-label long" x="497" y="417">Sample</text>
+    <circle class="test-ring" cx="596" cy="146" r="64" fill="none" stroke="#126c60" stroke-width="3"/>
+    <circle class="node selected" cx="596" cy="146" r="54" stroke="var(--formula)"/>
+    <text class="node-label" x="596" y="149">Test</text>
+    <text x="292" y="472" text-anchor="middle" font-size="27" font-weight="720">Knowledge in context</text>
+  <path class="test-pointer" d="M612 157v28l8-8 12 18 8-5-11-17 13-1z" fill="#202326" stroke="white" stroke-width="2.5"/>
+</svg>

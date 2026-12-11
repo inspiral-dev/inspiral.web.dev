@@ -98,7 +98,7 @@ if (reducedMotion) {
         : null;
       const art = mobileArt ?? scene.querySelector<HTMLElement>('.svg-frame') ?? scene;
       const bounds = art.getBoundingClientRect();
-      const inView = bounds.top + bounds.height / 2 >= 0 && bounds.top + bounds.height / 2 <= window.innerHeight;
+      const inView = getComputedStyle(scene).visibility === 'visible' && bounds.height > 0 && bounds.top + bounds.height / 2 >= 0 && bounds.top + bounds.height / 2 <= window.innerHeight;
       if (inView && !scene.classList.contains('is-playing')) {
         scene.classList.remove('is-playing');
         void scene.offsetWidth;
@@ -108,7 +108,8 @@ if (reducedMotion) {
             if (!scene.classList.contains('is-playing')) return;
             scene.classList.add('is-complete');
             scene.classList.remove('is-playing');
-          }, scene.classList.contains('explorer-panel') ? 2100
+          }, scene.classList.contains('explorer-finding') ? 1450
+            : scene.classList.contains('explorer-panel') ? 2100
             : scene.classList.contains('memory-art') ? 5000
             : scene.classList.contains('agent-art') ? 3000
             : 3400);
@@ -124,6 +125,9 @@ if (reducedMotion) {
     scheduled = true;
     requestAnimationFrame(updateScenes);
   };
+  document.addEventListener('use-example-change', scheduleUpdate);
+  const sceneResizeObserver = new ResizeObserver(scheduleUpdate);
+  onceScenes.forEach(scene => sceneResizeObserver.observe(scene));
   window.addEventListener('scroll', scheduleUpdate, { passive: true });
   window.addEventListener('resize', scheduleUpdate);
   scheduleUpdate();

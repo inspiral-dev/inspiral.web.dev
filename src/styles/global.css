@@ -111,6 +111,7 @@ h1 { max-width: 12ch; margin-bottom: .25rem; color: #141c1f; font-family: 'Newsr
 .hero-svg svg { width: 100%; height: auto; }
 .hero-caption { width: min(calc(100% - 3.5rem), 36rem); margin: .25rem auto 0; color: #596366; font-family: 'DM Sans', Arial, sans-serif; font-size: 1rem; line-height: 1.4; text-align: center; }
 .hero-cta { align-self: center; margin-top: .25rem; }
+.button.hero-cta--desktop { display: none; }
 .button { min-height: 3.5rem; display: inline-flex; align-items: center; justify-content: center; gap: .65rem; padding: .75rem 1.4rem; border-radius: 999px; font-family: 'DM Sans', Arial, sans-serif; font-weight: 700; text-decoration: none; }
 .button-primary { width: min(calc(100vw - 3.25rem), 21.125rem); min-height: 3.5rem; background: #1f6b5e; color: white; }
 .button-primary { font-size: 1.0625rem; }
@@ -465,4 +466,33 @@ h1 { max-width: 12ch; margin-bottom: .25rem; color: #141c1f; font-family: 'Newsr
   margin: 0 0 18px;
   color: var(--ink);
   font: 400 16px/1.45 var(--sans);
+}
+
+@media (min-width: 1200px) {
+  .site-header--home, .hero {
+    --home-start: max(6vw, calc((100vw - 84.5rem) / 2 + .8125rem));
+    --home-end: max(4vw, calc((100vw - 84.5rem) / 2 - .8125rem));
+  }
+  .site-header--home {
+    /* Match the visible frame inside the illustration’s right gutter. */
+    --frame-inset: min(.9333vw, 14px);
+    width: auto;
+    margin-inline: var(--home-start) calc(var(--home-end) + var(--frame-inset));
+  }
+  .site-header--home .product-menu-panel { right: calc(var(--home-end) + var(--frame-inset)); }
+  .hero {
+    grid-template-columns: minmax(0, 610fr) minmax(0, 726fr);
+    column-gap: 1vw;
+    padding: 3.9375rem var(--home-end) 2.5rem var(--home-start);
+    background: #fffefd;
+  }
+  .hero h1 { font-size: clamp(3.25rem, 4.4vw, 4.375rem); }
+  .hero-art--desktop { width: 100%; margin: 0; }
+  .hero-caption { grid-column: 1 / -1; grid-row: 2; justify-self: center; width: auto; max-width: none; margin: .5rem 0 0; font-size: 1.0625rem; text-align: center; }
+  .hero-caption { display: flex; align-items: center; gap: 1.5rem; }
+  .hero-caption .caption-separator { display: none; }
+  .caption-item { display: inline-flex; align-items: center; gap: .5rem; }
+  .caption-item::before { content: ''; width: .375rem; height: .375rem; border-radius: 50%; background: currentColor; }
+  .button.hero-cta--desktop { display: inline-flex; width: clamp(18rem, 21vw, 21rem); margin-top: 2rem; }
+  .button.hero-cta--mobile { display: none; }
 }

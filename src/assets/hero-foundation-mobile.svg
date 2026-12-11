@@ -51,9 +51,9 @@
 
   <!-- Three bounded clusters contain connected, qualified traversal paths. -->
   <g fill="#fff" fill-opacity=".78" stroke="#cbd8d9" stroke-width="1.2">
-    <ellipse cx="87" cy="158" rx="48" ry="24"/>
-    <ellipse cx="195" cy="158" rx="54" ry="24"/>
-    <ellipse cx="303" cy="158" rx="48" ry="24"/>
+    <ellipse cx="87" cy="158" rx="48" ry="28"/>
+    <ellipse cx="195" cy="158" rx="54" ry="28"/>
+    <ellipse cx="303" cy="158" rx="48" ry="28"/>
   </g>
   <g fill="none" stroke="#9cafb5" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
     <path d="M72 152 91 162 108 153"/>

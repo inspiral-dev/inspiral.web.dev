@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 348" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 334" role="img" aria-labelledby="title desc">
   <title id="title">Business knowledge becomes usable by people, apps, and agents</title>
   <desc id="desc">Three connected layers show source documents informing meanings, which are qualified into three bounded knowledge discovery clusters for people, apps, and agents.</desc>
   <defs>
-    <clipPath id="mobile-stack-clip"><rect x="17" y="95" width="356" height="236" rx="20"/></clipPath>
+    <clipPath id="mobile-stack-clip"><rect x="17" y="95" width="356" height="222" rx="20"/></clipPath>
     <marker id="mobile-arrow" markerWidth="7" markerHeight="7" refX="5.5" refY="3.5" orient="auto">
       <path d="M1 1 5.5 3.5 1 6" fill="none" stroke="#557f8d" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
     </marker>
@@ -39,21 +39,26 @@
   <g clip-path="url(#mobile-stack-clip)">
     <rect x="17" y="95" width="356" height="96" fill="#f5faf8"/>
     <rect x="17" y="191" width="356" height="96" fill="#fbfcfb"/>
-    <rect x="17" y="287" width="356" height="44" fill="#fffdf9"/>
+    <rect x="17" y="287" width="356" height="30" fill="#fffdf9"/>
     <path d="M17 191H373M17 287H373" stroke="#cbd6d7" stroke-width="1.2"/>
   </g>
-  <rect x="17" y="95" width="356" height="236" rx="20" fill="none" stroke="#bfcaca" stroke-width="1.4"/>
+  <rect x="17" y="95" width="356" height="222" rx="20" fill="none" stroke="#bfcaca" stroke-width="1.4"/>
   <g fill="#226c60" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="750" letter-spacing=".35">
     <text x="32" y="115">KNOWLEDGE DISCOVERY</text>
     <text x="32" y="211">MEANINGS</text>
   </g>
-  <text x="32" y="321" fill="#71807f" font-family="Inter, Arial, sans-serif" font-size="9.8" font-weight="650" letter-spacing=".3">SOURCES</text>
+  <text x="32" y="309" fill="#71807f" font-family="Inter, Arial, sans-serif" font-size="9.8" font-weight="650" letter-spacing=".3">SOURCES</text>
 
-  <!-- Three bounded groups of dots indicate qualified clusters without implying a graph. -->
+  <!-- Three bounded clusters contain connected, qualified traversal paths. -->
   <g fill="#fff" fill-opacity=".78" stroke="#cbd8d9" stroke-width="1.2">
     <ellipse cx="87" cy="158" rx="48" ry="20"/>
     <ellipse cx="195" cy="158" rx="54" ry="20"/>
     <ellipse cx="303" cy="158" rx="48" ry="20"/>
+  </g>
+  <g fill="none" stroke="#9cafb5" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M72 152 91 162 108 153"/>
+    <path d="M174 158 190 150 201 166 216 155"/>
+    <path d="M283 154 302 164 321 152"/>
   </g>
   <g stroke="#fff" stroke-width="1">
     <circle cx="72" cy="152" r="4.5" fill="#12bdb7"/><circle cx="91" cy="162" r="4.5" fill="#3998d5"/><circle cx="108" cy="153" r="4.5" fill="#5c176f"/>
@@ -81,12 +86,12 @@
 
   <!-- Unnamed source documents: quiet symbols only, with no invented evidence labels. -->
   <g fill="#f6f8f6" stroke="#cbd5d4" stroke-width="1.15" stroke-linejoin="round">
-    <path d="M123 311h7l3 3v10h-10zM130 311v3h3"/>
-    <path d="M183 311h7l3 3v10h-10zM190 311v3h3"/>
-    <path d="M243 311h7l3 3v10h-10zM250 311v3h3"/>
-    <path d="M303 311h7l3 3v10h-10zM310 311v3h3"/>
+    <path d="M123 298h7l3 3v10h-10zM130 298v3h3"/>
+    <path d="M183 298h7l3 3v10h-10zM190 298v3h3"/>
+    <path d="M243 298h7l3 3v10h-10zM250 298v3h3"/>
+    <path d="M303 298h7l3 3v10h-10zM310 298v3h3"/>
   </g>
   <g stroke="#d1dad9" stroke-width="1" stroke-linecap="round">
-    <path d="M125 318h5m-5 3h5M185 318h5m-5 3h5M245 318h5m-5 3h5M305 318h5m-5 3h5"/>
+    <path d="M125 307h5m-5 3h5M185 307h5m-5 3h5M245 307h5m-5 3h5M305 307h5m-5 3h5"/>
   </g>
 </svg>

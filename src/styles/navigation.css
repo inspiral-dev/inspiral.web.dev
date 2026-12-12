@@ -39,6 +39,8 @@
 .site-footer--global nav a { color: var(--body); text-decoration: none; }
 .site-footer--global nav a:hover { color: var(--teal); text-decoration: underline; }
 .site-footer--global nav small { color: #795b20; font-size: .7rem; }
+.site-footer-attribution { grid-column: 1 / -1; width: 100%; margin: 0; padding-top: 1rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .78rem; }
+.site-footer-attribution a { color: inherit; text-underline-offset: .18em; }
 
 @media (max-width: 1099px) {
   .mega-nav.site-nav, .mega-nav.site-nav.is-open { right: 1rem; left: 1rem; width: auto; display: none; grid-template-columns: 1fr; gap: 0; max-height: calc(100dvh - 4.5rem); overflow: auto; padding: .65rem 1rem 1rem; }

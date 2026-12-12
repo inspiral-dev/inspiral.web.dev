@@ -1,6 +1,9 @@
 const menuButton = document.querySelector<HTMLButtonElement>('.menu-toggle');
 const navigation = document.querySelector<HTMLElement>('#site-navigation');
 const siteHeader = document.querySelector<HTMLElement>('.site-header');
+const updateHeader = () => siteHeader?.classList.toggle('is-scrolled', window.scrollY > 80);
+window.addEventListener('scroll', updateHeader, { passive: true });
+updateHeader();
 const menuTriggers = [...document.querySelectorAll<HTMLButtonElement>('[data-menu-trigger]')];
 const menuPanels = [...document.querySelectorAll<HTMLElement>('.mega-panel')];
 let activeMenu: string | null = null;

@@ -7,7 +7,7 @@
 .mega-nav :is(.mega-trigger, .mega-top-link):focus-visible { border-radius: .25rem; outline: 2px solid var(--focus); outline-offset: 4px; }
 .mega-nav .mega-top-link { min-height: 44px; display: inline-flex; align-items: center; }
 .mega-nav .mega-panel[hidden] { display: none; }
-.mega-panel { position: absolute; z-index: 23; top: calc(100% + .5rem); right: 0; width: min(68rem, calc(100vw - 3rem)); max-height: calc(100dvh - 6rem); overflow: auto; padding: 1.3rem; border: 1px solid var(--line); border-radius: 1rem; background: #fffefa; box-shadow: 0 1rem 3rem rgb(20 28 31 / 18%); text-align: left; }
+.mega-panel { position: absolute; z-index: 23; top: calc(100% + .5rem); right: 0; width: min(68rem, 90vw); max-height: calc(100dvh - 6rem); overflow: auto; padding: 1.3rem; border: 1px solid var(--line); border-radius: 1rem; background: #fffefa; box-shadow: 0 1rem 3rem rgb(20 28 31 / 18%); text-align: left; }
 .mega-panel-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.15rem; padding-bottom: .7rem; border-bottom: 1px solid var(--line); }
 .mega-panel-head strong { font-size: 1.05rem; }
 .mega-panel-head button { width: 36px; height: 36px; display: grid; place-items: center; border: 0; border-radius: 50%; background: #edf2ef; color: var(--ink); cursor: pointer; font-size: 1.35rem; line-height: 1; }

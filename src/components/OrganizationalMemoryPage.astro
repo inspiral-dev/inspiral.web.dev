@@ -20,7 +20,7 @@ const [memoryHeroDesktopWebp, memoryHeroMobileWebp] = await Promise.all([
           <div>
             <small class="label">Organizational Memory</small>
             <h1>Preserve knowledge and the context to reuse it.</h1>
-            <p>Organizational Memory keeps the work of Meaning and Knowledge Discovery available to people, apps and AI agents.</p>
+            <p>Organizational Memory connects the work of Meaning and Knowledge Discovery. People can inspect it; apps and AI agents can reuse selected knowledge through suitable integrations.</p>
             <a class="button" href="#retained-work">Inspect a retained cluster ↓</a>
           </div>
           <picture>
@@ -38,6 +38,7 @@ const [memoryHeroDesktopWebp, memoryHeroMobileWebp] = await Promise.all([
           </div>
           <div class="card">
             <small>ShiftBy.sg · Organizational Memory</small>
+            <p class="source-context">The source uses Organizational Memory to name a business capability. This page describes Inspiral’s capability for retaining and connecting knowledge.</p>
             <div class="path"><span class="node">Organizational Memory</span><b>addresses →</b><span class="node">Problem</span>
             </div>
             <h3>Preserving context can help people understand retained records.</h3>
@@ -57,48 +58,31 @@ const [memoryHeroDesktopWebp, memoryHeroMobileWebp] = await Promise.all([
         </section>
         <section id="contentstudio" class="capability-section editorial">
           <div>
-            <small class="label">ContentStudio · Separate recorded example</small>
-            <h2>One retained cluster can support several articles.</h2>
-            <p>ContentStudio can draw on the same qualified knowledge to answer different readers’ questions.</p>
+            <small class="label">ContentStudio · Recorded article trace</small>
+            <span class="status-tag">In development</span>
+            <h2>Trace an article back to its Knowledge Cluster.</h2>
+            <p>Its path runs from the Brief through the selected audience, Opportunity and Proposal to a Knowledge Cluster.</p>
+            <a class="button" href="/contentstudio">Explore ContentStudio <span aria-hidden="true">→</span></a>
           </div>
           <div class="card">
-            <small>Example titles from the Explain collection</small>
-            <div class="titles" aria-label="Two article ideas from one retained Explain cluster">
-              <svg viewBox="0 0 420 190" role="img" aria-labelledby="article-one-title">
-                <title id="article-one-title">What a retrieved record can tell you—and what it can’t authorize.</title>
-                <rect x="1" y="1" width="418" height="188" rx="12" fill="#fffefa" stroke="#d8dfdb" />
-                <text x="22" y="34" fill="#21695e" font-family="sans-serif" font-size="13" font-weight="700" letter-spacing="1.2">EXPLAIN · ARTICLE IDEA</text>
-                <path d="M22 53h68" stroke="#1f6b5e" stroke-width="3" stroke-linecap="round" />
-                <text x="22" y="91" fill="#17211f" font-family="Georgia,serif" font-size="25" font-weight="600">What a retrieved record</text>
-                <text x="22" y="121" fill="#17211f" font-family="Georgia,serif" font-size="25" font-weight="600">can tell you—and what it</text>
-                <text x="22" y="151" fill="#17211f" font-family="Georgia,serif" font-size="25" font-weight="600">can’t authorize.</text>
-                <circle cx="386" cy="160" r="13" fill="#eaf4f1" />
-                <path d="M380 160h12m-5-5 5 5-5 5" fill="none" stroke="#1f6b5e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
-              </svg>
-              <svg viewBox="0 0 420 190" role="img" aria-labelledby="article-two-title">
-                <title id="article-two-title">Recovering context without rewriting the record.</title>
-                <rect x="1" y="1" width="418" height="188" rx="12" fill="#fffefa" stroke="#d8dfdb" />
-                <text x="22" y="34" fill="#21695e" font-family="sans-serif" font-size="13" font-weight="700" letter-spacing="1.2">EXPLAIN · ARTICLE IDEA</text>
-                <path d="M22 53h68" stroke="#1f6b5e" stroke-width="3" stroke-linecap="round" />
-                <text x="22" y="98" fill="#17211f" font-family="Georgia,serif" font-size="25" font-weight="600">Recovering context</text>
-                <text x="22" y="128" fill="#17211f" font-family="Georgia,serif" font-size="25" font-weight="600">without rewriting the</text>
-                <text x="22" y="158" fill="#17211f" font-family="Georgia,serif" font-size="25" font-weight="600">record.</text>
-                <circle cx="386" cy="160" r="13" fill="#eaf4f1" />
-                <path d="M380 160h12m-5-5 5 5-5 5" fill="none" stroke="#1f6b5e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
-              </svg>
-            </div>
-            <div class="rule">
-              <small>One recorded article run</small>
-              <p class="steps">Opportunity → Audience → Brief → Article</p>
-            </div>
+            <small>Source to Article lineage</small>
+            <ol class="article-lineage" aria-label="Recorded article lineage from ContentStudio to its Knowledge Cluster">
+              <li><span class="lineage-type">Article · Ready for Approval</span><strong>What the Record Said Then, What Still Applies, and What We Infer Now</strong></li>
+              <li><span class="lineage-type">Brief</span><strong>What Was Recorded Then, What Still Applies, and What We Infer Now</strong></li>
+              <li><span class="lineage-type">Selected audience</span><strong>Knowledge Management Leader</strong></li>
+              <li><span class="lineage-type">Opportunity</span><strong>What Was Recorded Then, What Still Applies, and What We Infer Now</strong></li>
+              <li><span class="lineage-type">Proposal</span><strong>What was known then versus what is inferred now</strong></li>
+              <li><span class="lineage-type">Knowledge Cluster</span><strong class="cluster-id">59175274-2D63-456E-9C56-55AC012427CC</strong></li>
+            </ol>
           </div>
         </section>
         <section class="capability-section">
           <div>
             <small class="label">Knowledge Explorer · Proposed use</small>
+            <span class="status-tag">In development</span>
             <h2>How could an agent answer from a qualified path?</h2>
             <p>An agent could apply a retained path to a new question and show where its evidence ends.</p>
-            <a class="button" href="/#knowledge-explorer">Knowledge Explorer overview <span aria-hidden="true">→</span></a>
+            <a class="button" href="/knowledge-explorer">Knowledge Explorer overview <span aria-hidden="true">→</span></a>
           </div>
           <div class="card">
             <small>Proposed Knowledge Explorer example</small>
@@ -123,6 +107,14 @@ const [memoryHeroDesktopWebp, memoryHeroMobileWebp] = await Promise.all([
           <article><h3>Can retained knowledge become stale?</h3><p>Yes. Conditions, circumstances and source information can change. A person or agent must check fit for the new task and may need further research. Retention does not automatically update or requalify a cluster when a source changes.</p></article>
           <article><h3>Can I reuse a meaning without a cluster?</h3><p>Yes. A validated meaning is a reusable starting point with its source, scope and status. Knowledge Discovery can research eligible meanings further when the task needs a cluster; it is not a prerequisite for direct inspection or reuse.</p></article>
         </div>
+      </section>
+      <section class="om-contact" aria-labelledby="om-contact-title">
+        <div>
+          <small class="label">Continue the conversation</small>
+          <h2 id="om-contact-title">Where could retained knowledge help your team?</h2>
+          <p>Tell us what knowledge you need to preserve or reuse.</p>
+        </div>
+        <a class="button" href="mailto:anandakrishnam@shiftby.sg?subject=Discuss%20Organizational%20Memory">Discuss your use case <span aria-hidden="true">→</span></a>
       </section>
     </main>
 

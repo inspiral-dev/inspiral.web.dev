@@ -71,9 +71,13 @@
   box-shadow: 0 10px 28px #1f433314;
 }
 .proof-passages { position: relative; z-index: 1; width: 76%; padding: 13px; }
-.proof-passages-crop { margin-top: 8px; overflow: hidden; border-radius: 8px; }
-.proof-passages img { display: block; }
-.proof-detail { position: relative; z-index: 2; width: 88%; margin: -54px 0 0 12%; padding: 18px 22px 20px; }
+.proof-passages-preview { margin-top: 12px; }
+.proof-passages-heading { display: block; margin-bottom: 10px; font-weight: 700; }
+.proof-passages-heading small { margin-left: 8px; color: var(--body); }
+.proof-passages-row { display: flex; align-items: center; gap: 10px; padding: 12px; border-radius: 10px; background: #e5e6e5; font-size: 15px; line-height: 1.3; }
+.proof-passages-row span { flex: none; color: var(--body); font-weight: 400; }
+.proof-passages-row strong { font-weight: 600; }
+.proof-detail { position: relative; z-index: 2; width: 88%; margin: -14px 0 0 12%; padding: 18px 22px 20px; }
 .proof-detail h2 { margin: 3px 0 8px; font: 600 clamp(25px, 2.3vw, 34px)/1.04 var(--serif); letter-spacing: -.035em; }
 .proof-detail p { margin: 0 0 10px; color: #485550; }
 .proof-detail strong { display: block; padding: 9px 12px; border-left: 3px solid var(--teal); background: #edf3e9; font-size: 15px; line-height: 1.35; }
@@ -88,19 +92,83 @@
 .passage-detail, .passage-result { position: relative; border-radius: 14px; }
 .passage-detail { padding: 22px 26px 32px; }
 .passage-detail h3 { font-size: 30px; }
-.passage-lead { color: #485550; margin: 12px 0; }
+.passage-detail > p:not(.source-label, .passage-highlight) { color: #485550; margin: 12px 0; }
 .passage-highlight { margin: 0; padding: 10px 14px; border-left: 3px solid var(--teal); background: #edf3e9; font-weight: 700; }
-.passage-detail details { margin-top: 14px; }
-.passage-detail details p { margin: .6em 0; }
-.passage-detail summary, .passage-result a { color: var(--teal); font-size: 15px; font-weight: 600; }
-.passage-detail summary { cursor: pointer; width: fit-content; }
+.passage-result a { color: var(--teal); font-size: 15px; font-weight: 600; }
 .passage-result { padding: 16px 20px; }
+.passage-connection { display: block; margin-bottom: 12px; color: var(--teal); font-size: 14px; font-weight: 600; }
 .passage-result strong { font-size: 14px; }
+.meaning-category { display: block; margin-top: 2px; color: var(--body); font-size: 13px; font-weight: 400; }
 .passage-result p { margin: 4px 0; font-size: 19px; font-weight: 600; line-height: 1.24; }
-.lineage-panel summary { font-weight: 700; }
 .meaning-split { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
-.lineage-panel { width: min(100%, 470px); }
-.lineage-panel summary { cursor: pointer; padding-block: 12px; color: var(--teal); }
+.lineage-panel {
+  width: min(100%, 470px);
+  padding: 12px 22px 16px 0;
+}
+.lineage-bubble {
+  position: relative;
+  padding: clamp(16px, 2vw, 24px);
+  border: 1px solid #cfdbd7;
+  border-radius: 20px;
+  background: #f6f8f7;
+  box-shadow: 0 8px 24px rgb(30 56 48 / 9%);
+}
+.lineage-bubble::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: -8px;
+  width: 14px;
+  height: 14px;
+  background: inherit;
+  border: solid #cfdbd7;
+  border-width: 1px 1px 0 0;
+  border-top-right-radius: 3px;
+  transform: translateY(-50%) rotate(45deg);
+}
+.meaning-main .lineage-bubble figcaption {
+  margin-bottom: 14px;
+  color: var(--ink);
+  font-size: 18px;
+}
+.lineage-bubble ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.lineage-bubble li {
+  position: relative;
+  padding: 10px 14px 10px 32px;
+  border-radius: 10px;
+  background: white;
+  font-size: 16px;
+  line-height: 1.4;
+}
+.lineage-bubble li + li { margin-top: 14px; }
+.lineage-bubble li + li::before {
+  content: "";
+  position: absolute;
+  left: 17px;
+  bottom: 100%;
+  height: 14px;
+  border-left: 1px solid #baccc6;
+}
+.lineage-bubble li span {
+  display: block;
+  margin-bottom: 2px;
+  color: #51605c;
+  font-size: 13px;
+}
+.lineage-bubble li span::before {
+  content: "";
+  position: absolute;
+  left: 14px;
+  top: 16px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #1475df;
+}
 
 .meaning-main :is(.meaning-decision, .meaning-validation) {
   grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
@@ -111,23 +179,75 @@
 .meaning-page .meaning-decision h2 { font-size: clamp(34px, 3.2vw, 48px); }
 .meaning-decision-copy p { max-width: 38ch; margin: 18px 0 0; color: var(--body); }
 .meaning-main figcaption { font-weight: 600; font-size: 15px; margin-bottom: 12px; color: #47554f; }
-.outcome-desktop, .outcome-mobile, .validation-crop { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
-.outcome-mobile { display: none; }
+.retained-outcome {
+  padding: clamp(16px, 2vw, 24px);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface-card);
+  box-shadow: 0 4px 16px rgb(30 56 48 / 6%);
+}
+.retained-outcome p {
+  margin: 0;
+  color: var(--ink);
+  font-size: clamp(18px, 2vw, 22px);
+  font-weight: 600;
+}
+.outcome-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 14px;
+  border-top: 1px solid var(--line);
+  color: var(--teal);
+  font-size: 15px;
+}
+.meaning-decision .outcome-meta a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin: 0;
+}
 .meaning-decision a { display: inline-block; margin-top: 8px; }
 .meaning-main .meaning-validation { min-height: 540px; }
 .meaning-page .meaning-validation h2 { font-size: clamp(38px, 4vw, 62px); }
 .meaning-validation p { margin: 18px 0 0; max-width: 47ch; }
-.validation-crop {
-  width: min(100%, 420px);
-  aspect-ratio: 510 / 255;
-  background-color: white;
-  background-image: var(--deferred-background-image, none);
-  background-position: left 62.1%;
-  background-size: 100% auto;
-  background-repeat: no-repeat;
+.meaning-workflow {
+  max-width: 470px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface-card);
+  box-shadow: 0 4px 16px rgb(30 56 48 / 6%);
+}
+.workflow-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 12px;
+  padding: 16px 20px;
+}
+.meaning-workflow ol { margin: 0; padding: 0; list-style: none; }
+.meaning-workflow li {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr);
+  column-gap: 12px;
+  border-top: 1px solid var(--line);
+  padding: 10px 20px;
+  font-size: 16px;
+}
+.meaning-workflow li::before { content: "✓"; grid-row: span 2; display: grid; place-items: center; width: 19px; height: 19px; border-radius: 50%; background: #2bbf68; color: white; font-size: 13px; font-weight: 700; }
+.meaning-workflow span { display: block; grid-column: 2; color: var(--body); font-size: 14px; }
+.meaning-workflow .workflow-check {
+  background: #f0f6f3;
+  box-shadow: inset 3px 0 var(--teal);
 }
 .meaning-validation .validation-note { max-width: 52ch; margin: 10px 0 0; color: var(--body); font-size: 15px; }
 .meaning-validation .meaning-button { margin-top: 28px; }
+.meaning-main .meaning-reuse { padding-block: 52px; background: #fbfaf6; }
+.meaning-reuse h2 { max-width: 18ch; margin-top: 8px; }
+.meaning-reuse p { max-width: 60ch; margin: 16px 0 0; color: var(--body); }
+.meaning-reuse a { color: var(--teal); }
 
 @media (min-width: 821px) {
   .meaning-main .meaning-opening {
@@ -138,16 +258,6 @@
   }
   .meaning-page .meaning-opening h1 { margin-block: 16px 30px; }
   .meaning-proof blockquote { letter-spacing: normal; }
-}
-
-@media (max-width: 1024px) {
-  .proof-passages-crop { height: clamp(5.875rem, 12vw, 7.5rem); }
-  .proof-passages-crop img { width: min(160%, 650px); max-width: none; }
-}
-
-@media (max-width: 820px) {
-  .proof-passages-crop { height: 58px; }
-  .proof-passages-crop img { margin-top: calc(8px - min(16.84%, 68.4px)); }
 }
 
 @media (max-width: 820px) {
@@ -181,10 +291,8 @@
     box-shadow: 0 3px 10px rgb(27 42 35 / 8%);
   }
   .passage-detail h3 { font-size: 23px; }
-  .passage-lead { margin: 8px 0; }
+  .passage-detail > p:not(.source-label, .passage-highlight) { margin: 8px 0; }
   .passage-highlight { padding: 8px 10px; }
-  .passage-detail details { margin-top: 3px; }
-  .passage-detail summary { line-height: 44px; }
   .passage-result {
     width: 88%;
     margin: -10px 0 0 auto;
@@ -197,28 +305,10 @@
   .lineage-panel { margin-top: 16px; }
   .meaning-decision figure { margin-top: 14px; }
   .meaning-decision figcaption { margin-bottom: 5px; }
-  .outcome-desktop { display: none; }
-  .outcome-mobile { display: block; padding: 10px 14px; background: white; container-type: inline-size; }
-  /* Wrap the native row at a word boundary, preserving the original status and lineage cue. */
-  .outcome-mobile span {
-    display: block;
-    --unit: min(.72px, .24cqw);
-    background-image: var(--deferred-background-image, none);
-    background-size: calc(1148 * var(--unit)) auto;
-    background-repeat: no-repeat;
-    width: calc(var(--w) * var(--unit));
-    height: calc(var(--h) * var(--unit));
-    background-position: calc(var(--x) * var(--unit)) calc(var(--y) * var(--unit));
-  }
-  .crop-title { --x: -11; --y: -18; --w: 135; --h: 42; margin-bottom: 8px; }
-  .crop-first { --x: -35; --y: -119; --w: 311; --h: 34; }
-  .crop-second { --x: -347; --y: -119; --w: 416; --h: 34; }
-  .outcome-mobile > div { display: flex; justify-content: space-between; margin-top: 8px; }
-  .crop-valid { --x: -32; --y: -164; --w: 90; --h: 33; }
-  .crop-lineage { --x: -1019; --y: -164; --w: 90; --h: 33; }
-  .meaning-main .meaning-validation { padding-block: 54px; min-height: 0; }
+  .meaning-main .meaning-validation { padding-block: 18px; min-height: 0; }
   .meaning-page .meaning-validation h2 { font-size: 40px; }
-  .meaning-validation figure { margin-top: 24px; }
+  .meaning-validation figure { margin-top: 16px; }
+  .meaning-validation .meaning-button { margin-top: 10px; }
 }
 
 @media (max-width: 600px) {
@@ -248,8 +338,12 @@
 }
 
 @media (max-width: 400px) {
-  .meaning-main .meaning-opening { padding-top: 18px; }
-  .meaning-opening .meaning-proof { margin-top: 16px; }
+  .meaning-main .meaning-opening { padding-top: 18px; padding-bottom: 16px; }
+  .meaning-opening .meaning-proof { margin-top: 0; }
+  .meaning-main .meaning-validation { padding-block: 8px; }
+  .meaning-validation figure { margin-top: 10px; }
+  .meaning-workflow li { padding-block: 8px; }
+  .meaning-validation .meaning-button { margin-top: 6px; }
 }
 
 @media (max-width: 360px) {

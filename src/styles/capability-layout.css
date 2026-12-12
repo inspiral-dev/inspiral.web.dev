@@ -85,7 +85,7 @@
 }
 
 /* Put optional context labels in the space above the shared heading line. */
-.capability-section div:has(> :is(.label, .om-eyebrow) + h2) {
+.capability-section div:has(> :is(.label, .om-eyebrow) + h2, > :is(.label, .om-eyebrow) + .status-tag + h2) {
   position: relative;
 }
 .capability-section div:has(> h2) > :is(.label, .om-eyebrow) {

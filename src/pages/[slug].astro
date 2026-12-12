@@ -16,7 +16,7 @@ const isSharedOperations = Astro.params.slug === 'shared-operations';
 const isQualityControl = Astro.params.slug === 'quality-control';
 const isKnowledgeDiscovery = Astro.params.slug === 'knowledge-discovery';
 const isOrganizationalMemory = Astro.params.slug === 'organizational-memory';
-const description = 'See a recorded Organizational Memory passage, a separately inspectable Outcome, its Lineage, and how a business meaning may be reused with its source in view.';
+const description = 'Meaning identifies and validates business interpretations in source passages, keeping their categories, evidence, and lineage available for review and reuse.';
 ---
 {isSharedOperations && <SharedOperationsPage />}
 {isQualityControl && <QualityControlPage />}
@@ -30,13 +30,13 @@ const description = 'See a recorded Organizational Memory passage, a separately 
         <div>
           <small>MEANING</small>
           <h1 id="meaning-heading">Use a business meaning with its source in view.</h1>
-          <p class="capability-hero-intro">An AI agentic workflow traces each interpretation back to its passage.</p>
+          <p class="capability-hero-intro">Meaning validates interpretations against source passages. Outcome is a business meaning category.</p>
           <a class="meaning-button" href="#meaning-example">Inspect the source passage ↓</a>
         </div>
         <div class="meaning-proof" aria-label="Organizational Memory passage and selected meaning">
           <article class="meaning-card proof-passages">
             <small>Organizational Memory · Passage 1 of 11 · 41 meanings</small>
-            <img src="/meaning-assets/passage-rows.webp" width="922" height="442" alt="The product’s passage list with Passage 1, Governing theme: Understanding, selected." />
+            <div class="proof-passages-crop"><img src="/meaning-assets/passage-rows.webp" width="922" height="442" alt="The product’s passage list with Passage 1, Governing theme: Understanding, selected." /></div>
           </article>
           <article class="meaning-card proof-detail">
             <small>Passage 1 · Governing theme</small>
@@ -53,13 +53,10 @@ const description = 'See a recorded Organizational Memory passage, a separately 
       </section>
 
       <section class="capability-section meaning-passage" aria-labelledby="meaning-example">
-        <h2 id="meaning-example">Trace this Outcome to its passage.</h2>
+        <h2 id="meaning-example">Inspect the passage behind this Outcome.</h2>
         <div class="passage-cascade">
-          <div>
-            <p class="source-label">Organizational Memory · Passage 1 of 11 · <span>41 meanings</span></p>
-            <img class="passage-rows" src="/meaning-assets/passage-rows.webp" width="922" height="442" alt="Passage 1 selected with passages 2 through 5 visible." />
-          </div>
           <article class="meaning-card passage-detail">
+            <p class="source-label">Organizational Memory · Passage 1 of 11 · <span>41 meanings</span></p>
             <h3>1. Governing theme: Understanding</h3>
             <p class="passage-lead">…so understanding can survive changes in people, projects, systems, suppliers, operating conditions, and time.</p>
             <p class="passage-highlight">Execution changes. Understanding preserves confidence.</p>
@@ -95,13 +92,16 @@ const description = 'See a recorded Organizational Memory passage, a separately 
       </section>
 
       <section class="capability-section meaning-decision meaning-split" aria-labelledby="reuse-heading">
-        <h2 id="reuse-heading">Does this Outcome still apply?</h2>
+        <div class="meaning-decision-copy">
+          <h2 id="reuse-heading">This Outcome passed the run’s validation checks.</h2>
+          <p>Valid records the source and category checks for this run. Its fit for a new task still needs review.</p>
+        </div>
         <div>
           <figure>
             <figcaption>Retained Outcome</figcaption>
-            <picture data-defer-srcset>
+            <picture>
               <source media="(max-width: 820px)" srcset="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" width="1" height="1" />
-              <source media="(min-width: 821px)" srcset="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" data-lazy-srcset="/meaning-assets/retained-outcome.webp" width="1148" height="248" />
+              <source media="(min-width: 821px)" srcset="/meaning-assets/retained-outcome.webp" width="1148" height="248" />
               <img class="outcome-desktop" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" width="1148" height="248" loading="lazy" decoding="async" alt="Outcome. Understanding preserves confidence as execution changes. Valid. Lineage." />
             </picture>
             <div class="outcome-mobile" data-defer-bg="/meaning-assets/retained-outcome.webp" role="img" aria-label="Outcome. Understanding preserves confidence as execution changes. Valid. Lineage.">
@@ -124,6 +124,7 @@ const description = 'See a recorded Organizational Memory passage, a separately 
           <figure>
             <figcaption>Organizational Memory · Meaning run</figcaption>
             <div class="validation-crop" data-defer-bg="/meaning-assets/meaning-workflow.webp" role="img" aria-label="Structural validation, 792 objects validated. Semantic validation, 122 calls completed."></div>
+            <p class="validation-note">These counts show run activity, not a quality score for this Outcome.</p>
           </figure>
           <a class="meaning-button" href="/knowledge-discovery">Explore Knowledge Discovery →</a>
         </div>

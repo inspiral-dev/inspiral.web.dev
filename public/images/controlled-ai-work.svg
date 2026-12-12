@@ -29,7 +29,7 @@
       <!-- The translucent check stays attached to the source beneath it. -->
       <path d="M177 133 H605 L642 167 V222 Q642 234 629 234 H177 Q163 234 163 220 V148 Q163 133 177 133Z" fill="url(#overlay)" stroke="#b5b5c8" stroke-width="2"/>
       <path d="M605 134 V155 Q605 168 620 168 H640" fill="#edeaf4" stroke="#c9c7d6" stroke-width="2"/>
-      <text x="402" y="173" text-anchor="middle" font-size="30">Meaning check</text>
+      <text x="395" y="160" text-anchor="middle" font-size="23"><tspan x="395">Does the passage support</tspan><tspan x="395" dy="27">this meaning?</tspan></text>
       <g stroke-linecap="round" stroke-width="10">
         <path d="M189 199h28m77 0h37m68 0h47m75 0h82" stroke="#c1c1d0"/>
         <path d="M233 199h43m189 0h38" stroke="#079e92"/>

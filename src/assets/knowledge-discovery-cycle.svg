@@ -178,12 +178,12 @@
     <path class="boundary expanded-boundary" d="M54 137 C54 87 111 65 170 84 C222 58 293 77 318 116 C377 59 474 48 535 72 C609 43 671 88 662 147 C691 194 663 246 622 265 C653 335 615 410 567 430 C576 492 526 542 479 535 C443 575 373 580 336 545 C281 570 217 550 196 510 C130 520 75 452 85 370 C43 324 39 193 54 137 Z" />
 
     <path class="knowledge-link" d="M158 190C203 214 239 245 271 276" />
-    <path class="knowledge-link" d="M334 330C379 360 419 380 461 397" />
+    <path class="knowledge-link" style="stroke:#176f65" d="M334 330C379 360 419 380 461 397" />
 
 
     <path class="probe-secondary" d="M358 272 C425 226 488 192 544 168" />
     <path class="probe-primary" d="M534 358 C548 301 563 244 579 195" />
-    <path class="qualified-link" d="M534 358 C548 301 563 244 579 195" />
+    <path class="qualified-link" style="stroke:#176f65" d="M534 358 C548 301 563 244 579 195" />
 
     <g class="candidates">
       <circle class="candidate-node" cx="696" cy="263" r="14" />

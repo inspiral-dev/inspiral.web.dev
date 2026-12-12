@@ -217,8 +217,10 @@
 
     <!-- Formula state: shown first -->
     <g class="state state-formula" style="color:var(--formula)">
-      <line class="selected-passage" stroke="currentColor" x1="335" y1="395" x2="565" y2="395"/>
       <path class="route" stroke="currentColor" d="M450 218V530M135 545V530H765V545M345 530V545M555 530V545"/>
+      <rect x="175" y="363" width="550" height="86" rx="12" fill="#fffefa" stroke="currentColor" stroke-width="2"/>
+      <text x="450" y="397" text-anchor="middle" fill="#172126" font-size="34" font-weight="600"><tspan x="450">The <tspan fill="#0b907f">test</tspan> is performed</tspan><tspan x="450" dy="37">on a <tspan fill="#0b907f">sample</tspan>.</tspan></text>
+
       <circle class="meaning-node ingredient-node" cx="135" cy="545" r="7"/>
       <circle class="meaning-node" stroke="currentColor" cx="345" cy="545" r="7"/>
       <circle class="meaning-node" stroke="currentColor" cx="555" cy="545" r="7"/>

@@ -157,11 +157,13 @@ if (reducedMotion) {
 
 document.querySelectorAll<HTMLButtonElement>('.motion-toggle').forEach((button) => {
   button.addEventListener('click', () => {
-    const figure = button.closest<HTMLElement>('[data-loop-art]');
+    const figure = document.getElementById(button.getAttribute('aria-controls') ?? '');
     if (!figure) return;
     const paused = figure.classList.toggle('is-paused');
     button.setAttribute('aria-pressed', String(paused));
-    button.textContent = paused ? 'Play illustration' : 'Pause illustration';
+    button.setAttribute('aria-label', paused ? 'Resume illustration' : 'Pause illustration');
+    const label = button.querySelector<HTMLElement>('.motion-toggle-label');
+    if (label) label.textContent = paused ? 'Resume' : 'Pause';
   });
 });
 

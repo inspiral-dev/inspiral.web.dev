@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 352" role="img" aria-labelledby="why-mobile-title why-mobile-description">
+  <title id="why-mobile-title">Scattered material becomes connected context</title>
+  <desc id="why-mobile-description">Separate records and a conversation appear above. Below, two source records connect to meaning, conditions, and evidence.</desc>
+  <text x="10" y="21" fill="#62706d" font-family="Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="1">RECORDS &amp; CONVERSATIONS</text>
+  <path d="M30 38h103l22 22v82a10 10 0 0 1-10 10H30a10 10 0 0 1-10-10V48a10 10 0 0 1 10-10Z" fill="#fffefa" stroke="#aebbb7" stroke-width="2"/>
+  <path d="M133 39v21h21" fill="none" stroke="#aebbb7" stroke-width="2"/>
+  <rect x="39" y="75" width="66" height="6" rx="3" fill="#74827e"/>
+  <rect x="39" y="94" width="90" height="5" rx="2.5" fill="#c5ceca"/>
+  <rect x="39" y="111" width="77" height="5" rx="2.5" fill="#c5ceca"/>
+  <path d="M234 48h72l14 14v51a8 8 0 0 1-8 8h-78a8 8 0 0 1-8-8V56a8 8 0 0 1 8-8Z" fill="#fffefa" stroke="#b8c7c1" stroke-width="2" transform="rotate(7 273 84)"/>
+  <path d="M244 75h48m-48 15h58" stroke="#c6d1cc" stroke-width="5" stroke-linecap="round" transform="rotate(7 273 84)"/>
+  <path d="M239 131h70a8 8 0 0 1 8 8v20a8 8 0 0 1-8 8h-27l-10 9v-9h-33a8 8 0 0 1-8-8v-20a8 8 0 0 1 8-8Z" fill="#fffefa" stroke="#b8c7c1" stroke-width="2"/>
+  <g fill="#c6d1cc"><circle cx="250" cy="149" r="2.5"/><circle cx="266" cy="149" r="2.5"/><circle cx="282" cy="149" r="2.5"/></g>
+  <path d="M179 163v22" stroke="#8ba99d" stroke-width="2"/><path d="m173 180 6 7 6-7" fill="none" stroke="#8ba99d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="10" y="212" fill="#176653" font-family="Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="1">CONTEXT CONNECTED</text>
+  <path d="M143 222h39l13 13v48a7 7 0 0 1-7 7h-45a7 7 0 0 1-7-7v-54a7 7 0 0 1 7-7Z" fill="#fffefa" stroke="#9ebeb3" stroke-width="2"/>
+  <path d="M182 223v12h12" fill="none" stroke="#9ebeb3" stroke-width="2"/>
+  <rect x="157" y="242" width="31" height="4" rx="2" fill="#8ab9aa"/>
+  <path d="M188 244c8-2 14-2 20-1" fill="none" stroke="#8ab9aa" stroke-width="2" stroke-linecap="round"/>
+  <path d="M30 228h103l22 22v77a10 10 0 0 1-10 10H30a10 10 0 0 1-10-10v-89a10 10 0 0 1 10-10Z" fill="#fffefa" stroke="#5d9487" stroke-width="2"/>
+  <path d="M133 229v21h21" fill="none" stroke="#5d9487" stroke-width="2"/>
+  <rect x="39" y="263" width="67" height="6" rx="3" fill="#1f6b5e"/>
+  <rect x="39" y="283" width="91" height="5" rx="2.5" fill="#c5d6cf"/>
+  <rect x="39" y="300" width="78" height="5" rx="2.5" fill="#9ccbbd"/>
+  <g fill="none" stroke-width="2.5" stroke-linecap="round"><path d="M117 302c40-45 64-59 95-59" stroke="#a890c9"/><path d="M132 303c37-3 62-3 80-3" stroke="#6faaa3"/><path d="M113 307c38 18 65 23 99 23" stroke="#a7c8d4"/></g>
+  <g font-family="Arial, sans-serif" font-size="12" font-weight="700"><circle cx="216" cy="243" r="8" fill="#a890c9"/><text x="231" y="247" fill="#5e4b76">Meaning</text><circle cx="216" cy="300" r="8" fill="#6faaa3"/><text x="231" y="304" fill="#176653">Conditions</text><circle cx="216" cy="330" r="8" fill="#a7c8d4"/><text x="231" y="334" fill="#476d7c">Evidence</text></g>
+</svg>

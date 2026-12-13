@@ -1,5 +1,5 @@
 ---
-type CurrentPage = 'home' | 'meaning' | 'knowledge-discovery' | 'organizational-memory' | 'quality-control' | 'shared-operations' | 'knowledge-explorer' | 'contentstudio' | 'roadmap' | 'about';
+type CurrentPage = 'home' | 'meaning' | 'knowledge-discovery' | 'organizational-memory' | 'quality-control' | 'shared-operations' | 'knowledge-explorer' | 'contentstudio' | 'use-cases' | 'roadmap' | 'about';
 interface Props { currentPage?: CurrentPage }
 const { currentPage = 'home' } = Astro.props;
 const isHome = currentPage === 'home';
@@ -39,7 +39,8 @@ const homeSection = (id: string) => `${isHome ? '' : '/'}#${id}`;
         </section>
       </div>
     </div>
-    <a class="mega-top-link" href={homeSection('meaning')}>How it works</a>
+    <a class="mega-top-link" href="/use-cases" aria-current={currentPage === 'use-cases' ? 'page' : undefined}>Use Cases</a>
+    <a class="mega-top-link" href={homeSection('why-inspiral')}>How it works</a>
     <button class="mega-trigger" type="button" data-menu-trigger="resources" aria-expanded="false" aria-controls="resources-panel">Resources <svg class="nav-chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m4 6 4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg></button>
     <a class="mega-top-link" href="/about" aria-current={currentPage === 'about' ? 'page' : undefined}>About</a>
     <div id="resources-panel" class="mega-panel mega-panel--resources" hidden>
@@ -47,7 +48,7 @@ const homeSection = (id: string) => `${isHome ? '' : '/'}#${id}`;
       <div class="mega-resource-list">
         <a class="mega-item" href="/roadmap" aria-current={currentPage === 'roadmap' ? 'page' : undefined}><strong>Roadmap</strong><span class="mega-description">What can be explored now and what is planned.</span></a>
         <a class="mega-item" href="/roadmap#articles"><span class="mega-item-line"><strong>Articles</strong><small class="mega-badge mega-badge--planned">Planned</small></span></a>
-        <a class="mega-item" href="/roadmap#architecture"><span class="mega-item-line"><strong>Architecture</strong><small class="mega-badge mega-badge--planned">Planned</small></span></a>
+        <a class="mega-item" href="/roadmap#architecture"><strong>Architecture</strong><span class="mega-description">The technologies and their roles in Inspiral.</span></a>
       </div>
     </div>
   </nav>

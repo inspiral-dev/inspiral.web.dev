@@ -14,6 +14,22 @@ import SiteLayout from '../layouts/SiteLayout.astro';
     <section id="integrations" class="brief-section"><span class="brief-status brief-status--planned">Planned</span><h2>AI Agents and integrations</h2><p>The <a href="/#ai-agent">Inspiral AI Agent</a> is illustrated on the homepage and remains planned. Inspiral MCP and ChatGPT integration are planned adapters to the Explorer answer service; their integration behavior is not shown as released.</p></section>
     <section id="knowledge-search" class="brief-section"><span class="brief-status brief-status--planned">Planned</span><h2>AI Knowledge Search</h2><p>Search API work has offline checks. Its role as a public product experience is still to be confirmed, so it is tracked here rather than presented as an available app.</p></section>
     <section id="articles" class="brief-section"><span class="brief-status brief-status--planned">Planned</span><h2>Articles</h2><p>A dedicated article library is planned. This roadmap entry is the current destination until there is published editorial content to browse.</p></section>
-    <section id="architecture" class="brief-section"><span class="brief-status brief-status--planned">Planned</span><h2>Architecture</h2><p>A public architecture guide is planned. This roadmap entry is the current destination until a reviewed guide is ready.</p></section>
+    <section id="architecture" class="brief-section architecture-overview">
+      <h2>Architecture and technology</h2>
+      <p>These technologies serve different roles in Inspiral. The detailed public architecture guide is still planned.</p>
+      <dl>
+        <div id="ai-models"><dt>AI models</dt><dd>OpenAI supports reviewed AI tasks. Apple Foundation Models assesses passages on device.</dd></div>
+        <div id="workflow"><dt>Workflow</dt><dd>Temporal coordinates durable work across the product flows.</dd></div>
+        <div id="knowledge"><dt>Knowledge</dt><dd>NornicDB supports connected knowledge and its relationships.</dd></div>
+        <div id="native-experience"><dt>Native experience</dt><dd>Swift and SwiftData support the native application and local data.</dd></div>
+      </dl>
+    </section>
   </main>
 </SiteLayout>
+<style>
+  .architecture-overview dl { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.5rem; margin:1.5rem 0 0; }
+  .architecture-overview dl > div { padding-top:.75rem; border-top:1px solid var(--line); scroll-margin-top:6rem; }
+  .architecture-overview dt { color:var(--ink); font-weight:700; }
+  .architecture-overview dd { margin:.25rem 0 0; color:var(--body); line-height:1.55; }
+  @media (max-width:600px) { .architecture-overview dl { grid-template-columns:1fr; } }
+</style>

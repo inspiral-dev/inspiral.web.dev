@@ -1,0 +1,122 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+---
+<SiteLayout
+  title="HR Policy — Use Cases — Inspiral"
+  description="An illustrative HR policy use case: review fictional company guidance against dated Singapore shared parental leave provisions."
+  currentPage="use-cases"
+>
+  <main id="main" class="hr-page">
+    <section class="story-section story-hero" aria-labelledby="hr-title">
+      <div class="story-inner story-split">
+        <div class="story-copy">
+          <a class="back-link" href="/use-cases#hr-policy">← All use cases</a>
+          <p class="eyebrow">HR Policy <span class="scope-badge">Illustrative use case</span></p>
+          <h1 id="hr-title">Leave rules changed. Which company guidance needs review?</h1>
+          <p>Singapore’s shared parental leave changes on 1 April 2026. HR checks a fictional six-week addendum and employee guide.</p>
+          <a class="text-action" href="#context">See where Inspiral fits <span aria-hidden="true">↓</span></a>
+        </div>
+        <figure class="story-art question-art" aria-label="Government guidance and fictional company documents to compare">
+          <div class="art-top"><span>Policy question</span><span>01 / 03</span></div>
+          <a class="document government" href="https://www.mom.gov.sg/employment-practices/leave/shared-parental-leave"><span class="document-type">Singapore government guidance</span><strong>Shared parental leave</strong><p>Ten weeks for qualifying dates from 1 April 2026</p><span class="source-action">Read MOM guidance ↗</span></a>
+          <div class="document-row">
+            <div class="document"><span class="document-type">Fictional global policy</span><p>“Country addenda set out local statutory leave.”</p></div>
+            <div class="document dated"><span class="document-type">Fictional Singapore addendum · 2025</span><p>“Eligible parents may share six weeks of leave.”</p></div>
+          </div>
+          <div class="next-record"><span>Next to check</span><strong>Employee guide</strong></div>
+        </figure>
+      </div>
+    </section>
+
+    <section id="context" class="story-section story-context" aria-labelledby="context-title">
+      <div class="story-inner story-split">
+        <div class="story-copy">
+          <p class="eyebrow">Where Inspiral helps</p>
+          <h2 id="context-title">Keep the change tied to its conditions.</h2>
+          <p>Inspiral’s reference approach could connect the dated government provision to the company passage, retaining the source, jurisdiction, relevant dates and conditions.</p>
+        </div>
+        <figure class="story-art comparison-art" aria-label="Six weeks for the earlier qualifying period and ten weeks from April 2026, compared with the fictional 2025 addendum">
+          <div class="art-top"><span>Source to company passage</span><span>02 / 03</span></div>
+          <div class="comparison-head"><span>Singapore shared parental leave</span><a href="https://www.mom.gov.sg/employment-practices/leave/shared-parental-leave">MOM ↗</a></div>
+          <div class="periods"><div><strong>6 weeks</strong><span>1 Apr 2025 – 31 Mar 2026</span></div><span class="period-arrow" aria-hidden="true">→</span><div class="new-period"><strong>10 weeks</strong><span>From 1 Apr 2026</span></div></div>
+          <div class="comparison-link" aria-hidden="true">↓</div>
+          <div class="company-excerpt"><span>Fictional Singapore addendum · 2025</span><strong>“Eligible parents may share six weeks of leave.”</strong></div>
+          <p class="review-lead">Review the wording for the later cohort. It may still describe the earlier one.</p>
+          <figcaption>Which provision applies depends on the qualifying birth, estimated delivery or formal adoption-intent date and other eligibility conditions. See full MOM guidance above.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="story-section story-review" aria-labelledby="review-title">
+      <div class="story-inner story-split">
+        <div class="story-copy">
+          <p class="eyebrow">How the team could use it</p>
+          <h2 id="review-title">Review the wording with its basis visible.</h2>
+          <p>An HR policy app could show the source beside company guidance. HR and legal reviewers decide what to revise, then approve any changes.</p>
+        </div>
+        <figure class="story-art review-art" aria-label="Proposed application view for human review of fictional company guidance">
+          <div class="art-top"><span>Proposed HR policy app</span><span>03 / 03</span></div>
+          <div class="review-item"><a class="review-source" href="https://www.mom.gov.sg/employment-practices/leave/shared-parental-leave">MOM ↗</a><strong>Ten weeks for qualifying dates from 1 Apr 2026</strong><small>Check eligibility and current guidance</small></div>
+          <div class="review-item"><span>Company addendum</span><strong>Six-week wording in the fictional 2025 edition</strong><small>Check intended cohort and revision</small></div>
+          <div class="review-item"><span>Global policy</span><strong>Local statutory leave belongs in country addenda</strong><small>Check relationship to the local wording</small></div>
+          <div class="review-item"><span>Employee guide</span><strong>Check for matching six-week wording</strong><small>Review any linked communication</small></div>
+          <div class="decision"><span>Human decision</span><strong>HR and legal review, approve and communicate changes</strong></div>
+          <figcaption>A review lead, not an employee entitlement answer or an automatic compliance verdict.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <aside class="story-close" aria-label="Scenario boundaries"><div class="story-inner"><p>The company, quotations and employee guide are fictional. This page illustrates a possible use of the Inspiral reference architecture, not a deployed HR application. Current official sources and HR or legal judgment are required for real policy decisions.</p></div></aside>
+  </main>
+</SiteLayout>
+
+<style>
+  .hr-page{--line:#d5d7d1;--muted:#5b6663;color:#1b2524;overflow:clip}
+  .story-inner{width:min(calc(100% - 2 * var(--page-gutter)),81rem);margin-inline:auto}
+  .story-section{padding:clamp(2.5rem,5vw,5rem) 0;border-top:1px solid var(--line);scroll-margin-top:4rem}
+  .story-section:first-child{border-top:0}
+  .story-split{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1fr);align-items:center;gap:clamp(2rem,6vw,5rem)}
+  .story-copy{max-width:35rem}
+  .back-link{display:inline-block;margin-bottom:1.6rem;font-size:.9rem;font-weight:700}
+  .hr-page .eyebrow{margin:0 0 .6rem;color:#246b5f;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase}
+  .scope-badge{display:inline-block;margin-left:.4rem;padding:.2rem .55rem;border-radius:999px;background:#ece9df;color:#65593e;font-size:.68rem;letter-spacing:0;text-transform:none;vertical-align:middle}
+  .hr-page h1,.hr-page h2{margin:0 0 1.2rem;font-family:var(--serif);font-weight:600;line-height:1.02;letter-spacing:-.035em}
+  .hr-page h1{max-width:13ch;font-size:clamp(3rem,5.2vw,76px)}
+  .hr-page h2{max-width:15ch;font-size:clamp(36px,3.65vw,52px)}
+  .story-copy>p:not(.eyebrow){margin-bottom:1.3rem;color:var(--muted);font-size:clamp(1.05rem,1.8vw,1.3rem);line-height:1.48}
+  .story-hero .story-copy>p:not(.eyebrow){color:#1b2524}
+  .text-action{display:inline-flex;align-items:center;gap:.5rem;min-height:44px;font-weight:700;text-decoration-thickness:1px}
+  .story-hero{background:#fffefa}.story-context{background:#f4f5f1}.story-review{background:#f7f3ee}
+  .story-art{margin:0;padding:clamp(1rem,2.5vw,2rem);border:1px solid var(--line);border-radius:1.3rem;background:#fffefa;box-shadow:0 1.4rem 3rem #203c490d}
+  .art-top{display:flex;justify-content:space-between;gap:1rem;margin:0 0 1rem;color:#527068;font-size:.74rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase}
+  .art-top span:last-child{flex:none;white-space:nowrap}
+  .document{min-width:0;padding:1rem;border:1px solid #d4d8d2;border-radius:.7rem;background:white}
+  .document-type,.next-record span,.company-excerpt span,.review-item span,.decision span{display:block;color:#527068;font-size:.7rem;font-weight:750;letter-spacing:.06em;text-transform:uppercase}
+  .document strong{display:block;margin:.3rem 0;font-size:1.05rem}.document p{margin:.35rem 0;line-height:1.35}
+  .source-action,.comparison-head a{font-size:.82rem;font-weight:700}
+  .government{display:block;border-color:#9abfb2;background:#f1f7f2;color:inherit;text-decoration:none}
+  .government:hover,.government:focus-visible{border-color:#246b5f;box-shadow:0 0 0 2px #246b5f2b}
+  .source-action{display:inline-block;color:var(--teal);text-decoration:underline;text-underline-offset:.18em}
+  .document-row{display:grid;grid-template-columns:1fr 1fr;gap:.65rem;margin-top:.65rem}
+  .document-row .document p{font-size:.92rem}.dated{border-color:#c5b49a;background:#fbf7ee}
+  .next-record{display:flex;justify-content:space-between;align-items:center;gap:.5rem;margin-top:.7rem;padding:.65rem .85rem;border:1px dashed #bcc9c1;border-radius:.55rem}
+  .story-art figcaption{margin-top:.85rem;color:#626f68;font-size:.8rem;line-height:1.4}
+  .comparison-head{display:flex;justify-content:space-between;gap:.6rem;font-size:.85rem;font-weight:700}
+  .periods{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:.5rem;margin-top:.9rem}
+  .periods>div{display:grid;gap:.25rem;padding:1rem;border:1px solid #d8ddd7;border-radius:.65rem;background:#fff}.periods strong{font:600 clamp(1.55rem,3vw,2.2rem)/1 var(--serif)}.periods span{color:#65736a;font-size:.78rem;line-height:1.3}.periods .new-period{border-color:#96bdae;background:#edf5ef}.period-arrow{color:#2b7767}
+  .comparison-link{text-align:center;color:#2b7767;font-size:1.4rem;line-height:1.3}
+  .company-excerpt{padding:1rem;border:1px solid #c5b49a;border-radius:.65rem;background:#fbf7ee}.company-excerpt strong{display:block;margin-top:.4rem;font-size:.95rem;line-height:1.35}
+  .review-lead{margin:.85rem 0 0;font-size:.91rem;line-height:1.4}
+  .review-question{padding:.8rem;border-radius:.65rem;background:#eaf2ed;font:600 1.35rem/1.2 var(--serif)}
+  .review-item{display:grid;grid-template-columns:7rem minmax(0,1fr);gap:.2rem .75rem;padding:.72rem 0;border-bottom:1px solid #dfe5df}.review-item span,.review-source{grid-row:span 2}.review-source{display:inline-flex;align-items:center;min-height:44px;color:#246b5f;font-size:.7rem;font-weight:750;line-height:1.3}.review-item strong{font-size:.9rem;line-height:1.3}.review-item small{color:#617068;font-size:.78rem}
+  .decision{display:grid;gap:.3rem;margin-top:.85rem;padding:.85rem;border-left:3px solid #357d69;border-radius:.35rem;background:#edf4ee}.decision strong{font-size:.93rem;line-height:1.35}
+  .story-close{padding:2.2rem 0;border-top:1px solid var(--line);background:#f4f5f1}.story-close p{max-width:60rem;margin:0;color:#596760;font-size:.88rem;line-height:1.5}
+  @media(min-width:901px){.story-section{min-height:min(800px,calc(100svh - 3.75rem));display:flex;align-items:center}.story-section>.story-inner{width:min(calc(100% - 2 * var(--page-gutter)),81rem)}.story-hero .story-split{transform:translateY(-45px)}}
+  @media(max-width:900px){.story-section{padding:.8rem 0}.story-hero{position:relative;padding-top:.75rem}.story-split{grid-template-columns:1fr;gap:.6rem}.story-copy{max-width:none}.back-link{position:absolute;top:2px;right:18px;display:inline-flex;align-items:center;min-height:44px;margin:0;font-size:.8rem}.hr-page h1{max-width:none;font-size:40px}.hr-page h2{font-size:35px}.hr-page h1,.hr-page h2{margin-bottom:.55rem}.story-copy>p:not(.eyebrow){font-size:1.02rem;line-height:1.4;margin-bottom:.45rem}.story-art{padding:.75rem}.art-top{margin-bottom:.5rem}.story-art figcaption{margin-top:.4rem}.document{padding:.75rem}.document-row{margin-top:.45rem}.next-record{margin-top:.45rem;padding:.35rem .65rem;border:0;border-top:1px dashed #bcc9c1;border-radius:0}.comparison-head a{display:inline-flex;align-items:center;min-height:44px}.review-item{padding:.5rem 0}.decision{margin-top:.6rem;padding:.65rem}.story-art figcaption{font-size:.76rem}}
+  @media(max-width:390px){.hr-page h1{font-size:37px}.question-art{padding:.5rem}.question-art .next-record{padding-block:.2rem}.document-row{gap:.4rem}.document-row .document{padding:.65rem}.document-row .document p{font-size:.82rem}.review-item{grid-template-columns:5.5rem minmax(0,1fr)}}
+  @media(max-width:900px){.story-hero{padding-block:.45rem}.story-hero .story-copy{padding-top:7px}.story-split{gap:.35rem}.document-row{margin-top:.25rem}.next-record{margin-top:.25rem}}
+  @media(max-width:390px){.story-hero .story-copy{padding-top:24px}}
+  @media(max-width:350px){.back-link{position:static;display:flex;justify-content:flex-end;margin:0 0 .2rem}}
+  @media(min-width:1600px){.story-hero .back-link{margin-bottom:1rem}}
+  @media(min-width:901px) and (max-height:800px){.story-section{min-height:calc(100svh - 5.25rem);padding-block:1.5rem}.story-hero .story-split{transform:none}.hr-page h1{font-size:clamp(3rem,4vw,4rem)}.back-link{margin-bottom:.8rem}}
+</style>

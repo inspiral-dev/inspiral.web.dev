@@ -14,7 +14,7 @@ import whyContextMobileSvg from '../assets/why-inspiral-context-mobile.svg?raw';
 const description = 'Reusable business knowledge for people and AI agents: keep meanings, sources and researched context available for later work.';
 const useCases = [
   ['Legal & Policy', 'legal-policy'], ['R&D', 'research-development'], ['Supply Chain', 'supply-chain'],
-  ['Product & Marketing', 'product-marketing'], ['Content & Publishing', 'content-publishing'], ['Knowledge Management', 'knowledge-management'],
+  ['Cybersecurity', 'cybersecurity'], ['HR Policy', 'hr-policy'],
 ];
 ---
 <SiteLayout title="Inspiral — Build on what your business already knows" {description} currentPage="home">
@@ -148,7 +148,7 @@ const useCases = [
     <section class="use-cases-band" aria-labelledby="use-cases-title">
       <div class="use-cases-inner">
         <div class="use-cases-heading"><h2 id="use-cases-title">Where Inspiral fits</h2><a href="/use-cases">All use cases <span aria-hidden="true">→</span></a></div>
-        <div class="use-cases-grid">{useCases.map(([label, anchor]) => <a href={anchor === 'research-development' ? '/use-cases/research-development' : `/use-cases#${anchor}`}>{label}<span aria-hidden="true">→</span></a>)}</div>
+        <div class="use-cases-grid">{useCases.map(([label, anchor]) => <a href={['legal-policy', 'research-development', 'supply-chain', 'cybersecurity', 'hr-policy'].includes(anchor) ? `/use-cases/${anchor}` : `/use-cases#${anchor}`}>{label}<span aria-hidden="true">→</span></a>)}</div>
       </div>
     </section>
 

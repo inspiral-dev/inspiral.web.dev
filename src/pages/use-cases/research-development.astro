@@ -3,7 +3,7 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
 ---
 <SiteLayout
   title="R&D — Use Cases — Inspiral"
-  description="An illustrative R&D use case: examine a reported finding with its tested sample, method, conditions and source before planning further work."
+  description="An illustrative R&D use case: examine whether historical research on an existing product is relevant to a proposed new claim."
   currentPage="use-cases"
 >
   <main id="main" class="rd-page">
@@ -12,24 +12,24 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
         <div class="rd-copy">
           <a class="back-link" href="/use-cases#research-development">← All use cases</a>
           <p class="eyebrow">R&amp;D <span class="scope-badge">Illustrative use case</span></p>
-          <h1 id="rd-title">See what was tested behind a finding.</h1>
-          <p>A study reports a result. Before using it, a researcher needs to know the formulation, sample and conditions it actually covers.</p>
+          <h1 id="rd-title">A new claim. What does the research show?</h1>
+          <p>An existing moisturiser faces a proposed 24-hour hydration claim. The formulator searches decades of studies, lab results and formula records across paper and systems.</p>
           <a class="text-action" href="#context">See how Inspiral could help <span aria-hidden="true">↓</span></a>
         </div>
-        <figure class="finding-art" aria-label="Illustrative study result connected to its formulation, tested sample and method">
-          <div class="art-top"><span>Illustrative study record</span><span>01 / 03</span></div>
+        <figure class="finding-art" aria-label="Illustrative proposed claim and the research sources a formulator would search">
+          <div class="art-top"><span>New research question</span><span>01 / 03</span></div>
           <div class="finding-card">
-            <span class="card-kicker">Reported observation</span>
-            <strong>A response was measured for sample S-04.</strong>
-            <small>Study report · version 1</small>
+            <span class="card-kicker">Proposed claim · under review</span>
+            <strong>What evidence do we have for this proposed claim about our existing product?</strong>
+            <small>Example: 24-hour hydration</small>
           </div>
-          <div class="art-stem" aria-hidden="true"></div>
+          <p class="leads-label">Where the formulator looks</p>
           <div class="context-items">
-            <div><span>Formulation</span><strong>F-12</strong></div>
-            <div><span>Tested sample</span><strong>S-04</strong></div>
-            <div><span>Method</span><strong>T-1</strong></div>
+            <div><strong>Research papers</strong><span>Print, scans &amp; PDFs</span></div>
+            <div><strong>Lab tests</strong><span>Other systems</span></div>
+            <div><strong>Formula data</strong><span>Versions &amp; ingredients</span></div>
           </div>
-          <figcaption>Fictional identifiers. This is a reported observation, not evidence of general product performance.</figcaption>
+          <figcaption>Selected records. Check source and product fit.</figcaption>
         </figure>
       </div>
     </section>
@@ -38,15 +38,14 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
       <div class="rd-inner rd-split">
         <div class="rd-copy">
           <p class="eyebrow">Where Inspiral helps</p>
-          <h2 id="context-title">Keep the test context with the finding.</h2>
-          <p>Inspiral could keep a reported passage with its meaning, sample and method. Unmatched details stay open for review.</p>
+          <h2 id="context-title">Connect findings to what was tested.</h2>
+          <p>Inspiral's reference approach could retain findings with their sources, measurement times and formula versions, while keeping differences visible.</p>
         </div>
-        <figure class="sources-art" aria-label="Illustrative study report passage and its meaning, with formulation and research note context">
-          <p class="art-top">Illustrative research material</p>
-          <div class="source-row"><span class="source-number">01</span><div><strong>Formulation specification</strong><small>v2 · defines F-12</small></div><b>Identity</b></div>
-          <div class="source-row"><span class="source-number">02</span><div><strong>Study report</strong><small>v1 · records S-04 and method T-1</small></div><b>Observation</b></div>
-          <div class="source-row"><span class="source-number">03</span><div><strong>Research note</strong><small>v3 · proposes a follow-up question</small></div><b>Hypothesis</b></div>
-          <div class="source-point"><span>Illustrative report passage</span><p>“A response was recorded for sample S-04 using method T-1.”</p><span>Meaning kept with source</span><strong>The finding applies to S-04 under T-1; other conditions remain untested here.</strong></div>
+        <figure class="sources-art" aria-label="Illustrative archived study and current formulation connected with their evidence limits">
+          <p class="art-top"><span>Source-to-meaning path</span><span>02 / 03</span></p>
+          <div class="source-row"><span class="source-number">01</span><div><strong>Archived study scan</strong><small>Earlier formula F-12 · four-hour hydration reading</small></div><b>Finding</b></div>
+          <div class="source-row"><span class="source-number">02</span><div><strong>Current formula record</strong><small>F-19 · formulation now in use</small></div><b>Identity</b></div>
+          <div class="source-point"><span>Illustrative report excerpt</span><p>“For F-12, the hydration reading at four hours was higher than baseline.”</p><span>Meaning retained with source</span><strong>Reported result: higher at four hours for F-12. This excerpt does not establish hydration at 24 hours or for current F-19.</strong></div>
         </figure>
       </div>
     </section>
@@ -55,23 +54,24 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
       <div class="rd-inner rd-split">
         <div class="rd-copy">
           <p class="eyebrow">How the team could use it</p>
-          <h2 id="reuse-title">Ask the next research question.</h2>
-          <p>Researchers can inspect the finding in context before comparing it with another result or planning a further experiment.</p>
+          <h2 id="reuse-title">Review the claim with its gaps visible.</h2>
+          <p>A research app could show findings with their limits. The scientist decides what still needs testing.</p>
         </div>
-        <figure class="review-art" aria-label="Researcher review of known observations, comparison limits and next experiment">
-          <div class="art-top"><span>Researcher review</span><span>03 / 03</span></div>
-          <div class="review-question">What was observed for F-12, and would another test be comparable?</div>
-          <div class="review-row"><span>Known</span><strong>Study report v1 records a response for S-04 under method T-1.</strong></div>
-          <div class="review-row"><span>Check</span><strong>Do the sample, method and conditions match the other result?</strong></div>
-          <div class="review-row"><span>Decision</span><strong>The scientist judges significance and chooses the next test.</strong></div>
-          <figcaption>Source-grounded context supports review. It does not replicate or scientifically validate the result.</figcaption>
+        <figure class="review-art" aria-label="Proposed research app view showing an evidence lead, its sources and checks for a scientist">
+          <div class="art-top"><span>Research app view</span><span>Proposed · 03 / 03</span></div>
+          <div class="review-question">Does existing research support the proposed 24-hour claim?</div>
+          <div class="review-row"><span>Lead</span><strong>The archived report records a higher hydration reading than baseline at four hours for F-12.</strong></div>
+          <div class="review-row"><span>Gap</span><strong>The shown excerpt does not establish a 24-hour result or a result for current F-19.</strong></div>
+          <div class="review-sources"><span>Archive scan · verify</span><span>Current formula · F-19</span></div>
+          <div class="review-row"><span>Scientist checks</span><strong>Original scan, formula changes, methods, conditions and later tests.</strong></div>
+          <figcaption>The scientist decides whether more evidence or another test is needed. No claim conclusion is made.</figcaption>
         </figure>
       </div>
     </section>
 
     <aside class="rd-close" aria-label="Scenario context">
       <div class="rd-inner">
-        <p>This illustrates a possible use of the Inspiral reference architecture, not a deployed R&amp;D application or a scientific finding. <a href="https://grants.nih.gov/policy-and-compliance/policy-topics/reproducibility/principles-guidelines-reporting-preclinical-research">NIH guidance on preclinical reporting</a> is one reference for the attention to methods and study design shown here; it is not a rule for every R&amp;D field.</p>
+        <p>The product, claim and records are illustrative. This is a possible use of the Inspiral reference architecture, not a deployed R&amp;D application or claim substantiation. Scientists must verify original records and judge whether further testing is needed.</p>
       </div>
     </aside>
   </main>
@@ -99,22 +99,26 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
   .finding-card{display:grid;gap:.45rem;padding:1.5rem;border:1px solid #c4d7cf;border-radius:.8rem;background:#f7faf8}
   .card-kicker,.source-point span{color:#1f6b5e;font-size:.74rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
   .finding-card strong{max-width:20ch;font-family:var(--serif);font-size:clamp(1.45rem,2.3vw,2.1rem);font-weight:600;line-height:1.17}
-  .finding-card small,.source-row small,.source-point small{color:#63716b;font-size:.81rem;line-height:1.35}
-  .art-stem{width:2px;height:1.5rem;margin:auto;background:#91b6a6}
+  .finding-card small,.source-point small{color:#63716b;font-size:.81rem;line-height:1.35}.source-row small{color:#63716b;font-size:.9375rem;line-height:1.35}
+  .leads-label{margin:1rem 0 .55rem;color:#557467;font-size:.72rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase}
   .context-items{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem}
-  .context-items>div{display:grid;gap:.3rem;padding:.75rem;border:1px solid #ccd9d1;border-radius:.65rem;background:#fffefa}
-  .context-items span{color:#65736c;font-size:.77rem}.context-items strong{color:#1f6b5e;font-size:1.1rem}
+  .context-items>div{display:grid;align-content:start;gap:.3rem;min-width:0;padding:.75rem;border:1px solid #ccd9d1;border-radius:.65rem;background:#fffefa}
+  .context-items span{color:#65736c;font-size:.77rem;line-height:1.25}.context-items strong{color:#1f6b5e;font-size:.95rem;line-height:1.2}
   .finding-art figcaption,.sources-art figcaption,.review-art figcaption{margin-top:1rem;color:#64716b;font-size:.82rem;line-height:1.4}
   .sources-art{background:#fffefa}
   .source-row{display:grid;grid-template-columns:1.6rem minmax(0,1fr) auto;align-items:center;gap:.6rem;padding:1rem .1rem;border-bottom:1px solid #dfe4df}
   .source-number{color:#1f6b5e;font-size:.8rem;font-weight:700}.source-row strong,.source-row small{display:block}.source-row strong{font-size:1rem}.source-row b{padding:.25rem .45rem;border-radius:.3rem;background:#eaf1ed;color:#4b6156;font-size:.75rem;white-space:nowrap}
   .source-point{display:grid;gap:.35rem;margin-top:.9rem;padding:1rem;border-left:3px solid #1f6b5e;border-radius:.4rem;background:#eef4ef}
-  .source-point p{margin:0 0 .35rem;color:#35423b;font-size:.89rem;line-height:1.35}
+  .source-point p{margin:0 0 .35rem;color:#35423b;font-size:.9375rem;line-height:1.35}
   .source-point strong{font-size:1rem;line-height:1.3}
   .review-art{background:#fff}.review-question{padding:1rem;border-radius:.75rem;background:#eaf0ee;font-family:var(--serif);font-size:1.5rem;font-weight:600;line-height:1.2}
   .review-row{display:grid;grid-template-columns:5rem minmax(0,1fr);gap:1rem;padding:1rem 0;border-bottom:1px solid #dde5e1}.review-row span{color:#1f6b5e;font-size:.82rem;font-weight:700;text-transform:uppercase}.review-row strong{font-size:.95rem;font-weight:600;line-height:1.35}
+  .review-sources{display:flex;flex-wrap:wrap;gap:.4rem;padding:.65rem 0;border-bottom:1px solid #dde5e1}.review-sources span{padding:.35rem .5rem;border:1px solid #c4d8ce;border-radius:999px;color:#205b4e;font-size:.8rem;font-weight:700;line-height:1.3}
   .rd-close{padding:2.4rem 0;border-top:1px solid var(--line);background:#f3f3ef}.rd-close p{max-width:60rem;margin:0;color:#58655e;font-size:.88rem;line-height:1.5}
-  @media(max-width:760px){.rd-section{padding:2.1rem 0}.rd-hero{padding:1rem 0 1.5rem}.rd-split{grid-template-columns:1fr;gap:1.3rem}.rd-hero .rd-split{gap:1rem}.rd-copy{max-width:none}.back-link{margin-bottom:.7rem}.rd-page h1{max-width:12ch;font-size:clamp(2.7rem,11vw,4.25rem)}.rd-page h2{font-size:clamp(2.3rem,9vw,3.3rem)}.rd-copy>p:not(.eyebrow){font-size:1.05rem}.rd-hero .rd-copy>p:not(.eyebrow){margin-bottom:.8rem}.finding-art,.sources-art,.review-art{padding:1rem}.finding-card{padding:1rem}.finding-card strong{font-size:1.4rem}.context-items{gap:.35rem}.context-items>div{padding:.55rem}.context-items span{font-size:.72rem}.context-items strong{font-size:1rem}.source-row{gap:.4rem;padding:.55rem .1rem}.source-row b{font-size:.72rem}.source-point{padding:.75rem}.review-question{font-size:1.25rem}.review-row{grid-template-columns:3.8rem minmax(0,1fr);gap:.6rem;padding:.75rem 0}}
-  @media(max-width:380px){.context-items{grid-template-columns:1fr}.context-items>div{display:flex;justify-content:space-between;gap:.5rem}.source-row b{max-width:4.4rem;white-space:normal;text-align:center}}
-  @media(min-width:761px){.rd-section{min-height:min(800px,calc(100svh - 3.75rem));display:flex;align-items:center}.rd-section>.rd-inner{width:min(calc(100% - 2 * var(--page-gutter)),76rem)}}
+  @media(max-width:900px){.rd-section{padding:1rem 0}.rd-hero{padding:.9rem 0 1rem;position:relative}.rd-context{padding:.9rem 0}.rd-split{grid-template-columns:1fr;gap:1rem}.rd-hero .rd-split{gap:.7rem}.rd-copy{max-width:none}.back-link{position:absolute;top:7px;right:18px;margin:0;font-size:.8rem}.rd-page h1{max-width:14ch;font-size:43px}.rd-page h2{font-size:35px}.rd-hero h1{margin-bottom:.8rem}.rd-copy>p:not(.eyebrow){font-size:1.02rem;line-height:1.4;margin-bottom:.8rem}.rd-hero .rd-copy>p:not(.eyebrow){margin-bottom:.5rem}.finding-art,.sources-art,.review-art{padding:.85rem}.art-top{margin-bottom:.7rem}.finding-card{padding:1rem}.finding-card strong{font-size:1.35rem}.leads-label{margin:.8rem 0 .4rem}.context-items{gap:.35rem}.context-items>div{padding:.5rem}.context-items span{font-size:.72rem}.context-items strong{font-size:.86rem}.source-row{gap:.4rem;padding:.55rem .1rem}.source-row b{font-size:.72rem}.source-point{padding:.75rem}.review-question{font-size:1.25rem}.review-row{grid-template-columns:4.2rem minmax(0,1fr);gap:.6rem;padding:.55rem 0}.finding-art figcaption,.review-art figcaption{margin-top:.55rem}}
+  @media(max-width:389px){.back-link{position:static;display:block;margin:0 0 .2rem;text-align:right}}
+  @media(max-width:380px){.rd-hero{padding-bottom:.5rem}.rd-page h1,.rd-page h2{margin-bottom:.8rem}.rd-split{gap:.75rem}.context-items{grid-template-columns:repeat(3,minmax(0,1fr))}.source-row b{max-width:4.4rem;white-space:normal;text-align:center}}
+  @media(max-width:350px){.context-items{grid-template-columns:1fr}.context-items>div{display:flex;align-items:baseline;justify-content:space-between;gap:.5rem;padding:.35rem .5rem}.context-items strong{max-width:44%}.context-items span{max-width:54%;text-align:right}}
+  @media(min-width:901px){.rd-section{min-height:min(800px,calc(100svh - 3.75rem));display:flex;align-items:center}.rd-section>.rd-inner{width:min(calc(100% - 2 * var(--page-gutter)),81rem)}.rd-inner{width:min(calc(100% - 2 * var(--page-gutter)),81rem)}.rd-hero .rd-split{transform:translateY(-92px)}.rd-page h1{font-size:clamp(48px,5.2vw,76px)}.rd-page h2{font-size:clamp(36px,3.65vw,52px)}}
+  @media(min-width:901px) and (max-height:800px){.rd-section{padding-block:2rem}.rd-hero{min-height:calc(100svh - 5.25rem)}}
 </style>

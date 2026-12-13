@@ -1,0 +1,135 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+---
+<SiteLayout
+  title="Cybersecurity — Use Cases — Inspiral"
+  description="An illustrative security design review: identify requirements for a new partner portal that would expose customer order records to external partners."
+  currentPage="use-cases"
+>
+  <main id="main" class="cyber-page">
+    <section class="cyber-section cyber-hero" aria-labelledby="cyber-title">
+      <div class="cyber-inner cyber-split">
+        <div class="cyber-copy">
+          <a class="back-link" href="/use-cases#cybersecurity">← All use cases</a>
+          <p class="eyebrow">Cybersecurity <span class="scope-badge">Illustrative use case</span></p>
+          <h1 id="cyber-title">A new partner portal. Which security requirements apply?</h1>
+          <p>A new portal would let external partners access customer order records. The security architect checks classification, the access standard and an earlier review.</p>
+          <a class="text-action" href="#context">See where Inspiral fits <span aria-hidden="true">↓</span></a>
+        </div>
+        <figure class="design-art" aria-label="A proposed partner portal would give external partners access to customer order records; the security architect checks three source areas">
+          <div class="art-top"><span>Design question</span><span>01 / 03</span></div>
+          <div class="design-card">
+            <span class="card-kicker">Proposed external access</span>
+            <div class="path-row proposed"><span>External partners</span><i aria-hidden="true">→</i><strong>Partner portal</strong><small>Proposed</small></div>
+            <div class="data-flow"><span aria-hidden="true">↓</span><div class="data-label">Customer order records</div></div>
+          </div>
+          <p class="leads-label">Where the architect looks</p>
+          <div class="source-trio">
+            <div><strong>Data class</strong><span>Data scope</span></div>
+            <div><strong>Access standard</strong><span>Identities</span></div>
+            <div><strong>Prior review</strong><span>Exception scope</span></div>
+          </div>
+          <figcaption>The earlier exception needs review.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="context" class="cyber-section cyber-context" aria-labelledby="context-title">
+      <div class="cyber-inner cyber-split">
+        <div class="cyber-copy">
+          <p class="eyebrow">Where Inspiral helps</p>
+          <h2 id="context-title">Keep requirements tied to their scope.</h2>
+          <p>Inspiral's reference approach could retain source meanings, versions and conditions, including the internal-service exception.</p>
+        </div>
+        <figure class="sources-art" aria-label="Three fictional source versions show data and access requirements and an exception limited to an internal service">
+          <div class="art-top"><span>Source to meaning</span><span>02 / 03</span></div>
+          <div class="source-row"><span class="source-code">DC-2</span><div><strong>Data classification · v2</strong><small>Customer order data is restricted. External access needs an approved purpose and defined data scope.</small></div></div>
+          <div class="source-row"><span class="source-code">AS-4</span><div><strong>Access standard · v3</strong><small>External users need named identities and an audit trail.</small></div></div>
+          <div class="source-row"><span class="source-code">SR-8</span><div><strong>Earlier security review · v1</strong><small>An exception was approved only for an internal service.</small></div></div>
+          <div class="context-point"><span>Context to retain</span><strong>SR-8's internal-service exception does not establish an exception for the new partner portal.</strong></div>
+          <figcaption>Illustrative sources; verify current records.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="cyber-section cyber-review" aria-labelledby="review-title">
+      <div class="cyber-inner cyber-split">
+        <div class="cyber-copy">
+          <p class="eyebrow">How the team could use it</p>
+          <h2 id="review-title">Review the design with its gaps visible.</h2>
+          <p>A proposed app could show requirements and gaps. The security team decides what needs review or change.</p>
+        </div>
+        <figure class="review-art" aria-label="Proposed review app view showing source-linked leads and missing design evidence">
+          <div class="art-top"><span>Proposed app view</span><span>03 / 03</span></div>
+          <div class="review-question">What must be checked before the portal is approved?</div>
+          <div class="review-row"><span>Data</span><strong>DC-2 limits external access to an approved purpose and defined data scope.</strong></div>
+          <div class="review-row"><span>Access</span><strong>AS-4 requires named external identities and an audit trail.</strong></div>
+          <div class="review-row"><span>Earlier exception</span><strong>SR-8 applied only to an internal service.</strong></div>
+          <div class="review-gap"><span>Gap to check</span><strong>Check the portal's purpose, data scope, identity design and evidence of required controls.</strong></div>
+          <figcaption>Security architect and control owners decide.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <aside class="cyber-close" aria-label="Scenario context">
+      <div class="cyber-inner">
+        <p>The portal and source excerpts are illustrative. This is a possible use of the Inspiral reference architecture, not a deployed cybersecurity application or an automated security approval.</p>
+      </div>
+    </aside>
+  </main>
+</SiteLayout>
+
+<style>
+  .cyber-page{--line:#cdd7dc;--muted:#59676d;color:#1b2528;overflow:clip}
+  .cyber-inner{width:min(calc(100% - 2 * var(--page-gutter)),81rem);margin-inline:auto}
+  .cyber-section{padding:clamp(3rem,6vw,5.5rem) 0;border-top:1px solid var(--line);scroll-margin-top:4rem}
+  .cyber-section:first-child{border-top:0}
+  .cyber-split{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1fr);align-items:center;gap:clamp(2rem,6vw,5rem)}
+  .cyber-copy{max-width:34rem}
+  .back-link{display:inline-block;margin-bottom:1.6rem;font-size:.9rem;font-weight:700}
+  .cyber-page .eyebrow{margin:0 0 .6rem;color:#285e74;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase}
+  .scope-badge{display:inline-block;margin-left:.4rem;padding:.2rem .55rem;border-radius:999px;background:#e9edf0;color:#40576a;font-size:.68rem;letter-spacing:0;text-transform:none;vertical-align:middle}
+  .cyber-page h1,.cyber-page h2{margin:0 0 1.25rem;font-family:var(--serif);font-weight:600;line-height:1.02;letter-spacing:-.035em}
+  .cyber-page h1{max-width:13ch;font-size:clamp(3rem,5.5vw,5.75rem)}
+  .cyber-page h2{max-width:15ch;font-size:clamp(2.55rem,4.2vw,4.25rem)}
+  .cyber-copy>p:not(.eyebrow){margin-bottom:1.3rem;color:var(--muted);font-size:clamp(1.05rem,1.8vw,1.3rem);line-height:1.48}
+  .cyber-hero .cyber-copy>p:not(.eyebrow){color:#1b2528}
+  .text-action{display:inline-flex;align-items:center;gap:.5rem;min-height:44px;font-weight:700;text-decoration-thickness:1px}
+  .cyber-hero{background:#fffefa}.cyber-context{background:#f1f4f5}.cyber-review{background:#f7f5f1}
+  .design-art,.sources-art,.review-art{margin:0;padding:clamp(1rem,2.5vw,2rem);border:1px solid var(--line);border-radius:1.3rem;background:#fffefa;box-shadow:0 1.4rem 3rem #203c490d}
+  .art-top{display:flex;justify-content:space-between;gap:1rem;margin:0 0 1rem;color:#526b76;font-size:.74rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase}.art-top span:last-child{flex:none;white-space:nowrap}
+  .design-card{display:grid;gap:.65rem;padding:1.3rem;border:1px solid #cad7dd;border-radius:.8rem;background:#f7fafb}
+  .card-kicker,.context-point span,.review-gap span{color:#285e74;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+  .path-row{display:grid;grid-template-columns:minmax(0,1fr) 1.2rem minmax(0,1.15fr) auto;align-items:center;gap:.35rem;padding:.65rem .7rem;border:1px solid #ced9de;border-radius:.55rem;background:#fff;font-size:.9rem}
+  .path-row strong{color:#294f60}.path-row small{color:#5f7077;font-size:.73rem;white-space:nowrap}.path-row i{color:#6d8994;font-style:normal}
+  .path-row.proposed{border-color:#8eb6c2;background:#edf6f8}.path-row.proposed small{color:#285e74;font-weight:700}
+  .data-flow{display:grid;justify-items:center;gap:0}.data-flow>span{color:#6d8994;font-size:1.15rem;line-height:1}.data-label{padding:.45rem .75rem;border-radius:999px;background:#dfe9ed;color:#2e5060;font-size:.8rem;font-weight:700}
+  .leads-label{margin:1rem 0 .55rem;color:#526b76;font-size:.72rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase}
+  .source-trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem}
+  .source-trio>div{display:grid;align-content:start;gap:.3rem;min-width:0;padding:.7rem;border:1px solid #d2dce0;border-radius:.65rem;background:#fff}
+  .source-trio strong{color:#285e74;font-size:.92rem;line-height:1.2}.source-trio span{color:#617078;font-size:.75rem;line-height:1.25}
+  .design-art figcaption,.sources-art figcaption,.review-art figcaption{margin-top:1rem;color:#647178;font-size:.82rem;line-height:1.4}
+  .sources-art{background:#fffefa}.source-row{display:grid;grid-template-columns:3.1rem minmax(0,1fr);gap:.8rem;align-items:start;padding:.8rem 0;border-bottom:1px solid #dfe5e8}
+  .source-code{padding:.35rem .3rem;border-radius:.3rem;background:#e6eff2;color:#285e74;font-size:.77rem;font-weight:800;text-align:center}
+  .source-row strong,.source-row small{display:block}.source-row strong{font-size:.96rem}.source-row small{margin-top:.15rem;color:#5b6970;font-size:.86rem;line-height:1.33}
+  .context-point{display:grid;gap:.3rem;margin-top:.85rem;padding:.85rem 1rem;border-left:3px solid #3d8298;border-radius:.35rem;background:#e9f1f3}
+  .context-point strong{font-size:.94rem;line-height:1.35}
+  .review-art{background:#fff}.review-question{padding:1rem;border-radius:.7rem;background:#eaf1f3;font-family:var(--serif);font-size:1.4rem;font-weight:600;line-height:1.2}
+  .review-row{display:grid;grid-template-columns:6.6rem minmax(0,1fr);gap:.8rem;padding:.7rem 0;border-bottom:1px solid #dce5e8}
+  .review-row span{color:#285e74;font-size:.72rem;font-weight:700;text-transform:uppercase}.review-row strong{font-size:.91rem;font-weight:600;line-height:1.32}
+  .review-gap{display:grid;gap:.3rem;margin-top:.75rem;padding:.75rem;border-radius:.55rem;background:#f4f2eb}.review-gap strong{font-size:.91rem;line-height:1.32}
+  .cyber-close{padding:2.4rem 0;border-top:1px solid var(--line);background:#f1f4f5}.cyber-close p{max-width:60rem;margin:0;color:#58666d;font-size:.88rem;line-height:1.5}
+  @media(max-width:900px){
+    .cyber-section{padding:1rem 0}.cyber-hero{padding:.9rem 0 1rem;position:relative}.cyber-review{padding-block:.75rem}.cyber-split{grid-template-columns:1fr;gap:1rem}.cyber-hero .cyber-split{gap:.7rem}.cyber-copy{max-width:none}
+    .back-link{position:absolute;top:7px;right:18px;margin:0;font-size:.8rem}.cyber-page h1{max-width:none;font-size:40px}.cyber-page h2{font-size:35px}.cyber-page h1,.cyber-page h2{margin-bottom:.8rem}
+    .cyber-copy>p:not(.eyebrow){font-size:1.02rem;line-height:1.4;margin-bottom:.8rem}.cyber-hero .cyber-copy>p:not(.eyebrow){margin-bottom:.5rem}
+    .design-art,.sources-art,.review-art{padding:.85rem}.art-top{margin-bottom:.7rem}.design-card{padding:.85rem}.path-row{font-size:.8rem}.path-row small{font-size:.75rem}
+    .leads-label{margin:.8rem 0 .4rem}.source-trio{gap:.35rem}.source-trio>div{padding:.5rem}.source-trio strong{font-size:.82rem}.source-trio span{font-size:.75rem}
+    .source-row{gap:.5rem;padding:.58rem 0}.review-question{font-size:1.18rem}.review-row{grid-template-columns:5rem minmax(0,1fr);gap:.45rem;padding:.55rem 0}.design-art figcaption,.sources-art figcaption,.review-art figcaption{margin-top:.55rem}
+  }
+  @media(max-width:389px){.back-link{position:static;display:block;margin:0 0 .2rem;text-align:right}.cyber-page h1{font-size:37px}.cyber-hero{padding:.5rem 0 .3rem}.cyber-hero .cyber-split{gap:.55rem}}
+  @media(max-width:374px){.cyber-hero{padding:.25rem 0 .1rem}.cyber-hero .cyber-split{gap:.3rem}.cyber-context{padding:.75rem 0}.cyber-review{padding-block:.5rem}.cyber-review .cyber-split{gap:.65rem}}
+  @media(max-width:350px){.cyber-page h1{font-size:39px}.cyber-page h2{font-size:32px}.path-row{grid-template-columns:minmax(0,1fr) .8rem minmax(0,1fr);gap:.2rem}.path-row small{display:none}.source-trio{grid-template-columns:1fr}.source-trio>div{display:flex;justify-content:space-between;gap:.5rem;padding:.4rem .55rem}.source-trio strong{max-width:48%}.source-trio span{text-align:right}.review-row{grid-template-columns:4.6rem minmax(0,1fr)}}
+  @media(min-width:901px){.cyber-section{min-height:min(800px,calc(100svh - 3.75rem));display:flex;align-items:center}.cyber-section>.cyber-inner{width:min(calc(100% - 2 * var(--page-gutter)),81rem)}.cyber-hero{padding-block:3.75rem}.cyber-hero .cyber-split{transform:translateY(-50px)}.cyber-page h1{font-size:clamp(48px,5.2vw,76px)}.cyber-page h2{font-size:clamp(36px,3.65vw,52px)}}
+  @media(min-width:901px) and (max-height:800px){.cyber-section{min-height:calc(100svh - 5.25rem);padding-block:2rem}.cyber-hero{padding-block:1.25rem}.cyber-hero .cyber-split{transform:none}.cyber-page h1{font-size:clamp(3rem,4vw,4rem)}.back-link{margin-bottom:.8rem}}
+</style>

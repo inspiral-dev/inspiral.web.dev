@@ -1,0 +1,120 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+---
+<SiteLayout
+  title="R&D — Use Cases — Inspiral"
+  description="An illustrative R&D use case: examine a reported finding with its tested sample, method, conditions and source before planning further work."
+  currentPage="use-cases"
+>
+  <main id="main" class="rd-page">
+    <section class="rd-section rd-hero" aria-labelledby="rd-title">
+      <div class="rd-inner rd-split">
+        <div class="rd-copy">
+          <a class="back-link" href="/use-cases#research-development">← All use cases</a>
+          <p class="eyebrow">R&amp;D <span class="scope-badge">Illustrative use case</span></p>
+          <h1 id="rd-title">See what was tested behind a finding.</h1>
+          <p>A study reports a result. Before using it, a researcher needs to know the formulation, sample and conditions it actually covers.</p>
+          <a class="text-action" href="#context">See how Inspiral could help <span aria-hidden="true">↓</span></a>
+        </div>
+        <figure class="finding-art" aria-label="Illustrative study result connected to its formulation, tested sample and method">
+          <div class="art-top"><span>Illustrative study record</span><span>01 / 03</span></div>
+          <div class="finding-card">
+            <span class="card-kicker">Reported observation</span>
+            <strong>A response was measured for sample S-04.</strong>
+            <small>Study report · version 1</small>
+          </div>
+          <div class="art-stem" aria-hidden="true"></div>
+          <div class="context-items">
+            <div><span>Formulation</span><strong>F-12</strong></div>
+            <div><span>Tested sample</span><strong>S-04</strong></div>
+            <div><span>Method</span><strong>T-1</strong></div>
+          </div>
+          <figcaption>Fictional identifiers. This is a reported observation, not evidence of general product performance.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="context" class="rd-section rd-context" aria-labelledby="context-title">
+      <div class="rd-inner rd-split">
+        <div class="rd-copy">
+          <p class="eyebrow">Where Inspiral helps</p>
+          <h2 id="context-title">Keep the test context with the finding.</h2>
+          <p>Inspiral could keep a reported passage with its meaning, sample and method. Unmatched details stay open for review.</p>
+        </div>
+        <figure class="sources-art" aria-label="Illustrative study report passage and its meaning, with formulation and research note context">
+          <p class="art-top">Illustrative research material</p>
+          <div class="source-row"><span class="source-number">01</span><div><strong>Formulation specification</strong><small>v2 · defines F-12</small></div><b>Identity</b></div>
+          <div class="source-row"><span class="source-number">02</span><div><strong>Study report</strong><small>v1 · records S-04 and method T-1</small></div><b>Observation</b></div>
+          <div class="source-row"><span class="source-number">03</span><div><strong>Research note</strong><small>v3 · proposes a follow-up question</small></div><b>Hypothesis</b></div>
+          <div class="source-point"><span>Illustrative report passage</span><p>“A response was recorded for sample S-04 using method T-1.”</p><span>Meaning kept with source</span><strong>The finding applies to S-04 under T-1; other conditions remain untested here.</strong></div>
+        </figure>
+      </div>
+    </section>
+
+    <section class="rd-section rd-reuse" aria-labelledby="reuse-title">
+      <div class="rd-inner rd-split">
+        <div class="rd-copy">
+          <p class="eyebrow">How the team could use it</p>
+          <h2 id="reuse-title">Ask the next research question.</h2>
+          <p>Researchers can inspect the finding in context before comparing it with another result or planning a further experiment.</p>
+        </div>
+        <figure class="review-art" aria-label="Researcher review of known observations, comparison limits and next experiment">
+          <div class="art-top"><span>Researcher review</span><span>03 / 03</span></div>
+          <div class="review-question">What was observed for F-12, and would another test be comparable?</div>
+          <div class="review-row"><span>Known</span><strong>Study report v1 records a response for S-04 under method T-1.</strong></div>
+          <div class="review-row"><span>Check</span><strong>Do the sample, method and conditions match the other result?</strong></div>
+          <div class="review-row"><span>Decision</span><strong>The scientist judges significance and chooses the next test.</strong></div>
+          <figcaption>Source-grounded context supports review. It does not replicate or scientifically validate the result.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <aside class="rd-close" aria-label="Scenario context">
+      <div class="rd-inner">
+        <p>This illustrates a possible use of the Inspiral reference architecture, not a deployed R&amp;D application or a scientific finding. <a href="https://grants.nih.gov/policy-and-compliance/policy-topics/reproducibility/principles-guidelines-reporting-preclinical-research">NIH guidance on preclinical reporting</a> is one reference for the attention to methods and study design shown here; it is not a rule for every R&amp;D field.</p>
+      </div>
+    </aside>
+  </main>
+</SiteLayout>
+
+<style>
+  .rd-page{--line:#ced8d3;--muted:#596763;color:#1b2525;overflow:clip}
+  .rd-inner{width:min(calc(100% - 2 * var(--page-gutter)),76rem);margin-inline:auto}
+  .rd-section{padding:clamp(3rem,6vw,5.5rem) 0;border-top:1px solid var(--line);scroll-margin-top:4rem}
+  .rd-section:first-child{border-top:0}
+  .rd-split{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1fr);align-items:center;gap:clamp(2rem,6vw,5rem)}
+  .rd-copy{max-width:34rem}
+  .back-link{display:inline-block;margin-bottom:1.6rem;font-size:.9rem;font-weight:700}
+  .rd-page .eyebrow{margin:0 0 .6rem;color:#1f6b5e;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase}
+  .scope-badge{display:inline-block;margin-left:.4rem;padding:.2rem .55rem;border-radius:999px;background:#eee9df;color:#665128;font-size:.68rem;letter-spacing:0;text-transform:none;vertical-align:middle}
+  .rd-page h1,.rd-page h2{margin:0 0 1.25rem;font-family:var(--serif);font-weight:600;line-height:1.02;letter-spacing:-.035em}
+  .rd-page h1{max-width:11ch;font-size:clamp(3rem,5.5vw,5.75rem)}
+  .rd-page h2{max-width:15ch;font-size:clamp(2.55rem,4.2vw,4.25rem)}
+  .rd-copy>p:not(.eyebrow){margin-bottom:1.3rem;color:var(--muted);font-size:clamp(1.05rem,1.8vw,1.3rem);line-height:1.48}
+  .rd-hero .rd-copy>p:not(.eyebrow){color:#1b2525}
+  .text-action{display:inline-flex;align-items:center;gap:.5rem;min-height:44px;font-weight:700;text-decoration-thickness:1px}
+  .rd-hero{background:#fffefa}.rd-context{background:#f3f3ef}.rd-reuse{background:#f3f5f7}
+  .finding-art,.sources-art,.review-art{margin:0;padding:clamp(1rem,2.5vw,2rem);border:1px solid #c8d4ca;border-radius:1.3rem;background:#fff;box-shadow:0 1.4rem 3rem #1f3a2e0d}
+  .art-top{display:flex;justify-content:space-between;gap:1rem;margin:0 0 1rem;color:#557467;font-size:.74rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase}
+  .finding-card{display:grid;gap:.45rem;padding:1.5rem;border:1px solid #c4d7cf;border-radius:.8rem;background:#f7faf8}
+  .card-kicker,.source-point span{color:#1f6b5e;font-size:.74rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+  .finding-card strong{max-width:20ch;font-family:var(--serif);font-size:clamp(1.45rem,2.3vw,2.1rem);font-weight:600;line-height:1.17}
+  .finding-card small,.source-row small,.source-point small{color:#63716b;font-size:.81rem;line-height:1.35}
+  .art-stem{width:2px;height:1.5rem;margin:auto;background:#91b6a6}
+  .context-items{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem}
+  .context-items>div{display:grid;gap:.3rem;padding:.75rem;border:1px solid #ccd9d1;border-radius:.65rem;background:#fffefa}
+  .context-items span{color:#65736c;font-size:.77rem}.context-items strong{color:#1f6b5e;font-size:1.1rem}
+  .finding-art figcaption,.sources-art figcaption,.review-art figcaption{margin-top:1rem;color:#64716b;font-size:.82rem;line-height:1.4}
+  .sources-art{background:#fffefa}
+  .source-row{display:grid;grid-template-columns:1.6rem minmax(0,1fr) auto;align-items:center;gap:.6rem;padding:1rem .1rem;border-bottom:1px solid #dfe4df}
+  .source-number{color:#1f6b5e;font-size:.8rem;font-weight:700}.source-row strong,.source-row small{display:block}.source-row strong{font-size:1rem}.source-row b{padding:.25rem .45rem;border-radius:.3rem;background:#eaf1ed;color:#4b6156;font-size:.75rem;white-space:nowrap}
+  .source-point{display:grid;gap:.35rem;margin-top:.9rem;padding:1rem;border-left:3px solid #1f6b5e;border-radius:.4rem;background:#eef4ef}
+  .source-point p{margin:0 0 .35rem;color:#35423b;font-size:.89rem;line-height:1.35}
+  .source-point strong{font-size:1rem;line-height:1.3}
+  .review-art{background:#fff}.review-question{padding:1rem;border-radius:.75rem;background:#eaf0ee;font-family:var(--serif);font-size:1.5rem;font-weight:600;line-height:1.2}
+  .review-row{display:grid;grid-template-columns:5rem minmax(0,1fr);gap:1rem;padding:1rem 0;border-bottom:1px solid #dde5e1}.review-row span{color:#1f6b5e;font-size:.82rem;font-weight:700;text-transform:uppercase}.review-row strong{font-size:.95rem;font-weight:600;line-height:1.35}
+  .rd-close{padding:2.4rem 0;border-top:1px solid var(--line);background:#f3f3ef}.rd-close p{max-width:60rem;margin:0;color:#58655e;font-size:.88rem;line-height:1.5}
+  @media(max-width:760px){.rd-section{padding:2.1rem 0}.rd-hero{padding:1rem 0 1.5rem}.rd-split{grid-template-columns:1fr;gap:1.3rem}.rd-hero .rd-split{gap:1rem}.rd-copy{max-width:none}.back-link{margin-bottom:.7rem}.rd-page h1{max-width:12ch;font-size:clamp(2.7rem,11vw,4.25rem)}.rd-page h2{font-size:clamp(2.3rem,9vw,3.3rem)}.rd-copy>p:not(.eyebrow){font-size:1.05rem}.rd-hero .rd-copy>p:not(.eyebrow){margin-bottom:.8rem}.finding-art,.sources-art,.review-art{padding:1rem}.finding-card{padding:1rem}.finding-card strong{font-size:1.4rem}.context-items{gap:.35rem}.context-items>div{padding:.55rem}.context-items span{font-size:.72rem}.context-items strong{font-size:1rem}.source-row{gap:.4rem;padding:.55rem .1rem}.source-row b{font-size:.72rem}.source-point{padding:.75rem}.review-question{font-size:1.25rem}.review-row{grid-template-columns:3.8rem minmax(0,1fr);gap:.6rem;padding:.75rem 0}}
+  @media(max-width:380px){.context-items{grid-template-columns:1fr}.context-items>div{display:flex;justify-content:space-between;gap:.5rem}.source-row b{max-width:4.4rem;white-space:normal;text-align:center}}
+  @media(min-width:761px){.rd-section{min-height:min(800px,calc(100svh - 3.75rem));display:flex;align-items:center}.rd-section>.rd-inner{width:min(calc(100% - 2 * var(--page-gutter)),76rem)}}
+</style>

@@ -148,7 +148,7 @@ const useCases = [
     <section class="use-cases-band" aria-labelledby="use-cases-title">
       <div class="use-cases-inner">
         <div class="use-cases-heading"><h2 id="use-cases-title">Where Inspiral fits</h2><a href="/use-cases">All use cases <span aria-hidden="true">→</span></a></div>
-        <div class="use-cases-grid">{useCases.map(([label, anchor]) => <a href={`/use-cases#${anchor}`}>{label}<span aria-hidden="true">→</span></a>)}</div>
+        <div class="use-cases-grid">{useCases.map(([label, anchor]) => <a href={anchor === 'research-development' ? '/use-cases/research-development' : `/use-cases#${anchor}`}>{label}<span aria-hidden="true">→</span></a>)}</div>
       </div>
     </section>
 

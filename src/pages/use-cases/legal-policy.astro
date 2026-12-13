@@ -1,0 +1,115 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+---
+<SiteLayout
+  title="Legal & Policy — Use Cases — Inspiral"
+  description="An illustrative legal research use case: connect legislation, judgments and authorised firm knowledge while keeping their authority and limits visible."
+  currentPage="use-cases"
+>
+  <main id="main" class="legal-page">
+    <section class="legal-section legal-hero" aria-labelledby="legal-title">
+      <div class="legal-inner legal-split">
+        <div class="legal-copy">
+          <a class="back-link" href="/use-cases#legal-policy">← All use cases</a>
+          <p class="eyebrow">Legal &amp; Policy <span class="scope-badge">Illustrative use case</span></p>
+          <h1 id="legal-title">A new case. Which law and reasoning apply?</h1>
+          <p class="legal-lead">An alleged breach of professional duty raises a time-limit question. The lawyer must connect legislation, court reasoning and any authorised firm work. Finding sources is only the start.</p>
+          <a class="text-action" href="#sources">See where Inspiral fits <span aria-hidden="true">↓</span></a>
+        </div>
+        <figure class="question-art" aria-label="Illustrative professional duty claim with three possible research sources: legislation, a court judgment and an authorised firm memo">
+          <div class="art-label"><span>New matter</span><span>01 / 03</span></div>
+          <div class="question-card"><span class="question-mark" aria-hidden="true">?</span><strong>Could this professional duty claim be out of time?</strong></div>
+          <p class="leads-label">Where the lawyer looks</p>
+          <div class="source-trio">
+            <div><strong>Law</strong><small>Limitation Act</small></div>
+            <div><strong>Judgment</strong><small>Court reasoning</small></div>
+            <div><strong>Firm memo</strong><small>If authorised</small></div>
+          </div>
+          <figcaption>Search finds leads. Firm work requires access; the lawyer checks what governs.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="sources" class="legal-section legal-sources" aria-labelledby="sources-title">
+      <div class="legal-inner legal-split">
+        <div class="legal-copy">
+          <p class="eyebrow">Inspiral's role</p>
+          <h2 id="sources-title">Connect the rule with its exception.</h2>
+          <p>Inspiral's reference approach could connect these source meanings and retain their limits for later review.</p>
+        </div>
+        <figure class="record-art" aria-label="Legislation and a Court of Appeal judgment connected as sources for a limitation question">
+          <p class="record-label">Illustrative source-to-meaning path</p>
+          <div class="source-row"><span>01 · Legislation</span><strong>Limitation Act 1959: <a href="https://sso.agc.gov.sg/Act/LA1959?ProvIds=pr6-">s 6(1)(a) ↗</a> · <a href="https://sso.agc.gov.sg/Act/LA1959?ProvIds=pr24A-">s 24A ↗</a></strong><small>s 6: six years from accrual, subject to the Act. s 24A: negligence or breach-of-duty damages, including duties under contract.</small></div>
+          <div class="source-row"><span>02 · Court decision</span><strong><a href="https://www.elitigation.sg/gd/s/2008_SGCA_30">Lian Kok Hong v Ow Wah Foong and Another [2008] SGCA 30 ↗</a></strong><small>For these professional-duty claims, s 24A applied (¶14, 22–23).</small></div>
+          <div class="connection"><span aria-hidden="true">↳</span><div><small>Proposed context to retain</small><strong>The judgment connects s 6 and s 24A for this type of claim.</strong><em>New matters need claim-type, date and current-law checks.</em></div></div>
+        </figure>
+      </div>
+    </section>
+
+    <section id="assisted-reuse" class="legal-section legal-reuse" aria-labelledby="reuse-title">
+      <div class="legal-inner legal-split">
+        <div class="legal-copy">
+          <p class="eyebrow">Downstream legal use</p>
+          <h2 id="reuse-title">Start the next review with context.</h2>
+          <p>A legal app or agent could retrieve that retained context and show why it may matter. The lawyer decides what applies.</p>
+        </div>
+        <figure class="answer-art" aria-label="Proposed legal app or agent view with a source-grounded research lead and questions for a lawyer">
+          <div class="answer-top"><span>Illustrative app or agent view</span><span>Proposed</span></div>
+          <div class="query">Could this professional duty claim be out of time?</div>
+          <div class="answer-body"><small>Possible research lead</small><p>First establish which provision applies. This judgment explains why s 24A displaced s 6 for its claims. Then examine the relevant dates for this matter.</p></div>
+          <div class="answer-sources"><a href="https://sso.agc.gov.sg/Act/LA1959?ProvIds=pr6-">Act · s 6 ↗</a><a href="https://sso.agc.gov.sg/Act/LA1959?ProvIds=pr24A-">Act · s 24A ↗</a><a href="https://www.elitigation.sg/gd/s/2008_SGCA_30">Judgment · ¶14, 22–23 ↗</a></div>
+          <div class="answer-gap"><strong>Lawyer checks</strong><span>Claim type, dates, current law, later treatment and exceptions.</span></div>
+          <figcaption>No time-bar conclusion is made here. An authorised memo could add firm context; none is used in this example.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <aside class="legal-close" aria-label="Scenario context">
+      <div class="legal-inner">
+        <p>This is a potential use of the Inspiral reference architecture, not a deployed legal app or legal advice. Singapore’s <a href="https://www.mlaw.gov.sg/newsroom/news/launch-of-guide-for-using-generative-artificial-intelligence-in-the-legal-sector/">Ministry of Law guide</a> discusses professional responsibility, confidentiality and transparency in legal AI use; the guide is non-binding.</p>
+      </div>
+    </aside>
+  </main>
+</SiteLayout>
+
+<style>
+  .legal-page{--line:#cdd6d0;--muted:#596763;color:#1b2525;overflow:clip}
+  .legal-inner{width:min(calc(100% - 2 * var(--page-gutter)),81rem);margin-inline:auto}
+  .legal-section{padding:clamp(3rem,6vw,5.5rem) 0;border-top:1px solid var(--line);scroll-margin-top:4rem}
+  .legal-section:first-child{border-top:0}
+  .legal-split{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1fr);align-items:center;gap:clamp(2rem,6vw,5rem)}
+  .legal-copy{max-width:32rem}
+  .back-link{display:inline-block;margin-bottom:1.6rem;font-size:.9rem;font-weight:700}
+  .legal-page .eyebrow{margin:0 0 .6rem;color:#1f6b5e;font-size:.78rem;letter-spacing:.1em}
+  .scope-badge{display:inline-block;margin-left:.4rem;padding:.2rem .55rem;border-radius:999px;background:#eee9df;color:#665128;font-size:.68rem;letter-spacing:0;text-transform:none;vertical-align:middle}
+  .legal-page h1,.legal-page h2{margin:0 0 1.25rem;font-family:var(--serif);font-weight:600;line-height:1.02;letter-spacing:-.035em}
+  .legal-page h1{max-width:14ch;font-size:clamp(3rem,5.5vw,5.75rem)}
+  .legal-page h2{max-width:15ch;font-size:clamp(2.55rem,4.2vw,4.25rem)}
+  .legal-copy>p:not(.eyebrow){margin-bottom:1.3rem;color:var(--muted);font-size:clamp(1.05rem,1.8vw,1.3rem);line-height:1.48}
+  .legal-copy>.legal-lead{color:#1b2525!important}
+  .text-action{display:inline-flex;align-items:center;gap:.5rem;min-height:44px;font-weight:700;text-decoration-thickness:1px}
+  .legal-hero{background:#fbfaf6;position:relative}.legal-sources{background:#f6f2ec}.legal-reuse{background:#f3f5f2}
+  .question-art,.answer-art{margin:0;padding:clamp(1rem,2.5vw,2rem);border:1px solid #c8d4ca;border-radius:1.3rem;background:#f5f6f2;box-shadow:0 1.4rem 3rem #1f3a2e10}
+  .art-label,.answer-top{display:flex;justify-content:space-between;gap:1rem;margin-bottom:1.1rem;color:#64716b;font-size:.73rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase}
+  .question-card{display:flex;gap:1.2rem;align-items:flex-start;padding:clamp(1.3rem,3vw,2.2rem);border:1px solid #bfccc4;border-radius:.8rem;background:white}
+  .question-card strong{font-family:var(--serif);font-size:clamp(1.45rem,2.3vw,2.2rem);font-weight:600;line-height:1.2}
+  .question-mark{display:grid;place-items:center;width:2.2rem;height:2.2rem;flex:none;border-radius:50%;background:#d8e9df;color:#1f6b5e;font-size:1.3rem;font-weight:700}
+  .leads-label{margin:1.1rem 0 .55rem;color:#557467;font-size:.72rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase}
+  .source-trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem}
+  .source-trio>div{min-width:0;padding:.8rem;border:1px solid #cbd8d0;border-radius:.65rem;background:#fffefa}
+  .source-trio strong,.source-trio small{display:block}.source-trio strong{font-size:.92rem;line-height:1.2}.source-trio small{margin-top:.3rem;color:#61716a;font-size:.78rem;line-height:1.25}.source-trio>div:last-child{border-color:#d8d0d1;background:#f8f4f4}.source-trio>div:last-child small{color:#875b62}
+  .question-art figcaption,.answer-art figcaption{margin-top:1rem;color:#66736c;font-size:.82rem;line-height:1.35}
+  .record-art{margin:0;padding:1.2rem 1.4rem;border:1px solid #d5d0c5;border-radius:1.1rem;background:#fffefa}
+  .record-label{margin:0 0 .9rem;color:#527366;font-size:.74rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase}
+  .source-row{display:grid;gap:.2rem;padding:.65rem 0;border-top:1px solid #e0e3de}.source-row span{color:#1f6b5e;font-size:.7rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase}.source-row strong{font-size:.95rem;line-height:1.25}.source-row a{color:inherit}.source-row small{color:#5b6661;font-size:.9375rem;line-height:1.35}
+  .connection{display:flex;gap:.65rem;align-items:center;margin:.3rem 0;padding:.75rem .85rem;border-left:3px solid #1f6b5e;border-radius:.35rem;background:#eef4ef;font-size:.9rem}.connection span{color:#1f6b5e;font-size:1.3rem}.connection small,.connection strong,.connection em{display:block}.connection small{margin-bottom:.2rem;color:#1f6b5e;font-size:.68rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase}.connection em{margin-top:.25rem;color:#53645b;font-size:.875rem;font-style:normal;line-height:1.3}
+  .answer-art{background:#fff}.answer-top{margin-bottom:.8rem}.answer-top span+span{color:#6d5682}.query{margin:0 0 1rem auto;padding:.7rem 1rem;border-radius:1rem 1rem .25rem 1rem;background:#edf1ee;color:#24332d;font-size:.93rem;line-height:1.35}.answer-body{padding:1rem;border-left:3px solid #1f6b5e;border-radius:.4rem;background:#f6f8f6}.answer-body small{color:#1f6b5e;font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em}.answer-body p{margin:.3rem 0 0;font-size:1rem;line-height:1.45}.answer-sources{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.8rem}.answer-sources a{padding:.35rem .55rem;border:1px solid #bdd4c8;border-radius:999px;color:#205b4e;font-size:.75rem;font-weight:700}.answer-sources b{font-weight:400}.answer-gap{display:flex;gap:.6rem;align-items:baseline;margin-top:1rem;padding-top:.8rem;border-top:1px solid #dbe3dc;font-size:.8rem;line-height:1.3}.answer-gap strong{color:#735987;white-space:nowrap}.answer-gap span{color:#5a655f}
+  .legal-close{padding:2.4rem 0;border-top:1px solid var(--line);background:#f6f2ec}.legal-close p{max-width:60rem;margin:0;color:#58655e;font-size:.88rem;line-height:1.5}
+  @media(max-width:900px){.legal-section{padding:1.6rem 0}.legal-hero{padding:1rem 0 1.4rem}.legal-sources{padding:.8rem 0}.legal-split{grid-template-columns:1fr;gap:1rem}.legal-copy{max-width:none}.back-link{margin-bottom:.65rem}.legal-page h1{max-width:14ch;font-size:clamp(2.65rem,10.5vw,4.25rem)}.legal-page h2{font-size:clamp(2.2rem,8.7vw,3.3rem)}.legal-copy>p:not(.eyebrow){font-size:1.02rem;line-height:1.4;margin-bottom:.8rem}.question-art,.answer-art{padding:.85rem}.art-label{margin-bottom:.7rem}.question-card{padding:.95rem}.question-card strong{font-size:1.35rem}.leads-label{margin:.8rem 0 .4rem}.source-trio{gap:.35rem}.source-trio>div{padding:.5rem}.source-trio strong{font-size:.86rem}.source-trio small{font-size:.74rem}.question-art figcaption,.answer-art figcaption{margin-top:.65rem}.record-art{padding:.9rem}.record-label{margin-bottom:.45rem}.source-row{padding:.4rem 0}.source-row strong a{display:inline-flex;align-items:center;min-height:44px;vertical-align:middle}.answer-sources a{display:inline-flex;align-items:center;min-height:44px}.legal-reuse{padding-top:.9rem;padding-bottom:.7rem}.legal-reuse .answer-sources{margin-top:.6rem}.legal-reuse .answer-gap{margin-top:.8rem}.legal-reuse .answer-art figcaption{margin-top:.5rem}}
+  @media(max-width:380px){.legal-section{padding-block:1rem}.legal-copy h1,.legal-copy h2{margin-bottom:.8rem}.legal-copy>p:not(.eyebrow){margin-bottom:.5rem}.legal-split{gap:.7rem}}
+  @media(min-width:901px){.legal-section{min-height:min(800px,calc(100svh - 3.75rem));display:flex;align-items:center}.legal-section>.legal-inner{width:min(calc(100% - 2 * var(--page-gutter)),81rem)}}
+  @media(min-width:901px){.legal-hero .legal-inner{width:min(calc(100% - 2 * var(--page-gutter)),81rem)}.legal-hero .legal-split{transform:translateY(-92px)}.legal-page h1{font-size:clamp(48px,5.2vw,76px)}.legal-page h2{font-size:clamp(36px,3.65vw,52px)}}
+  @media(max-width:900px){.legal-page h1{font-size:43px}.legal-page h2{font-size:35px}.legal-hero .back-link{position:absolute;top:7px;right:18px;margin:0;font-size:.8rem}.legal-hero{padding-top:19px}.legal-hero .legal-copy{padding-top:0}}
+  @media(max-width:389px){.legal-hero .back-link{position:static;display:block;margin:0 0 .2rem;text-align:right}}
+  @media(min-width:901px) and (max-height:800px){.legal-section{padding-block:2rem}.legal-page h1{font-size:clamp(3rem,4.5vw,4.5rem)}.back-link{margin-bottom:.8rem}.legal-hero{min-height:calc(100svh - 5.25rem)}}
+</style>

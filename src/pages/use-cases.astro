@@ -2,8 +2,8 @@
 import SiteLayout from '../layouts/SiteLayout.astro';
 
 const cases = [
-  { id:'legal-policy', title:'Legal & Policy', status:'Potential application', foundation:'Requirements, responsibilities, exceptions and their supporting sources remain connected to the circumstances in which they apply.', application:'Policy teams and assistants can review revisions, develop options and support implementation. Legal uses require their own domain review.' },
-  { id:'research-development', title:'R&D', status:'Potential application', foundation:'Findings can retain ingredient, formulation and study conditions, researched connections and unresolved questions.', application:'Scientists and research assistants can develop hypotheses, plan experiments and assess what needs further substantiation.' },
+  { id:'legal-policy', title:'Legal & Policy', status:'Illustrative use case', href:'/use-cases/legal-policy', foundation:'Legislation, court reasoning and authorised firm work could be connected with their sources, scope and limits.', application:'A legal professional could inspect that knowledge through a suitable AI or search application, then verify what fits the current matter.' },
+  { id:'research-development', title:'R&D', status:'Illustrative use case', href:'/use-cases/research-development', foundation:'A reported finding can retain its formulation, tested sample, method, limitations and source record.', application:'Researchers can inspect that context before comparing findings or planning the next experiment.' },
   { id:'supply-chain', title:'Supply Chain', status:'Potential application', foundation:'Commitments, material requirements, uncertainty and dependencies can be connected to their source context.', application:'Planning applications can combine that knowledge with current inventory, orders and capacity to evaluate options.' },
   { id:'product-marketing', title:'Product & Marketing', status:'Potential application', foundation:'Product facts, claims, customer observations and limitations can retain their evidence and conditions of use.', application:'Product and marketing teams can develop pages, sales material, packaging copy and customer answers with support from AI applications.' },
   { id:'content-publishing', title:'Content & Publishing', status:'ShiftBy business use case', foundation:'Business meanings and researched knowledge from ShiftBy source material are prepared for communication with their supporting context.', application:'ContentStudio develops proposals, qualified opportunities, audience context, briefs and candidate articles, with checks and human review before publication decisions.' },
@@ -15,15 +15,16 @@ const cases = [
     <header class="use-cases-hero">
       <p class="eyebrow">Use Cases</p>
       <h1>Knowledge that travels with its context.</h1>
-      <p>Inspiral prepares source-grounded business knowledge for reuse. See how that foundation can inform work across different teams and applications.</p>
+      <p>Inspiral is a reference architecture for preparing source-grounded knowledge for reuse. Explore how that approach could support work across different teams and applications.</p>
     </header>
     <div class="use-cases-list">
       {cases.map(item => <section id={item.id} aria-labelledby={`${item.id}-title`}>
         <div class="case-heading"><h2 id={`${item.id}-title`}>{item.title}</h2><span>{item.status}</span></div>
         <div class="case-details"><div><h3>Prepared foundation</h3><p>{item.foundation}</p></div><div><h3>How it could be used</h3><p>{item.application}</p></div></div>
+        {'href' in item && <a class="case-link" href={item.href}>Explore the {item.title} scenario →</a>}
       </section>)}
     </div>
-    <p class="case-note">The ShiftBy content example reflects a business use case. Other examples describe potential applications, not released industry solutions.</p>
+    <p class="case-note">The ShiftBy content example reflects a business use case. Other examples show how the reference architecture could be applied, not deployed industry solutions.</p>
   </main>
 </SiteLayout>
 <style>
@@ -40,5 +41,6 @@ const cases = [
   .case-details h3 { margin:0 0 .5rem; font:700 .8rem/1.3 var(--sans); color:var(--teal); text-transform:uppercase; letter-spacing:.06em; }
   .case-details p { margin:0; color:var(--body); line-height:1.55; }
   .case-note { max-width:55rem; margin:2rem 0 0; color:var(--muted); font-size:.9rem; }
+  .case-link { display:inline-flex; align-items:center; min-height:44px; margin-top:1rem; font-weight:700; }
   @media(max-width:650px) { .case-details { grid-template-columns:1fr; } .use-cases-hero h1 { font-size:clamp(2.6rem,12vw,4rem); } }
 </style>

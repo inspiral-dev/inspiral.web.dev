@@ -1,10 +1,12 @@
 ---
+import MobileFaq from '../components/MobileFaq.astro';
 import SiteLayout from '../layouts/SiteLayout.astro';
 import KnowledgeDiscoveryPage from '../components/KnowledgeDiscoveryPage.astro';
 import SharedOperationsPage from '../components/SharedOperationsPage.astro';
 import QualityControlPage from '../components/QualityControlPage.astro';
 import OrganizationalMemoryPage from '../components/OrganizationalMemoryPage.astro';
-import '../styles/meaning.css';
+import { recordContext as example } from '../components/record-context';
+import '../styles/research-story.css';
 import '../styles/capability-layout.css';
 
 export function getStaticPaths() {
@@ -25,125 +27,105 @@ const description = 'Meaning identifies and validates business interpretations i
 {!isSharedOperations && !isQualityControl && !isKnowledgeDiscovery && !isOrganizationalMemory && <SiteLayout title="Meaning — Inspiral" {description} currentPage="meaning">
   <div class="meaning-page capability-page">
 
-    <main id="main" class="meaning-main">
+    <main id="main" class="meaning-main research-story">
       <section class="capability-section meaning-opening" aria-labelledby="meaning-heading">
         <div>
-          <small>MEANING</small>
-          <h1 id="meaning-heading">Turn source passages into validated business meanings.</h1>
-          <p class="capability-hero-intro">Inspiral checks each interpretation against its source and business category, then keeps the validated meaning and its lineage available for review and reuse.</p>
-          <a class="meaning-button" href="#meaning-example">Inspect the source passage ↓</a>
+          <small>Meaning</small>
+          <h1 id="meaning-heading">Turn passages into business meanings.</h1>
+          <p>Inspiral checks each meaning against its source and category. People and AI agents can reuse it with its scope and evidence.</p>
+          <a class="story-button" href="#meaning-example">Trace the meaning ↓</a>
         </div>
-        <div class="meaning-proof" aria-label="Organizational Memory passage and selected meaning">
-          <article class="meaning-card proof-passages">
-            <small>Organizational Memory · Passage 1 of 11</small>
-            <div class="proof-passages-preview">
-              <span class="proof-passages-heading">Passages <small>11</small></span>
-              <div class="proof-passages-row"><span>1</span><strong>Governing theme: Understanding</strong></div>
-            </div>
-          </article>
-          <article class="meaning-card proof-detail">
-            <small>Passage 1 · Governing theme</small>
-            <h2>Understanding</h2>
-            <p><span class="proof-detail-copy-desktop">…so understanding can survive changes in people, projects, systems, suppliers, operating conditions, and time.</span><span class="proof-detail-copy-mobile">…so understanding can survive changes…</span></p>
-            <strong>Execution changes. Understanding preserves confidence.</strong>
-          </article>
-          <article class="meaning-card proof-outcome">
-            <small>Selected Outcome</small>
-            <p>Understanding preserves confidence as execution changes.</p>
-            <a href="#lineage">View Outcome lineage ↗</a>
-          </article>
+        <figure class="passage-stack" aria-label="From a source passage to a validated Problem">
+          <figcaption>
+            <svg viewBox="0 0 30 36" width="30" height="36" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 2h15l9 9v23H3zM18 2v10h9M8 18h14M8 23h14M8 28h9"/>
+            </svg>
+            <span><small>ShiftBy.sg</small>Organizational Memory</span>
+          </figcaption>
+          <div class="passage-paper">
+            <small>Source passage</small>
+            <blockquote><mark>{example.excerpt}</mark></blockquote>
+          </div>
+          <div class="passage-reading">
+            <small><span class="verified" aria-hidden="true">✓</span> Validated meaning · Problem</small>
+            <strong>{example.problem}</strong>
+          </div>
+        </figure>
+      </section>
+
+      <section class="capability-section" id="meaning-example" aria-labelledby="validation-heading">
+        <div>
+          <h2 id="validation-heading">Why this counts as a Problem.</h2>
+          <p>A team may have the record and still lack the context to use it. That obstacle is what makes this a Problem.</p>
+        </div>
+        <div class="story-evidence" id="lineage">
+          <figure class="proof-trail">
+            <figcaption>Meaning lineage · ShiftBy.sg</figcaption>
+            <ol>
+              <li><small>Organizational Memory</small>{example.excerpt}</li>
+              <li><small>Source fidelity</small>“May” keeps the risk conditional.</li>
+              <li><small>Category fit</small>Lost context is an obstacle to reuse.</li>
+              <li><small>Validated Problem</small>Records can outlast their context.</li>
+            </ol>
+          </figure>
+          <details>
+            <summary>Inspect the source and validation</summary>
+            <p>{example.source} → Problem</p>
+            <blockquote>{example.excerpt}</blockquote>
+            <p>Source Readiness prepares the passage. An AI workflow extracts interpretations using approved business categories. Structural checks cover references and required fields. Semantic checks assess fidelity and category fit.</p>
+            <p>Validation concerns the interpretation. The source claim still needs independent assessment.</p>
+          </details>
         </div>
       </section>
 
-      <section class="capability-section meaning-passage" aria-labelledby="meaning-example">
-        <h2 id="meaning-example">See the source behind this Outcome.</h2>
-        <div class="passage-cascade">
-          <article class="meaning-card passage-detail">
+      <section class="capability-section" aria-labelledby="meaning-reuse-heading">
+        <div>
+          <h2 id="meaning-reuse-heading">Use one meaning at handover.</h2>
+          <p>A new team can use this Problem on its own to check what a decision record leaves out.</p>
+          <a class="story-button" href="/knowledge-discovery">Explore Knowledge Discovery →</a>
+        </div>
+        <div class="story-evidence">
+          <figure class="reuse-example">
+            <figcaption>Illustrative handover · Decision record</figcaption>
+            <dl>
+              <div><dt>Recorded</dt><dd>We changed suppliers.</dd></div>
+              <div><dt>Missing</dt><dd>Why we made the change.</dd></div>
+            </dl>
+            <strong>Where can we find the original reasons?</strong>
+          </figure>
+          <details>
+            <summary>Inspect the full Meaning run</summary>
+            <div class="meaning-workflow">
+                <div class="workflow-heading"><strong>Full Meaning run</strong><span>4 of 4 complete</span></div>
+                <ol role="list">
+                  <li><strong>Meaning extraction</strong><span>55 calls completed</span></li>
+                  <li class="workflow-check"><strong>Structural validation</strong><span>792 objects validated</span></li>
+                  <li class="workflow-check"><strong>Semantic validation</strong><span>122 calls completed</span></li>
+                  <li><strong>Confirmation</strong><span>792 objects confirmed</span></li>
+                </ol>
+              </div>
+            <p class="run-note">Organizational Memory · All meanings in this run.</p>
+          </details>
+          <details>
+            <summary>Another recorded meaning · Outcome</summary>
             <p class="source-label">Organizational Memory · Passage 1 of 11</p>
             <h3>1. Governing theme: Understanding</h3>
             <p class="passage-lead">Enterprise Understanding is the ability to preserve, connect, retrieve, apply, and govern the context required to understand, decide, act, adapt, and remain accountable through change.</p>
             <p>Organizational Memory contributes the historical and contextual dimension. It preserves connected, recoverable organizational context so understanding can survive changes in people, projects, systems, suppliers, operating conditions, and time.</p>
             <p class="passage-highlight">Execution changes. Understanding preserves confidence.</p>
-          </article>
-          <article class="meaning-card passage-result">
-            <span class="passage-connection">From the highlighted sentence ↓</span>
-            <strong>Selected Outcome <span class="meaning-category">Business meaning category</span></strong>
-            <p>Understanding preserves confidence as execution changes.</p>
-            <a href="#lineage">View Outcome lineage</a>
-          </article>
+            <p><strong>Validated Outcome</strong> · Understanding preserves confidence as execution changes.</p>
+          </details>
         </div>
-      </section>
-
-      <section id="lineage" class="capability-section meaning-split" aria-labelledby="lineage-heading">
-        <h2 id="lineage-heading">See where this Outcome came from.</h2>
-        <div class="lineage-panel">
-          <figure class="lineage-bubble">
-            <figcaption>Lineage</figcaption>
-            <ol role="list">
-              <li><span>System</span>Shiftby.sg</li>
-              <li><span>Source + Capability</span>Organizational Memory</li>
-              <li><span>Passage</span>Passage 1 · Governing theme: Understanding</li>
-              <li><span>Meaning · Outcome</span>Understanding preserves confidence as execution changes.</li>
-            </ol>
-          </figure>
-        </div>
-      </section>
-
-      <section class="capability-section meaning-decision meaning-split" aria-labelledby="reuse-heading">
-        <div class="meaning-decision-copy">
-          <h2 id="reuse-heading">This Outcome passed the run’s validation checks.</h2>
-          <p>Valid records that this interpretation passed the run’s source fidelity and category checks. See the workflow below for how Meaning performs those checks.</p>
-        </div>
-        <div>
-          <figure class="retained-outcome">
-            <figcaption>Retained Outcome</figcaption>
-            <p>Source fidelity and category fit checked.</p>
-            <div class="outcome-meta">
-              <span>Valid</span>
-              <a href="#lineage">Lineage</a>
-            </div>
-          </figure>
-          <a href="#validation-heading">See the validation workflow ↓</a>
-        </div>
-      </section>
-
-      <section class="capability-section meaning-validation meaning-split" aria-labelledby="validation-heading">
-        <div>
-          <h2 id="validation-heading">Meaning checks whether an interpretation fits its source.</h2>
-          <p>Source Readiness prepares the passage. The passage supplies the evidence, and the approved taxonomy defines which business types the AI agentic workflow can extract. Meaning then checks whether each interpretation preserves the passage’s meaning and fits its assigned business type.</p>
-        </div>
-        <div>
-          <figure>
-            <figcaption>Organizational Memory · Meaning run</figcaption>
-            <div class="meaning-workflow">
-              <div class="workflow-heading"><strong>Full Meaning run</strong><span>4 of 4 stages completed</span></div>
-              <ol role="list">
-                <li><strong>Meaning extraction</strong><span>55 calls completed</span></li>
-                <li class="workflow-check"><strong>Structural validation</strong><span>792 objects validated</span></li>
-                <li class="workflow-check"><strong>Semantic validation</strong><span>122 calls completed</span></li>
-                <li><strong>Confirmation</strong><span>792 objects confirmed</span></li>
-              </ol>
-            </div>
-            <p class="validation-note">These totals cover the full run, not the selected Outcome above.</p>
-          </figure>
-          <a class="meaning-button" href="/knowledge-discovery">Explore Knowledge Discovery →</a>
-        </div>
-      </section>
-
-      <section class="capability-section meaning-reuse" aria-labelledby="meaning-reuse-heading">
-        <small>USE A MEANING</small>
-        <h2 id="meaning-reuse-heading">Carry the context into the next task.</h2>
-        <p>When a new team takes over the work, it can return to this Outcome and <a href="#meaning-example">inspect its source passage</a> before deciding whether the interpretation still fits the changed circumstances.</p>
       </section>
 
       <section class="capability-section meaning-beat meaning-faq capability-faq" aria-labelledby="faq-heading">
         <h2 id="faq-heading">Common questions</h2>
-        <div class="meaning-faq-grid capability-faq-grid">
+        <MobileFaq>
           <article><h3>Can I use a business meaning without Knowledge Discovery?</h3><p>Yes. A meaning can be inspected and used on its own when its category, supporting source, assessment and qualifications fit the task. Knowledge Discovery is for researching what eligible meanings support together.</p></article>
           <article><h3>Is Meaning just extraction?</h3><p>Meaning records an interpretation under a business category. Structural checks confirm that the required information and source references are present and consistent. Semantic checks assess whether the interpretation preserves the passage’s meaning and fits the category.</p></article>
           <article><h3>What does validation establish?</h3><p>It checks whether the interpretation is faithful to the supplied material and fits its assigned business definition. It does not independently prove that the source claim is true or guarantee that a later use preserves every qualification.</p></article>
           <article><h3>Can Meaning find every important idea in any domain?</h3><p>Coverage depends on the material you supply, the categories in use, and the scope of the review. The current categories are configured for content management. A category can return no result when the passage provides no support for it.</p></article>
-        </div>
+        </MobileFaq>
       </section>
     </main>
   </div>

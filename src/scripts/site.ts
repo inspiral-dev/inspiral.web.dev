@@ -31,7 +31,7 @@ menuButton?.addEventListener('click', () => {
   menuButton.querySelector('.sr-only')!.textContent = open ? 'Close navigation' : 'Open navigation';
   navigation?.classList.toggle('is-open', open);
   siteHeader?.classList.toggle('mobile-nav-open', open);
-  showPanel('product');
+  showPanel(null);
   menuTriggers[0]?.focus();
 });
 menuTriggers.forEach((trigger) => trigger.addEventListener('click', () => {

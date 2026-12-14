@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 620" role="img" aria-label="Triangulate how a test fits existing knowledge in context" aria-describedby="kd-opt3-desc" preserveAspectRatio="xMidYMid meet">
-  <desc id="kd-opt3-desc">For the Explain purpose, multiple cluster nodes—Formula and Sample—probe how Test relates to the existing context. The supported Sample-to-Test relationship solidifies, the weaker probe fades, and the cluster boundary expands to include Test.</desc>
+  <desc id="kd-opt3-desc">Two possible links to Test are explored, one from Formula and one from Sample. The supported Sample-to-Test relationship solidifies, the weaker probe fades, and the cluster boundary expands to include Test.</desc>
 
   <defs>
     <style>
@@ -21,8 +21,8 @@
       }
 
       .purpose {
-        fill: var(--muted);
-        font-size: 20px;
+        fill: #1f6b5e;
+        font-size: 26px;
         font-weight: 600;
         text-anchor: middle;
       }
@@ -52,7 +52,7 @@
         stroke: var(--purple);
         stroke-width: 2.8;
         stroke-dasharray: 7 9;
-        animation: opt3-halo 5.4s ease-in-out infinite;
+        animation: opt3-halo 4.4s ease-in-out infinite;
       }
 
       .knowledge-link {
@@ -69,7 +69,7 @@
         stroke-width: 4;
         stroke-linecap: round;
         stroke-dasharray: 10 12;
-        animation: opt3-probe-primary 5.4s ease-in-out infinite;
+        animation: opt3-probe-primary 4.4s ease-in-out infinite;
       }
 
       .probe-secondary {
@@ -79,25 +79,17 @@
         stroke-linecap: round;
         stroke-dasharray: 6 10;
         opacity: 0.7;
-        animation: opt3-probe-secondary 5.4s ease-in-out infinite;
+        animation: opt3-probe-secondary 4.4s ease-in-out infinite;
       }
 
       .qualified-link {
         fill: none;
-        stroke: var(--qualified);
-        stroke-width: 4.2;
+        stroke: #176f65;
+        stroke-width: 7;
         stroke-linecap: round;
         opacity: 0;
-        animation: opt3-qualified 5.4s ease-in-out infinite;
+        animation: opt3-qualified 4.4s ease-in-out infinite;
       }
-
-      .candidate-node {
-        fill: var(--paper);
-        stroke: var(--muted-light);
-        stroke-width: 2.8;
-      }
-
-      .candidates { animation: opt3-candidates 5.4s ease-in-out infinite; }
 
       .boundary {
         fill: none;
@@ -105,10 +97,10 @@
         stroke-width: 2.8;
       }
 
-      .base-boundary { animation: opt3-base-boundary 5.4s ease-in-out infinite; }
+      .base-boundary { animation: opt3-base-boundary 4.4s ease-in-out infinite; }
       .expanded-boundary {
         opacity: 0;
-        animation: opt3-expanded-boundary 5.4s ease-in-out infinite;
+        animation: opt3-expanded-boundary 4.4s ease-in-out infinite;
       }
 
       .cluster-label {
@@ -155,24 +147,17 @@
         96%, 100% { opacity: 0; }
       }
 
-      @keyframes opt3-candidates {
-        0%, 48% { opacity: 1; }
-        60%, 90% { opacity: 0.4; }
-        96%, 100% { opacity: 1; }
-      }
-
       @media (prefers-reduced-motion: reduce) {
         .research-halo, .probe-primary, .probe-secondary, .qualified-link,
-        .candidates, .base-boundary, .expanded-boundary { animation: none; }
+        .base-boundary, .expanded-boundary { animation: none; }
         .research-halo, .probe-primary, .probe-secondary, .base-boundary { opacity: 0; }
         .qualified-link, .expanded-boundary { opacity: 1; }
-        .candidates { opacity: 0.4; }
       }
     </style>
   </defs>
 
   <g aria-hidden="true">
-    <text class="purpose" x="360" y="42">Purpose: Explain</text>
+    <text class="purpose" x="360" y="42">How does the test relate to the formula?</text>
 
     <path class="boundary base-boundary" d="M54 137 C54 87 111 65 170 84 C222 58 293 77 318 116 C359 91 426 101 455 139 C510 136 565 170 565 222 C615 253 615 342 575 390 C589 445 550 520 483 520 C446 565 375 570 337 535 C282 560 218 540 197 500 C130 510 75 445 85 365 C43 320 39 193 54 137 Z" />
     <path class="boundary expanded-boundary" d="M54 137 C54 87 111 65 170 84 C222 58 293 77 318 116 C377 59 474 48 535 72 C609 43 671 88 662 147 C691 194 663 246 622 265 C653 335 615 410 567 430 C576 492 526 542 479 535 C443 575 373 580 336 545 C281 570 217 550 196 510 C130 520 75 452 85 370 C43 324 39 193 54 137 Z" />
@@ -182,13 +167,8 @@
 
 
     <path class="probe-secondary" d="M358 272 C425 226 488 192 544 168" />
-    <path class="probe-primary" d="M534 358 C548 301 563 244 579 195" />
-    <path class="qualified-link" style="stroke:#176f65" d="M534 358 C548 301 563 244 579 195" />
-
-    <g class="candidates">
-      <circle class="candidate-node" cx="696" cy="263" r="14" />
-      <circle class="candidate-node" cx="673" cy="588" r="14" />
-    </g>
+    <path class="probe-primary" d="M531 367 C548 301 563 244 579 195" />
+    <path class="qualified-link" d="M531 367 C548 301 563 244 579 195" />
 
     <g>
       <circle class="node ingredient-node" cx="132" cy="174" r="58" />

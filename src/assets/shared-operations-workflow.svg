@@ -21,8 +21,8 @@
     <use href="#done" x="36" y="255"/>
     <text x="104" y="255" font-size="22" font-weight="700">Relationship discovery and traversal</text>
     <use href="#sparkle" x="510" y="248"/>
-    <text x="104" y="284" fill="#66706c" font-size="18">Request complete · 0 of 162 scopes processed</text>
-    <text x="104" y="310" fill="#66706c" font-size="18">162 retained for future discovery</text>
+    <text x="104" y="284" fill="#66706c" font-size="18">162 scopes kept for future discovery</text>
+    <text x="104" y="310" fill="#66706c" font-size="18">0 of 162 processed in this request</text>
     <use href="#done" x="36" y="374"/>
     <text x="104" y="374" font-size="22" font-weight="700">Path qualification</text>
     <use href="#sparkle" x="310" y="367"/>

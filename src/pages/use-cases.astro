@@ -5,16 +5,35 @@ const cases = [
   { id: 'legal-policy', title: 'Legal & Policy', question: 'Which sources apply to this matter?' },
   { id: 'research-development', title: 'R&D', question: 'What supports this product claim?' },
   { id: 'supply-chain', title: 'Supply Chain', question: 'How can a delayed material be covered?' },
-  { id: 'cybersecurity', title: 'Cybersecurity', question: 'Which requirements apply to partner access?' },
+  { id: 'cybersecurity', title: 'Cybersecurity', question: 'Which security rules apply to a partner portal?' },
   { id: 'hr-policy', title: 'HR Policy', question: 'What changes when local leave rules change?' },
 ];
+const indexUrl = 'https://inspiral.dev/use-cases';
+const description = 'Explore how source-grounded knowledge could support different teams and applications. These scenarios illustrate the reference approach.';
+const collection = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: 'Where Inspiral fits.',
+  url: indexUrl,
+  description,
+  mainEntity: {
+    '@type': 'ItemList',
+    numberOfItems: cases.length,
+    itemListElement: cases.map(({ id, title, question }, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      item: { '@type': 'WebPage', name: title, description: question, url: `${indexUrl}/${id}` },
+    })),
+  },
+};
 ---
 <SiteLayout title="Use Cases — Inspiral" description="Explore five illustrative ways to apply source-grounded business knowledge across legal, R&D, supply chain, cybersecurity, and HR work." currentPage="use-cases">
+  <script type="application/ld+json" set:html={JSON.stringify(collection).replace(/</g, '\\u003c')} />
   <main id="main" class="use-cases-page">
     <header class="use-cases-hero">
       <p class="eyebrow">Use Cases</p>
       <h1>Where Inspiral fits.</h1>
-      <p>Explore how source-grounded knowledge could support different teams and applications. These scenarios illustrate the reference approach.</p>
+      <p>{description}</p>
     </header>
     <nav class="use-cases-grid" aria-label="Use case scenarios">
       {cases.map(item => <a id={item.id} class="case-link" href={`/use-cases/${item.id}`}>

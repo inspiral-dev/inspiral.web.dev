@@ -80,8 +80,8 @@
       <path class="edge" d="M158 190C203 214 239 245 271 276"/>
       <path class="edge" d="M334 330C379 360 419 380 461 397"/>
       <path d="M534 358C548 301 563 244 579 195" fill="none" stroke="#202326" stroke-width="8" stroke-linecap="round"/>
-      <circle class="node" cx="132" cy="174" r="54" stroke="#167f3b"/>
-      <text x="132" y="177" text-anchor="middle" dominant-baseline="middle" font-size="25" font-weight="650">Ingredient</text>
+      <circle class="node" cx="138" cy="174" r="69" stroke="#167f3b"/>
+      <text x="138" y="174" text-anchor="middle" dominant-baseline="middle" font-size="25" font-weight="650">Ingredient</text>
       <circle class="node" cx="302" cy="305" r="64" stroke="#1296a3"/>
       <text x="302" y="308" text-anchor="middle" dominant-baseline="middle" font-size="27" font-weight="650">Formula</text>
       <circle class="node" cx="497" cy="414" r="59" stroke="#1296a3"/>

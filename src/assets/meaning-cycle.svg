@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 620" role="img" aria-labelledby="meaning-cycle-title meaning-cycle-desc" preserveAspectRatio="xMidYMid meet">
   <title id="meaning-cycle-title">Different business sources reveal distinct meanings</title>
-  <desc id="meaning-cycle-desc">Formula specification, supplier contract and cyber policy take turns becoming active. Each active source leads through passages to several distinct business meanings while the other sources remain visible.</desc>
+  <desc id="meaning-cycle-desc">A formula specification calls for testing a sample for the active ingredient. A supplier must label ingredient shipments. A cyber policy requires screen locking to reduce the risk of data leaks.</desc>
 
   <defs>
     <style>
@@ -62,9 +62,11 @@
       .passage.primary { stroke-width: 12; }
       .passage.secondary { stroke-width: 8; }
 
-      .selected-passage {
-        stroke-width: 12;
-        stroke-linecap: round;
+      .source-excerpt {
+        text-anchor: middle;
+        fill: #172126;
+        font-size: 34px;
+        font-weight: 600;
       }
 
       .route {
@@ -93,62 +95,62 @@
         pointer-events: none;
       }
 
-      .state-formula { animation: state-formula 6s steps(1, end) infinite; }
-      .state-cyber { animation: state-cyber 6s steps(1, end) infinite; }
-      .state-supplier { animation: state-supplier 6s steps(1, end) infinite; }
+      .state-formula { animation: state-formula 9s steps(1, end) infinite; }
+      .state-cyber { animation: state-cyber 9s steps(1, end) infinite; }
+      .state-supplier { animation: state-supplier 9s steps(1, end) infinite; }
 
-      .source-formula { animation: source-formula 6s ease-in-out infinite; }
-      .source-cyber { animation: source-cyber 6s ease-in-out infinite; }
-      .source-supplier { animation: source-supplier 6s ease-in-out infinite; }
+      .source-formula { animation: source-formula 9s ease-in-out infinite; }
+      .source-cyber { animation: source-cyber 9s ease-in-out infinite; }
+      .source-supplier { animation: source-supplier 9s ease-in-out infinite; }
 
       @keyframes source-formula {
-        0%, 25%, 90%, 100% { color: var(--formula); transform: scale(1.06); }
-        30%, 85% { color: var(--muted); transform: scale(1); }
+        0%, 40%, 96%, 100% { color: var(--formula); transform: scale(1.06); }
+        45%, 91% { color: var(--muted); transform: scale(1); }
       }
 
       @keyframes source-cyber {
-        0%, 55%, 90%, 100% { color: var(--muted); transform: scale(1); }
-        60%, 85% { color: var(--cyber); transform: scale(1.06); }
+        0%, 68%, 96%, 100% { color: var(--muted); transform: scale(1); }
+        72%, 91% { color: var(--cyber); transform: scale(1.06); }
       }
 
       @keyframes source-supplier {
-        0%, 25%, 60%, 100% { color: var(--muted); transform: scale(1); }
-        30%, 55% { color: var(--supplier); transform: scale(1.06); }
+        0%, 40%, 68%, 100% { color: var(--muted); transform: scale(1); }
+        45%, 65% { color: var(--supplier); transform: scale(1.06); }
       }
 
       @keyframes state-formula {
-        0%, 29%, 90%, 100% { opacity: 1; }
-        30%, 89% { opacity: 0; }
+        0%, 44%, 96%, 100% { opacity: 1; }
+        45%, 95% { opacity: 0; }
       }
 
       @keyframes state-cyber {
-        0%, 59%, 90%, 100% { opacity: 0; }
-        60%, 89% { opacity: 1; }
+        0%, 71%, 96%, 100% { opacity: 0; }
+        72%, 95% { opacity: 1; }
       }
 
       @keyframes state-supplier {
-        0%, 29%, 60%, 100% { opacity: 0; }
-        30%, 59% { opacity: 1; }
+        0%, 44%, 72%, 100% { opacity: 0; }
+        45%, 71% { opacity: 1; }
       }
 
       .source-formula .source-underline,
-      .source-formula .source-node { animation: visible-formula 6s ease-in-out infinite; }
+      .source-formula .source-node { animation: visible-formula 9s ease-in-out infinite; }
       .source-cyber .source-underline,
-      .source-cyber .source-node { animation: visible-cyber 6s ease-in-out infinite; }
+      .source-cyber .source-node { animation: visible-cyber 9s ease-in-out infinite; }
       .source-supplier .source-underline,
-      .source-supplier .source-node { animation: visible-supplier 6s ease-in-out infinite; }
+      .source-supplier .source-node { animation: visible-supplier 9s ease-in-out infinite; }
 
       @keyframes visible-formula {
-        0%, 25%, 90%, 100% { opacity: 1; }
-        30%, 85% { opacity: 0; }
+        0%, 40%, 96%, 100% { opacity: 1; }
+        45%, 91% { opacity: 0; }
       }
       @keyframes visible-cyber {
-        0%, 55%, 90%, 100% { opacity: 0; }
-        60%, 85% { opacity: 1; }
+        0%, 68%, 96%, 100% { opacity: 0; }
+        72%, 91% { opacity: 1; }
       }
       @keyframes visible-supplier {
-        0%, 25%, 60%, 100% { opacity: 0; }
-        30%, 55% { opacity: 1; }
+        0%, 40%, 68%, 100% { opacity: 0; }
+        45%, 65% { opacity: 1; }
       }
 
       @media (prefers-reduced-motion: reduce) {
@@ -219,7 +221,7 @@
     <g class="state state-formula" style="color:var(--formula)">
       <path class="route" stroke="currentColor" d="M450 218V530M135 545V530H765V545M345 530V545M555 530V545"/>
       <rect x="175" y="363" width="550" height="86" rx="12" fill="#fffefa" stroke="currentColor" stroke-width="2"/>
-      <text x="450" y="397" text-anchor="middle" fill="#172126" font-size="34" font-weight="600"><tspan x="450">The <tspan fill="#0b907f">test</tspan> is performed</tspan><tspan x="450" dy="37">on a <tspan fill="#0b907f">sample</tspan>.</tspan></text>
+      <text class="source-excerpt"><tspan x="450" y="397"><tspan fill="#176653">Test</tspan> a <tspan fill="#176653">sample</tspan> of the formula</tspan><tspan x="450" dy="37">for the active ingredient.</tspan></text>
 
       <circle class="meaning-node ingredient-node" cx="135" cy="545" r="7"/>
       <circle class="meaning-node" stroke="currentColor" cx="345" cy="545" r="7"/>
@@ -233,8 +235,9 @@
 
     <!-- Cyber state -->
     <g class="state state-cyber" style="color:var(--cyber)">
-      <line class="selected-passage" stroke="currentColor" x1="335" y1="395" x2="565" y2="395"/>
       <path class="route" stroke="currentColor" d="M170 218C170 270 450 250 450 320V530M230 545V530H670V545M450 530V545"/>
+      <rect x="175" y="363" width="550" height="86" rx="12" fill="#fffefa" stroke="currentColor" stroke-width="2"/>
+      <text class="source-excerpt"><tspan x="450" y="397">Staff <tspan fill="#235994">must lock screens</tspan> to</tspan><tspan x="450" dy="37">reduce the risk of data leaks.</tspan></text>
       <circle class="meaning-node" stroke="currentColor" cx="230" cy="545" r="7"/>
       <circle class="meaning-node ingredient-node" cx="450" cy="545" r="7"/>
       <circle class="meaning-node" stroke="currentColor" cx="670" cy="545" r="7"/>
@@ -245,8 +248,9 @@
 
     <!-- Supplier state -->
     <g class="state state-supplier" style="color:var(--supplier)">
-      <line class="selected-passage" stroke="currentColor" x1="335" y1="395" x2="565" y2="395"/>
       <path class="route" stroke="currentColor" d="M730 218C730 270 450 250 450 320V530M230 545V530H670V545M450 530V545"/>
+      <rect x="175" y="363" width="550" height="86" rx="12" fill="#fffefa" stroke="currentColor" stroke-width="2"/>
+      <text class="source-excerpt"><tspan x="450" y="397">The supplier must <tspan fill="#895508">label each</tspan></tspan><tspan x="450" dy="37"><tspan fill="#895508">shipment</tspan> of ingredients.</tspan></text>
       <circle class="meaning-node" stroke="currentColor" cx="230" cy="545" r="7"/>
       <circle class="meaning-node" stroke="currentColor" cx="450" cy="545" r="7"/>
       <circle class="meaning-node" stroke="currentColor" cx="670" cy="545" r="7"/>

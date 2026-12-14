@@ -27,10 +27,10 @@ const homeSection = (id: string) => `${isHome ? '' : '/'}#${id}`;
           <a class="mega-item" href="/knowledge-explorer" aria-current={currentPage === 'knowledge-explorer' ? 'page' : undefined}><span class="mega-item-line"><strong>Knowledge Explorer</strong><small class="mega-badge">In development</small></span><span class="mega-description">Grounded answers from qualified knowledge paths.</span></a>
           <a class="mega-item" href="/contentstudio" aria-current={currentPage === 'contentstudio' ? 'page' : undefined}><span class="mega-item-line"><strong>ContentStudio</strong><small class="mega-badge">In development</small></span><span class="mega-description">Qualified knowledge to reviewable Articles.</span></a>
           <h3>AI Agents</h3>
-          <a class="mega-item" href={homeSection('ai-agent')}><span class="mega-item-line"><strong>Inspiral AI Agent</strong><small class="mega-badge mega-badge--planned">Planned</small></span><span class="mega-description">Illustrated on the homepage; covered in the Explorer intent.</span></a>
-          <h3>Integrations</h3>
-          <a class="mega-item" href="/roadmap#integrations"><span class="mega-item-line"><strong>Inspiral MCP</strong><small class="mega-badge mega-badge--planned">Planned</small></span></a>
-          <a class="mega-item" href="/roadmap#integrations"><span class="mega-item-line"><strong>ChatGPT integration</strong><small class="mega-badge mega-badge--planned">Planned</small></span></a>
+          <a class="mega-item" href={homeSection('ai-agent')}><span class="mega-item-line"><strong>Inspiral AI Agent</strong><small class="mega-badge mega-badge--planned">Planned</small></span><span class="mega-description">Illustrative agent experience.</span></a>
+          <h3 class="mega-integrations">Integrations</h3>
+          <a class="mega-item mega-integrations" href="/roadmap#integrations"><span class="mega-item-line"><strong>Inspiral MCP</strong><small class="mega-badge mega-badge--planned">Planned</small></span></a>
+          <a class="mega-item mega-integrations" href="/roadmap#integrations"><span class="mega-item-line"><strong>ChatGPT integration</strong><small class="mega-badge mega-badge--planned">Planned</small></span></a>
         </section>
         <section class="mega-column" aria-labelledby="operate-menu-heading">
           <h2 id="operate-menu-heading">Control and Operate</h2>
@@ -38,11 +38,11 @@ const homeSection = (id: string) => `${isHome ? '' : '/'}#${id}`;
           <a class="mega-item" href="/shared-operations" aria-current={currentPage === 'shared-operations' ? 'page' : undefined}><strong>Shared Operations</strong><span class="mega-description">Track runs, usage, recovery, and decisions.</span><span class="mega-features"><small>Durable workflows</small><small>AI FinOps</small><small>Run recovery</small></span></a>
         </section>
       </div>
+      <a class="mega-mobile-roadmap" href="/roadmap">View roadmap <span aria-hidden="true">→</span></a>
     </div>
     <a class="mega-top-link" href="/use-cases" aria-current={currentPage === 'use-cases' ? 'page' : undefined}>Use Cases</a>
     <a class="mega-top-link" href={homeSection('why-inspiral')}>How it works</a>
     <button class="mega-trigger" type="button" data-menu-trigger="resources" aria-expanded="false" aria-controls="resources-panel">Resources <svg class="nav-chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m4 6 4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg></button>
-    <a class="mega-top-link" href="/about" aria-current={currentPage === 'about' ? 'page' : undefined}>About</a>
     <div id="resources-panel" class="mega-panel mega-panel--resources" hidden>
       <div class="mega-panel-head"><strong>Resources</strong><button type="button" data-menu-close aria-label="Close Resources menu">×</button></div>
       <div class="mega-resource-list">
@@ -51,5 +51,6 @@ const homeSection = (id: string) => `${isHome ? '' : '/'}#${id}`;
         <a class="mega-item" href="/roadmap#architecture"><strong>Architecture</strong><span class="mega-description">The technologies and their roles in Inspiral.</span></a>
       </div>
     </div>
+    <a class="mega-top-link" href="/about" aria-current={currentPage === 'about' ? 'page' : undefined}>About</a>
   </nav>
 </header>

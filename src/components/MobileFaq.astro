@@ -1,0 +1,62 @@
+<div data-mobile-faq class="capability-faq-grid">
+  <slot />
+</div>
+
+<script>
+  // Leave static headings and answers available on desktop and without JavaScript.
+  const mobile = window.matchMedia('(max-width: 820px)');
+  document.querySelectorAll('[data-mobile-faq] article').forEach((item, index) => {
+    const heading = item.querySelector('h3');
+    const answer = item.querySelector('p');
+    if (!heading || !answer) return;
+
+    const toggle = document.createElement('button');
+    toggle.type = 'button';
+    toggle.textContent = heading.textContent;
+    answer.id = `faq-answer-${index}`;
+    toggle.setAttribute('aria-controls', answer.id);
+    toggle.setAttribute('aria-expanded', 'false');
+    toggle.addEventListener('click', () => {
+      answer.hidden = !answer.hidden;
+      toggle.setAttribute('aria-expanded', String(!answer.hidden));
+    });
+
+    const updateLayout = () => {
+      heading.replaceChildren(mobile.matches ? toggle : (toggle.textContent ?? ''));
+      answer.hidden = mobile.matches && toggle.getAttribute('aria-expanded') !== 'true';
+    };
+    mobile.addEventListener('change', updateLayout);
+    updateLayout();
+  });
+</script>
+<style is:global>
+@media (max-width: 820px) {
+  .capability-faq [data-mobile-faq].capability-faq-grid article:has(button) { padding: 0; }
+  [data-mobile-faq] button {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    width: 100%;
+    min-height: 48px;
+    padding: 13px 0;
+    font: inherit;
+    text-align: left;
+    color: inherit;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+  }
+  [data-mobile-faq] button::after {
+    content: '';
+    flex: 0 0 9px;
+    height: 9px;
+    margin: 0 5px;
+    border: solid var(--quality-accent, var(--teal));
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+  }
+  [data-mobile-faq] button[aria-expanded="true"]::after { transform: rotate(225deg); }
+  .capability-faq [data-mobile-faq].capability-faq-grid article:has(button) p { margin: 0 0 16px; }
+}
+</style>

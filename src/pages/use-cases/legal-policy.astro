@@ -1,5 +1,6 @@
 ---
 import SiteLayout from '../../layouts/SiteLayout.astro';
+import '../../styles/use-case-hero.css';
 import legalMatterHero from '../../assets/legal-matter-hero.webp';
 ---
 <SiteLayout
@@ -8,13 +9,13 @@ import legalMatterHero from '../../assets/legal-matter-hero.webp';
   currentPage="use-cases"
 >
   <main id="main" class="legal-page">
-    <section class="legal-section legal-hero" aria-labelledby="legal-title">
+    <section class="legal-section legal-hero use-case-hero" aria-labelledby="legal-title">
       <div class="legal-inner legal-split">
         <div class="legal-copy">
           <a class="back-link" href="/use-cases#legal-policy">← All use cases</a>
           <p class="eyebrow">Legal &amp; Policy <span class="scope-badge">Illustrative use case</span></p>
-          <h1 id="legal-title">A new case. Which law and reasoning apply?</h1>
-          <p class="legal-lead">A lawyer checks legislation, court reasoning and authorised firm work for a professional-duty time limit.</p>
+          <h1 id="legal-title">Could this claim be out of time?</h1>
+          <p class="legal-lead">For a professional duty claim, a lawyer checks the law, court reasoning and authorised firm work.</p>
           <a class="text-action" href="#sources">See where Inspiral fits <span aria-hidden="true">↓</span></a>
         </div>
         <figure class="question-art">
@@ -26,7 +27,7 @@ import legalMatterHero from '../../assets/legal-matter-hero.webp';
     <section id="sources" class="legal-section legal-sources" aria-labelledby="sources-title">
       <div class="legal-inner legal-split">
         <div class="legal-copy">
-          <p class="eyebrow">Inspiral's role</p>
+          <p class="eyebrow">Where Inspiral helps</p>
           <h2 id="sources-title">See how the court applied the rule.</h2>
           <p>Inspiral's reference approach could connect these source meanings and retain their limits for later review.</p>
         </div>
@@ -50,12 +51,12 @@ import legalMatterHero from '../../assets/legal-matter-hero.webp';
     <section id="assisted-reuse" class="legal-section legal-reuse" aria-labelledby="reuse-title">
       <div class="legal-inner legal-split">
         <div class="legal-copy">
-          <p class="eyebrow">Downstream legal use</p>
+          <p class="eyebrow">How the team could use it</p>
           <h2 id="reuse-title">Start the next review with context.</h2>
           <p>A legal app or agent could retrieve that retained context and show why it may matter. The lawyer decides what applies.</p>
         </div>
         <figure class="answer-art" aria-label="Proposed legal review view with a source-grounded research lead and questions for a lawyer">
-          <div class="answer-top"><span>Illustrative legal review view</span><span>Proposed</span></div>
+          <div class="answer-top"><span>Legal review app</span><span>Proposed</span></div>
           <div class="query">Could this professional duty claim be out of time?</div>
           <div class="answer-body"><small>Possible research lead</small><p><span>First establish which provision applies.</span> <span>This judgment applies s 24A to the claims it considered.</span> <span>Then examine the relevant dates for this matter.</span></p><div class="answer-sources"><a href="https://sso.agc.gov.sg/Act/LA1959?ProvIds=pr6-" aria-label="Limitation Act 1959 section 6(1)(a)">Act §6</a><a href="https://sso.agc.gov.sg/Act/LA1959?ProvIds=pr24A-" aria-label="Limitation Act 1959 section 24A">§24A</a><a href="https://www.elitigation.sg/gd/s/2008_SGCA_30" aria-label="Lian Kok Hong v Ow Wah Foong and Another, paragraphs 14 and 22 to 23">Court ¶14, 22–23</a></div></div>
           <div class="answer-gap"><strong>Lawyer checks</strong><span>Claim type, dates, current law, later treatment and exceptions.</span></div>
@@ -124,7 +125,7 @@ import legalMatterHero from '../../assets/legal-matter-hero.webp';
   @media(max-width:599px){.source-pair{grid-template-columns:1fr;gap:.85rem}.source-node{padding:.65rem .75rem}.source-node:first-child::after{bottom:-.85rem;height:.85rem}.source-node:last-child::after{display:none}.source-join{height:.85rem}.source-join::before{display:none}.source-join::after{top:0}}
   @media(max-width:380px){.legal-section{padding-block:1rem}.legal-copy h1,.legal-copy h2{margin-bottom:.8rem}.legal-copy>p:not(.eyebrow){margin-bottom:.5rem}.legal-split{gap:.7rem}}
   @media(min-width:901px){.legal-section{min-height:min(800px,calc(100svh - 3.75rem));display:flex;align-items:center}.legal-section>.legal-inner{width:min(calc(100% - 2 * var(--page-gutter)),81rem)}}
-  @media(min-width:901px){.legal-hero .legal-inner{width:min(calc(100% - 2 * var(--page-gutter)),81rem)}.legal-hero .legal-split{transform:translateY(-92px)}.legal-page h1{font-size:clamp(48px,5.2vw,76px)}.legal-page h2{font-size:clamp(36px,3.65vw,52px)}}
+  @media(min-width:901px){.legal-hero .legal-inner{width:min(calc(100% - 2 * var(--page-gutter)),81rem)}.legal-page h1{font-size:clamp(48px,5.2vw,76px)}.legal-page h2{font-size:clamp(36px,3.65vw,52px)}}
   @media(min-width:901px){
     .record-art{padding:1.6rem 1.7rem}
     .record-label{margin-bottom:1.1rem;font-size:.82rem}

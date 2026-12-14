@@ -4,6 +4,7 @@ const meaningColors = {
   Formula: '#3998d5',
   Sample: '#76502e',
   Test: '#5c176f',
+  Obligation: '#6b518b',
   Control: '#367548',
   Risk: '#ae473f',
   Shipment: '#ba771d',
@@ -12,18 +13,21 @@ const meaningColors = {
 
 const sources = [
   { id: 'formula', title: 'Formula Specification',
+    context: 'Test for the active ingredient',
     pillOrder: ['Formula', 'Ingredient', 'Sample', 'Test'],
     clusterPath: ['Ingredient', 'Formula', 'Sample', 'Test'] },
   { id: 'cyber', title: 'Cyber Policy',
-    pillOrder: ['Risk', 'Control'],
-    clusterPath: ['Control', 'Risk'] },
+    context: 'Staff must lock screens',
+    pillOrder: ['Obligation', 'Control', 'Risk'],
+    clusterPath: ['Obligation', 'Control', 'Risk'] },
   { id: 'supplier', title: 'Supplier Contract',
+    context: 'Label each shipment',
     pillOrder: ['Supplier', 'Shipment', 'Ingredient'],
     clusterPath: ['Shipment', 'Ingredient', 'Supplier'] },
 ] as const;
 ---
 <div class="memory-sources" role="group" aria-label="Explore retained knowledge by source">
-  {sources.map(({ id, title, pillOrder, clusterPath }, index) => {
+  {sources.map(({ id, title, context, pillOrder, clusterPath }, index) => {
     const nodes = clusterPath.map((label, i) => ({
       label, x: 162 + (i - (clusterPath.length - 1) / 2) * 68, y: i % 2 ? 74 : 65,
     }));
@@ -37,13 +41,14 @@ const sources = [
           {pillOrder.map(label => <li style={{ '--meaning-color': meaningColors[label] }}>{label}</li>)}
         </ul>
         <p>Researched relationships</p>
-        <svg viewBox="0 0 324 142" role="img" aria-label={title + ' example linking ' + clusterPath.join(', ')}>
+        <svg viewBox="0 0 324 142" role="img" aria-label={title + ' example linking ' + clusterPath.join(', ') + '. ' + context}>
           <ellipse cx="162" cy="71" rx={clusterPath.length * 32 + 30} ry="65" fill="#f4f6f8" fill-opacity=".78" stroke="#bbc7ca" stroke-width="1.4" />
           <polyline points={nodes.map(n => n.x + ',' + n.y).join(' ')} fill="none" stroke="#526967" stroke-width="2" />
           {nodes.map(({ label, x, y }, i) => <>
             <circle cx={x} cy={y} r="6" fill={meaningColors[label]} stroke="#fff" stroke-width="1" />
             <text x={x} y={i % 2 ? y + 21 : y - 12} text-anchor="middle">{label}</text>
           </>)}
+          <text class="context" x="162" y="114" text-anchor="middle">{context}</text>
         </svg>
       </div>
     </>;
@@ -63,18 +68,22 @@ const sources = [
   .meanings li::before { content:''; width:.5rem; height:.5rem; border-radius:50%; background:var(--meaning-color); }
   svg { display:block; width:100%; max-width:28rem; margin:auto; }
   text { font:14px var(--sans); fill:var(--ink); }
-  @media (max-width: 820px) {
+  .context { fill:var(--teal-dark); font:600 14px var(--sans); }
+  @media (max-width: 820px) and (not ((360px <= width <= 430px) and (max-height: 700px))) {
     .memory-sources { display:block; }
     button { width:100%; display:flex; justify-content:space-between; padding:.9rem .85rem; text-align:left; }
     button span::after { content:'+'; }
     button[aria-expanded="true"] span::after { content:'−'; }
     button[aria-expanded="true"] { box-shadow:inset 3px 0 #176653; }
   }
+  @media (min-width: 360px) and (max-width: 430px) and (max-height: 700px) {
+    button { padding: .5rem .2rem; }
+  }
 </style>
 <script>
   for (const picker of document.querySelectorAll('.memory-sources')) {
     const buttons = picker.querySelectorAll('button');
-    const mobile = window.matchMedia('(max-width: 820px)');
+    const mobile = window.matchMedia('(max-width: 820px) and (not ((360px <= width <= 430px) and (max-height: 700px)))');
     function setOpen(button: HTMLButtonElement, open: boolean) {
       button.setAttribute('aria-expanded', String(open));
       document.getElementById(button.getAttribute('aria-controls')!)!.hidden = !open;

@@ -15,8 +15,8 @@
     <path class="knowledge-link" d="M334 330C379 360 419 380 461 397"/>
     <path class="explorer-qualified-link" d="M534 358C548 301 563 244 579 195"/>
 
-    <circle class="node" cx="132" cy="174" r="54" stroke="var(--ingredient)"/>
-    <text class="node-label long" x="132" y="177">Ingredient</text>
+    <circle class="node" cx="138" cy="174" r="69" stroke="var(--ingredient)"/>
+    <text class="node-label long" x="138" y="174">Ingredient</text>
     <circle class="node" cx="302" cy="305" r="64" stroke="var(--formula)"/>
     <text class="node-label long" x="302" y="308">Formula</text>
     <circle class="node" cx="497" cy="414" r="59" stroke="var(--formula)"/>

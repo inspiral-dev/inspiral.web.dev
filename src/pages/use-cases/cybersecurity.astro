@@ -1,5 +1,6 @@
 ---
 import SiteLayout from '../../layouts/SiteLayout.astro';
+import '../../styles/use-case-hero.css';
 ---
 <SiteLayout
   title="Cybersecurity — Use Cases — Inspiral"
@@ -7,12 +8,12 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
   currentPage="use-cases"
 >
   <main id="main" class="cyber-page">
-    <section class="cyber-section cyber-hero" aria-labelledby="cyber-title">
+    <section class="cyber-section cyber-hero use-case-hero" aria-labelledby="cyber-title">
       <div class="cyber-inner cyber-split">
         <div class="cyber-copy">
           <a class="back-link" href="/use-cases#cybersecurity">← All use cases</a>
           <p class="eyebrow">Cybersecurity <span class="scope-badge">Illustrative use case</span></p>
-          <h1 id="cyber-title">New partner portal. Which rules apply?</h1>
+          <h1 id="cyber-title">New partner portal. Which security requirements apply?</h1>
           <p>The team proposes partner access to customer order records.</p>
           <a class="text-action" href="#context">See where Inspiral fits <span aria-hidden="true">↓</span></a>
         </div>
@@ -22,11 +23,11 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
       </div>
     </section>
 
-    <section class="cyber-section cyber-context" aria-labelledby="context">
+    <section id="context" class="cyber-section cyber-context" aria-labelledby="context-title">
       <div class="cyber-inner cyber-split">
         <div class="cyber-copy">
           <p class="eyebrow">Where Inspiral helps</p>
-          <h2 id="context">Keep requirements tied to their scope.</h2>
+          <h2 id="context-title">Keep requirements tied to their scope.</h2>
           <p>Inspiral could retain each rule with its source and scope.</p>
         </div>
         <figure class="sources-art" aria-label="Two requirements to check for partner access, and an earlier exception limited to an internal service">
@@ -48,19 +49,19 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
       <div class="cyber-inner cyber-split">
         <div class="cyber-copy">
           <p class="eyebrow">How the team could use it</p>
-          <h2 id="review-title">Review partner access in context.</h2>
-          <p>A review app could show the rules. The security team decides.</p>
+          <h2 id="review-title">Request evidence for partner access.</h2>
+          <p>A review app could link each rule to evidence the architect needs.</p>
         </div>
         <figure class="review-art" aria-label="Proposed review view showing partner access, relevant source rules and evidence for the architect to check">
           <div class="art-top"><span>Partner access review</span><span>Proposed</span></div>
           <div class="proposed-access"><span>Proposed access</span><strong>Partners → portal → order records</strong></div>
           <div class="review-result">
-            <small>Requirements to check</small>
-            <div class="rule-line"><span>DC-2</span><strong>Approved purpose + data scope</strong></div>
-            <div class="rule-line"><span>AS-4</span><strong>Named identities + audit</strong></div>
+            <small>Evidence to request</small>
+            <div class="rule-line"><span>DC-2</span><strong>Approved data scope</strong></div>
+            <div class="rule-line"><span>AS-4</span><strong>Sign-in plan, sample audit log</strong></div>
           </div>
           <div class="review-limit"><span>SR-8 · earlier exception</span><strong>Internal only; not this portal.</strong></div>
-          <div class="review-check"><span>Architect checks</span><strong>Purpose, scope, identity, audit and control evidence.</strong></div>
+          <div class="review-check"><span>Architect checks</span><strong>Who can see each order and why?</strong></div>
         </figure>
       </div>
     </section>
@@ -77,7 +78,6 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
   .cyber-page{--line:#cdd7dc;--muted:#59676d;color:#1b2528;overflow:clip}
   .cyber-inner{width:min(calc(100% - 2 * var(--page-gutter)),81rem);margin-inline:auto}
   .cyber-section{padding:clamp(3rem,6vw,5.5rem) 0;border-top:1px solid var(--line);scroll-margin-top:4rem}
-  #context{scroll-margin-top:8rem}
   .cyber-section:first-child{border-top:0}
   .cyber-split{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1fr);align-items:center;gap:clamp(2rem,6vw,5rem)}
   .cyber-copy{max-width:34rem}
@@ -116,7 +116,6 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
   .review-check span{color:#285e74;font-size:.75rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase}.review-check strong{font-size:.9rem;line-height:1.35}
   .cyber-close{padding:2.4rem 0;border-top:1px solid var(--line);background:#f1f4f5}.cyber-close p{max-width:60rem;margin:0;color:#58666d;font-size:.88rem;line-height:1.5}
   @media(max-width:800px){
-    #context{scroll-margin-top:3rem}
     .cyber-section{padding:1rem 0}.cyber-hero{padding:.9rem 0 1rem;position:relative}.cyber-split{grid-template-columns:1fr;gap:1rem}.cyber-hero .cyber-split{gap:.7rem}.cyber-copy{max-width:none}
     .back-link{position:absolute;top:7px;right:18px;margin:0;font-size:.8rem}.cyber-page h1{max-width:none;font-size:40px}.cyber-page h2{font-size:35px}.cyber-page h1,.cyber-page h2{margin-bottom:.8rem}
     .cyber-copy>p:not(.eyebrow){font-size:1.02rem;line-height:1.4;margin-bottom:.8rem}.cyber-hero .cyber-copy>p:not(.eyebrow){margin-bottom:.5rem}
@@ -142,6 +141,6 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
     .cyber-review .review-limit{margin-top:.7rem;padding:.6rem}
     .cyber-review .review-check{margin-top:.85rem;padding-top:.8rem}
   }
-  @media(min-width:801px){.cyber-section{min-height:min(clamp(626px,calc(87vw - 70px),800px),calc(100svh - 3.75rem));display:flex;align-items:center}.cyber-section>.cyber-inner{width:min(calc(100% - 2 * var(--page-gutter)),81rem)}.cyber-hero .cyber-split{transform:translateY(-92px)}.cyber-page h1{font-size:clamp(48px,5.2vw,76px)}.cyber-page h2{font-size:clamp(36px,3.65vw,52px)}}
+  @media(min-width:801px){.cyber-section{min-height:min(clamp(626px,calc(87vw - 70px),800px),calc(100svh - 3.75rem));display:flex;align-items:center}.cyber-section>.cyber-inner{width:min(calc(100% - 2 * var(--page-gutter)),81rem)}.cyber-page h1{font-size:clamp(48px,5.2vw,76px)}.cyber-page h2{font-size:clamp(36px,3.65vw,52px)}}
   @media(min-width:801px) and (max-height:800px){.cyber-section{padding-block:2rem}.cyber-hero{min-height:calc(100svh - 5.25rem)}}
 </style>

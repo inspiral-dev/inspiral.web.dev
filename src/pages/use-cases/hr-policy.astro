@@ -1,5 +1,6 @@
 ---
 import SiteLayout from '../../layouts/SiteLayout.astro';
+import '../../styles/use-case-hero.css';
 ---
 <SiteLayout
   title="HR Policy — Use Cases — Inspiral"
@@ -7,7 +8,7 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
   currentPage="use-cases"
 >
   <main id="main" class="hr-page">
-    <section class="story-section story-hero" aria-labelledby="hr-title">
+    <section class="story-section story-hero use-case-hero" aria-labelledby="hr-title">
       <div class="story-inner story-split">
         <div class="story-copy">
           <a class="back-link" href="/use-cases#hr-policy">← All use cases</a>
@@ -48,23 +49,23 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
       <div class="story-inner story-split">
         <div class="story-copy">
           <p class="eyebrow">How the team could use it</p>
-          <h2 id="review-title">Review wording with its basis.</h2>
-          <p>A proposed app flags wording for HR and legal review.</p>
+          <h2 id="review-title">Check the local leave wording.</h2>
+          <p>Global policy directs HR to the Singapore addendum for leave terms.</p>
         </div>
         <figure class="story-art review-art" aria-label="Proposed application view for human review of fictional company guidance">
-          <div class="art-top"><span>HR review app</span><span>Proposed · 03 / 03</span></div>
+          <div class="art-top"><span>HR review app</span><span>Proposed</span></div>
           <div class="app-question">Does the 2025 addendum still fit?</div>
           <div class="app-lead"><small>Possible review lead</small><div class="leave-comparison" aria-label="MOM guidance: 10 weeks; fictional 2025 addendum: 6 weeks">
             <div><span>MOM guidance</span><strong>10 <em>weeks</em></strong></div>
             <div><span>2025 addendum</span><strong>6 <em>weeks</em></strong></div>
           </div><p class="leave-condition">From 1 Apr 2026, for qualifying dates.</p><div class="app-sources"><a href="https://www.mom.gov.sg/employment-practices/leave/shared-parental-leave">MOM guidance ↗</a><span>2025 addendum · fictional</span></div></div>
-          <details class="review-more"><summary>Related company guidance</summary><div><strong>Global policy</strong><span>Country addenda set out local statutory leave.</span></div><div><strong>Employee guide</strong><span>Check for matching six-week wording.</span></div></details>
+          <details class="review-more"><summary>Global policy and employee guide</summary><div><strong>Global policy</strong><span>The Singapore addendum sets out local leave terms.</span></div><div><strong>Employee guide</strong><span>Check for matching six-week wording.</span></div></details>
           <div class="review-check"><span>HR + legal check</span><strong>Eligibility, intended cohort and current wording before approval.</strong></div>
         </figure>
       </div>
     </section>
 
-    <aside class="story-close" aria-label="Scenario boundaries"><div class="story-inner"><p>The company, quotations and employee guide are fictional. This page illustrates a possible use of the Inspiral reference architecture, not a deployed HR application. Current official sources and HR or legal judgment are required for real policy decisions.</p><details class="small-screen-guidance"><summary>Related company guidance</summary><div><strong>Global policy</strong><span>Country addenda set out local statutory leave.</span></div><div><strong>Employee guide</strong><span>Check for matching six-week wording.</span></div></details></div></aside>
+    <aside class="story-close" aria-label="Scenario boundaries"><div class="story-inner"><p>The company, quotations and employee guide are fictional. This page illustrates a possible use of the Inspiral reference architecture, not a deployed HR application. Current official sources and HR or legal judgment are required for real policy decisions.</p><details class="small-screen-guidance"><summary>Global policy and employee guide</summary><div><strong>Global policy</strong><span>The Singapore addendum sets out local leave terms.</span></div><div><strong>Employee guide</strong><span>Check for matching six-week wording.</span></div></details></div></aside>
   </main>
 </SiteLayout>
 
@@ -132,8 +133,8 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
   @media(min-width:901px){
     .story-section{min-height:min(800px,calc(100svh - 3.75rem));display:flex;align-items:center}
     .story-section>.story-inner{width:min(calc(100% - 2 * var(--page-gutter)),81rem)}
-    .story-hero .story-split{transform:translateY(-45px)}
-    .story-hero h1{max-width:none;font-size:clamp(3rem,5vw,72px)}
+
+    .story-hero h1{max-width:none;font-size:clamp(3rem,5.2vw,76px)}
   }
   @media(max-width:900px){
     .story-section{min-height:100svh;display:flex;align-items:center;padding:.8rem 0}
@@ -168,10 +169,13 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
     .company-link em{font-size:.85rem}
   }
   @media(min-width:391px) and (max-width:599px){
-    .story-hero,.story-context{min-height:auto;display:block;padding-block:4rem 1rem}
+    .story-context{min-height:auto;display:block;padding-block:1rem}
   }
   @media(min-width:351px) and (max-width:390px) and (min-height:701px){
-    .story-hero,.story-context{min-height:auto;display:block;padding-block:4rem 1rem}
+    .story-context{min-height:auto;display:block;padding-block:1rem}
+  }
+  @media(min-width:351px) and (max-width:499px){
+    .story-hero{display:block;padding-block:.95rem 1rem;min-height:auto}
   }
   @media(min-width:351px) and (max-width:380px){
     .story-review .review-art{width:100%}
@@ -184,7 +188,7 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
     .story-hero .hero-illustration{width:min(100%,max(16rem,calc(125svh - 28rem)));margin-inline:auto}
   }
   @media(min-width:700px) and (max-width:900px){
-    .story-hero{min-height:0;display:block;padding-block:4rem 2rem}
+    .story-hero{padding-block:.95rem 2rem}
     .story-hero .story-split{grid-template-columns:minmax(0,.85fr) minmax(0,1fr);gap:clamp(1.5rem,5vw,4rem)}
     .story-hero h1{font-size:clamp(2.35rem,5vw,3.4rem)}
   }
@@ -200,9 +204,10 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
     .story-review .review-check{margin-top:.4rem;padding-top:.4rem}
   }
   @media(min-width:351px) and (max-width:390px) and (max-height:700px){
-    .story-hero{align-items:flex-start;padding-top:.35rem;padding-bottom:.35rem}
+    .story-hero{padding-block:.5rem .35rem}
     .story-hero .story-split{gap:.15rem}
     .story-hero h1{margin-bottom:.4rem}
+    .story-context{align-items:flex-start;padding-block:1rem}
     .story-review{padding-block:.6rem 1rem}
     .story-review .review-art{width:100%}
     .story-review .story-split{gap:.2rem}
@@ -212,8 +217,11 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
     .story-review .app-question{margin-bottom:.55rem}
     .story-review .review-check{grid-template-columns:5rem 1fr;margin-top:.65rem;padding-top:.65rem}
   }
+  @media(max-width:369px), (max-width:389px) and (min-height:701px){
+    .back-link{position:static;display:block;text-align:right;min-height:0;margin:0 0 .2rem}
+    .story-hero{padding-top:.5rem}
+  }
   @media(max-width:350px){
-    .back-link{position:static;display:flex;justify-content:flex-end;margin:0 0 .2rem}
     .hr-page h1{font-size:35px}
     .story-hero{align-items:flex-start;padding-block:1.2rem .45rem}
     .story-copy>p:not(.eyebrow){font-size:.95rem}
@@ -241,7 +249,7 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
   }
   @media(min-width:901px) and (max-height:800px){
     .story-section{min-height:calc(100svh - 5.25rem);padding-block:1.5rem}
-    .story-hero .story-split{transform:none}
+
     .hr-page h1{font-size:clamp(3rem,4vw,4rem)}
     .back-link{margin-bottom:.8rem}
   }

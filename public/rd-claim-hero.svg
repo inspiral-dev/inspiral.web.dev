@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 650 520" fill="none">
+  <g stroke="#354742" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="translate(62 72) rotate(-9 115 135)">
+      <rect width="236" height="270" rx="14" fill="#fffaf2"/>
+      <path d="M43 53h143M43 76h122M43 99h136M43 180h126M43 203h98" stroke="#abbcb5" stroke-width="7"/>
+      <path d="M48 137c25-32 53 18 76-10s50-4 68-24" stroke="#79a894"/>
+      <circle cx="45" cy="232" r="10" fill="#d6e8dc"/><path d="M70 232h94" stroke="#abbcb5" stroke-width="6"/>
+    </g>
+    <g transform="translate(395 34) rotate(9 98 132)">
+      <path d="M12 0h177l30 30v231q0 13-13 13H12q-12 0-12-13V13Q0 0 12 0Z" fill="#fcfdf9"/>
+      <path d="M189 0v30h30"/><path d="M59 40h87M59 58h66" stroke="#abbcb5" stroke-width="6"/>
+      <path d="M99 92v39l-29 49q-8 17 11 23h57q19-6 11-23l-29-49V92M88 92h43M87 170q25-16 54 0" stroke="#4f9a9b"/>
+      <circle cx="100" cy="183" r="3" fill="#4f9a9b"/><circle cx="124" cy="185" r="3" fill="#4f9a9b"/>
+      <path d="M52 230h116" stroke="#abbcb5" stroke-width="6"/>
+    </g>
+    <g transform="translate(355 350) rotate(8 116 71)">
+      <rect width="232" height="142" rx="13" fill="#eef5f0"/>
+      <path d="M31 38h160M31 61h119M31 88h165" stroke="#a2bbb0" stroke-width="6"/>
+      <circle cx="185" cy="112" r="13" fill="#d9e9df"/>
+    </g>
+    <g transform="translate(174 203)">
+      <path d="M24 0h271q22 0 22 22v220q0 22-22 22H24Q0 264 0 242V22Q0 0 24 0Z" fill="#d7e7da"/>
+      <path d="M24 0h78l22 21h171"/>
+      <rect x="27" y="47" width="263" height="188" rx="9" fill="#fffefa"/>
+      <path d="M116 124h130" stroke="#a9c5b8" stroke-width="4" stroke-dasharray="6 8"/>
+      <path d="M71 124h45" stroke="#216b5e" stroke-width="5"/>
+      <circle cx="91" cy="124" r="10" fill="#216b5e" stroke="#216b5e"/>
+      <circle cx="224" cy="124" r="11" fill="#fffefa" stroke="#91aaa0"/>
+    </g>
+  </g>
+  <g font-family="Arial,sans-serif" font-size="26" font-weight="700" text-anchor="middle">
+    <text x="265" y="371" fill="#216b5e">4h</text>
+    <text x="398" y="371" fill="#647970">24h</text>
+  </g>
+</svg>

@@ -33,7 +33,7 @@
   <path d="M481 78v18h18" fill="none" stroke="#9ebeb3" stroke-width="2"/>
   <rect x="398" y="99" width="76" height="5" rx="2.5" fill="#8ab9aa"/>
   <rect x="398" y="119" width="57" height="5" rx="2.5" fill="#d4e0da"/>
-  <path d="M474 102c40-7 90-10 134 1" fill="none" stroke="#8ab9aa" stroke-width="2.5" stroke-linecap="round"/>
+  <path data-context="meaning" pathLength="1" d="M474 102c40-7 90-10 134 1" fill="none" stroke="#8ab9aa" stroke-width="2.5" stroke-linecap="round"/>
   <path d="M418 111h133l29 29v175a15 15 0 0 1-15 15H418a15 15 0 0 1-15-15V126a15 15 0 0 1 15-15Z" fill="#fffefa" stroke="#5d9487" stroke-width="2.5"/>
   <path d="M551 112v28h28" fill="none" stroke="#5d9487" stroke-width="2.5"/>
   <rect x="427" y="158" width="107" height="8" rx="4" fill="#1f6b5e"/>
@@ -44,9 +44,9 @@
   <rect x="427" y="225" width="64" height="6" rx="3" fill="#9ccbbd"/>
 
   <g fill="none" stroke-width="3" stroke-linecap="round">
-    <path d="M529 224c36-37 40-107 79-119" stroke="#a890c9"/>
-    <path d="M541 228c35-7 50-7 67-7" stroke="#6faaa3"/>
-    <path d="M520 252c36 49 50 80 88 92" stroke="#a7c8d4"/>
+    <path data-context="meaning" pathLength="1" d="M529 224c36-37 40-107 79-119" stroke="#a890c9"/>
+    <path data-context="conditions" pathLength="1" d="M541 228c35-7 50-7 67-7" stroke="#6faaa3"/>
+    <path data-context="evidence" pathLength="1" d="M520 252c36 49 50 80 88 92" stroke="#a7c8d4"/>
   </g>
   <g font-family="Arial, sans-serif" font-size="15" font-weight="700">
     <circle cx="620" cy="103" r="12" fill="#a890c9"/><text x="638" y="108" fill="#5e4b76">Meaning</text>

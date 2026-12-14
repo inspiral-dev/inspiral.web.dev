@@ -50,7 +50,7 @@ const useCases = [
         <p class="why-payoff why-payoff-desktop">Inspiral connects that context for people, apps and AI agents.</p>
         <a class="capability-explore why-link-desktop" href="#beyond-document-qa">See how knowledge becomes reusable <span aria-hidden="true">↓</span></a>
       </div>
-      <figure class="why-visual">
+      <figure class="why-visual is-complete" data-once-art>
         <div class="why-art why-art--desktop" set:html={whyContextSvg}></div>
         <div class="why-art why-art--mobile" set:html={whyContextMobileSvg}></div>
       </figure>
@@ -228,6 +228,19 @@ const useCases = [
   .why-section .why-payoff-mobile { display:none; }
   .why-visual { width:100%; max-width:37rem; margin:0 auto; }
   .why-art svg { display:block; width:100%; height:auto; }
+  @media (prefers-reduced-motion: no-preference) {
+    .why-visual:not(.is-complete):not(.is-playing) :global([data-context]) { opacity:0; }
+    .why-visual.is-playing :global([data-context]) {
+      animation:draw-context .6s ease-in-out backwards;
+    }
+    .why-visual.is-playing :global([data-context="conditions"]) { animation-delay:.4s; }
+    .why-visual.is-playing :global([data-context="evidence"]) { animation-delay:.8s; }
+    @keyframes draw-context {
+      from { stroke-dasharray:1; stroke-dashoffset:1; opacity:0; }
+      10% { opacity:1; }
+      to { stroke-dasharray:1; stroke-dashoffset:0; }
+    }
+  }
   .why-section .capability-intro { text-wrap:balance; }
   .why-art--mobile { display:none; max-width:24rem; margin-inline:auto; }
   .definition-section {

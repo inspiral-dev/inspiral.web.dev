@@ -111,6 +111,8 @@ if (reducedMotion) {
 } else {
   onceScenes.forEach((scene) => scene.classList.remove('is-complete'));
   let scheduled = false;
+  let scrolling = false;
+  let scrollSettleTimer: number | undefined;
   const updateScenes = () => {
     scheduled = false;
     for (const scene of [...onceScenes, ...loopScenes]) {
@@ -120,11 +122,28 @@ if (reducedMotion) {
         : null;
       const art = mobileArt ?? scene.querySelector<HTMLElement>('.svg-frame') ?? scene;
       const bounds = art.getBoundingClientRect();
-      const inView = getComputedStyle(scene).visibility === 'visible' && bounds.height > 0 && bounds.top + bounds.height / 2 >= 0 && bounds.top + bounds.height / 2 <= window.innerHeight;
+      const meaningScene = scene.classList.contains('meaning-art');
+      const readingContent = meaningScene
+        ? [...scene.querySelectorAll<SVGGraphicsElement>('.source-excerpt, .meaning-label')]
+        : [];
+      const readingVisible = readingContent.length > 0 && readingContent.every((element) => {
+        const rect = element.getBoundingClientRect();
+        return rect.width > 0 && rect.height > 0 && rect.top >= 0 &&
+          rect.bottom <= window.innerHeight && rect.left >= 0 && rect.right <= window.innerWidth;
+      });
+      const inView = getComputedStyle(scene).visibility === 'visible' && bounds.height > 0 && (meaningScene
+        ? readingVisible && (scene.classList.contains('is-playing') || !scrolling)
+        : bounds.top + bounds.height / 2 >= 0 && bounds.top + bounds.height / 2 <= window.innerHeight);
       if (inView && !scene.classList.contains('is-playing')) {
         scene.classList.remove('is-playing');
         void scene.offsetWidth;
         scene.classList.add('is-playing');
+        if (meaningScene) {
+          // Begin a full first-example hold after the illustration is in view.
+          scene.getAnimations({ subtree: true }).forEach((animation) => {
+            animation.currentTime = 0;
+          });
+        }
         if (scene.hasAttribute('data-once-art')) {
           window.setTimeout(() => {
             if (!scene.classList.contains('is-playing')) return;
@@ -150,8 +169,17 @@ if (reducedMotion) {
   document.addEventListener('use-example-change', scheduleUpdate);
   const sceneResizeObserver = new ResizeObserver(scheduleUpdate);
   onceScenes.forEach(scene => sceneResizeObserver.observe(scene));
-  window.addEventListener('scroll', scheduleUpdate, { passive: true });
-  window.addEventListener('resize', scheduleUpdate);
+  const waitForScrollToSettle = () => {
+    scrolling = true;
+    window.clearTimeout(scrollSettleTimer);
+    scheduleUpdate();
+    scrollSettleTimer = window.setTimeout(() => {
+      scrolling = false;
+      scheduleUpdate();
+    }, 200);
+  };
+  window.addEventListener('scroll', waitForScrollToSettle, { passive: true });
+  window.addEventListener('resize', waitForScrollToSettle);
   scheduleUpdate();
 }
 

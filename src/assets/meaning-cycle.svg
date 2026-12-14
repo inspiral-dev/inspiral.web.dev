@@ -95,62 +95,67 @@
         pointer-events: none;
       }
 
-      .state-formula { animation: state-formula 9s steps(1, end) infinite; }
-      .state-cyber { animation: state-cyber 9s steps(1, end) infinite; }
-      .state-supplier { animation: state-supplier 9s steps(1, end) infinite; }
+      /* The first example holds for 1.4 seconds; the others hold for 2 seconds. Each fade through neutral takes 200ms. */
 
-      .source-formula { animation: source-formula 9s ease-in-out infinite; }
-      .source-cyber { animation: source-cyber 9s ease-in-out infinite; }
-      .source-supplier { animation: source-supplier 9s ease-in-out infinite; }
-
-      @keyframes source-formula {
-        0%, 40%, 96%, 100% { color: var(--formula); transform: scale(1.06); }
-        45%, 91% { color: var(--muted); transform: scale(1); }
-      }
-
-      @keyframes source-cyber {
-        0%, 68%, 96%, 100% { color: var(--muted); transform: scale(1); }
-        72%, 91% { color: var(--cyber); transform: scale(1.06); }
-      }
-
-      @keyframes source-supplier {
-        0%, 40%, 68%, 100% { color: var(--muted); transform: scale(1); }
-        45%, 65% { color: var(--supplier); transform: scale(1.06); }
-      }
-
-      @keyframes state-formula {
-        0%, 44%, 96%, 100% { opacity: 1; }
-        45%, 95% { opacity: 0; }
-      }
-
-      @keyframes state-cyber {
-        0%, 71%, 96%, 100% { opacity: 0; }
-        72%, 95% { opacity: 1; }
-      }
-
-      @keyframes state-supplier {
-        0%, 44%, 72%, 100% { opacity: 0; }
-        45%, 71% { opacity: 1; }
-      }
-
+      .state-formula,
       .source-formula .source-underline,
-      .source-formula .source-node { animation: visible-formula 9s ease-in-out infinite; }
-      .source-cyber .source-underline,
-      .source-cyber .source-node { animation: visible-cyber 9s ease-in-out infinite; }
-      .source-supplier .source-underline,
-      .source-supplier .source-node { animation: visible-supplier 9s ease-in-out infinite; }
+      .source-formula .source-node { animation: meaning-visibility-formula 6s ease-in-out infinite; }
+      .source-formula { animation: meaning-highlight-formula 6s ease-in-out infinite; }
+      @keyframes meaning-visibility-formula {
+        0.00000000% { opacity: 1; }
+        23.33333333% { opacity: 1; }
+        25.00000000% { opacity: 0; }
+        98.33333333% { opacity: 0; }
+        100.00000000% { opacity: 1; }
+      }
+      @keyframes meaning-highlight-formula {
+        0.00000000% { color: var(--formula); transform: scale(1.06); }
+        23.33333333% { color: var(--formula); transform: scale(1.06); }
+        25.00000000% { color: var(--muted); transform: scale(1); }
+        98.33333333% { color: var(--muted); transform: scale(1); }
+        100.00000000% { color: var(--formula); transform: scale(1.06); }
+      }
 
-      @keyframes visible-formula {
-        0%, 40%, 96%, 100% { opacity: 1; }
-        45%, 91% { opacity: 0; }
+      .state-supplier,
+      .source-supplier .source-underline,
+      .source-supplier .source-node { animation: meaning-visibility-supplier 6s ease-in-out infinite; }
+      .source-supplier { animation: meaning-highlight-supplier 6s ease-in-out infinite; }
+      @keyframes meaning-visibility-supplier {
+        0.00000000% { opacity: 0; }
+        25.00000000% { opacity: 0; }
+        26.66666667% { opacity: 1; }
+        60.00000000% { opacity: 1; }
+        61.66666667% { opacity: 0; }
+        100.00000000% { opacity: 0; }
       }
-      @keyframes visible-cyber {
-        0%, 68%, 96%, 100% { opacity: 0; }
-        72%, 91% { opacity: 1; }
+      @keyframes meaning-highlight-supplier {
+        0.00000000% { color: var(--muted); transform: scale(1); }
+        25.00000000% { color: var(--muted); transform: scale(1); }
+        26.66666667% { color: var(--supplier); transform: scale(1.06); }
+        60.00000000% { color: var(--supplier); transform: scale(1.06); }
+        61.66666667% { color: var(--muted); transform: scale(1); }
+        100.00000000% { color: var(--muted); transform: scale(1); }
       }
-      @keyframes visible-supplier {
-        0%, 40%, 68%, 100% { opacity: 0; }
-        45%, 65% { opacity: 1; }
+
+      .state-cyber,
+      .source-cyber .source-underline,
+      .source-cyber .source-node { animation: meaning-visibility-cyber 6s ease-in-out infinite; }
+      .source-cyber { animation: meaning-highlight-cyber 6s ease-in-out infinite; }
+      @keyframes meaning-visibility-cyber {
+        0.00000000% { opacity: 0; }
+        61.66666667% { opacity: 0; }
+        63.33333333% { opacity: 1; }
+        96.66666667% { opacity: 1; }
+        98.33333333% { opacity: 0; }
+        100.00000000% { opacity: 0; }
+      }
+      @keyframes meaning-highlight-cyber {
+        0.00000000% { color: var(--muted); transform: scale(1); }
+        61.66666667% { color: var(--muted); transform: scale(1); }
+        63.33333333% { color: var(--cyber); transform: scale(1.06); }
+        96.66666667% { color: var(--cyber); transform: scale(1.06); }
+        98.33333333% { color: var(--muted); transform: scale(1); }
+        100.00000000% { color: var(--muted); transform: scale(1); }
       }
 
       @media (prefers-reduced-motion: reduce) {

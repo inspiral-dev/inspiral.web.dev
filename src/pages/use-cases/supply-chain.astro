@@ -31,10 +31,10 @@ import '../../styles/use-case-hero.css';
           <p>Source requirements could be reused. Supply still needs checking.</p>
         </div>
         <figure class="sources-art" aria-label="Illustrative material, supplier and transport records with their combined scope and limits">
-          <p class="art-top"><span>Source-to-context path</span><span>02 / 03</span></p>
-          <div class="source-trio"><div class="source-node"><span>Material spec S-2</span><strong>M-42 · grade G</strong></div><div class="source-node"><span>Approved sources ASR-4</span><strong>Supplier B listed</strong></div><div class="source-node"><span>Handling rule HI-7</span><strong>Road or air</strong></div></div>
+          <p class="art-top"><span>Source-to-context path</span><span>Illustrative records</span></p>
+          <div class="source-trio"><div class="source-node"><span>Material spec S-2</span><strong>M-42 · grade G</strong></div><div class="source-node"><span>Approved sources ASR-4</span><strong>Supplier B · M-42 grade G</strong></div><div class="source-node"><span>Handling rule HI-7</span><strong>Road or air</strong></div></div>
           <div class="source-join" aria-hidden="true"></div>
-          <div class="context-point"><span>Eligibility in context</span><strong>Supplier B is listed for grade-G M-42; road or air is permitted.</strong><p>Stock, capacity and booking remain unconfirmed.</p></div>
+          <div class="context-point"><span>Eligibility in context</span><strong>Supplier B is listed for grade-G M-42; road or air is permitted.</strong><p>Supplier stock, capacity and freight booking remain unconfirmed.</p></div>
         </figure>
       </div>
     </section>
@@ -49,8 +49,38 @@ import '../../styles/use-case-hero.css';
         <figure class="planning-art" aria-label="Proposed planning app view comparing two unconfirmed supplier and transport paths">
           <div class="art-top"><span>Planning app view</span><span>Proposed</span></div>
           <div class="planning-question">How could the 40-unit gap be covered?</div>
-          <div class="supply-check"><span>By need date · example units</span><strong>Need 100 · usable stock 60 · receipts 0 → gap 40</strong></div>
+          <div class="supply-check"><span>Illustrative planning inputs · by need date</span><strong>Need 100 · internal usable stock 60 · expected receipts 0 → gap 40</strong></div>
           <div class="planning-answer"><small>Possible paths · unconfirmed</small><div class="option-row"><span class="option-mark">A</span><div><strong>Original supplier + air</strong><small>Basis: PO-18 · S-2 · HI-7</small></div></div><div class="option-row"><span class="option-mark">B</span><div><strong>Supplier B + road</strong><small>Basis: ASR-4 · S-2 · HI-7</small></div></div><div class="compare-line"><span>Planner checks</span><strong>Usable date, quantity, release, capacity, cost and estimated freight emissions.</strong></div></div>
+        </figure>
+      </div>
+    </section>
+
+    <section id="contentstudio" class="sc-section sc-contentstudio" aria-labelledby="contentstudio-title">
+      <div class="sc-inner sc-split">
+        <div class="sc-copy">
+          <p class="eyebrow">ContentStudio · Illustrative supply path</p>
+          <h2 id="contentstudio-title">Turn the gap into a reviewable options report.</h2>
+          <p>From the qualified requirements, ContentStudio can develop a question about the delayed order and shape a bounded report for the planner.</p>
+          <a class="text-action" href="/contentstudio#inspiral-use-cases">More details about ContentStudio app <span aria-hidden="true">→</span></a>
+        </div>
+        <figure class="report-art" aria-label="Illustrative path from qualified supply requirements and a delayed order to a supply options report outline">
+          <div class="report-step"><small>Illustrative qualified Knowledge Cluster</small><strong>M-42 grade G · Supplier B listed for this grade · road or air permitted</strong><span>Approved source and permitted transport modes are recorded; stock and delivery timing are not.</span></div>
+          <div class="report-connector" aria-hidden="true"></div>
+          <div class="report-step report-question"><small>Question developed from the cluster</small><span>External context · PO-18 delayed · illustrative 40-unit gap</span><strong>Which supply paths, if any, could cover the gap by the need date?</strong></div>
+          <div class="report-connector" aria-hidden="true"></div>
+          <div class="report-step report-editorial"><small>Illustrative editorial path</small><strong>Proposal → Opportunity → Brief</strong><span>For the supply planner · Compare paths and show what must be confirmed</span></div>
+          <div class="report-connector" aria-hidden="true"></div>
+          <div class="report-output">
+            <div class="report-top"><small>Configured output</small><strong>Supply options report · Illustrative outline</strong></div>
+            <p class="report-title">Covering the M-42 shortfall</p>
+            <div class="report-options">
+              <div><small>Path A</small><strong>Original supplier + air</strong><p>Confirm release quantity, arrival date, booking, cost and estimated emissions.</p></div>
+              <div><small>Path B</small><strong>Supplier B + road</strong><p>Confirm grade, available quantity, capacity, arrival date, cost and estimated emissions.</p></div>
+            </div>
+            <div class="report-decision"><small>Planner decision</small><p>Compare verified delivery dates and tradeoffs. If neither path covers the gap, replan production.</p></div>
+            <p class="report-limit">Neither option is presented as available or approved for this order.</p>
+          </div>
+          <figcaption>Illustrative report outline. No supply options report is presented as generated or approved here.</figcaption>
         </figure>
       </div>
     </section>
@@ -79,7 +109,8 @@ import '../../styles/use-case-hero.css';
   .sc-copy>p:not(.eyebrow){margin-bottom:1.3rem;color:var(--muted);font-size:clamp(1.05rem,1.8vw,1.3rem);line-height:1.48}
   .sc-hero .sc-copy>p:not(.eyebrow){color:#1b2525}
   .text-action{display:inline-flex;align-items:center;gap:.5rem;min-height:44px;font-weight:700;text-decoration-thickness:1px}
-  .sc-hero{background:#fffefa}.sc-context{background:#f5f2ec}.sc-reuse{background:#f1f4f4}
+  .sc-hero{background:#fffefa}.sc-context{background:#f5f2ec}.sc-reuse{background:#f1f4f4}.sc-contentstudio{background:#f1f6f5}
+  .report-art{margin:0;min-width:0}.report-step,.report-output{border:1px solid #c9d9d5;border-radius:1rem;background:#fff}.report-step{max-width:31rem;padding:.9rem 1.15rem}.report-step small,.report-top small,.report-options small,.report-decision small{display:block;color:#2f6b60;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase}.report-step strong{display:block;margin-top:.35rem;font-size:1rem;line-height:1.3}.report-step span{display:block;margin-top:.25rem;color:#5b6a65;font-size:.82rem;line-height:1.3}.report-connector{height:1rem;margin-left:2rem;border-left:2px solid #80a99f}.report-question{background:#f7faf8}.report-editorial{max-width:34rem;background:#f4f8f7}.report-output{padding:clamp(1rem,2vw,1.7rem);box-shadow:0 1.4rem 3rem #1f3a2e10}.report-top{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;padding-bottom:.8rem;border-bottom:1px solid #dce8e3}.report-top strong{color:#304d43;font-size:.91rem}.report-title{margin:1rem 0;font-size:clamp(1.2rem,2vw,1.55rem);font-weight:700;line-height:1.25}.report-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem}.report-options>div,.report-decision{padding:.8rem;border-radius:.7rem;background:#f3f7f5}.report-options strong{display:block;margin-top:.35rem;font-size:.95rem}.report-options p,.report-decision p{margin:.35rem 0 0;font-size:.87rem;line-height:1.35}.report-decision{margin-top:.65rem;background:#f4f6f8}.report-limit{margin:.75rem 0 0;color:#56665e;font-size:.83rem;line-height:1.4}.report-art figcaption{margin-top:.7rem;color:#596763;font-size:.79rem;line-height:1.4}
   .question-art{margin:0;min-width:0}.question-art img{display:block;width:100%;height:auto}
   .sources-art,.planning-art{margin:0;padding:clamp(1rem,2.5vw,2rem);border:1px solid #d0d5cc;border-radius:1.3rem;background:#fffefa;box-shadow:0 1.4rem 3rem #443d2b0d}
   .art-top{display:flex;justify-content:space-between;gap:1rem;margin:0 0 1rem;color:#576d64;font-size:.74rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase}
@@ -87,11 +118,13 @@ import '../../styles/use-case-hero.css';
   .context-point{padding:1rem;border-left:3px solid #897750;border-radius:.4rem;background:#f4f0e4}.context-point span{display:block;color:#6e6343;font-size:.74rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase}.context-point strong{display:block;margin-top:.35rem;font-size:1rem;line-height:1.3}.context-point p{margin:.35rem 0 0;color:#53645b;font-size:.9rem;line-height:1.35}
   .planning-art{background:#fff}.planning-question{width:fit-content;max-width:82%;margin:0 0 .75rem auto;padding:.75rem 1rem;border-radius:1rem 1rem .25rem 1rem;background:#eee8f4;color:#403a49;font-size:1rem;line-height:1.3}.supply-check{display:grid;gap:.2rem;margin-bottom:.75rem;padding:.55rem .7rem;border-left:3px solid #a58c5d;background:#f6f3e9}.supply-check span{color:#6f6247;font-size:.7rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase}.supply-check strong{font-size:.9rem;line-height:1.3}.planning-answer{padding:1rem;border-left:3px solid #1f6b5e;border-radius:.4rem;background:#f6f8f6}.planning-answer>small{display:block;color:#1f6b5e;font-size:.72rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase}
   .option-row{display:flex;align-items:center;gap:.7rem;padding:.65rem 0;border-bottom:1px solid #dbe3dc}.option-mark{display:grid;place-items:center;flex:none;width:1.65rem;height:1.65rem;border-radius:50%;background:#e7eee7;color:#335f53;font-size:.8rem;font-weight:700}.option-row strong,.option-row small{display:block}.option-row strong{font-size:.94rem;line-height:1.3}.option-row small{margin-top:.1rem;color:#64716b;font-size:.78rem;line-height:1.3}.compare-line{display:grid;grid-template-columns:6rem minmax(0,1fr);gap:.7rem;padding-top:.7rem}.compare-line span{color:#1f6b5e;font-size:.78rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase}.compare-line strong{font-size:.9rem;line-height:1.35}
-  .sc-close{padding:2.4rem 0;border-top:1px solid var(--line);background:#f5f2ec}.sc-close p{max-width:60rem;margin:0;color:#58655e;font-size:.88rem;line-height:1.5}
+  .sc-close{padding:2.4rem 0;border-top:1px solid var(--line);background:#f5f2ec}.sc-close p{max-width:60rem;margin:0;color:#58655e;font-size:.88rem;line-height:1.5}.sc-close .text-action{margin-top:.65rem;font-size:.9rem}
   @media(max-width:900px){.sc-section{padding:1rem 0}.sc-hero{padding:.9rem 0 1rem;position:relative}.sc-context{padding:.9rem 0}.sc-split{grid-template-columns:1fr;gap:1rem}.sc-hero .sc-split{gap:.7rem}.sc-copy{max-width:none}.back-link{position:absolute;top:7px;right:18px;margin:0;font-size:.8rem}.sc-page h1{max-width:14ch;font-size:43px}.sc-page h2{font-size:35px}.sc-hero h1{margin-bottom:.8rem}.sc-copy>p:not(.eyebrow){font-size:1.02rem;line-height:1.4;margin-bottom:.8rem}.sc-hero .sc-copy>p:not(.eyebrow){margin-bottom:.5rem}.sources-art,.planning-art{padding:.85rem}.art-top{margin-bottom:.7rem}.source-trio{gap:.35rem}.source-node{padding:.5rem}.source-node span{font-size:.74rem}.source-node strong{font-size:.84rem}.context-point{padding:.75rem}.planning-art{width:88%;margin-inline:auto;padding-block:1.15rem}.planning-art .art-top{gap:.35rem;margin-bottom:.75rem;padding-bottom:.55rem;border-bottom:1px solid #dbe3dc}.planning-art .art-top span:last-child{color:#6d5682;white-space:nowrap}.planning-question{margin-bottom:.7rem;padding:.55rem .7rem;font-size:.84rem}.planning-answer{padding:.8rem}.option-row{padding:.5rem 0}.option-row small{font-size:.8rem}.compare-line{grid-template-columns:4.5rem minmax(0,1fr);gap:.4rem;padding-top:.55rem}.compare-line span{font-size:.7rem}.compare-line strong{font-size:.82rem}}
   @media(max-width:389px){.back-link{position:static;display:block;margin:0 0 .2rem;text-align:right}}
   @media(max-width:380px){.sc-hero{padding-bottom:.5rem}.sc-page h1,.sc-page h2{margin-bottom:.8rem}.sc-split{gap:.75rem}.planning-art{width:92%}}
   @media(max-width:350px){.sc-hero{padding-top:.4rem}.sc-page h1{font-size:40px}.sc-page h2{font-size:33px;max-width:none}.sc-split{gap:.55rem}.sc-copy>p:not(.eyebrow){font-size:1rem;line-height:1.35}.sources-art{padding:.65rem}.source-trio{gap:.25rem}.source-node{padding:.35rem}.context-point{padding:.6rem}.planning-art{padding:.65rem}.planning-answer{padding:.6rem}.option-row{gap:.4rem}}
+  @media(max-width:599px){.report-top{display:block}.report-top strong{display:block;margin-top:.35rem}.report-options{grid-template-columns:1fr}.report-step{padding:.8rem 1rem}}
+  @media(min-width:901px) and (max-width:1100px){.sc-contentstudio{padding:1.5rem 0}.sc-contentstudio .sc-split{grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:1rem}}
   @media(max-width:400px) and (max-height:700px){.sc-hero{padding-top:.4rem}.sc-hero .sc-split{gap:0}.sc-hero h1{margin-bottom:.6rem}.sc-hero .sc-copy>p:not(.eyebrow){margin-bottom:0}.sc-reuse .sc-split{gap:.5rem}.sc-reuse .planning-art{width:96%;padding:.75rem}.sc-reuse .art-top{margin-bottom:.4rem;padding-bottom:.4rem}.sc-reuse .planning-question{max-width:90%;margin-bottom:.4rem;padding:.45rem .6rem}.sc-reuse .supply-check{margin-bottom:.4rem;padding:.35rem .55rem}.sc-reuse .planning-answer{padding:.6rem}.sc-reuse .option-row{padding:.3rem 0}.sc-reuse .compare-line{padding-top:.35rem}.sc-reuse .compare-line strong{line-height:1.28}}
   @media(max-width:350px) and (max-height:650px){.sc-hero{padding-top:.25rem;padding-bottom:.1rem}.back-link{margin-bottom:0}.sc-context{padding-block:.55rem}.sc-context .art-top{margin-bottom:.45rem}.sc-context .source-join{height:1.1rem}.sc-reuse{padding-block:.25rem}.sc-reuse .sc-split{gap:.3rem}.sc-reuse .planning-art{width:100%;padding:.6rem}.sc-reuse .planning-question{display:none}.sc-reuse .art-top{margin-bottom:.25rem;padding-bottom:.25rem}.sc-reuse .planning-answer{padding:.45rem}.sc-reuse .option-row{padding:.2rem 0}}
   @media(min-width:521px) and (max-width:900px){.sc-reuse .planning-art{width:80%}}

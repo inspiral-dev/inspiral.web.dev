@@ -1394,6 +1394,7 @@
 }
 
 .contentstudio-page .story-use-cases .use-case-possibilities, .contentstudio-page .story-use-cases .use-case-artifact-list { width: 100%; }
+.contentstudio-page .story-use-cases .use-case-intro { max-width: 39rem; margin: 18px 0 0; color: #514e59; font-size: clamp(16px,1.6vw,19px); line-height: 1.45; }
 .contentstudio-page .story-use-cases .use-case-example {
   display: grid;
   gap: 5px;
@@ -1421,12 +1422,11 @@
   align-content: center;
   gap: 4px;
   min-height: 88px;
-  padding: 10px 34px 10px 0;
+  padding: 10px 0;
   border-bottom: 1px solid #e2dbe8;
 }
 .contentstudio-page .use-case-artifact strong { color: #211e2c; font-size: 18px; font-weight: 700; }
 .contentstudio-page .use-case-artifact span { color: #715079; font-size: 15px; font-weight: 650; }
-.contentstudio-page .use-case-artifact i { position: absolute; top: 20px; right: 0; color: #715079; font-size: 21px; font-style: normal; line-height: 1; }
 .contentstudio-page .use-case-footnote { margin: 15px 0 0; color: #61566b; font-size: 14px; line-height: 1.35; }
 @media (min-width: 821px) {
   .contentstudio-page .story-use-cases { grid-template-columns: minmax(0,.75fr) minmax(0,1.25fr); align-items: center; }
@@ -1442,6 +1442,7 @@
   }
   .contentstudio-page .story-use-cases .story-copy small { margin-bottom: 16px; }
   .contentstudio-page .story-use-cases .story-copy h2 { font-size: clamp(35px,9.2vw,40px); font-weight: 740; line-height: 1.04; }
+  .contentstudio-page .story-use-cases .use-case-intro { margin-top: 16px; font-size: 16px; }
   .contentstudio-page .story-use-cases .use-case-example { margin-top: 22px; font-size: 15px; }
   .contentstudio-page .use-case-artifact { min-height: 72px; }
 }

@@ -31,7 +31,7 @@ import '../../styles/use-case-hero.css';
           <p>Inspiral could retain each rule with its source and scope.</p>
         </div>
         <figure class="sources-art" aria-label="Two requirements to check for partner access, and an earlier exception limited to an internal service">
-          <p class="art-top"><span>Rules with their scope</span><span>02 / 03</span></p>
+          <p class="art-top"><span>Rules with their scope</span><span>Illustrative records</span></p>
           <div class="source-group">
             <p class="source-label">Requirements to check</p>
             <div class="source-row"><span>DC-2 · v2</span><strong>Approved purpose + scope</strong></div>
@@ -58,10 +58,40 @@ import '../../styles/use-case-hero.css';
           <div class="review-result">
             <small>Evidence to request</small>
             <div class="rule-line"><span>DC-2</span><strong>Approved data scope</strong></div>
-            <div class="rule-line"><span>AS-4</span><strong>Sign-in plan, sample audit log</strong></div>
+            <div class="rule-line"><span>AS-4</span><strong>Named partner identity, sign-in plan, sample audit log</strong></div>
           </div>
           <div class="review-limit"><span>SR-8 · earlier exception</span><strong>Internal only; not this portal.</strong></div>
           <div class="review-check"><span>Architect checks</span><strong>Who can see each order and why?</strong></div>
+        </figure>
+      </div>
+    </section>
+
+    <section id="contentstudio" class="cyber-section cyber-contentstudio" aria-labelledby="contentstudio-title">
+      <div class="cyber-inner cyber-split">
+        <div class="cyber-copy">
+          <p class="eyebrow">ContentStudio · Illustrative security path</p>
+          <h2 id="contentstudio-title">Turn scoped rules into an assessment.</h2>
+          <p>A qualified Knowledge Cluster could surface what the architect must establish for partner access. ContentStudio could shape a source-grounded assessment for that review.</p>
+          <a class="text-action" href="/contentstudio#inspiral-use-cases">More details about ContentStudio app <span aria-hidden="true">→</span></a>
+        </div>
+        <figure class="brief-art" aria-label="Illustrative ContentStudio path from scoped security rules and a proposed partner portal to an architect assessment">
+          <div class="brief-step"><small>Illustrative qualified Knowledge Cluster</small><strong>DC-2 purpose and scope · AS-4 identity and audit</strong><span>SR-8 is an earlier internal-service exception; it does not extend to this portal.</span></div>
+          <div class="brief-connector" aria-hidden="true"></div>
+          <div class="brief-step brief-question"><small>Question developed from the cluster</small><span>External context · proposed partner portal · customer order records</span><strong>What evidence is needed before partner access can be approved?</strong></div>
+          <div class="brief-connector" aria-hidden="true"></div>
+          <div class="brief-step brief-editorial"><small>Illustrative editorial path</small><strong>Proposal → Opportunity → Brief</strong><span>For the security architect · Identify required evidence and the exception boundary</span></div>
+          <div class="brief-connector" aria-hidden="true"></div>
+          <div class="brief-output">
+            <div class="brief-top"><small>Configured output</small><strong>Partner access assessment · Illustrative outline</strong></div>
+            <p class="brief-title">Reviewing the proposed portal</p>
+            <div class="brief-evidence">
+              <div><small>DC-2 · Purpose and scope</small><p>Request the approved purpose and which partner roles may see which order records.</p></div>
+              <div><small>AS-4 · Identity and audit</small><p>Request named partner identities, the sign-in design, and evidence that order-record access can be audited.</p></div>
+              <div class="brief-boundary"><small>SR-8 · Earlier exception</small><p>Record why its internal-service scope does not authorize this partner portal.</p></div>
+            </div>
+            <p class="brief-limit">The architect must review the evidence. This outline does not approve partner access.</p>
+          </div>
+          <figcaption>Illustrative assessment outline. No security assessment is presented as generated or approved here.</figcaption>
         </figure>
       </div>
     </section>
@@ -90,7 +120,8 @@ import '../../styles/use-case-hero.css';
   .cyber-copy>p:not(.eyebrow){margin-bottom:1.3rem;color:var(--muted);font-size:clamp(1.05rem,1.8vw,1.3rem);line-height:1.48}
   .cyber-hero .cyber-copy>p:not(.eyebrow){color:#1b2528}
   .text-action{display:inline-flex;align-items:center;gap:.5rem;min-height:44px;font-weight:700;text-decoration-thickness:1px}
-  .cyber-hero{background:#fffefa}.cyber-context{background:#f1f4f5}.cyber-review{background:#f7f5f1}
+  .cyber-hero{background:#fffefa}.cyber-context{background:#f1f4f5}.cyber-review{background:#f7f5f1}.cyber-contentstudio{background:#f0f5f6}
+  .brief-art{margin:0;min-width:0}.brief-step,.brief-output{border:1px solid #cadbde;border-radius:1rem;background:#fff}.brief-step{max-width:31rem;padding:.85rem 1.1rem}.brief-step small,.brief-top small,.brief-evidence small{display:block;color:#285e74;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase}.brief-step strong{display:block;margin-top:.35rem;font-size:1rem;line-height:1.3}.brief-step span{display:block;margin-top:.25rem;color:#596a70;font-size:.82rem;line-height:1.32}.brief-connector{height:.9rem;margin-left:2rem;border-left:2px solid #8eafb9}.brief-question{background:#f6fafb}.brief-editorial{max-width:34rem;background:#f3f8f9}.brief-output{padding:clamp(1rem,2vw,1.55rem);box-shadow:0 1.4rem 3rem #203c490d}.brief-top{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;padding-bottom:.7rem;border-bottom:1px solid #dce7e9}.brief-top strong{color:#345660;font-size:.91rem}.brief-title{margin:.85rem 0;font-size:clamp(1.2rem,2vw,1.5rem);font-weight:700;line-height:1.25}.brief-evidence{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}.brief-evidence>div{padding:.75rem;border-radius:.7rem;background:#f2f7f8}.brief-evidence .brief-boundary{grid-column:1/-1;background:#eef3f5}.brief-evidence p{margin:.3rem 0 0;font-size:.87rem;line-height:1.35}.brief-limit{margin:.7rem 0 0;color:#52646a;font-size:.83rem;line-height:1.4}.brief-art figcaption{margin-top:.65rem;color:#596a70;font-size:.79rem;line-height:1.4}
   .design-art{margin:0;min-width:0}.design-art img{display:block;width:100%;height:auto}
   .sources-art,.review-art{margin:0;padding:clamp(1rem,2.5vw,2rem);border:1px solid var(--line);border-radius:1.3rem;background:#fffefa;box-shadow:0 1.4rem 3rem #203c490d}
   .art-top{display:flex;justify-content:space-between;gap:1rem;margin:0 0 1rem;color:#526b76;font-size:.74rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase}.art-top span:last-child{flex:none;white-space:nowrap}
@@ -114,7 +145,7 @@ import '../../styles/use-case-hero.css';
   .rule-line:last-child{border-bottom:0}.review-limit{display:grid;grid-template-columns:9rem minmax(0,1fr);align-items:start;gap:.6rem;margin-top:.5rem;padding:.55rem .7rem;border-left:3px solid #6f8b9a;border-radius:.4rem;background:#eaf0f2}.rule-line span,.review-limit span{color:#285e74;font-size:.78rem;font-weight:700}.rule-line strong,.review-limit strong{font-size:.9rem;line-height:1.3}
   .review-check{display:grid;grid-template-columns:6rem minmax(0,1fr);gap:.7rem;margin-top:.75rem;padding-top:.7rem;border-top:1px solid #dce5e8}
   .review-check span{color:#285e74;font-size:.75rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase}.review-check strong{font-size:.9rem;line-height:1.35}
-  .cyber-close{padding:2.4rem 0;border-top:1px solid var(--line);background:#f1f4f5}.cyber-close p{max-width:60rem;margin:0;color:#58666d;font-size:.88rem;line-height:1.5}
+  .cyber-close{padding:2.4rem 0;border-top:1px solid var(--line);background:#f1f4f5}.cyber-close p{max-width:60rem;margin:0;color:#58666d;font-size:.88rem;line-height:1.5}.cyber-close .text-action{margin-top:.65rem;font-size:.9rem}
   @media(max-width:800px){
     .cyber-section{padding:1rem 0}.cyber-hero{padding:.9rem 0 1rem;position:relative}.cyber-split{grid-template-columns:1fr;gap:1rem}.cyber-hero .cyber-split{gap:.7rem}.cyber-copy{max-width:none}
     .back-link{position:absolute;top:7px;right:18px;margin:0;font-size:.8rem}.cyber-page h1{max-width:none;font-size:40px}.cyber-page h2{font-size:35px}.cyber-page h1,.cyber-page h2{margin-bottom:.8rem}
@@ -123,6 +154,8 @@ import '../../styles/use-case-hero.css';
     .review-art{width:94%;margin-inline:auto;padding-block:1.1rem}.review-art .art-top{gap:.3rem;margin-bottom:.7rem;padding-bottom:.55rem;border-bottom:1px solid #dce5e8}.review-art .art-top span:last-child{color:#6d5682}
     .proposed-access{max-width:92%;margin-bottom:.6rem;padding:.55rem .7rem}.proposed-access strong{font-size:.83rem}.review-result{padding:.7rem}.rule-line{gap:.4rem;padding:.45rem 0}.rule-line strong,.review-limit strong{font-size:.82rem}.review-limit{grid-template-columns:7rem minmax(0,1fr);gap:.4rem;margin-top:.4rem;padding:.4rem .55rem}.review-limit span{font-size:.7rem}.review-check{grid-template-columns:4.6rem minmax(0,1fr);gap:.4rem;margin-top:.6rem;padding-top:.6rem}.review-check strong{font-size:.8rem}
   }
+  @media(max-width:599px){.brief-top{display:block}.brief-top strong{display:block;margin-top:.35rem}.brief-evidence{grid-template-columns:1fr}.brief-step{padding:.8rem 1rem}}
+  @media(min-width:801px) and (max-width:1100px){.cyber-contentstudio{padding:1.5rem 0}.cyber-contentstudio .cyber-split{grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:1rem}}
   @media(min-width:521px) and (max-width:800px){.design-art{width:min(100%,33rem);margin-inline:auto}.cyber-review .review-art{width:80%}}
   @media(max-width:389px){.back-link{position:static;display:block;margin:0 0 .2rem;text-align:right}.cyber-page h1{font-size:37px}.cyber-hero{padding:.5rem 0 .3rem}.cyber-hero .cyber-split{gap:.55rem}.review-art{width:96%}}
   @media(max-width:350px){.cyber-page h2{font-size:32px}.source-row span{font-size:.75rem}.source-row strong{font-size:.875rem}.cyber-context{padding-block:.45rem}.cyber-context .cyber-split{gap:.4rem}.cyber-context h2{margin-bottom:.4rem}.cyber-context .cyber-copy>p:not(.eyebrow){margin-bottom:.25rem}.sources-art{padding:.6rem}.sources-art .art-top{margin-bottom:.4rem}.source-group{padding:.3rem .55rem}.source-row{padding:.2rem 0}.source-boundary{margin-top:.4rem;padding:.1rem .5rem .45rem}.context-point{padding:.4rem .55rem}.review-art{width:100%;padding:.65rem}.review-result{padding:.55rem}.review-limit{margin-top:.3rem;padding:.3rem .45rem}.review-check{grid-template-columns:4.2rem minmax(0,1fr)}}

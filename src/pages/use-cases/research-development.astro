@@ -31,11 +31,11 @@ import '../../styles/use-case-hero.css';
           <h2 id="context-title">Connect findings to what was tested.</h2>
           <p>Inspiral's reference approach could retain a finding with its source, test time and formula version.</p>
         </div>
-        <figure class="sources-art" aria-label="Illustrative archived study and current formulation connected with their evidence limits">
-          <p class="art-top"><span>Source-to-meaning path</span><span>02 / 03</span></p>
-          <div class="source-pair"><div class="source-node"><span>Archived study scan</span><strong>F-12 · four-hour reading</strong></div><div class="source-node"><span>Current formula record</span><strong>F-19 · now in use</strong></div></div>
+        <figure id="source-records" class="sources-art" aria-label="Illustrative archived F-12 study and F-19 formula identifier with their evidence limits">
+          <p class="art-top"><span>Source-to-meaning path</span><span>Illustrative records</span></p>
+          <div class="source-pair"><div class="source-node"><span>Evidence · archived study scan</span><strong>F-12 · four-hour reading</strong></div><div class="source-node"><span>Comparison context · formula identifier</span><strong>F-19 · now in use</strong></div></div>
           <div class="source-join" aria-hidden="true"></div>
-          <div class="source-point"><span>Finding with its limits</span><strong>The excerpt reports a higher reading at four hours for F-12.</strong><p>It does not establish a 24-hour result or one for F-19.</p></div>
+          <div class="source-point"><span>F-12 finding with its limits</span><strong>The excerpt reports a higher reading at four hours for F-12.</strong><p>F-19 is identified as current. Its formulation details and 24-hour results are not shown.</p></div>
           <details class="report-details"><summary>View illustrative report excerpt</summary><p>“For F-12, the hydration reading at four hours was higher than baseline.”</p></details>
         </figure>
       </div>
@@ -51,8 +51,39 @@ import '../../styles/use-case-hero.css';
         <figure class="review-art" aria-label="Proposed research app view showing an evidence lead, its sources and checks for a scientist">
           <div class="art-top"><span>Research app view</span><span>Proposed</span></div>
           <div class="review-question">Does the research support a 24-hour claim?</div>
-          <div class="review-answer"><small>Possible evidence lead</small><strong>F-12 report: higher reading than baseline at four hours.</strong><p>No shown 24-hour result or result for current F-19.</p><div class="review-sources" aria-label="Illustrative records to verify"><span>Archive scan</span><span>Current formula F-19</span></div></div>
+          <div class="review-answer"><small>Possible evidence lead</small><strong>F-12 report: higher reading than baseline at four hours.</strong><p>No 24-hour result is shown for F-19.</p><div class="review-sources" aria-label="Illustrative source context to verify"><span>Archive scan</span><span>F-19 formula identifier</span></div></div>
           <div class="review-row"><span>Scientist checks</span><strong>Original scan, formula changes, methods, conditions and later tests.</strong></div>
+        </figure>
+      </div>
+    </section>
+
+    <section id="contentstudio" class="rd-section rd-contentstudio" aria-labelledby="contentstudio-title">
+      <div class="rd-inner rd-split">
+        <div class="rd-copy">
+          <p class="eyebrow">ContentStudio · Illustrative research path</p>
+          <h2 id="contentstudio-title">Find the gap. Develop the review.</h2>
+          <p>ContentStudio takes the cluster's evidence-transfer question into an editorial brief for formulators, then shapes a bounded research review outline.</p>
+          <a class="text-action" href="/contentstudio#inspiral-use-cases">More details about ContentStudio app <span aria-hidden="true">→</span></a>
+        </div>
+        <figure class="paper-art" aria-label="Illustrative path from a qualified Knowledge Cluster and proposed claim to a research review outline for scientists">
+          <div class="paper-cluster"><small>Illustrative qualified Knowledge Cluster</small><strong>F-12 study scan → reports → four-hour finding</strong><span>Boundary: F-12 at four hours only. F-19 is comparison context; transfer is unestablished.</span></div>
+          <div class="paper-connector" aria-hidden="true"></div>
+          <div class="paper-question"><small>Question surfaced from the cluster</small><span>External context · proposed F-19 24-hour claim</span><strong>Which F-12 findings, if any, can carry forward to F-19?</strong></div>
+          <div class="paper-connector" aria-hidden="true"></div>
+          <div class="paper-editorial"><small>Illustrative editorial path</small><strong>Proposal → Opportunity → Brief</strong><span>For the formulation team · Clarify what may transfer and what needs testing</span></div>
+          <div class="paper-connector" aria-hidden="true"></div>
+          <div class="paper-draft">
+            <div class="paper-top"><span>Configured output</span><strong>Research review paper · Illustrative outline</strong></div>
+            <p class="paper-title">Evidence transfer from F-12 to F-19</p>
+            <div class="paper-columns">
+              <div><small>Transfer criteria</small><p>Are the formulations, methods, conditions and measured endpoints comparable?</p><span>First obtain the current F-19 formulation record.</span></div>
+              <div><small>Evidence still needed</small><p>F-19 formulation details and a 24-hour test result are not shown.</p><span>No F-19 performance conclusion yet</span></div>
+              <div class="paper-next"><small>Review decision</small><p>After checking later tests, the formulation team decides whether an F-19 study is needed before the claim can be considered.</p></div>
+            </div>
+            <p class="paper-trace">Illustrative source context: <a href="#source-records">Review F-12 finding and F-19 context ↑</a></p>
+            <p class="paper-limit">This example does not substantiate a 24-hour hydration claim.</p>
+          </div>
+          <figcaption>Illustrative paper outline. No review paper is presented as generated or approved here.</figcaption>
         </figure>
       </div>
     </section>
@@ -81,17 +112,22 @@ import '../../styles/use-case-hero.css';
   .rd-copy>p:not(.eyebrow){margin-bottom:1.3rem;color:var(--muted);font-size:clamp(1.05rem,1.8vw,1.3rem);line-height:1.48}
   .rd-hero .rd-copy>p:not(.eyebrow){color:#1b2525}
   .text-action{display:inline-flex;align-items:center;gap:.5rem;min-height:44px;font-weight:700;text-decoration-thickness:1px}
-  .rd-hero{background:#fffefa}.rd-context{background:#f3f3ef}.rd-reuse{background:#f3f5f7}
+  .rd-hero{background:#fffefa}.rd-context{background:#f3f3ef}.rd-reuse{background:#f3f5f7}.rd-contentstudio{background:#f1f6f5}
+  .paper-art{margin:0;min-width:0}.paper-cluster,.paper-question,.paper-editorial,.paper-draft{border:1px solid #c9d9d5;border-radius:1rem;background:#fff}.paper-cluster{max-width:29rem;padding:1rem 1.2rem}.paper-cluster small,.paper-question small,.paper-editorial small,.paper-top span,.paper-columns small{display:block;color:#2f6b60;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase}.paper-cluster strong,.paper-question strong,.paper-editorial strong{display:block;margin-top:.35rem;font-size:1rem;line-height:1.3}.paper-cluster span,.paper-editorial span{display:block;margin-top:.25rem;color:#5b6a65;font-size:.82rem;line-height:1.3}.paper-connector{height:1rem;margin-left:2rem;border-left:2px solid #80a99f}.paper-question{max-width:29rem;padding:.8rem 1.2rem;background:#f7faf8}.paper-editorial{max-width:33rem;padding:.8rem 1.2rem;background:#f4f8f7}.paper-draft{padding:clamp(1rem,2vw,1.7rem);box-shadow:0 1.4rem 3rem #1f3a2e10}.paper-top{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;border-bottom:1px solid #dce8e3;padding-bottom:.8rem}.paper-top strong{color:#304d43;font-size:.91rem}.paper-title{margin:1rem 0;font-size:clamp(1.2rem,2vw,1.55rem);font-weight:700;line-height:1.25}.paper-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem}.paper-columns>div{padding:.8rem;border-radius:.7rem;background:#f3f7f5}.paper-columns .paper-next{grid-column:1/-1;background:#f4f6f8}.paper-columns p{margin:.35rem 0 0;font-size:.89rem;line-height:1.35}.paper-columns span{display:block;margin-top:.45rem;color:#5c6d67;font-size:.75rem}.paper-limit{margin:.75rem 0 0;color:#56665e;font-size:.83rem;line-height:1.4}.paper-art figcaption{margin-top:.7rem;color:#596763;font-size:.79rem;line-height:1.4}
+  .paper-question>span{display:block;margin-top:.35rem;color:#566b63;font-size:.82rem;line-height:1.3}.paper-trace{margin:.75rem 0 0;color:#56665e;font-size:.8rem;line-height:1.4}.paper-trace a{text-decoration-thickness:1px;text-underline-offset:2px}
   .finding-art{margin:0;min-width:0}.finding-art img{display:block;width:100%;height:auto}.finding-art figcaption{display:flex;justify-content:space-around;gap:.5rem;margin-top:.35rem;color:#376b5d;font-size:.82rem;font-weight:700;text-align:center}
   .sources-art,.review-art{margin:0;padding:clamp(1rem,2.5vw,2rem);border:1px solid #c8d4ca;border-radius:1.3rem;background:#fff;box-shadow:0 1.4rem 3rem #1f3a2e0d}
   .art-top{display:flex;justify-content:space-between;gap:1rem;margin:0 0 1rem;color:#557467;font-size:.74rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase}
-  .sources-art{background:#fffefa}
-  .source-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem}.source-node{position:relative;min-width:0;padding:.8rem;border:1px solid #cbd8d0;border-radius:.6rem;background:#f6f9f6}.source-node::after{content:'';position:absolute;left:50%;bottom:-.9rem;height:.9rem;border-left:2px solid #83aa99}.source-node span{display:block;color:#1f6b5e;font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em}.source-node strong{display:block;margin-top:.35rem;font-size:.96rem;line-height:1.25}.source-join{position:relative;height:1.45rem}.source-join::before{content:'';position:absolute;top:.9rem;left:25%;right:25%;border-top:2px solid #83aa99}.source-join::after{content:'';position:absolute;top:.9rem;bottom:0;left:50%;border-left:2px solid #83aa99}
+  .sources-art{background:#fffefa;scroll-margin-top:5rem}
+  .source-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem}.source-node{position:relative;min-width:0;padding:.8rem;border:1px solid #cbd8d0;border-radius:.6rem;background:#f6f9f6}.source-node:first-child::after{content:'';position:absolute;left:50%;bottom:-.9rem;height:.9rem;border-left:2px solid #83aa99}.source-node span{display:block;color:#1f6b5e;font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em}.source-node strong{display:block;margin-top:.35rem;font-size:.96rem;line-height:1.25}.source-join{position:relative;height:1.45rem}.source-join::after{content:'';position:absolute;top:0;bottom:0;left:calc(25% - .1875rem);border-left:2px solid #83aa99}
   .source-point{padding:1rem;border-left:3px solid #1f6b5e;border-radius:.4rem;background:#eef4ef}.source-point span,.review-answer small{display:block;color:#1f6b5e;font-size:.74rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase}.source-point strong{display:block;margin-top:.3rem;font-size:1rem;line-height:1.3}.source-point p{margin:.35rem 0 0;color:#53645b;font-size:.9rem;line-height:1.35}.report-details{margin-top:.6rem;border-top:1px solid #dfe4df}.report-details summary{display:flex;align-items:center;min-height:44px;color:#1f6b5e;font-size:.8rem;font-weight:700;cursor:pointer}.report-details p{margin:0 0 .6rem;color:#53645b;font-size:.88rem;line-height:1.4}
+  .report-details summary{list-style:none}.report-details summary::-webkit-details-marker{display:none}.report-details summary::after{content:'';width:.5rem;height:.5rem;margin-left:auto;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);transition:transform .2s}.report-details[open] summary::after{transform:rotate(225deg)}
   .review-art{background:#fff}.review-question{width:fit-content;max-width:82%;margin:0 0 1rem auto;padding:.75rem 1rem;border-radius:1rem 1rem .25rem 1rem;background:#eee8f4;color:#403a49;font-size:1rem;line-height:1.3}.review-answer{width:90%;padding:1rem;border-left:3px solid #1f6b5e;border-radius:.4rem;background:#f6f8f6}.review-answer strong{display:block;margin-top:.35rem;font-size:.96rem;line-height:1.35}.review-answer p{margin:.45rem 0 0;color:#4f6058;font-size:.9rem;line-height:1.35}.review-sources{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.7rem;padding-top:.55rem;border-top:1px solid #dbe3dc}.review-sources span{color:#4f6c61;font-size:.78rem;line-height:1.3}.review-sources span+span::before{content:'·';margin-right:.35rem;color:#91a49a}.review-row{display:grid;grid-template-columns:6rem minmax(0,1fr);gap:.7rem;margin-top:.75rem;padding-top:.7rem;border-top:1px solid #dde5e1}.review-row span{color:#1f6b5e;font-size:.82rem;font-weight:700;text-transform:uppercase}.review-row strong{font-size:.95rem;font-weight:600;line-height:1.35}
   .rd-close{padding:2.4rem 0;border-top:1px solid var(--line);background:#f3f3ef}.rd-close p{max-width:60rem;margin:0;color:#58655e;font-size:.88rem;line-height:1.5}
   @media(max-width:900px){.rd-section{padding:1rem 0}.rd-hero{padding:.9rem 0 1rem;position:relative}.rd-context{padding:.9rem 0}.rd-split{grid-template-columns:1fr;gap:1rem}.rd-hero .rd-split{gap:.7rem}.rd-copy{max-width:none}.back-link{position:absolute;top:7px;right:18px;margin:0;font-size:.8rem}.rd-page h1{max-width:14ch;font-size:43px}.rd-page h2{font-size:35px}.rd-hero h1{margin-bottom:.8rem}.rd-copy>p:not(.eyebrow){font-size:1.02rem;line-height:1.4;margin-bottom:.8rem}.rd-hero .rd-copy>p:not(.eyebrow){margin-bottom:.5rem}.sources-art,.review-art{padding:.85rem}.art-top{margin-bottom:.7rem}.source-point{padding:.75rem}.review-row{grid-template-columns:4.8rem minmax(0,1fr);gap:.6rem}.review-question{font-size:.9rem}.review-answer{width:100%}.review-sources{gap:.4rem}.finding-art figcaption{font-size:.72rem}}
   @media(max-width:900px){.review-art{width:80%;margin-inline:auto;padding-block:1.15rem}.review-art .art-top{gap:.35rem;margin-bottom:.75rem;padding-bottom:.55rem;border-bottom:1px solid #dbe3dc}.review-art .art-top span:last-child{color:#6d5682;white-space:nowrap}.review-question{margin-bottom:.75rem;padding:.55rem .7rem;font-size:.84rem}.review-answer{padding:.85rem}.review-sources{gap:.35rem}.review-sources span{font-size:.72rem}.review-row{margin-top:.5rem;padding-top:.55rem}}
+  @media(max-width:900px){.rd-hero .finding-art{width:min(100%,32rem);margin-inline:auto}}
+  @media(max-width:599px){.paper-cluster{padding:.8rem 1rem}.paper-top{display:block}.paper-top strong{display:block;margin-top:.35rem}.paper-columns{grid-template-columns:1fr;gap:.55rem}.paper-columns>div{padding:.75rem}.paper-title{font-size:1.15rem}}
   @media(max-width:389px){.back-link{position:static;display:block;margin:0 0 .2rem;text-align:right}}
   @media(max-width:380px){.rd-hero{padding-bottom:.5rem}.rd-page h1,.rd-page h2{margin-bottom:.8rem}.rd-split{gap:.75rem}}
   @media(max-width:389px) and (max-height:700px){
@@ -113,7 +149,8 @@ import '../../styles/use-case-hero.css';
     .review-answer{padding:.65rem}
     .review-row{margin-top:.35rem;padding-top:.35rem}
   }
-  @media(max-width:350px){.source-pair{grid-template-columns:1fr}.source-node:first-child::after{display:none}.source-join{display:none}}
+  @media(max-width:380px){.source-pair{grid-template-columns:1fr}.source-node:first-child::after{display:none}.source-join{display:none}}
   @media(min-width:901px){.rd-section{min-height:min(800px,calc(100svh - 3.75rem));display:flex;align-items:center}.rd-section>.rd-inner{width:min(calc(100% - 2 * var(--page-gutter)),81rem)}.rd-inner{width:min(calc(100% - 2 * var(--page-gutter)),81rem)}.rd-page h1{font-size:clamp(48px,5.2vw,76px)}.rd-page h2{font-size:clamp(36px,3.65vw,52px)}}
+  @media(min-width:901px) and (max-width:1100px){.rd-contentstudio{padding:1.5rem 0}.rd-contentstudio .rd-split{grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:1rem}}
   @media(min-width:901px) and (max-height:800px){.rd-section{padding-block:2rem}.rd-hero{min-height:calc(100svh - 5.25rem)}}
 </style>

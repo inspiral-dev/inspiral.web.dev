@@ -1,53 +1,319 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
+import '../styles/contentstudio-page.css';
+const selectedQuestion = 'When can a later reconstruction help?';
+const illustrativeArtifacts = [
+  ['Legal & Policy', 'Legal research memo'],
+  ['R&D', 'Research review paper'],
+  ['Supply Chain', 'Supply options report'],
+  ['Cybersecurity', 'Partner-access assessment'],
+  ['HR Policy', 'Leave policy draft'],
+];
 ---
-<SiteLayout title="ContentStudio — Inspiral" description="ContentStudio turns qualified knowledge into a traceable, reviewable Article. Learn about its current workflow and planned review and publication capabilities." currentPage="contentstudio">
-  <main id="main" class="brief-page product-page">
-    <a class="brief-back" href="/">← Product overview</a>
-    <p class="brief-eyebrow">Use the Knowledge · Apps</p>
-    <span class="brief-status">In development</span>
-    <h1>ContentStudio</h1>
-    <p class="brief-lead">Turn qualified knowledge into an Article a person can review, with its reader need, decisions, and source evidence in view.</p>
-    <p class="product-page-intro">ContentStudio connects a selected Knowledge Cluster path to a specific editorial purpose. Its current engine prepares one grounded Article candidate for a qualified Opportunity; human approval and publication are separate, planned steps.</p>
+<SiteLayout title="ContentStudio — Inspiral" description="Discover what qualified knowledge can answer. Follow a question through ContentStudio to a source-grounded Article." currentPage="contentstudio">
+<main id="main" class="contentstudio-page">
+  <section class="story-scene story-hero" aria-labelledby="hero-title">
+    <div class="story-copy">
+      <small>CONTENTSTUDIO BY INSPIRAL</small>
+      <h1 id="hero-title">More from knowledge, without losing its meaning.</h1>
+      <p>A qualified Knowledge Cluster reveals questions it can answer. Follow one into a source-grounded Article.</p>
+      <img class="hero-lifecycle-visual" src="/contentstudio-media/content-lifecycle.png" alt="A qualified knowledge cluster enters a content lifecycle, then branches into Policy, Memo, Paper, and Article formats." />
+      <a class="action" href="#how-it-works">Follow one example →</a>
+    </div>
+  </section>
 
-    <section class="product-section" aria-labelledby="cs-flow-heading">
-      <div class="product-section-heading"><p class="brief-eyebrow">Current Article flow</p><h2 id="cs-flow-heading">One eligible branch per Create Asset run.</h2></div>
-      <ol class="product-steps product-steps--five">
-        <li><strong>Start from Knowledge</strong><span>Select a qualified Cluster and retained traversal path with usable source grounding.</span></li>
-        <li><strong>Qualify an opportunity</strong><span>Review candidate Proposals, choose an eligible Opportunity, and assign one primary and two genuinely relevant supporting audiences for the same reader question.</span></li>
-        <li><strong>Write one Article</strong><span>Create one canonical Brief and Article for that Opportunity. Repeated clicks and technical retries do not create duplicate Articles.</span></li>
-        <li><strong>Check quality and source</strong><span>Separate Article QA and final source grounding decisions determine whether the Article can advance.</span></li>
-        <li><strong>Hand off for human review</strong><span>A grounded Article becomes eligible for approval. Eligibility is not an approval or a publication.</span></li>
+  <section class="story-scene story-proposals" id="how-it-works" aria-labelledby="proposals-title">
+    <div class="story-copy"><small>PROPOSALS</small><h2 id="proposals-title">There’s more than one story here.</h2><p>Six Proposals from ShiftBy’s Qualified Knowledge Cluster.</p></div>
+    <div class="proposal-visual">
+      <div class="proposal-cluster" aria-label="Qualified Knowledge Cluster, with two connected meaning objects and a condition">
+        <div class="proposal-cluster-graph" aria-hidden="true"><i></i><i></i><i></i><span></span><span></span></div>
+      </div>
+      <svg class="proposal-connectors" viewBox="0 0 1000 650" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M 450 100 V 550 M 450 100 H 600" />
+        <path d="M 450 180 H 600" />
+        <path d="M 450 260 H 600" />
+        <path class="selected" d="M 330 325 H 600" />
+        <path d="M 450 470 H 600" />
+        <path d="M 450 550 H 600" />
+      </svg>
+      <svg class="proposal-connectors-mobile" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M 190 255 C 215 310, 260 394, 350 394" />
+        <path d="M 190 255 C 220 330, 255 482, 350 482" />
+        <path d="M 190 255 C 225 350, 250 570, 350 570" />
+        <path class="selected" d="M 190 255 C 230 370, 245 664, 350 664" />
+        <path d="M 190 255 C 235 395, 240 868, 350 868" />
+        <path d="M 190 255 C 240 415, 235 956, 350 956" />
+      </svg>
+      <ol class="proposal-questions">
+        <li><span>What does memory preserve?</span></li>
+        <li><span>What status does information have?</span></li>
+        <li><span>How can understanding change?</span></li>
+        <li class="selected" aria-current="true"><span>When can reconstruction help?</span><small>Proposal · Using a reconstruction without mistaking it for contemporaneous knowledge</small></li>
+        <li><span>Which technologies may support it?</span></li>
+        <li><span>What can assessment establish?</span></li>
       </ol>
-    </section>
+    </div>
+  </section>
 
-    <section class="product-section" aria-labelledby="cs-inspect-heading">
-      <div class="product-section-heading"><p class="brief-eyebrow">Review with context</p><h2 id="cs-inspect-heading">See the output and why it reached this point.</h2></div>
-      <div class="brief-grid">
-        <article class="brief-card"><h3>Content first</h3><p>The Article is the main reading surface. Its reader, purpose, QA results, grounding outcome, and next action belong to that exact Article version.</p></article>
-        <article class="brief-card"><h3>Source lineage</h3><p>Trace the selected source path through Proposal, Opportunity, audience assignment, and Brief to the Article. Inspect the evidence and material qualifications without turning every cited object into a content topic.</p></article>
-        <article class="brief-card"><h3>Visible stops</h3><p>A rejected branch, failed check, or negative grounding result stays inspectable with its owning stage and reason. Technical run completion never stands in for content approval.</p></article>
+  <section class="story-scene story-audience selected-branch" aria-labelledby="audience-title">
+    <div class="story-copy"><small>OPPORTUNITY &amp; AUDIENCE</small><h2 id="audience-title">Make the question matter.</h2></div>
+    <div class="audience-visual">
+      <svg class="audience-path" viewBox="0 0 100 600" preserveAspectRatio="none" aria-hidden="true"><path d="M 25 0 V 600" /></svg>
+      <div class="audience-step audience-reader"><span class="audience-dot" aria-hidden="true"></span><span>PRIMARY READER</span><strong>Knowledge Management Leader</strong></div>
+      <div class="audience-step audience-opportunity"><span class="audience-dot" aria-hidden="true"></span><span>EDITORIAL QUESTION</span><strong>{selectedQuestion}</strong></div>
+      <div class="audience-step audience-outcome"><span class="audience-dot" aria-hidden="true"></span><span>INTENDED OUTCOME</span><strong>Inform present understanding without silently changing what was recorded.</strong></div>
+    </div>
+  </section>
+
+  <svg class="proposal-opportunity-link" aria-hidden="true"><path /></svg>
+  <script>
+    const link = document.querySelector<SVGSVGElement>('.proposal-opportunity-link');
+    const source = document.querySelector<HTMLElement>('.proposal-questions .selected small');
+    const target = document.querySelector<HTMLElement>('.audience-opportunity .audience-dot');
+    const section = document.querySelector<HTMLElement>('.story-proposals');
+    const audience = document.querySelector<HTMLElement>('.audience-visual');
+    const diagram = document.querySelector<HTMLElement>('.proposal-visual');
+    function positionProposalBranches() {
+      const svg = diagram?.querySelector<SVGSVGElement>('.proposal-connectors-mobile');
+      const cluster = diagram?.querySelector<HTMLElement>('.proposal-cluster-graph');
+      if (!diagram || !svg || !cluster || !svg.getBoundingClientRect().width) return;
+      const box = svg.getBoundingClientRect();
+      const oval = cluster.getBoundingClientRect();
+      const x = oval.left + oval.width / 2 - box.left;
+      const y = oval.bottom - box.top;
+      svg.setAttribute('viewBox', `0 0 ${box.width} ${box.height}`);
+      const rows = diagram.querySelectorAll<HTMLElement>('.proposal-questions li');
+      svg.querySelectorAll('path').forEach((path, index) => {
+        const row = rows[index];
+        if (!row) return;
+        const rect = row.getBoundingClientRect();
+        const number = getComputedStyle(row, '::before');
+        const endX = rect.left - box.left;
+        const endY = rect.top - box.top + parseFloat(number.top);
+        const lastRow = rows[rows.length - 1];
+        const lastTop = getComputedStyle(lastRow, '::before').top;
+        const trunkEnd = lastRow.getBoundingClientRect().top - box.top + parseFloat(lastTop);
+        path.setAttribute('d', index === 0
+          ? `M ${x} ${y} V ${trunkEnd} M ${x} ${endY} H ${endX}`
+          : `M ${x} ${endY} H ${endX}`);
+      });
+    }
+    function positionDesktopProposalBranches() {
+      const svg = diagram?.querySelector<SVGSVGElement>('.proposal-connectors');
+      const cluster = diagram?.querySelector<HTMLElement>('.proposal-cluster-graph');
+      if (!diagram || !svg || !cluster || getComputedStyle(svg).display === 'none') return;
+      const box = svg.getBoundingClientRect();
+      const oval = cluster.getBoundingClientRect();
+      const rows = [...diagram.querySelectorAll<HTMLElement>('.proposal-questions li')];
+      const paths = [...svg.querySelectorAll<SVGPathElement>('path')];
+      if (!box.width || rows.length !== paths.length) return;
+      const startX = oval.right - box.left;
+      const startY = oval.top + oval.height / 2 - box.top;
+      const points = rows.map(row => {
+        const rect = row.getBoundingClientRect();
+        return {
+          x: rect.left - box.left,
+          y: rect.top - box.top + rect.height * (row.classList.contains('selected') ? .32 : .5),
+        };
+      });
+      const trunkX = startX + (points[0].x - startX) * .45;
+      svg.setAttribute('viewBox', `0 0 ${box.width} ${box.height}`);
+      paths.forEach((path, index) => {
+        const { x, y } = points[index];
+        if (index === 0) {
+          path.setAttribute('d', `M ${trunkX} ${points[0].y} V ${points[points.length - 1].y} M ${trunkX} ${y} H ${x}`);
+        } else if (rows[index].classList.contains('selected')) {
+          const bend = Math.max(30, (trunkX - startX) * .55);
+          path.setAttribute('d', `M ${startX} ${startY} C ${startX + bend} ${startY}, ${trunkX - bend} ${y}, ${trunkX} ${y} H ${x}`);
+        } else {
+          path.setAttribute('d', `M ${trunkX} ${y} H ${x}`);
+        }
+      });
+    }
+    function positionAudienceLine() {
+      if (!audience) return;
+      const svg = audience.querySelector<SVGSVGElement>('.audience-path');
+      const path = svg?.querySelector('path');
+      const dots = [...audience.querySelectorAll<HTMLElement>('.audience-dot')];
+      if (!svg || !path || dots.length < 2) return;
+      const box = svg.getBoundingClientRect();
+      if (!box.width || !box.height) return;
+      const points = dots.map(dot => {
+        const rect = dot.getBoundingClientRect();
+        return { x: rect.left + rect.width / 2 - box.left, y: rect.top + rect.height / 2 - box.top };
+      });
+      const first = points[0];
+      const last = points[points.length - 1];
+      const bend = Math.min(28, box.width / 3);
+      const distance = last.y - first.y;
+      svg.setAttribute('viewBox', `0 0 ${box.width} ${box.height}`);
+      if (matchMedia('(min-width: 600px)').matches) {
+        path.setAttribute('d', `M ${first.x} ${Math.max(0, first.y - 22)} V ${Math.min(box.height, last.y + 22)}`);
+        return;
+      }
+      path.setAttribute('d', `M ${first.x - 3} ${Math.max(0, first.y - 22)} Q ${first.x - 3} ${first.y - 10}, ${first.x} ${first.y} C ${first.x + bend} ${first.y + distance * .32}, ${last.x - bend} ${last.y - distance * .32}, ${last.x} ${last.y} Q ${last.x + 2} ${last.y + 12}, ${last.x + 2} ${Math.min(box.height, last.y + 22)}`);
+    }
+    function positionProposalLink() {
+      positionProposalBranches();
+      positionDesktopProposalBranches();
+      positionAudienceLine();
+      if (link && audience && matchMedia('(min-width: 821px)').matches) {
+        const path = link.querySelector('path');
+        const selected = document.querySelector<HTMLElement>('.proposal-questions .selected');
+        const dots = [...audience.querySelectorAll<HTMLElement>('.audience-dot')];
+        if (!path || !selected || !dots.length) return;
+        const origin = selected.getBoundingClientRect();
+        const rail = audience.getBoundingClientRect();
+        const x = rail.right - 21;
+        const y = origin.top + origin.height * .32 + scrollY;
+        dots.forEach(dot => {
+          const row = dot.parentElement!;
+          const label = row.querySelector('span:not(.audience-dot)')!.getBoundingClientRect();
+          dot.style.left = '';
+          dot.style.right = '';
+          dot.style.top = `${label.top + label.height / 2 - row.getBoundingClientRect().top - dot.offsetHeight / 2}px`;
+        });
+        const last = dots[dots.length - 1].getBoundingClientRect();
+        const lastY = last.top + last.height / 2 + scrollY;
+        link.style.height = `${document.documentElement.scrollHeight}px`;
+        const diagramBox = diagram!.getBoundingClientRect();
+        const trunk = diagram!.querySelector<SVGPathElement>('.proposal-connectors path')!;
+        const trunkX = diagramBox.left + trunk.getPointAtLength(0).x * diagramBox.width / trunk.ownerSVGElement!.viewBox.baseVal.width + scrollX;
+        const turnY = section!.getBoundingClientRect().bottom + scrollY - 24;
+        const railX = x + scrollX;
+        const brief = document.querySelector<HTMLElement>('.article-brief-marker');
+        const briefDot = brief?.querySelector<HTMLElement>('.brief-journey-dot');
+        const article = document.querySelector<HTMLElement>('.story-article');
+        const frame = document.querySelector<HTMLElement>('.article-showcase-window');
+        let continuation = '';
+        if (brief && briefDot && article && frame) {
+          const dot = briefDot.getBoundingClientRect();
+          const bx = dot.left + dot.width / 2 + scrollX;
+          const by = dot.top + dot.height / 2 + scrollY;
+          const bridgeY = article.getBoundingClientRect().top + scrollY + 32;
+          const imageX = frame.getBoundingClientRect().left + scrollX;
+          continuation = ` V ${bridgeY - 14} Q ${railX} ${bridgeY} ${railX - 14} ${bridgeY} H ${bx + 14} Q ${bx} ${bridgeY} ${bx} ${bridgeY + 14} V ${by} M ${bx} ${by} H ${imageX}`;
+        }
+        path.setAttribute('d', `M ${trunkX} ${y} V ${turnY - 16} Q ${trunkX} ${turnY} ${trunkX + 16} ${turnY} H ${railX - 16} Q ${railX} ${turnY} ${railX} ${turnY + 16} V ${lastY}${continuation}`);
+        return;
+      }
+      if (!link || !source || !target || !section || getComputedStyle(link).display === 'none') return;
+      const path = link.querySelector('path');
+      if (!path) return;
+      const a = source.getBoundingClientRect();
+      const dot = getComputedStyle(source, '::after');
+      const x = a.right - parseFloat(dot.right) - parseFloat(dot.width) / 2 + scrollX;
+      const y = a.top + a.height / 2 + scrollY;
+      link.style.height = `${document.documentElement.scrollHeight}px`;
+      if (!audience) return;
+      audience?.querySelectorAll<HTMLElement>('.audience-dot').forEach((marker) => {
+        const row = marker.offsetParent?.getBoundingClientRect();
+        if (!row) return;
+        const label = marker.parentElement?.querySelector('span:not(.audience-dot)')?.getBoundingClientRect();
+        if (label) marker.style.top = `${label.top + label.height / 2 - row.top - marker.offsetHeight / 2}px`;
+        marker.style.left = `${x - scrollX - row.left - marker.offsetWidth / 2}px`;
+        marker.style.right = 'auto';
+      });
+
+      const audienceDot = audience?.querySelector('.audience-outcome .audience-dot')?.getBoundingClientRect();
+      if (!audienceDot) return;
+      const brief = document.querySelector<HTMLElement>('.article-brief-marker');
+      const briefDot = brief?.querySelector<HTMLElement>('.brief-journey-dot');
+      let endY = audienceDot.top + audienceDot.height / 2 + scrollY;
+      if (brief && briefDot) {
+        const bounds = brief.querySelector('span')!.getBoundingClientRect();
+        const markerBounds = brief.getBoundingClientRect();
+        briefDot.style.left = `${x - scrollX - markerBounds.left - 7}px`;
+        endY = bounds.top + bounds.height / 2 + scrollY;
+        const frameElement = document.querySelector<HTMLElement>('.article-showcase-window');
+        const picture = frameElement?.querySelector<HTMLElement>('picture');
+        if (frameElement && picture && matchMedia('(max-width: 599px)').matches) {
+          const frame = frameElement.getBoundingClientRect();
+          const pictureLeft = frame.left + picture.offsetLeft;
+          endY = frame.top + picture.offsetTop + (x - scrollX - pictureLeft) * Math.tan(-6 * Math.PI / 180) + scrollY;
+        }
+      }
+      path.setAttribute('d', `M ${x} ${y} V ${endY}`);
+    }
+    const observer = new ResizeObserver(positionProposalLink);
+    if (section) observer.observe(section);
+    if (diagram) observer.observe(diagram);
+    if (target) observer.observe(target);
+    if (audience) observer.observe(audience);
+    const articleSection = document.querySelector('.story-article');
+    if (articleSection) observer.observe(articleSection);
+    window.addEventListener('resize', positionProposalLink);
+    document.fonts.ready.then(positionProposalLink);
+    positionProposalLink();
+  </script>
+
+  <section class="story-scene story-article selected-branch" id="product" aria-labelledby="article-title">
+    <div class="story-copy"><small>BRIEF &amp; ARTICLE</small><h2 id="article-title">Develop the answer. Keep its meaning.</h2><div class="article-brief-marker">
+      <span>REVIEWED BRIEF</span>
+      <strong>What We Can Reconstruct Now Is Not What We Knew Then</strong>
+      <span class="brief-review-status">Corrected and reviewed</span>
+      <i class="brief-journey-dot" aria-hidden="true"></i>
+    </div></div>
+    <div class="article-showcase" id="article-example">
+      <div class="article-evidence-summary">
+        <small>ARTICLE · REVIEWED EXAMPLE</small>
+        <strong>What We Can Reconstruct Now Is Not What We Knew Then</strong>
+        <p>A later reconstruction can inform present understanding. It cannot change what was known or recorded at the time.</p>
       </div>
-    </section>
-
-    <section class="product-section product-section--split" aria-labelledby="cs-workspace-heading">
-      <div class="product-section-heading"><p class="brief-eyebrow">Workspace direction</p><h2 id="cs-workspace-heading">Find, review, and understand each asset.</h2></div>
-      <div class="product-section-copy"><p>The product direction brings together an Assets Library for creating and finding outputs, an Article review surface, Runs for execution and recovery, and Knowledge for inspecting source meaning and lineage. Opening a record does not start another generation run.</p><p>Purpose, capability, audience, and status are distinct ways to find content. Future enterprise-topic categories and AI-topic filters depend on reviewed source mappings; missing taxonomy is not invented to fill a filter.</p></div>
-    </section>
-
-    <section class="product-section product-section--status" aria-labelledby="cs-next-heading">
-      <div class="product-section-heading"><p class="brief-eyebrow">Planned next phases</p><h2 id="cs-next-heading">Review and distribution remain separate decisions.</h2></div>
-      <div class="brief-grid">
-        <article class="brief-card"><h3>Richer review and lineage</h3><p>Planned work adds better Article discovery, version-aware topic decisions, selected-branch lineage, evidence inspection, and a clear view of why work advanced or stopped.</p></article>
-        <article class="brief-card"><h3>Human approval and publication</h3><p>A person may approve an exact output version for internal use. Public distribution needs a separate approved package, source-state checks, and verified delivery. Publishing to shiftby.sg is planned, not part of the current baseline.</p></article>
-        <article class="brief-card"><h3>More formats and retrieval</h3><p>Additional reports need their own evidence and quality rules. Permission-aware agent retrieval is a later pilot, evaluated against a concrete user need.</p></article>
+      <div class="article-showcase-window" role="region" aria-label="Original Article screenshot, scroll horizontally to inspect" tabindex="0">
+        <picture><source srcset="/contentstudio-media/article-hero-original.webp" type="image/webp" /><img src="/contentstudio-media/article-hero-original.png" alt="ContentStudio Article with quality checks and Traceability" loading="lazy" draggable="false" /></picture>
       </div>
-    </section>
+      <a class="action" href="/contentstudio-media/article-hero-original.webp" target="_blank" rel="noreferrer">View full Article screen ↗</a>
+    </div>
+  </section>
 
-    <section class="product-section product-section--example" aria-labelledby="cs-example-heading">
-      <div><p class="brief-eyebrow">Illustrated context</p><h2 id="cs-example-heading">See how reusable knowledge can support content work.</h2><p>The Organizational Memory page shows a ContentStudio example. It helps explain the relationship between retained knowledge and content creation; it is not a released ContentStudio screen.</p></div>
-      <a class="brief-action" href="/organizational-memory#contentstudio">View the illustrated example →</a>
-    </section>
-    <p class="brief-meta">Based on the ContentStudio Product Intent and Product Requirements V2. The current baseline ends at Article eligibility for human approval; the later capabilities above are planned.</p>
-  </main>
+  <section class="story-scene story-lineage selected-branch" aria-labelledby="lineage-title">
+    <div class="story-copy">
+      <small>TRACEABILITY</small>
+      <h2 id="lineage-title">How this Article was traced.</h2>
+    </div>
+    <figure class="trace-capture">
+      <div class="lineage-evidence-summary">
+        <small>RECORDED PATH</small>
+        <p>Source and passage <span>→</span> Knowledge Cluster <span>→</span> Proposal <span>→</span> Opportunity <span>→</span> Brief <span>→</span> Article</p>
+      </div>
+      <div class="trace-panel-window">
+        <img class="trace-history" src="/contentstudio-media/article-lineage-readable.svg" width="928" height="1240" loading="lazy" alt="Recorded lineage: Organizational Memory source. Capability: Organizational Memory is the organizational capability to preserve, connect, recover, distinguish, and responsibly reuse significant knowledge, context… Passage: 10. Enterprise context, subjects, and implementation methods. Knowledge Cluster 7C1B49A9-DACB-47D2-9376-B96A0F95C05C: Organizational Memory's capability definition and the boundary separating it from potentially supporting subjects, methods, technologies, and architectures. (Capability → Applies under → Condition), Proposal, Opportunity, Brief, then Article." />
+      </div>
+      <figcaption><a class="action" href="/contentstudio-media/trace-stages.png" target="_blank" rel="noreferrer">View recorded lineage ↗</a></figcaption>
+    </figure>
+  </section>
+
+  <section class="story-scene story-review" id="review-control" aria-labelledby="review-title">
+    <div class="story-copy">
+      <small>QUALITY &amp; CONTROL</small>
+      <h2 id="review-title">Six checks on this Article.</h2>
+      <p class="review-result"><span class="review-result-check" aria-hidden="true">✓</span> Article v2 · 6/6 passed</p>
+    </div>
+    <div class="review-paired-visual">
+      <img src="/contentstudio-media/quality-checks-paired.svg" width="393" height="400" loading="lazy" alt="Six passed checks in three pairs: Semantic QA validates output against inputs and instructions; Factual QA checks claims against evidence; Responsible QA checks policy and legal risk; Editorial QA checks reader clarity; Semantic Title QA checks the title against the Article; Source grounding checks final wording against source evidence." />
+    </div>
+  </section>
+
+  <section class="story-scene story-use-cases" id="inspiral-use-cases" aria-labelledby="inspiral-use-cases-title">
+    <div class="story-copy">
+      <small>CONTENTSTUDIO OUTCOMES</small>
+      <h2 id="inspiral-use-cases-title">From qualified knowledge to content.</h2>
+      <p class="use-case-example"><strong>SHIFTBY · ARTICLE</strong><span>Working example shown above</span></p>
+    </div>
+    <div class="use-case-possibilities">
+      <p class="use-case-list-label">Illustrative outcomes from Inspiral use cases</p>
+      <div class="use-case-artifact-list">
+        {illustrativeArtifacts.map(([useCase, artifact]) => (
+          <div class="use-case-artifact">
+            <strong>{useCase}</strong>
+            <span>{artifact}</span>
+            <i aria-hidden="true">↗</i>
+          </div>
+        ))}
+      </div>
+      <p class="use-case-footnote">Each would start from its own qualified Knowledge Cluster.</p>
+    </div>
+  </section>
+</main>
 </SiteLayout>

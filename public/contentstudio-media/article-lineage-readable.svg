@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="928" height="1240" viewBox="0 0 928 1240">
+  <rect x="2" y="2" width="924" height="1236" rx="16" fill="#fff" stroke="#e1d9e6" stroke-width="3"/>
+  <g stroke="#baa7e5" stroke-width="5" stroke-linecap="round" stroke-dasharray="4 13" fill="none">
+    <path d="M92 217 V128"/>
+    <path d="M92 485 V313"/>
+    <path d="M92 688 V588"/>
+    <path d="M92 852 V788"/>
+    <path d="M92 1015 V952"/>
+  </g>
+  <g fill="#9672d2">
+    <path d="M92 157 80 176 H104 Z"/>
+    <path d="M92 385 80 404 H104 Z"/>
+    <path d="M92 624 80 643 H104 Z"/>
+    <path d="M92 803 80 822 H104 Z"/>
+    <path d="M92 968 80 987 H104 Z"/>
+  </g>
+  <g fill="#f1eafa" stroke="#8b64c8" stroke-width="4">
+    <circle cx="92" cy="78" r="38"/><circle cx="92" cy="262" r="38"/>
+    <circle cx="92" cy="539" r="38"/><circle cx="92" cy="738" r="38"/>
+    <circle cx="92" cy="901" r="38"/><circle cx="92" cy="1075" r="38"/>
+  </g>
+  <g fill="#7654ad">
+    <circle cx="92" cy="78" r="8"/><circle cx="92" cy="262" r="8"/>
+    <circle cx="92" cy="539" r="8"/><circle cx="92" cy="738" r="8"/>
+    <circle cx="92" cy="901" r="8"/><circle cx="92" cy="1075" r="8"/>
+  </g>
+  <g font-family="Inter, Arial, sans-serif" fill="#303a5b">
+    <g font-size="40" font-weight="700">
+      <text x="174" y="86">Source</text><text x="174" y="270">Knowledge Cluster</text>
+      <text x="174" y="547">Proposal</text><text x="174" y="746">Opportunity</text>
+      <text x="174" y="909">Brief</text><text x="174" y="1083">Article</text>
+    </g>
+    <g font-size="32">
+      <text x="174" y="130">Organizational Memory</text>
+      <text x="174" y="590" fill="#5b52c6">Using a reconstruction without mistaking it</text>
+      <text x="174" y="627" fill="#5b52c6">for contemporaneous knowledge</text>
+      <text x="174" y="790" fill="#5b52c6">What We Can Reconstruct Now Is</text>
+      <text x="174" y="827" fill="#5b52c6">Not What We Knew Then</text>
+      <text x="174" y="953" fill="#5b52c6">What We Can Reconstruct Now Is</text>
+      <text x="174" y="990" fill="#5b52c6">Not What We Knew Then</text>
+      <text x="174" y="1127" fill="#5b52c6">What We Can Reconstruct Now Is</text>
+      <text x="174" y="1164" fill="#5b52c6">Not What We Knew Then</text>
+    </g>
+    <g font-size="26" fill="#68738c">
+      <text x="174" y="164"><tspan font-weight="700">Capability</tspan>  Preserve, connect, recover, distinguish, and reuse…</text>
+      <text x="174" y="197"><tspan font-weight="700">Passage</tspan>  10. Enterprise context, subjects, and methods</text>
+      <text x="174" y="314" font-family="monospace" font-size="25">7C1B49A9-DACB-47D2-9376-B96A0F95C05C</text>
+      <text x="174" y="354" fill="#5b52c6">Organizational Memory’s capability definition</text>
+      <text x="174" y="388" fill="#5b52c6">and the boundary separating it from supporting…</text>
+    </g>
+  </g>
+  <g font-family="Inter, Arial, sans-serif" font-weight="650" font-size="22">
+    <rect x="174" y="413" width="166" height="40" rx="9" fill="#e5f6ed" stroke="#45a98b" stroke-width="2"/>
+    <text x="191" y="440" fill="#14634f">Capability</text>
+    <path d="M342 433 H684" stroke="#7641aa" stroke-width="3"/>
+    <rect x="415" y="412" width="190" height="42" fill="#fff"/>
+    <text x="422" y="440" fill="#683693">APPLIES_UNDER</text>
+    <path d="m684 433 -12 -7 v14 Z" fill="#7641aa"/>
+    <rect x="686" y="413" width="165" height="40" rx="9" fill="#f1e7ff" stroke="#ac73ce" stroke-width="2"/>
+    <text x="702" y="440" fill="#642a82">Condition</text>
+  </g>
+</svg>

@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="15 344 400 666" role="img" aria-labelledby="agent-svg-title agent-svg-desc" preserveAspectRatio="xMidYMid meet">
-  <title id="agent-svg-title">Illustrative AI Agent answer with the Formula knowledge basis</title>
+  <title id="agent-svg-title">Illustrative ChatGPT with MCP answer with the Formula knowledge basis</title>
   <desc id="agent-svg-desc">The question asks how Test relates to a formula. The answer says the test is linked to the formula through its sample. The related cluster and Formula Specification remain visible. This is an illustrative example.</desc>
   <defs>
     <style>
@@ -33,7 +33,7 @@
   <text x="27" y="61" font-size="34" font-weight="700">Inspiral</text>
   <g stroke="#202326" stroke-width="4" stroke-linecap="round"><path d="M371 39h36M371 50h36M371 61h36"/></g>
 
-  <text class="eyebrow" x="28" y="132">AI AGENT</text>
+  <text class="eyebrow" x="28" y="132">CHATGPT WITH MCP</text>
   <text class="headline" x="28" y="194">Ask about the knowledge.</text>
   <text class="headline" x="28" y="240">See its basis.</text>
   <text class="caption" x="29" y="282">The answer keeps the researched context</text>
@@ -45,7 +45,7 @@
   <circle cx="48" cy="388" r="6" fill="#6546e8"/>
   <text x="73" y="394" font-size="17" font-weight="700">Inspiral</text>
   <path d="M141 375V400" stroke="#c8ccce" stroke-width="2"/>
-  <text x="155" y="394" font-size="16" fill="#697176">AI Agent</text>
+  <text x="155" y="394" font-size="16" fill="#697176">ChatGPT with MCP</text>
   <circle cx="380" cy="387" r="2.5" fill="#202326"/><circle cx="390" cy="387" r="2.5" fill="#202326"/><circle cx="400" cy="387" r="2.5" fill="#202326"/>
 
   <defs>
@@ -96,6 +96,6 @@
   </g>
 
   <rect x="35" y="936" width="360" height="54" rx="27" fill="#ffffff" stroke="#d9dcde" stroke-width="2"/>
-  <text x="56" y="970" font-size="15" fill="#92999d">Message Inspiral AI Agent…</text>
+  <text x="56" y="970" font-size="15" fill="#92999d">Ask ChatGPT…</text>
   <path d="M367 952l-20 18 13 2 4 11 3-31z" fill="none" stroke="#6546e8" stroke-width="2.5" stroke-linejoin="round"/>
 </svg>

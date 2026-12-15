@@ -1,0 +1,38 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+---
+<SiteLayout title="Inspiral App for macOS — Inspiral" description="The native macOS workspace for preparing sources, qualifying meaning, and discovering source-grounded Knowledge Clusters." currentPage="inspiral-app">
+  <main id="main" class="brief-page product-page app-page">
+    <a class="brief-back" href="/">← Product overview</a>
+    <p class="brief-eyebrow">Product · Apps</p>
+    <h1>Inspiral App for macOS.</h1>
+    <p class="brief-lead">Develop knowledge from sources, inspect what the evidence supports, and keep the path back to its origin.</p>
+    <p class="product-page-intro">The native app is where source passages become reviewed Meaning and qualified Knowledge Clusters. It gives people a place to inspect the statements, relationships, conditions, and source context behind a finding.</p>
+
+    <figure class="app-capture">
+      <picture>
+        <source media="(max-width: 700px)" srcset="/knowledge-discovery-assets/cluster-list-light.webp" width="850" height="775" />
+        <img src="/knowledge-discovery-assets/cluster-detail.webp" width="1340" height="359" alt="Recorded Inspiral Knowledge Discovery views of accepted Knowledge Clusters" />
+      </picture>
+      <figcaption>Recorded Knowledge Discovery screens in the macOS app.</figcaption>
+    </figure>
+
+    <section class="product-section" aria-labelledby="app-work-heading">
+      <div class="product-section-heading"><p class="brief-eyebrow">In the app</p><h2 id="app-work-heading">From source to qualified knowledge.</h2></div>
+      <div class="brief-grid">
+        <article class="brief-card"><h3>Prepare sources</h3><p>Bring source material into the workspace, assess passages, and resolve review decisions before they are used.</p><a href="/architecture#source-readiness">See source readiness →</a></article>
+        <article class="brief-card"><h3>Qualify Meaning</h3><p>Review source-grounded statements and their conditions so later work can reuse them with context.</p><a href="/meaning">See Meaning →</a></article>
+        <article class="brief-card"><h3>Discover clusters</h3><p>Research connected meanings, inspect the supporting path, and retain a qualified finding with its lineage.</p><a href="/knowledge-discovery">See Knowledge Discovery →</a></article>
+      </div>
+    </section>
+
+  </main>
+</SiteLayout>
+<style>
+  .app-capture { margin: clamp(2.5rem, 6vw, 5rem) 0 0; padding: clamp(.75rem, 2vw, 1.5rem); border: 1px solid var(--line); border-radius: 1.25rem; background: #f5f7f4; }
+  .app-capture img { display: block; width: 100%; height: auto; border-radius: .45rem; }
+  .app-capture figcaption { margin-top: .8rem; color: var(--body); font-size: .85rem; }
+  .app-page .product-section .brief-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .app-page .brief-card a { font-weight: 700; }
+  @media (max-width: 800px) { .app-page .product-section .brief-grid { grid-template-columns: 1fr; } }
+</style>

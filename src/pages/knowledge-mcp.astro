@@ -1,0 +1,68 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import '../styles/knowledge-mcp.css';
+---
+<SiteLayout title="Knowledge MCP — Inspiral" description="A working, read-only ChatGPT integration for natural-language questions over qualified Inspiral Knowledge Cluster paths. The plugin is for internal use and is not publicly available." currentPage="knowledge-mcp">
+  <main id="main" class="km-page">
+    <section class="km-scene km-hero" aria-labelledby="km-title">
+      <div class="km-wrap km-hero-grid">
+        <div class="km-copy">
+          <p class="km-label">Inspiral MCP · Working integration</p>
+          <h1 id="km-title">Bring qualified knowledge into the conversation.</h1>
+          <p class="km-lead">ChatGPT is the conversational AI agent for natural-language questions about qualified Knowledge Clusters. Knowledge MCP lets it search paths the linked account may read, inspect a returned path, and request its supporting passage. The answer stays bounded by what that evidence supports.</p>
+          <a class="km-follow" href="#km-path">Follow the evidence path <span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="km-hero-art" role="img" aria-label="A ChatGPT question connects through Knowledge MCP to a qualified knowledge path. The resulting answer keeps enterprise evidence separate from interpretation.">
+          <div class="km-art-head"><span class="km-live-dot"></span><span>Natural-language question · scoped path search</span></div>
+          <div class="km-question">“Does a vector store establish Organizational Memory?”</div>
+          <div class="km-connector" aria-hidden="true"></div>
+          <div class="km-path-card"><span>Qualified path</span><strong>Organizational Memory <em>applies under</em> a boundary</strong><small>Inspected relationship · source passage available</small></div>
+          <div class="km-connector" aria-hidden="true"></div>
+          <div class="km-answer"><span>ChatGPT agent response</span><strong>A vector store may support the capability. Having one does not, by itself, establish it.</strong><small>Enterprise claim: inspected path <b>·</b> Explanation: ChatGPT</small></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="km-scene km-journey" id="km-path" aria-labelledby="km-path-title">
+      <div class="km-wrap">
+        <div class="km-section-head"><p class="km-label">The evidence path</p><h2 id="km-path-title">Search is a lead. Inspection is the basis.</h2><p>Each step narrows what the answer can claim.</p></div>
+        <ol class="km-steps">
+          <li><span class="km-step-no">01</span><div><h3>Search within the caller’s scope</h3><p>A natural-language question finds ranked qualified paths available to the linked account. Search does not fetch a cluster directly by its ID, and coverage remains unknown.</p></div><span class="km-step-mark" aria-hidden="true">⌕</span></li>
+          <li><span class="km-step-no">02</span><div><h3>Inspect a returned path</h3><p>Open the selected path’s ordered relationships, direction, qualifications, and citations. The selection is checked again against the current grant.</p></div><span class="km-step-mark" aria-hidden="true">↗</span></li>
+          <li><span class="km-step-no">03</span><div><h3>Read support when needed</h3><p>Request a supporting passage for a claim that needs source evidence. The passage stays identified as source material.</p></div><span class="km-step-mark" aria-hidden="true">≡</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="km-scene km-boundary" aria-labelledby="km-boundary-title">
+      <div class="km-wrap km-boundary-grid">
+        <div class="km-copy"><p class="km-label">The answer boundary</p><h2 id="km-boundary-title">Show what is known. Label what is inferred.</h2><p>ChatGPT interprets the natural-language question and writes the response from inspected qualified paths. Inspiral controls what the agent can retrieve. ChatGPT must label its own interpretation; its recommendation does not become an enterprise approval.</p></div>
+        <div class="km-answer-board" aria-label="An answer separates four kinds of information">
+          <div><span>01 · User context</span><p>What the person reported or asked</p></div>
+          <div><span>02 · Qualified knowledge</span><p>What the inspected relationship establishes</p></div>
+          <div><span>03 · Source evidence</span><p>What a supporting passage actually says</p></div>
+          <div class="km-board-inference"><span>04 · Interpretation</span><p>What ChatGPT infers or recommends</p></div>
+          <p class="km-unknown">If search does not return the requested cluster or a suitable path cannot be inspected, ChatGPT cannot reliably answer from that cluster. It should state the gap.</p>
+        </div>
+      </div>
+      <figure class="km-wrap km-recorded-proof">
+        <figcaption><strong>Recorded ChatGPT interaction</strong><span>ChatGPT shows the verified relationship and states the evidence limit in the same answer.</span></figcaption>
+        <div class="km-recorded-frame" tabindex="0" aria-label="Recorded ChatGPT answer. On narrow screens, scroll horizontally to read the complete screenshot.">
+          <img src="/knowledge-mcp-media/chatgpt-qualified-path.webp" width="1830" height="900" loading="lazy" decoding="async" alt="ChatGPT answer showing a ShiftBy source link, an inspected Organizational Memory relationship with its reference and run ID, and an evidence limitation that labels the detailed RAG comparison as interpretation and search coverage as unknown." />
+        </div>
+        <p class="km-swipe-note">Swipe to read the complete screenshot.</p>
+      </figure>
+    </section>
+
+    <section class="km-scene km-access" aria-labelledby="km-access-title">
+      <div class="km-wrap km-access-grid">
+        <div class="km-copy"><p class="km-label">Read only · Internal access</p><h2 id="km-access-title">Access follows identity and scope.</h2><p>The linked account’s grant limits which systems, sources, capabilities, and purposes can be read. Search, inspection, and passage reads each enforce access. Knowledge MCP cannot write to the knowledge graph.</p><p class="km-access-note">The ChatGPT plugin shown here is an internal connection. It is not available for public use or installation.</p><a href="/architecture#mcp">See the architecture <span aria-hidden="true">↗</span></a></div>
+        <div class="km-access-art" role="img" aria-label="ChatGPT asks natural-language questions through a scoped Knowledge MCP read service. Returned qualified paths can be inspected and their supporting passages read. Access is checked for each read.">
+          <div class="km-access-node">ChatGPT <small>Conversational AI agent</small></div><span class="km-access-arrow" aria-hidden="true">↓</span>
+          <div class="km-access-node km-access-gate">Knowledge MCP <small>Identity + scope on every read</small></div><span class="km-access-arrow" aria-hidden="true">↓</span>
+          <div class="km-access-node">Returned qualified paths <small>Relationships + linked passages</small></div>
+        </div>
+      </div>
+    </section>
+  </main>
+</SiteLayout>

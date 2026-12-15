@@ -1,0 +1,70 @@
+---
+import openaiMark from '../assets/openai-blossom-black.svg?url';
+import swiftMark from '../assets/swift-logo-color.svg?url';
+import temporalMark from '../assets/temporal-symbol-dark.svg?url';
+---
+<svg viewBox="0 0 360 520" role="img" aria-labelledby="system-title system-description">
+  <title id="system-title">Technologies working together in Inspiral</title>
+  <desc id="system-description">A source passage connects to Apple Foundation Models for on-device assessment and embedding, and to OpenAI for meaning development and assessment. The work contributes to qualified knowledge stored and retrieved with NornicDB. Swift and SwiftData support review and records; Temporal tracks workflow progress. People and apps can use the knowledge, and Python MCP provides an access path for AI agents.</desc>
+  <rect x="1" y="1" width="358" height="518" rx="23" fill="#f7faf8" stroke="#c9dad2"/>
+
+  <g fill="none" stroke="#619d8c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M180 90v9c0 18-92 8-92 16 M180 99c0 18 92 8 92 16"/>
+    <path d="M112 138c31 0 43 32 68 32 M248 138c-31 0-43 32-68 32 M180 170v58"/>
+    <path d="M180 322v11 M180 333c0 22-106 12-106 30 M180 333v30 M180 333c0 22 106 12 106 30"/>
+  </g>
+  <path d="m176 220 4 8 4-8" fill="none" stroke="#267864" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="180" cy="170" r="4" fill="#267864"/>
+
+  <path d="M166 27h24l7 7v32h-31z M190 27v8h7" fill="#fffefa" stroke="#8ca99e" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M173 42h15 M173 49h16 M173 56h11" stroke="#afc5bb" stroke-width="2.5" stroke-linecap="round"/>
+  <text x="180" y="82" text-anchor="middle" class="eyebrow">SOURCE PASSAGE</text>
+
+  <circle cx="88" cy="138" r="24" fill="#e6f1ec" stroke="#5c9b87" stroke-width="2"/>
+  <path d="m77 138 8 8 15-18" fill="none" stroke="#287865" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="88" y="183" text-anchor="middle" class="model-name apple-name">Apple Foundation Models</text>
+  <text x="88" y="200" text-anchor="middle" class="role">Assess · embed</text>
+
+  <circle cx="272" cy="138" r="24" fill="#f0ebf3" stroke="#b4a1c0" stroke-width="2"/>
+  <image href={openaiMark} x="259" y="125" width="26" height="26"/>
+  <text x="272" y="183" text-anchor="middle" class="model-name">OpenAI</text>
+  <text x="272" y="200" text-anchor="middle" class="role">Develop · assess</text>
+
+  <ellipse cx="180" cy="275" rx="76" ry="47" fill="#fffefa" stroke="#b9d0c4" stroke-width="1.6"/>
+  <path d="m140 266 35-18 45 27-39 19-41-28 M175 248l6 46" fill="none" stroke="#89a9a4" stroke-width="2.5"/>
+  <circle cx="140" cy="266" r="8" fill="#2d9b8d"/><circle cx="175" cy="248" r="8" fill="#479bd1"/><circle cx="220" cy="275" r="8" fill="#78528f"/><circle cx="181" cy="294" r="8" fill="#267864"/>
+  <text x="180" y="313" text-anchor="middle" class="store-name">NornicDB</text>
+  <rect x="103" y="204" width="154" height="16" fill="#f7faf8"/>
+  <text x="180" y="216" text-anchor="middle" class="qualification">QUALIFIED BY INSPIRAL</text>
+
+  <g transform="translate(0,64)">
+    <path d="M22 359h316" stroke="#c9dad2"/>
+    <text x="180" y="380" text-anchor="middle" class="qualification">WORKFLOW AND REVIEW</text>
+  <image href={swiftMark} x="41" y="399" width="20" height="20"/>
+  <text x="68" y="414" class="support-name">Swift + SwiftData</text>
+  <text x="68" y="430" class="role">Review · record</text>
+  <image href={temporalMark} x="238" y="398" width="21" height="21"/>
+  <text x="266" y="414" class="support-name">Temporal</text>
+  <text x="266" y="430" class="role">Resume work</text>
+
+  </g>
+  <g transform="translate(0,-102)">
+  <circle cx="74" cy="465" r="7" fill="#dcece5" stroke="#6ca391" stroke-width="1.5"/>
+  <circle cx="180" cy="465" r="7" fill="#dcece5" stroke="#6ca391" stroke-width="1.5"/>
+  <circle cx="286" cy="465" r="7" fill="#dcece5" stroke="#6ca391" stroke-width="1.5"/>
+  <text x="74" y="491" text-anchor="middle" class="audience-name">People</text>
+  <text x="180" y="491" text-anchor="middle" class="audience-name">Apps</text>
+  <text x="286" y="491" text-anchor="middle" class="audience-name">AI agents</text>
+  <text x="286" y="507" text-anchor="middle" class="role">via Python MCP</text>
+  </g>
+</svg>
+<style>
+svg{display:block;width:100%;height:100%;font-family:var(--sans),Arial,sans-serif}
+.eyebrow{fill:#2b7263;font-size:10px;font-weight:750;letter-spacing:1.3px}
+.model-name,.audience-name{fill:#1b2926;font-size:15px;font-weight:750}
+.apple-name{font-size:13px}
+.role{fill:#537167;font-size:10.5px;font-weight:650}
+.store-name{fill:#226c5d;font-size:15px;font-weight:750}
+.qualification{fill:#2a7464;font-size:11px;font-weight:750;letter-spacing:.65px}
+.support-name{fill:#1e6055;font-size:12.5px;font-weight:750}
+</style>

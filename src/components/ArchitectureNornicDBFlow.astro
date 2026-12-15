@@ -1,0 +1,51 @@
+---
+import nornicLogo from '../assets/nornicdb-logo.svg?url';
+---
+<div class="nornic-board" aria-hidden="true">
+  <div class="board-head"><span>VECTOR + GRAPH</span><div><img src={nornicLogo} width="200" height="240" alt="" /><strong>NornicDB</strong></div></div>
+
+  <div class="flow-stage find-stage">
+    <div class="stage-name"><span>FIND</span><strong>Text + vector</strong><svg class="stage-symbol" viewBox="0 0 40 40" fill="none" aria-hidden="true"><circle cx="8" cy="9" r="2.3" fill="#80b8a8"/><circle cx="20" cy="9" r="2.3" fill="#80b8a8"/><circle cx="32" cy="9" r="2.3" fill="#80b8a8"/><circle cx="8" cy="21" r="2.3" fill="#80b8a8"/><circle cx="20" cy="21" r="3.8" fill="#237763"/><circle cx="32" cy="21" r="2.3" fill="#80b8a8"/><circle cx="8" cy="33" r="2.3" fill="#80b8a8"/><circle cx="20" cy="33" r="2.3" fill="#80b8a8"/><circle cx="32" cy="33" r="2.3" fill="#80b8a8"/><path d="M11 30 17 24" stroke="#237763" stroke-width="2" stroke-linecap="round"/></svg></div>
+    <div class="search-line"><i class="search-icon"></i><span>How can a handover preserve context?</span></div>
+  </div>
+  <div class="flow-link"><span></span></div>
+
+  <div class="flow-stage follow-stage">
+    <div class="stage-name"><span>FOLLOW</span><strong>Graph path</strong><svg class="stage-symbol" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M9 29 20 10 32 25 20 34 9 29ZM20 10 20 34" stroke="#8caea3" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="20" cy="10" r="4" fill="#3c9b86"/><circle cx="9" cy="29" r="4" fill="#3c9b86"/><circle cx="32" cy="25" r="4" fill="#9b83ae"/><circle cx="20" cy="34" r="4" fill="#237763"/></svg></div>
+    <div class="graph-path"><span class="graph-node memory"><i></i>Organizational Memory</span><span class="graph-edge">addresses →</span><span class="graph-node problem"><i></i>Problem</span></div>
+    <div class="path-check">✓&nbsp; Qualified by Inspiral</div>
+  </div>
+  <div class="flow-link"><span></span></div>
+
+  <div class="flow-stage inspect-stage">
+    <div class="stage-name"><span>INSPECT</span><strong>Source passage</strong></div>
+    <div class="source-line"><span class="document-icon"><i></i><i></i><i></i></span><q>Records may remain while meaning fades.</q></div>
+  </div>
+</div>
+<style>
+.nornic-board{height:100%;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;padding:clamp(20px,3vw,34px);font-family:var(--sans,system-ui,sans-serif);color:#1b2825}
+.board-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-bottom:14px;border-bottom:1px solid #cbdad1}
+.board-head>span,.stage-name>span{color:#286e60;font-size:11px;font-weight:750;letter-spacing:.1em}
+.board-head>div{display:flex;align-items:center;gap:9px}.board-head img{display:block;width:34px;height:41px;object-fit:contain}.board-head strong{color:#206d5d;font-size:17px}
+.flow-stage{padding:15px 0}.stage-name{display:flex;align-items:center;gap:14px}.stage-name>span{width:62px;flex:none}.stage-name strong{font-size:21px;line-height:1.15}.stage-symbol{display:block;width:40px;height:40px;flex:none;margin-left:auto}
+.search-line{display:flex;align-items:center;gap:12px;margin:12px 0 0 76px;padding:12px 14px;border:1px solid #c7dad0;border-radius:9px;background:#eaf3ee;font-size:14px;font-weight:650;line-height:1.25}
+.search-icon{position:relative;display:block;width:13px;height:13px;flex:none;border:2px solid #347863;border-radius:50%}.search-icon::after{content:'';position:absolute;right:-6px;bottom:-3px;width:7px;height:2px;background:#347863;transform:rotate(45deg)}
+.flow-link{height:27px;flex:none;margin-left:27px}.flow-link span{position:relative;display:block;height:100%;border-left:2px solid #89aea0}.flow-link span::after{content:'';position:absolute;bottom:2px;left:-5px;width:7px;height:7px;border-right:2px solid #237561;border-bottom:2px solid #237561;transform:rotate(45deg)}
+.graph-path{display:flex;align-items:center;gap:8px;margin:14px 0 0 76px}.graph-node{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;white-space:nowrap}.graph-node i{width:11px;height:11px;flex:none;border-radius:50%;background:#1f7862}.problem i{background:#9b83ae}.graph-edge{flex:1;min-width:42px;padding-bottom:4px;border-bottom:2px solid #8eb6a7;color:#387464;font-size:11px;text-align:center;white-space:nowrap}
+.path-check{margin:10px 0 0 76px;color:#236e5e;font-size:12px;font-weight:700}
+.source-line{display:flex;align-items:center;gap:13px;margin:12px 0 0 76px;color:#25342d}.source-line q{font-family:var(--serif,Georgia,serif);font-size:19px;font-weight:600;line-height:1.13}
+.document-icon{display:flex;flex-direction:column;justify-content:center;gap:4px;width:36px;height:42px;flex:none;padding:7px;border:2px solid #a4bab0;border-radius:4px;background:#fffefa}.document-icon i{height:3px;border-radius:2px;background:#b9c9c1}.document-icon i:nth-child(2){width:75%;background:#82b09d}.document-icon i:nth-child(3){width:85%}
+@media(max-width:720px){
+.nornic-board{padding:15px 16px}.board-head{padding-bottom:8px}.board-head>span,.stage-name>span{font-size:9px}.board-head img{width:29px;height:35px}.board-head strong{font-size:15px}
+.flow-stage{padding:10px 0}.stage-name{gap:7px}.stage-name>span{width:51px}.stage-name strong{font-size:18px}.stage-symbol{width:36px;height:36px}
+.search-line{gap:9px;margin:8px 0 0 58px;padding:9px 10px;font-size:11px}.search-icon{width:11px;height:11px}
+.flow-link{height:22px;margin-left:18px}.flow-link span::after{width:6px;height:6px}
+.graph-path{gap:6px;margin:9px 0 0}.graph-node{gap:4px;font-size:12px}.graph-node i{width:8px;height:8px}.graph-edge{min-width:max-content;font-size:12px}
+.path-check{margin:8px 0 0 58px;font-size:10px}
+.source-line{gap:9px;margin:9px 0 0 58px}.source-line q{font-size:16px}.document-icon{width:28px;height:34px;padding:5px;gap:3px}
+}
+@media (min-width: 393px) and (max-width: 720px) and (min-height: 852px) {
+  .flow-stage { padding-block: 15px; }
+  .flow-link { height: 34px; }
+}
+</style>

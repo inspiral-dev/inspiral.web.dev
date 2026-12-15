@@ -10,6 +10,7 @@ import tallAgentSvg from '../assets/ai-agent-conversation-tall.svg?raw';
 import explorerCluster from '../assets/knowledge-explorer-cluster.svg?raw';
 import whyContextSvg from '../assets/why-inspiral-context.svg?raw';
 import whyContextMobileSvg from '../assets/why-inspiral-context-mobile.svg?raw';
+import openaiWordmark from '../assets/openai-wordmark-black.svg?url';
 
 const description = 'Reusable business knowledge for people and AI agents: keep meanings, sources and researched context available for later work.';
 const useCases = [
@@ -205,10 +206,10 @@ const useCases = [
       <div class="technology-inner">
         <div class="technology-heading">
           <h2 id="technology-title">Inspiral reference architecture</h2>
-          <a href="/roadmap#architecture">See what each technology does <span aria-hidden="true">→</span></a>
+          <a href="/architecture">See what each technology does <span aria-hidden="true">→</span></a>
         </div>
         <dl class="technology-roles">
-          <div><dt>AI models</dt><dd>OpenAI · Apple Foundation Models</dd></div>
+          <div><dt>AI models</dt><dd class="technology-models"><img src={openaiWordmark} width="1212" height="542" alt="OpenAI" /><span>Apple Foundation Models</span></dd></div>
           <div><dt>Workflow</dt><dd>Temporal</dd></div>
           <div><dt>Knowledge</dt><dd>NornicDB</dd></div>
           <div><dt>Native experience</dt><dd>Swift · SwiftData</dd></div>
@@ -306,6 +307,8 @@ const useCases = [
   .technology-roles > div { min-width:0; padding-top:.75rem; border-top:1px solid #d7d4e0; }
   .technology-roles dt { margin-bottom:.25rem; color:var(--muted); font-size:.85rem; font-weight:650; }
   .technology-roles dd { margin:0; font-weight:650; line-height:1.4; }
+  .technology-models { display:flex; align-items:center; flex-wrap:wrap; gap:0 .35rem; }
+  .technology-models img { display:block; width:6.25rem; height:2.4rem; object-fit:contain; flex:none; }
   @media (max-width:700px) { .technology-roles { grid-template-columns:repeat(2,minmax(0,1fr)); } }
   .use-product-links { margin-top:0; padding-top:.5rem; border-top:1px solid var(--line); }
   .use-product-context { display:block; color:var(--ink); font-size:.875rem; font-weight:650; line-height:1.4; }

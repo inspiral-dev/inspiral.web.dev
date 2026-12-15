@@ -1,0 +1,53 @@
+---
+import swiftLogo from '../assets/swift-logo-color.svg?url';
+---
+<div class="native-board" aria-hidden="true">
+  <div class="board-top">ILLUSTRATIVE · SOURCE READINESS</div>
+  <div class="review-step">
+    <span class="review-icon">Ⅱ</span>
+    <div><small>PASSAGE</small><strong>Review required</strong></div>
+    <span class="human-note">Human decision</span>
+  </div>
+  <div class="flow-link"><span></span></div>
+  <div class="swift-step">
+    <img class="swift-logo" src={swiftLogo} width="106" height="106" alt="" />
+    <div><small>SWIFT</small><strong>Apply the decision</strong><span>Typed operation · required checks</span></div>
+    <span class="check-icon">✓</span>
+  </div>
+  <div class="flow-link"><span></span></div>
+  <div class="record-step">
+    <div class="record-title"><small>SWIFTDATA</small><strong>Keep the local record</strong></div>
+    <div class="record-points"><span>Run</span><span>Trace</span><span>Passage status</span></div>
+  </div>
+  <div class="view-step"><span>SWIFTUI</span><strong>Inbox <i>↔</i> Runs</strong></div>
+</div>
+<style>
+.native-board{height:100%;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;gap:0;padding:clamp(22px,3vw,38px);font-family:var(--sans,system-ui,sans-serif);color:#1b2825}
+.board-top,small,.view-step>span{color:#276c5d;font-size:11px;font-weight:750;letter-spacing:.1em}
+.board-top{padding-bottom:16px;border-bottom:1px solid #c8d8ce}
+.review-step{display:flex;align-items:center;gap:14px;padding:22px 0 0}
+.review-icon{display:grid;place-items:center;flex:none;width:48px;height:48px;border-radius:50%;background:#eee7f2;color:#765c91;font-size:25px;font-weight:800}
+.review-step>div{display:grid;gap:3px}.review-step strong{font-size:21px}.human-note{margin-left:auto;color:#775e87;font-size:12px;font-weight:700}
+.flow-link{height:45px;margin-left:23px;display:flex;align-items:stretch}.flow-link span{position:relative;height:100%;border-left:3px solid #8db0a0}.flow-link span::after{content:'';position:absolute;bottom:2px;left:-5px;width:7px;height:7px;border-right:3px solid #277661;border-bottom:3px solid #277661;transform:rotate(45deg)}
+.swift-step{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:4px 0 4px 22px;border-left:4px solid #287763}
+.swift-logo{display:block;flex:none;width:44px;height:44px;object-fit:contain;margin-right:4px}
+.swift-step>div{display:grid;gap:3px}.swift-step strong,.record-title strong{font-size:25px;line-height:1.12}.swift-step>div>span{color:#4d695d;font-size:13px}
+.check-icon{display:grid;place-items:center;flex:none;width:35px;height:35px;border:2px solid #287763;border-radius:50%;color:#287763;font-size:21px;font-weight:700}
+.record-step{padding:18px 20px;border:1px solid #c2d9ca;border-radius:14px;background:#e9f2ec}
+.record-title{display:grid;gap:3px}.record-points{display:flex;gap:10px;margin-top:16px}.record-points span{display:flex;align-items:center;gap:6px;color:#315f50;font-size:13px;font-weight:650}.record-points span::before{content:'✓';display:grid;place-items:center;width:17px;height:17px;border-radius:50%;background:#d0e7da;color:#1c7156;font-size:11px}
+.view-step{display:flex;align-items:center;gap:16px;margin-top:22px;padding-top:14px;border-top:1px solid #c8d8ce}.view-step strong{font-size:15px}.view-step i{color:#7aa594;font-style:normal}
+@media(max-width:720px){
+.native-board{padding:17px 19px}
+.board-top,small,.view-step>span{font-size:10px}.board-top{padding-bottom:11px}
+.review-step{gap:11px;padding-top:15px}.review-icon{width:36px;height:36px;font-size:20px}.review-step strong{font-size:17px}.human-note{font-size:10px}
+.flow-link{height:27px;margin-left:18px}.flow-link span{border-left-width:2px}.flow-link span::after{width:6px;height:6px;left:-5px;border-width:2px}
+.swift-step{padding-left:13px;border-left-width:3px;gap:10px}.swift-logo{width:34px;height:34px;margin-right:1px}.swift-step strong,.record-title strong{font-size:20px}.swift-step>div>span{font-size:11px}.check-icon{width:28px;height:28px;font-size:16px}
+.record-step{padding:13px 15px}.record-points{gap:9px;margin-top:11px}.record-points span{font-size:11px}.record-points span::before{width:15px;height:15px;font-size:10px}
+.view-step{gap:10px;margin-top:16px;padding-top:11px}.view-step strong{font-size:13px}
+}
+@media (min-width: 393px) and (max-width: 720px) and (min-height: 852px) {
+  .flow-link { height: 43px; }
+  .record-step { padding-block: 19px; }
+  .view-step { margin-top: 24px; }
+}
+</style>

@@ -65,6 +65,7 @@ for child in list(discovery):
         discovery.remove(child)
 discovery_root = ET.Element(f"{{{namespace}}}svg", {
     "class": "knowledge-discovery-only",
+    "font-family": source_root.get("font-family", "Arial, Helvetica, sans-serif"),
     "viewBox": "780 350 680 225",
     "role": "img",
     "aria-label": "Knowledge Discovery layer with three bounded knowledge clusters",

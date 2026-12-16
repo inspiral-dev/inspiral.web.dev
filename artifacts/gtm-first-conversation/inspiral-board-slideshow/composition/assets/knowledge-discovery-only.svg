@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" class="knowledge-discovery-only" viewBox="780 350 680 225" role="img" aria-label="Knowledge Discovery layer with three bounded knowledge clusters"><defs>
+<svg xmlns="http://www.w3.org/2000/svg" class="knowledge-discovery-only" font-family="Arial, Helvetica, sans-serif" viewBox="780 350 680 225" role="img" aria-label="Knowledge Discovery layer with three bounded knowledge clusters"><defs>
 <style>
 .hero-desktop-source,.hero-desktop-audience,.hero-desktop-cluster{stroke:#287c6a;fill:#e5f4ed}
 .hero-desktop-source{stroke-width:2}

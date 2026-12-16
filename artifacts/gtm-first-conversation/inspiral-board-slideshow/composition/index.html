@@ -69,10 +69,10 @@
       .discovery-home-art.is-complete svg .probe-primary, .discovery-home-art.is-complete svg .probe-secondary, .discovery-home-art.is-complete svg .research-halo, .discovery-home-art.is-complete svg .base-boundary { opacity: 0 !important; animation: none !important; }
       .discovery-home-art figcaption { position: absolute; bottom: -7px; left: 0; right: 0; text-align: center; color: #596366; font: 400 23px/1.4 'Inspiral DM Sans', Arial, sans-serif; }
       .discovery-home-art figcaption span { display: block; font-size: 18px; color: #70817b; }
-      .discovery-only-layer { position: absolute; width: 1100px; height: auto; left: 340px; bottom: -30px; display: block; z-index: 2; }
-      .knowledge-flow { position: absolute; left: 1160px; top: 355px; width: 370px; height: 550px; z-index: 3; pointer-events: none; }
+      .discovery-only-layer { position: absolute; width: 1100px; height: auto; left: 340px; bottom: 5px; display: block; z-index: 2; }
+      .knowledge-flow { position: absolute; left: 1160px; top: 320px; width: 370px; height: 550px; z-index: 3; pointer-events: none; }
       .knowledge-flow svg { display: block; width: 100%; height: 100%; }
-      .knowledge-demo, .knowledge-poster { position: absolute; right: 45px; top: 145px; width: 403px; height: 875px; display: block; background: #fff; border: 2px solid #b9cec4; border-radius: 34px; box-shadow: 0 25px 68px rgba(31, 58, 49, .18); }
+      .knowledge-demo, .knowledge-poster { position: absolute; right: 45px; top: 130px; width: 403px; height: 875px; display: block; background: #fff; border: 2px solid #b9cec4; border-radius: 34px; box-shadow: 0 25px 68px rgba(31, 58, 49, .18); }
       .knowledge-poster { object-fit: cover; z-index: 4; }
       .knowledge-demo { z-index: 5; }
       .knowledge-hold { position: absolute; left: 735px; top: 445px; width: 460px; height: 330px; overflow: hidden; isolation: isolate; background: #fff; border: 1px solid #cbdad4; border-radius: 18px; box-shadow: 0 16px 38px rgba(32, 67, 58, .13); opacity: 0; pointer-events: none; z-index: 10; }
@@ -80,10 +80,10 @@
       .hold-viewport { position: absolute; inset: 14px; overflow: hidden; border-radius: 9px; background: #fff; }
       .hold-viewport img { position: absolute; left: -17px; top: -126px; display: block; width: 465px; height: auto; }
       .knowledge-evidence-hold .hold-viewport img { top: -130px; }
-      .knowledge-source-link { position: absolute; left: 1090px; top: 720px; width: 120px; height: 170px; z-index: 1; pointer-events: none; opacity: 0; transition: opacity .24s ease; }
+      .knowledge-source-link { position: absolute; left: 1090px; top: 685px; width: 120px; height: 170px; z-index: 1; pointer-events: none; opacity: 0; transition: opacity .24s ease; }
       .knowledge-source-link.visible { opacity: 1; }
       .knowledge-source-link svg { display: block; width: 100%; height: 100%; }
-      .demo-replay { position: absolute; right: 97px; bottom: 22px; padding: 7px 13px; border: 1px solid transparent; border-radius: 8px; background: transparent; color: #1f6b5e; font: 700 24px 'Inspiral DM Sans', Arial, sans-serif; cursor: pointer; z-index: 6; }
+      .demo-replay { position: absolute; right: 480px; bottom: 42px; padding: 7px 13px; border: 1px solid transparent; border-radius: 8px; background: transparent; color: #1f6b5e; font: 700 24px 'Inspiral DM Sans', Arial, sans-serif; cursor: pointer; z-index: 6; }
       .demo-replay:hover, .demo-replay:focus-visible { border-color: #abcdbd; background: #eef7f0; outline: none; }
       .content-studio-link { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 3; pointer-events: none; }
       .content-studio-demo, .content-studio-poster { position: absolute; left: 870px; top: 145px; width: 1020px; height: 594px; display: block; object-fit: cover; background: #fff; border: 2px solid #b9cec4; border-radius: 20px; box-shadow: 0 24px 58px rgba(31, 58, 49, .16); }
@@ -101,12 +101,77 @@
       .content-studio-replay:hover, .content-studio-replay:focus-visible { border-color: #abcdbd; background: #eef7f0; outline: none; }
     
       #knowledge-discovery-copy .use-subtitle { width:680px; }
+      #knowledge-discovery-copy .use-title { width:680px; }
+      .slide-context { position:absolute; left:100px; top:570px; width:740px; margin:0; color:#596366; font:400 26px/1.45 'Inspiral DM Sans',Arial,sans-serif; }
+      .slide-context strong { color:#1f6b5e; font-weight:600; }
+      #knowledge-discovery-copy .slide-context { top:540px; width:650px; }
+      .evidence-caption { position:absolute; left:735px; top:790px; width:460px; margin:0; color:#1f6b5e; font:500 24px/1.3 'Inspiral DM Sans',Arial,sans-serif; opacity:0; }
+      .knowledge-evidence-hold.visible ~ .evidence-caption { opacity:1; }
+
+
+      /* Slide 8: approved mock styles, scoped to preserve slides 1–7. */
+#foundation-slide{margin:0;width:1920px;height:1080px;background:#fffefa;color:#141c1f;font-family:'Inspiral DM Sans',Arial,sans-serif;overflow:hidden;position:absolute;inset:0;opacity:0;pointer-events:none}
+#foundation-slide .brand{position:absolute;left:90px;top:55px;font-size:34px;font-weight:700;letter-spacing:.06em;color:#1f6b5e}
+#foundation-slide .rule{position:absolute;left:90px;right:90px;top:116px;border-top:2px solid #d1d6d4}
+#foundation-slide .eyebrow{position:absolute;left:100px;top:170px;color:#1f6b5e;font-size:25px;font-weight:700;letter-spacing:.08em}
+#foundation-slide h1{position:absolute;left:100px;top:238px;margin:0;font:600 76px/1.08 'Inspiral Newsreader',Georgia,serif;letter-spacing:-.025em}
+#foundation-slide .grid{position:absolute;left:100px;right:100px;top:382px;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:272px 145px 145px;gap:22px}
+#foundation-slide .card{border:1.5px solid var(--line);border-radius:20px;background:linear-gradient(135deg,var(--wash),#fffefa);overflow:hidden;color:var(--accent)}
+#foundation-slide .green{--accent:#287c6a;--wash:#edf5ef;--line:#bed2c7}
+#foundation-slide .purple{--accent:#7159a6;--wash:#f4f0f8;--line:#d3c8e1}
+#foundation-slide .blue{--accent:#397a92;--wash:#edf4f7;--line:#c3d4dd}
+#foundation-slide svg{stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;fill:none}
+#foundation-slide .large{padding:20px 32px 27px;display:flex;flex-direction:column;justify-content:space-between}
+#foundation-slide .large svg{height:166px;width:100%}
+#foundation-slide .large h2{font-size:32px;line-height:1.2;margin:0;font-weight:600;color:#203530}
+#foundation-slide .small{padding:25px 28px;display:flex;align-items:center;gap:24px}
+#foundation-slide .small svg{width:56px;height:56px;flex:0 0 56px}
+#foundation-slide .small h2{font-size:29px;line-height:1.25;font-weight:600;margin:0;color:#203530}
+#foundation-slide .footer{position:absolute;left:100px;right:100px;top:1010px;display:flex;justify-content:center;gap:18px;color:#596366;font-size:23px}
+#foundation-slide .footer span+span:before{content:'·';margin-right:18px;color:#8eb2a5}
+#foundation-slide h1{width:auto;right:100px} #foundation-slide .rule{height:0;background:transparent}
+
+#enterprise-comparison {position:absolute;inset:0;width:1920px;height:1080px;overflow:hidden;background:#fffefa;color:#141c1f;font-family:'Inspiral DM Sans',Arial,sans-serif;opacity:0;pointer-events:none}
+#enterprise-comparison .brand {position:absolute;left:90px;top:55px;font-size:34px;font-weight:700;letter-spacing:.06em;color:#1f6b5e}
+#enterprise-comparison .comparison-rule {position:absolute;left:90px;right:90px;top:116px;border-top:2px solid #d1d6d4}
+#enterprise-comparison h1 {position:absolute;left:100px;top:175px;margin:0;width:1660px;font:600 76px/1.08 'Inspiral Newsreader',Georgia,serif;letter-spacing:-.025em}
+#enterprise-comparison table {position:absolute;left:100px;top:350px;width:1720px;border-collapse:collapse;table-layout:fixed;font-size:30px}
+#enterprise-comparison th {font-weight:600;text-align:center;color:#1f6b5e;padding:24px 22px;border-bottom:2px solid #90b5a8}
+#enterprise-comparison td {height:74px;text-align:center;padding:17px 22px;border-bottom:1px solid #d1ded8}
+#enterprise-comparison th:first-child,#enterprise-comparison td:first-child {text-align:left;width:43%}
+#enterprise-comparison th:last-child,#enterprise-comparison td:last-child {background:#edf5ef;width:25%}
+#enterprise-comparison td:not(:first-child) {color:#287c6a;font-size:36px}
+#enterprise-comparison .comparison-note {position:absolute;left:100px;right:100px;top:985px;margin:0;font-size:26px;line-height:1.4;color:#596366}
+
+#technology-architecture{position:absolute;inset:0;width:1920px;height:1080px;background:#fffefa;color:#141c1f;font-family:'Inspiral DM Sans',Arial,sans-serif;opacity:0;pointer-events:none;overflow:hidden}
+#technology-architecture .brand{position:absolute;left:90px;top:55px;font-size:34px;font-weight:700;letter-spacing:.06em;color:#1f6b5e}
+#technology-architecture .arch-rule{position:absolute;left:90px;right:90px;top:116px;border-top:2px solid #d1d6d4}
+#technology-architecture h1{position:absolute;left:100px;top:175px;margin:0;width:1740px;font:600 76px/1.08 'Inspiral Newsreader',Georgia,serif;letter-spacing:-.025em}
+#technology-architecture svg{position:absolute;left:70px;top:320px;width:1780px;height:570px;font-family:'Inspiral DM Sans',Arial,sans-serif}
+#technology-architecture .arch-support{position:absolute;left:90px;right:90px;top:930px;border-top:2px solid #b9cec4;display:grid;grid-template-columns:1.25fr 1.1fr 1fr;padding-top:24px;text-align:center}
+#technology-architecture .arch-support strong{font-size:30px;color:#1f6b5e;display:block}
+#technology-architecture .arch-support span{font-size:27px;display:block;margin-top:9px;color:#596366}
+#technology-architecture .arch-support div+div{border-left:1px solid #b9cec4}
+#enterprise-comparison td.conditional{font-size:24px;color:#596366} #enterprise-comparison td.emphasis{font-size:27px;font-weight:600}
+
+#roadmap-slide{position:absolute;inset:0;width:1920px;height:1080px;overflow:hidden;background:#fffefa;color:#141c1f;font-family:'Inspiral DM Sans',Arial,sans-serif;opacity:0;pointer-events:none}
+#roadmap-slide .brand{position:absolute;left:90px;top:55px;font-size:34px;font-weight:700;letter-spacing:.06em;color:#1f6b5e}
+#roadmap-slide .roadmap-rule{position:absolute;left:90px;right:90px;top:116px;border-top:2px solid #d1d6d4}
+#roadmap-slide h1{position:absolute;left:100px;top:175px;margin:0;font:600 76px/1.08 'Inspiral Newsreader',Georgia,serif}
+#roadmap-slide .roadmap-columns{position:absolute;left:100px;right:100px;top:360px;display:grid;grid-template-columns:1fr 1.2fr;gap:70px}
+#roadmap-slide section{padding:35px 38px;border-top:3px solid #90b5a8;background:#f3f7f3;border-radius:0 0 20px 20px}
+#roadmap-slide section+section{background:#f5f2f8;border-color:#b5a3c9}
+#roadmap-slide h2{position:static;margin:0 0 40px;font-size:38px;font-weight:600;color:#1f6b5e}
+#roadmap-slide h2 small{font-size:27px;font-weight:400;color:#596366}
+#roadmap-slide ul{list-style:none;margin:0;padding:0}
+#roadmap-slide li{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:100px;padding:23px 0;border-top:1px solid #d1dcd6;font-size:32px;line-height:1.35}
+#roadmap-slide .completed{white-space:nowrap;font-size:25px;font-weight:600;color:#287c6a}
 </style>
   </head>
   <body>
     <script type="application/hyperframes-slideshow+json">
-      {"slides": [{"sceneId": "what-is-inspiral", "startTime": 0, "endTime": 8, "fragments": [0.2], "notes": "Inspiral makes business knowledge ready for people and AI agents. The shared knowledge feeds AI agents and apps for people. Agentic workflows within Inspiral develop the meanings, research the connections and support content development. The foundation is Controlled AI, Quality, Validation and Human Accountability."}, {"sceneId": "why-slide", "startTime": 8, "endTime": 16, "fragments": [8.1], "notes": "Records and conversations can remain while context fades. People and AI agents repeat the work of reconstructing that context. Inspiral develops reusable business meanings and researched knowledge in context: data readiness for people and AI agents."}, {"sceneId": "meaning-slide", "startTime": 16, "endTime": 24, "fragments": [16.1], "notes": "Agentic workflows identify and validate meanings, retaining source, scope and conditions. The central Capability Document passage connects a proposition about reduced drift to its baseline condition and outcome. Meanings appear above the passage; sources remain below. The animation also includes policy and formula examples. Validation does not make unsupported claims true."}, {"sceneId": "discovery-slide", "startTime": 24, "endTime": 32, "fragments": [24.1], "notes": "Agentic workflows research connections and qualify supported knowledge paths. This capability example follows Capability, Problem, Risk and Consequence. The relationship to consequence must be supported; the illustration shows the qualified path retained in context."}, {"sceneId": "memory-slide", "startTime": 32, "endTime": 40, "fragments": [32.1], "notes": "Retain meanings and knowledge from agentic workflows, ready for the next task. Organizational Memory brings together sources, meanings and researched knowledge clusters for reuse by people, apps and AI agents. The Capability source is highlighted. Controlled AI, Quality, Validation and Human Accountability underpin the work."}, {"sceneId": "knowledge-discovery-only", "startTime": 40, "endTime": 600, "fragments": [40.1], "notes": "ChatGPT demonstrates reuse of qualified Inspiral knowledge. The ten-second recording plays twice with three-second holds on the question and provenance details and a two-second hold on the AI-agent conclusion. The provenance shows the basis for the response. Replay is available. The homepage uses normal playback without these presentation callouts."}, {"sceneId": "knowledge-discovery-copy", "startTime": 600, "endTime": 1160, "fragments": [600.1], "notes": "ContentStudio uses agentic workflows to develop content from qualified knowledge, with checks and human approval. Pause for two seconds on Create Asset, then three seconds on the selected source cluster and verified knowledge handoff. The cluster callout shows the article's origin. Continue through the workflow, source lineage, checks and publication. This demonstrates an Article; do not claim the ChatGPT demo used this exact same cluster without verifying its identifier."}], "slideSequences": []}
-    </script>
+{"slides": [{"sceneId": "what-is-inspiral", "startTime": 0, "endTime": 8, "fragments": [0.2], "notes": "Build on what your business already knows. Inspiral makes business knowledge ready for people and AI agents. The platform represents researched knowledge clusters, reused through AI agents and apps for people. Controlled agentic workflows inside Inspiral identify meanings, research relationships and develop content. This opening shows the value; the following slides explain how. The four foundation items describe the supporting controls, not a guarantee of correctness."}, {"sceneId": "why-slide", "startTime": 8, "endTime": 16, "fragments": [8.1], "notes": "Records remain, but the context needed to interpret them can fade. People and AI agents then repeat the work of piecing it together. Data readiness here means retaining usable business meaning and context. Controlled agentic workflows develop, validate and connect that knowledge. Next, start with the meaning of a source passage."}, {"sceneId": "meaning-slide", "startTime": 16, "endTime": 24, "fragments": [16.1], "notes": "The illustration cycles through Capability Document, Cyber Policy and Formula Specification, showing the different meanings retained from each source. Start with the capability example, then let the audience see the associated labels change. This passage says that a claim of reduced drift requires a baseline or comparator. Read the condition with the claim: reduced drift is an intended outcome, not a demonstrated result. Agentic workflows identify and validate the retained meanings while keeping source, scope and conditions. The graphic explains the mechanism; it does not display the validation run. This reduced-drift example is illustrative and is not the Organizational Memory source used in the later demos. Next, research relationships between meanings."}, {"sceneId": "enterprise-comparison", "startTime": 24, "endTime": 32, "fragments": [24.1], "notes": "RAG and GraphRAG can retrieve rationale, conditions and learning when these are captured. Organizational Memory focuses on retaining significant context for reuse across change and can use either retrieval approach. The comparison shows complementary purposes. All capabilities depend on implementation and available evidence. Next, see how Inspiral researches supported relationships."}, {"sceneId": "discovery-slide", "startTime": 32, "endTime": 40, "fragments": [32.1], "notes": "Agentic workflows research connections and qualify supported knowledge paths. The diagram shows relationship types in an illustrative Capability, Problem, Risk and Consequence path. It does not establish a causal chain or prove every possible connection. Retain only relationships the source supports. The concrete relationship visible later in the ContentStudio demo is Organizational Memory ADDRESSES Knowledge Fragmentation. That is the bridge to the demonstrations, not a claim that all four generic nodes were retrieved from that demo cluster."}, {"sceneId": "memory-slide", "startTime": 40, "endTime": 48, "fragments": [40.1], "notes": "Organizational Memory brings sources, retained meanings and researched knowledge together so that the next task can build on prior work. Agentic workflows develop this knowledge; people, applications and AI agents reuse it. Preserving evidence and conditions keeps the basis available over time rather than requiring each consumer to reconstruct it. Retention alone does not guarantee that context is current or that every conclusion is correct. The original full illustration now brings together the preceding slides."}, {"sceneId": "knowledge-discovery-only", "startTime": 48, "endTime": 608, "fragments": [48.1], "notes": "Watch Inspiral Knowledge selected in ChatGPT. The question concerns RAG and Organizational Memory for AI agents. At the question hold, explain the task. At the provenance hold, say: the response identifies the knowledge path it used. The identifiers support traceability; they are not themselves the source passage or proof that every answer is correct. At the conclusion hold, explain why applicable context matters for AI-agent use. The existing recording plays twice with its original three-second, three-second and two-second holds. Do not claim this is the same cluster as ContentStudio without matching identifiers."}, {"sceneId": "knowledge-discovery-copy", "startTime": 608, "endTime": 1168, "fragments": [608.1], "notes": "ContentStudio demonstrates a different use of qualified knowledge: developing content. Keep the two-second Create Asset hold and the three-second selected-cluster hold. The callout identifies the origin of this article. Follow selected knowledge through agentic workflow tasks, quality checks, source lineage and publication of How Much Context Is Worth Preserving with a Record? The visible source relationship is Organizational Memory ADDRESSES Knowledge Fragmentation. A completed approval-check task is not footage of a person approving; describe human approval as the workflow requirement rather than claiming the click is shown. The lineage view notes that no separate relationship passage ID is recorded, so do not describe every relationship as having its own passage evidence. Preserve the full recording and replay behavior."}, {"sceneId": "foundation-slide", "startTime": 1168, "endTime": 1176, "fragments": [1168.1], "notes": "A foundation for agentic work. Read the nine capabilities as complementary controls, not a sequence or a guarantee of correctness. Bounded AI execution covers assigned inputs, contracts, attempt and time limits, and output acceptance. Validation and qualification cover structure, source fidelity, relationship fit and whole-path support. Source traceability retains the evidence basis. Security and privacy include approved destinations and authorized evidence; provider retention and deployment have separate boundaries. Human review and approvals route required decisions through the Inbox or owning run. AI FinOps covers usage, pricing, reservations, budgets and spending approvals; calculated cost can differ from provider invoices. Workflow and run management retain state and checkpoints. Retry, recovery and cancellation follow task rules and settle uncertain outcomes; recovery is not automatic in every case. Observability and performance show elapsed times, waits and task durations. The preceding slides show Meaning, Knowledge Discovery and ContentStudio; specific controls depend on the workflow and provider route. External agents need their own action and approval controls."}, {"sceneId": "technology-architecture", "startTime": 1176, "endTime": 1184, "fragments": [1176.1], "notes": "Meaning extracts and validates business meanings. Knowledge Discovery researches and qualifies supported paths. Qualified knowledge is stored and retrieved through NornicDB. ContentStudio consumes that qualified knowledge to develop and review content. AI agents access it through MCP and the knowledge read API. Inspiral owns qualification. Model services support the work; Swift implements operations, SwiftData retains local records and SwiftUI supports review. The website describes Temporal coordination for Source Readiness and Meaning; this overview does not imply every workflow uses Temporal."}, {"sceneId": "roadmap-slide", "startTime": 1184, "endTime": 1192, "fragments": [1184.1], "notes": "Roadmap across Inspiral app on macOS and ContentStudio. Inspiral app: independent QA agents. ContentStudio: Technical SEO agent, Explainer Agent and Ask ContentStudio. Explainer Agent and Ask ContentStudio are marked completed as reported by the product owner. No delivery date or completion status is assigned to the other items."}], "slideSequences": []}
+</script>
     <div id="what-is-inspiral" data-composition-id="what-is-inspiral" data-start="0" data-duration="8" data-label="What Inspiral is" data-width="1920" data-height="1080">
       <section id="inspiral-opening-slide" class="clip" data-start="0" data-duration="8" data-track-index="1">
         <div class="eyebrow">INSPIRAL</div>
@@ -185,7 +250,7 @@
 </div>
         <div class="why-definition">
           <p class="why-definition-label">BEYOND DOCUMENT Q&amp;A<span>Data readiness for people and AI agents</span></p>
-          <p class="why-definition-text">Inspiral develops reusable business meanings and researched knowledge in context.</p>
+          <p class="why-definition-text">Controlled agentic workflows develop, validate and connect business knowledge.</p>
         </div>
       </section>
     </div>
@@ -196,6 +261,7 @@
         <p class="meaning-home-eyebrow">MEANING</p>
         <h2 class="meaning-home-title">Identify business meanings<br />in source passages.</h2>
         <p class="meaning-home-subtitle">Agentic workflows identify and validate meanings, retaining source, scope and conditions.</p>
+        <p class="slide-context"><strong>Keep the condition with the claim.</strong><br />Assess the claim against a baseline or comparator.</p>
         <div class="meaning-home-art">
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 620" role="img" aria-labelledby="meaning-cycle-title meaning-cycle-desc" preserveAspectRatio="xMidYMid meet">
   <title id="meaning-cycle-title">Different business sources reveal distinct meanings</title>
@@ -475,13 +541,15 @@
         </div>
       </section>
     </div>
-    <div id="discovery-slide" data-composition-id="discovery-slide" data-start="24" data-duration="8" data-label="Knowledge Discovery" data-width="1920" data-height="1080">
+<div id="enterprise-comparison" data-composition-id="enterprise-comparison" data-start="24" data-duration="8" data-label="Enterprise knowledge for AI agents" data-width="1920" data-height="1080"><div class="brand">INSPIRAL</div><div class="comparison-rule"></div><h1>Enterprise knowledge that AI agents<br>can build on.</h1><table aria-label="Intended focus of complementary knowledge approaches"><thead><tr><th scope="col">Enterprise need</th><th scope="col">RAG</th><th scope="col">GraphRAG</th><th scope="col">Organizational<br>Memory</th></tr></thead><tbody><tr><td>Find relevant information</td><td>✓</td><td>✓</td><td>✓</td></tr><tr><td>Ground answers in evidence</td><td>✓</td><td>✓</td><td>✓</td></tr><tr><td>Explore business relationships</td><td class="conditional">If captured</td><td>✓</td><td>✓</td></tr><tr><td>Retain decision rationale</td><td class="conditional">If captured</td><td class="conditional">If captured</td><td class="emphasis">Core focus</td></tr><tr><td>Preserve context across change</td><td class="conditional">If captured</td><td class="conditional">If captured</td><td class="emphasis">Core focus</td></tr><tr><td>Reuse organizational learning</td><td class="conditional">If captured</td><td class="conditional">If captured</td><td class="emphasis">Core focus</td></tr></tbody></table><p class="comparison-note">RAG and GraphRAG can use captured context. Organizational Memory focuses on retaining it for reuse.</p></div>
+    <div id="discovery-slide" data-composition-id="discovery-slide" data-start="32" data-duration="8" data-label="Knowledge Discovery" data-width="1920" data-height="1080">
       <section id="discovery-slide-content" class="clip">
         <div class="eyebrow">INSPIRAL</div>
         <div class="rule"></div>
         <p class="meaning-home-eyebrow">KNOWLEDGE DISCOVERY</p>
         <h2 class="meaning-home-title">Research how meanings connect.</h2>
         <p class="meaning-home-subtitle">Agentic workflows research connections and qualify supported knowledge paths.</p>
+        <p class="slide-context"><strong>In ContentStudio:</strong> Organizational Memory addresses Knowledge Fragmentation.</p>
         <figure class="discovery-home-art is-complete">
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 620" role="img" aria-label="Knowledge Discovery researches a path from Capability through Problem and Risk to Consequence" aria-describedby="kd-opt3-desc" preserveAspectRatio="xMidYMid meet">
   <desc id="kd-opt3-desc">A possible Risk-to-Consequence link is researched. The supported link solidifies and the cluster boundary expands to include Consequence.</desc>
@@ -680,49 +748,69 @@
   </g>
 </svg>
 
-          <figcaption>A supported path connects risk to consequence.<span>Capability Document</span></figcaption>
+          <figcaption>Retain only relationships the source supports.<span>Illustrative capability path</span></figcaption>
         </figure>
       </section>
     </div>
-    <div id="memory-slide" data-composition-id="memory-slide" data-start="32" data-duration="8" data-label="Organizational Memory" data-width="1920" data-height="1080">
+    <div id="memory-slide" data-composition-id="memory-slide" data-start="40" data-duration="8" data-label="Organizational Memory" data-width="1920" data-height="1080">
       <section id="memory-slide-content" class="clip">
         <div class="eyebrow">INSPIRAL</div>
         <div class="rule"></div>
         <p class="meaning-home-eyebrow memory-home-eyebrow">ORGANIZATIONAL MEMORY</p>
         <h2 class="meaning-home-title memory-home-title">Retain understanding<br />for the next task.</h2>
-        <p class="meaning-home-subtitle memory-home-subtitle">Retain meanings and knowledge from agentic workflows, ready for the next task.</p>
+        <p class="meaning-home-subtitle memory-home-subtitle">Retain meanings, evidence and connections from agentic workflows for reuse over time.</p>
         <div class="memory-hero-svg">
           <img src="assets/organizational-memory-master.svg" width="726" height="614" alt="Organizational Memory connects sources, meanings and knowledge clusters to people, apps and AI agents" />
         </div>
         <div class="controls memory-controls"><span>Controlled AI</span><span>Quality</span><span>Validation</span><span>Human Accountability</span></div>
       </section>
     </div>
-    <div id="knowledge-discovery-only" data-composition-id="knowledge-discovery-only" data-start="40" data-duration="560" data-label="Use the knowledge" data-width="1920" data-height="1080">
+<div id="technology-architecture" data-composition-id="technology-architecture" data-start="1176" data-duration="8" data-label="Technology architecture" data-width="1920" data-height="1080">
+<div class="brand">INSPIRAL</div><div class="arch-rule"></div><h1>Architecture for reusable knowledge.</h1>
+<svg viewBox="0 0 1780 570" role="img" aria-label="Sources feed Meaning and Knowledge Discovery. Qualified knowledge in NornicDB feeds ContentStudio and AI agents.">
+<defs><marker id="arch-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M1 1L5 5L1 9" fill="none" stroke="#1f6b5e" stroke-width="1.3"/></marker></defs>
+<rect x="245" y="5" width="1155" height="555" rx="30" fill="none" stroke="#1f6b5e" stroke-width="2"/>
+<g text-anchor="middle" fill="#141c1f"><text x="825" y="65" font-size="38" font-weight="700" fill="#1f6b5e">Agentic workflows</text><text x="100" y="125" font-size="32" font-weight="700">Sources</text></g>
+<g fill="#fffefa" stroke="#1f6b5e" stroke-width="2.5"><rect x="55" y="168" width="110" height="150" rx="12"/><rect x="38" y="188" width="110" height="150" rx="12"/><rect x="21" y="208" width="110" height="150" rx="12"/><path d="M43 246h65M43 270h65M43 294h65M43 318h45"/></g>
+<rect x="270" y="110" width="310" height="210" rx="25" fill="#edf5ef"/><rect x="635" y="110" width="335" height="210" rx="25" fill="#f0ebf5"/><rect x="1035" y="110" width="340" height="210" rx="25" fill="#edf5ef"/>
+<g fill="none" stroke="#1f6b5e" stroke-width="2.5" stroke-linejoin="round"><path d="m390 160 35-18 35 18-35 18zM390 172l35 18 35-18M390 184l35 18 35-18"/><circle cx="795" cy="162" r="20"/><path d="m810 177 22 22M1185 190l7-25 36-36 18 18-36 36zM1192 165l18 18"/></g>
+<g text-anchor="middle" fill="#141c1f" font-size="31" font-weight="700"><text x="425" y="245">Meaning</text><text x="802" y="235">Knowledge</text><text x="802" y="269">Discovery</text><text x="1205" y="245">ContentStudio</text></g>
+<g text-anchor="middle" fill="#596366" font-size="27"><text x="425" y="290">Extract · validate</text><text x="802" y="303">Research · qualify</text><text x="1205" y="290">Develop · review</text></g>
+<rect x="570" y="390" width="480" height="145" rx="24" fill="#edf5ef"/>
+<g text-anchor="middle"><text x="810" y="433" font-size="31" font-weight="700" fill="#141c1f">Qualified knowledge</text><text x="810" y="477" font-size="34" font-weight="700" fill="#1f6b5e">NornicDB</text><text x="810" y="513" font-size="26" fill="#596366">Qualified by Inspiral</text></g>
+<rect x="1475" y="160" width="280" height="110" rx="20" fill="#f0ebf5" stroke="#1f6b5e" stroke-width="1.5"/><rect x="1475" y="430" width="280" height="105" rx="20" fill="#f0ebf5" stroke="#1f6b5e" stroke-width="1.5"/>
+<g text-anchor="middle" fill="#141c1f" font-size="30"><text x="1615" y="205">Published</text><text x="1615" y="242">content</text><text x="1615" y="473" font-weight="700">AI agents</text><text x="1615" y="510" font-size="26">MCP · read API</text></g>
+<g fill="none" stroke="#1f6b5e" stroke-width="2.5" marker-end="url(#arch-arrow)"><path d="M175 215H258"/><path d="M580 215H625"/><path d="M802 320V380"/><path d="M1050 440H1185Q1205 440 1205 420V330"/><path d="M1375 215H1465"/><path d="M1050 485H1465"/></g>
+</svg>
+<div class="arch-support"><div><strong>Apple Foundation Models · OpenAI</strong><span>Model services</span></div><div><strong>Swift · SwiftData · SwiftUI</strong><span>Execute · record · review</span></div><div><strong>Temporal</strong><span>Source Readiness · Meaning</span></div></div></div>
+    <div id="knowledge-discovery-only" data-composition-id="knowledge-discovery-only" data-start="48" data-duration="560" data-label="Use the knowledge" data-width="1920" data-height="1080">
       <section id="knowledge-discovery-slide">
         <div class="eyebrow">INSPIRAL</div>
         <div class="rule"></div>
         <img class="discovery-only-layer" src="assets/knowledge-discovery-only.svg" alt="Knowledge Discovery layer with three bounded knowledge clusters" />
         <div class="knowledge-flow" aria-hidden="true"><svg viewBox="0 0 340 520" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="flow-colour" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#38bfae" stop-opacity=".85"/><stop offset=".5" stop-color="#b4d7e4" stop-opacity=".66"/><stop offset="1" stop-color="#c4a5ed" stop-opacity=".76"/></linearGradient><linearGradient id="flow-light" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#baf2df" stop-opacity=".7"/><stop offset="1" stop-color="#e7d9fc" stop-opacity=".5"/></linearGradient></defs><path d="M25 485 C83 420 107 326 161 250 C209 183 269 125 340 88 L340 120 C276 157 230 218 185 281 C129 359 93 441 25 485 Z" fill="url(#flow-light)"/><path d="M25 485 C92 413 115 329 174 247 C223 178 286 130 340 104 L340 148 C287 169 242 224 201 287 C139 382 95 455 25 485 Z" fill="url(#flow-colour)"/><path d="M25 485 C106 425 147 352 207 270 C253 207 299 167 340 148" fill="none" stroke="#77c9b4" stroke-opacity=".68" stroke-width="3"/></svg></div>
-        <p class="use-eyebrow">USE THE KNOWLEDGE</p>
-        <h2 class="use-title">Ask. Explore. Reuse.</h2>
-        <p class="use-subtitle">Qualified knowledge, ready where the next question is asked.</p>
+        <p class="use-eyebrow">USE THE KNOWLEDGE · CHATGPT</p>
+        <h2 class="use-title">Ask with context.</h2>
+        <p class="use-subtitle">Use qualified knowledge in ChatGPT, with references to the paths behind the response.</p>
         <img class="knowledge-poster" src="assets/inspiral-knowledge-chatgpt-demo-poster.jpg" alt="ChatGPT with Inspiral Knowledge selected" />
         <div id="knowledge-video-mount"></div>
         <button id="knowledge-demo-replay" class="demo-replay" type="button" aria-label="Replay ChatGPT demo from the beginning">↻ Replay demo</button>
         <div id="knowledge-question-hold" class="knowledge-hold"><div class="hold-viewport"><img src="assets/knowledge-question-response-frame.png" alt="ChatGPT question on the right with Inspiral Knowledge search response below on the left" /></div></div>
         <div id="knowledge-evidence-hold" class="knowledge-hold knowledge-evidence-hold"><div class="hold-viewport"><img src="assets/knowledge-evidence-frame.png" alt="Inspiral Knowledge predicate, relationship, run, and complete path reference" /></div></div>
+        <p class="evidence-caption">The response identifies the knowledge path it used.</p>
         <div id="knowledge-source-link" class="knowledge-source-link" aria-hidden="true"><svg viewBox="0 0 120 170" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="knowledge-branch-colour" x1=".1" y1="1" x2=".8" y2="0"><stop stop-color="#36baa6" stop-opacity=".54"/><stop offset=".55" stop-color="#83ccb8" stop-opacity=".39"/><stop offset="1" stop-color="#bde4d6" stop-opacity=".08"/></linearGradient></defs><path d="M36 150 C28 124 41 82 65 51 C79 34 91 19 102 0 L116 0 C107 28 92 52 75 70 C54 96 47 125 60 150Z" fill="url(#knowledge-branch-colour)"/></svg></div>
       </section>
     </div>
-    <div id="knowledge-discovery-copy" data-composition-id="knowledge-discovery-copy" data-start="600" data-duration="560" data-label="Use the knowledge" data-width="1920" data-height="1080">
+    <div id="knowledge-discovery-copy" data-composition-id="knowledge-discovery-copy" data-start="608" data-duration="560" data-label="Use the knowledge" data-width="1920" data-height="1080">
       <section id="knowledge-discovery-copy-slide">
         <div class="eyebrow">INSPIRAL</div>
         <div class="rule"></div>
         <img class="discovery-only-layer" src="assets/knowledge-discovery-only.svg" alt="Knowledge Discovery layer with three bounded knowledge clusters" />
-        <svg class="content-studio-link" viewBox="0 0 1920 1080" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="content-studio-link-fill" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#40bba4" stop-opacity=".56"/><stop offset="1" stop-color="#bfd9e7" stop-opacity=".26"/></linearGradient></defs><path d="M1120 839 C1128 807 1152 774 1204 738 L1224 738 C1171 778 1148 811 1138 839 Z" fill="url(#content-studio-link-fill)"/><path d="M1129 839 C1141 800 1166 771 1214 738" fill="none" stroke="#83bcad" stroke-width="2" stroke-opacity=".66"/></svg>
-        <p class="use-eyebrow">USE THE KNOWLEDGE</p>
-        <h2 class="use-title">Ask. Explore. Reuse.</h2>
+        <svg class="content-studio-link" viewBox="0 0 1920 1080" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="content-studio-link-fill" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#40bba4" stop-opacity=".56"/><stop offset="1" stop-color="#bfd9e7" stop-opacity=".26"/></linearGradient></defs><path d="M1120 804 C1128 787 1152 774 1204 738 L1224 738 C1171 778 1148 791 1138 804 Z" fill="url(#content-studio-link-fill)"/><path d="M1129 804 C1141 780 1166 771 1214 738" fill="none" stroke="#83bcad" stroke-width="2" stroke-opacity=".66"/></svg>
+        <p class="use-eyebrow">USE THE KNOWLEDGE · CONTENTSTUDIO</p>
+        <h2 class="use-title">Develop content.</h2>
         <p class="use-subtitle">Agentic workflows develop content from qualified knowledge, with checks and human approval.</p>
+        <p class="slide-context">Selected knowledge → Checked content<br />→ Publication</p>
         <img class="content-studio-poster" src="assets/content-studio-demo-poster.jpg" alt="Content Studio workflow run" />
         <div id="content-studio-demo-mount"></div>
         <img id="content-studio-create-hold" class="content-studio-demo content-studio-create-hold" src="assets/content-studio-create-asset-v2.png" alt="Create Asset button selected in Content Studio" />
@@ -733,6 +821,7 @@
         <button id="content-studio-replay" class="content-studio-replay" type="button" aria-label="Replay Content Studio demo">↻ Replay demo</button>
       </section>
     </div>
+<div id="foundation-slide" data-composition-id="foundation-slide" data-start="1168" data-duration="8" data-label="Quality, Control &amp; Shared Operations" data-width="1920" data-height="1080"><div class="brand">INSPIRAL</div><div class="rule"></div><div class="eyebrow">QUALITY, CONTROL &amp; SHARED OPERATIONS</div><h1>A foundation for agentic work.</h1><div class="grid"><section class="card large green"><svg viewBox="0 0 400 140" aria-hidden="true"><rect x="80" y="15" width="240" height="105" rx="18" stroke-dasharray="5 6"/><path d="M20 68h60M320 68h60"/><circle cx="20" cy="68" r="5" fill="currentColor"/><circle cx="380" cy="68" r="5" fill="currentColor"/><rect x="160" y="40" width="80" height="55" rx="12" fill="#e2eee8"/><path d="m184 66 11 11 22-25"/></svg><h2>Bounded AI execution</h2></section><section class="card large purple"><svg viewBox="0 0 400 140" aria-hidden="true"><path d="M80 80h240"/><circle cx="90" cy="80" r="24" fill="#eef2fa"/><circle cx="200" cy="80" r="24" fill="#eef2fa"/><circle cx="310" cy="80" r="24" fill="#eef2fa"/><path d="m80 80 7 7 14-16M190 80l7 7 14-16M300 80l7 7 14-16"/><path d="M90 35v-12M200 35V12M310 35V23" opacity=".4"/></svg><h2>Validation & qualification</h2></section><section class="card large blue"><svg viewBox="0 0 400 140" aria-hidden="true"><path d="M60 114h280M75 105V70M125 105V47M175 105V61M225 105V30M275 105V48M325 105V20"/><path d="M55 26h290" stroke-dasharray="4 6" opacity=".5"/><circle cx="325" cy="26" r="7" fill="#fffefa"/></svg><h2>AI FinOps & budget control</h2></section><section class="card small green"><svg viewBox="0 0 60 55" aria-hidden="true"><rect x="2" y="4" width="26" height="34" rx="3"/><path d="M8 13h14M8 20h10M28 29h13l11-12"/><circle cx="54" cy="14" r="6"/></svg><h2>Source traceability</h2></section><section class="card small purple"><svg viewBox="0 0 60 55" aria-hidden="true"><path d="M28 3c7 6 13 7 20 9v14c0 13-20 23-20 23S8 39 8 26V12c7-2 13-3 20-9z"/><rect x="21" y="22" width="14" height="12" rx="2"/><path d="M24 22v-5a4 4 0 0 1 8 0v5"/></svg><h2>Security & privacy</h2></section><section class="card small blue"><svg viewBox="0 0 60 55" aria-hidden="true"><rect x="7" y="5" width="39" height="42" rx="5"/><path d="M16 15h20M16 23h10M18 34l6 6 17-18"/></svg><h2>Human review & approvals</h2></section><section class="card small green"><svg viewBox="0 0 60 55" aria-hidden="true"><path d="M7 14h18v24h20"/><rect x="1" y="7" width="13" height="13" rx="3"/><rect x="19" y="31" width="13" height="13" rx="3"/><rect x="42" y="31" width="13" height="13" rx="3"/></svg><h2>Workflow & run management</h2></section><section class="card small purple"><svg viewBox="0 0 60 55" aria-hidden="true"><path d="M10 17a20 20 0 1 1-1 23M10 5v14h14"/><path d="M25 18v13h11"/></svg><h2>Retry, recovery & cancellation</h2></section><section class="card small blue"><svg viewBox="0 0 60 55" aria-hidden="true"><path d="M5 44V7M5 44h49M11 34l12-14 10 7L49 9"/><circle cx="49" cy="9" r="4" fill="#fffefa"/></svg><h2>Observability & performance</h2></section></div><div class="footer"><span>Meaning</span><span>Knowledge Discovery</span><span>ContentStudio</span></div></div>
     <script src="assets/live-demo.js"></script>
     <script>
       const whyScene = document.querySelector('#why-slide');
@@ -745,6 +834,7 @@
         if (!visible) {
           if (whyTimer) clearTimeout(whyTimer);
           whyTimer = null;
+          whyPlayed = false;
           whyArt.classList.remove('is-playing');
           whyArt.classList.add('is-complete');
           return;
@@ -776,6 +866,7 @@
         if (!visible) {
           if (discoveryTimer) clearTimeout(discoveryTimer);
           discoveryTimer = null;
+          discoveryPlayed = false;
           discoveryArt.classList.add('is-complete');
           return;
         }
@@ -833,6 +924,7 @@
       });
       syncMemoryAnimation();
     </script>
+<div id="roadmap-slide" data-composition-id="roadmap-slide" data-start="1184" data-duration="8" data-label="Roadmap" data-width="1920" data-height="1080"><div class="brand">INSPIRAL</div><div class="roadmap-rule"></div><h1>Roadmap</h1><div class="roadmap-columns"><section><h2>Inspiral app <small>· macOS</small></h2><ul><li>Independent QA agents</li></ul></section><section><h2>ContentStudio</h2><ul><li><span>Technical SEO agent</span></li><li><span>Explainer Agent</span><span class="completed">✓ Completed</span></li><li><span>Ask ContentStudio</span><span class="completed">✓ Completed</span></li></ul></section></div></div>
     <script>
       window.__timelines = window.__timelines || {};
       const tl = gsap.timeline({ paused: true });
@@ -841,13 +933,25 @@
       tl.set('#why-slide', { opacity: 0, pointerEvents: 'none' }, 16);
       tl.set('#meaning-slide', { opacity: 1, pointerEvents: 'auto' }, 16);
       tl.set('#meaning-slide', { opacity: 0, pointerEvents: 'none' }, 24);
-      tl.set('#discovery-slide', { opacity: 1, pointerEvents: 'auto' }, 24);
-      tl.set('#discovery-slide', { opacity: 0, pointerEvents: 'none' }, 32);
-      tl.set('#memory-slide', { opacity: 1, pointerEvents: 'auto' }, 32);
-      tl.set('#memory-slide', { opacity: 0, pointerEvents: 'none' }, 40);
-      tl.set('#knowledge-discovery-only', { opacity: 1, pointerEvents: 'auto' }, 40);
-      tl.set('#knowledge-discovery-only', { opacity: 0, pointerEvents: 'none' }, 600);
-      tl.set('#knowledge-discovery-copy', { opacity: 1, pointerEvents: 'auto' }, 600);
+      tl.set('#discovery-slide', { opacity: 1, pointerEvents: 'auto' }, 32);
+      tl.set('#discovery-slide', { opacity: 0, pointerEvents: 'none' }, 40);
+      tl.set('#memory-slide', { opacity: 1, pointerEvents: 'auto' }, 40);
+      tl.set('#memory-slide', { opacity: 0, pointerEvents: 'none' }, 48);
+      tl.set('#knowledge-discovery-only', { opacity: 1, pointerEvents: 'auto' }, 48);
+      tl.set('#knowledge-discovery-only', { opacity: 0, pointerEvents: 'none' }, 608);
+      tl.set('#knowledge-discovery-copy', { opacity: 1, pointerEvents: 'auto' }, 608);
+      tl.set('#knowledge-discovery-copy', { opacity: 0, pointerEvents: 'none' }, 1168);
+      tl.set('#foundation-slide', { opacity: 1, pointerEvents: 'auto' }, 1168);
+      tl.set('#enterprise-comparison', { opacity: 1, pointerEvents: 'auto' }, 24);
+      tl.set('#enterprise-comparison', { opacity: 0, pointerEvents: 'none' }, 32);
+      window.__timelines['enterprise-comparison'] = gsap.timeline({ paused: true });
+      tl.set('#technology-architecture', { opacity: 1, pointerEvents: 'auto' }, 1176);
+      tl.set('#technology-architecture', { opacity: 0, pointerEvents: 'none' }, 1184);
+      tl.set('#foundation-slide', { opacity: 0, pointerEvents: 'none' }, 1176);
+      window.__timelines['technology-architecture'] = gsap.timeline({ paused: true });
+      tl.set('#roadmap-slide', { opacity: 1, pointerEvents: 'auto' }, 1184);
+      window.__timelines['roadmap-slide'] = gsap.timeline({ paused: true });
+      window.__timelines['foundation-slide'] = gsap.timeline({ paused: true });
       window.__timelines['what-is-inspiral'] = tl;
       window.__timelines['why-slide'] = gsap.timeline({ paused: true });
       window.__timelines['meaning-slide'] = gsap.timeline({ paused: true });

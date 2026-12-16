@@ -43,8 +43,6 @@
 .site-footer--global nav a:hover { color: var(--teal); text-decoration: underline; }
 .site-footer--global nav small { margin-left: .2rem; color: #795b20; font-size: .7rem; }
 .site-footer--global nav a[href="/knowledge-explorer"] small, .site-footer--global nav a[href="/contentstudio"] small { color: var(--teal); }
-.site-footer-attribution { grid-column: 1 / -1; width: 100%; margin: 0; padding-top: 1rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .78rem; }
-.site-footer-attribution a { color: inherit; text-underline-offset: .18em; }
 .site-footer-mobile-nav { display: none !important; }
 @media (min-width: 1100px) {
   .mega-panel { width: min(61rem, 90vw); padding: 1rem 1.2rem; }

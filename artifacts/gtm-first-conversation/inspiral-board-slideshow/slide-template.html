@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=1920,height=1080" />
+    <title>Inspiral — What it is</title>
+    <script src="vendor/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: 'Inspiral Newsreader'; src: url('assets/newsreader-latin-600.woff2') format('woff2'); font-weight: 600; font-display: swap; }
+      @font-face { font-family: 'Inspiral DM Sans'; src: url('assets/dm-sans-latin.woff2') format('woff2'); font-weight: 400 700; font-display: swap; }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; width: 100%; height: 100%; background: #fffefa; }
+      #what-is-inspiral, #why-slide, #meaning-slide, #memory-slide, #discovery-slide, #knowledge-discovery-only, #knowledge-discovery-copy { width: 100%; height: 100%; position: absolute; inset: 0; overflow: hidden; background: #fffefa; font-family: 'Inspiral DM Sans', Arial, sans-serif; color: #141c1f; }
+      #why-slide, #meaning-slide, #memory-slide, #discovery-slide, #knowledge-discovery-only, #knowledge-discovery-copy { opacity: 0; pointer-events: none; }
+      .clip { position: absolute; inset: 0; }
+      .eyebrow { position: absolute; top: 65px; left: 100px; font: 700 34px/1.2 'Inspiral DM Sans', Arial, sans-serif; letter-spacing: .06em; color: #1f6b5e; }
+      .rule { position: absolute; top: 126px; left: 100px; right: 100px; height: 2px; background: #d1d6d4; }
+      :is(#why-slide, #meaning-slide, #memory-slide, #discovery-slide, #knowledge-discovery-only, #knowledge-discovery-copy) .eyebrow { top: 55px; left: 90px; }
+      :is(#why-slide, #meaning-slide, #memory-slide, #discovery-slide, #knowledge-discovery-only, #knowledge-discovery-copy) .rule { top: 116px; left: 90px; right: 90px; }
+      h1 { position: absolute; top: 224px; left: 100px; width: 780px; margin: 0; color: #141c1f; font: 600 76px/1.08 'Inspiral Newsreader', Georgia, serif; letter-spacing: -.025em; }
+      .definition { position: absolute; top: 518px; left: 104px; width: 738px; margin: 0; color: #596366; font: 400 30px/1.4 'Inspiral DM Sans', Arial, sans-serif; }
+      #inspiral-opening-slide h1 { top: 300px; left: 100px; width: 780px; text-align: left; font-size:88px; line-height:1.06; }
+      #inspiral-opening-slide .definition { top: 635px; left: 100px; width: 750px; text-align: left; font-size:32px; line-height:1.5; }
+      .master-hero { position:absolute; left:930px; top:200px; width:890px; height:699px; }
+      .master-hero img { display:block; width:100%; height:100%; }
+      .master-foundation-strip { position:absolute; left:100px; right:100px; bottom:75px; display:flex; justify-content:center; gap:46px; color:#596366; font-size:30px; line-height:1.4; }
+      .master-foundation-strip span::before { content:"•"; margin-right:14px; }
+      .why-title { position: absolute; top: 260px; left: 100px; width: 790px; margin: 0; color: #141c1f; font: 600 76px/1.08 'Inspiral Newsreader', Georgia, serif; letter-spacing: -.025em; }
+      .why-intro { position: absolute; top: 465px; left: 100px; width: 775px; margin: 0; color: #596366; font: 400 33px/1.4 'Inspiral DM Sans', Arial, sans-serif; }
+      .why-art { position: absolute; top: 200px; left: 875px; width: 1010px; height: 620px; }
+      .why-art svg { display: block; width: 100%; height: 100%; }
+      @media (prefers-reduced-motion: no-preference) {
+        .why-art:not(.is-complete):not(.is-playing) svg [data-context] { opacity: 0; }
+        .why-art.is-playing svg [data-context] { animation: draw-why-context .6s ease-in-out backwards; }
+        .why-art.is-playing svg [data-context="conditions"] { animation-delay: .4s; }
+        .why-art.is-playing svg [data-context="evidence"] { animation-delay: .8s; }
+        @keyframes draw-why-context {
+          from { stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0; }
+          10% { opacity: 1; }
+          to { stroke-dasharray: 1; stroke-dashoffset: 0; }
+        }
+      }
+      .why-definition { position: absolute; left: 90px; right: 90px; top: 838px; min-height: 175px; display: grid; grid-template-columns: 455px minmax(0, 1fr); align-items: center; gap: 32px; padding: 22px 36px; border: 2px solid #cfdad5; border-left: 8px solid #0c927f; border-radius: 22px; background: #fffefd; }
+      .why-definition-label { margin: 0; color: #1f6b5e; font: 700 25px/1.25 'Inspiral DM Sans', Arial, sans-serif; letter-spacing: .08em; }
+      .why-definition-label span { display: block; margin-top: 10px; color: #141c1f; font: 700 31px/1.25 'Inspiral DM Sans', Arial, sans-serif; letter-spacing: 0; }
+      .why-definition-text { margin: 0; color: #141c1f; font: 600 37px/1.18 'Inspiral Newsreader', Georgia, serif; }
+      .hero-svg { position: absolute; left: 926px; top: 196px; width: 870px; height: 736px; }
+      .hero-svg svg { display: block; width: 100%; height: 100%; }
+      .controls { position: absolute; left: 100px; right: 100px; bottom: 69px; display: flex; justify-content: space-between; padding-top: 25px; border-top: 2px solid #d1d6d4; font-size: 35px; font-weight: 600; color: #596366; }
+      .controls span + span::before { content: '·'; margin-right: 36px; color: #90b3a5; }
+      .use-eyebrow { position: absolute; top: 170px; left: 100px; margin: 0; color: #1f6b5e; font: 700 25px/1.3 'Inspiral DM Sans', Arial, sans-serif; letter-spacing: .08em; }
+      .use-title { position: absolute; top: 254px; left: 100px; margin: 0; color: #141c1f; font: 600 76px/1.08 'Inspiral Newsreader', Georgia, serif; letter-spacing: -.025em; }
+      .use-subtitle { position: absolute; top: 352px; left: 100px; width: 760px; margin: 0; color: #596366; font: 400 33px/1.4 'Inspiral DM Sans', Arial, sans-serif; }
+      .meaning-home-eyebrow { position: absolute; top: 170px; left: 100px; margin: 0; color: #1f6b5e; font: 700 25px/1.3 'Inspiral DM Sans', Arial, sans-serif; letter-spacing: .08em; }
+      .meaning-home-title { position: absolute; top: 254px; left: 100px; width: 970px; margin: 0; color: #141c1f; font: 600 76px/1.08 'Inspiral Newsreader', Georgia, serif; letter-spacing: -.025em; }
+      .meaning-home-subtitle { position: absolute; top: 442px; left: 100px; width: 850px; margin: 0; color: #596366; font: 400 33px/1.4 'Inspiral DM Sans', Arial, sans-serif; }
+      .meaning-home-art { position: absolute; top: 340px; left: 930px; width: 980px; height: 675px; }
+      .meaning-home-art svg { display: block; width: 100%; height: 100%; }
+      #meaning-slide .meaning-home-title, #meaning-slide .meaning-home-subtitle { z-index: 2; }
+      .memory-home-eyebrow { top: 170px; }
+      .memory-home-title { top: 260px; width: 780px; font-size: 76px; line-height: 1.08; }
+      .memory-home-subtitle { top: 442px; width: 780px; }
+      .memory-hero-svg { position: absolute; left: 865px; top: 168px; width: 950px; height: 736px; }
+      .memory-hero-svg img { display: block; width: 100%; height: 100%; }
+      .memory-controls { bottom: 69px; }
+      .discovery-home-art { position: absolute; top: 175px; left: 905px; width: 980px; height: 800px; }
+      .discovery-home-art svg { display: block; width: 100%; height: 100%; }
+      .discovery-home-art.is-complete svg .qualified-link, .discovery-home-art.is-complete svg .expanded-boundary { opacity: 1 !important; animation: none !important; }
+      .discovery-home-art.is-complete svg .probe-primary, .discovery-home-art.is-complete svg .probe-secondary, .discovery-home-art.is-complete svg .research-halo, .discovery-home-art.is-complete svg .base-boundary { opacity: 0 !important; animation: none !important; }
+      .discovery-home-art figcaption { position: absolute; bottom: -7px; left: 0; right: 0; text-align: center; color: #596366; font: 400 23px/1.4 'Inspiral DM Sans', Arial, sans-serif; }
+      .discovery-home-art figcaption span { display: block; font-size: 18px; color: #70817b; }
+      .discovery-only-layer { position: absolute; width: 1100px; height: auto; left: 340px; bottom: -30px; display: block; z-index: 2; }
+      .knowledge-flow { position: absolute; left: 1160px; top: 355px; width: 370px; height: 550px; z-index: 3; pointer-events: none; }
+      .knowledge-flow svg { display: block; width: 100%; height: 100%; }
+      .knowledge-demo, .knowledge-poster { position: absolute; right: 45px; top: 145px; width: 403px; height: 875px; display: block; background: #fff; border: 2px solid #b9cec4; border-radius: 34px; box-shadow: 0 25px 68px rgba(31, 58, 49, .18); }
+      .knowledge-poster { object-fit: cover; z-index: 4; }
+      .knowledge-demo { z-index: 5; }
+      .knowledge-hold { position: absolute; left: 735px; top: 445px; width: 460px; height: 330px; overflow: hidden; isolation: isolate; background: #fff; border: 1px solid #cbdad4; border-radius: 18px; box-shadow: 0 16px 38px rgba(32, 67, 58, .13); opacity: 0; pointer-events: none; z-index: 10; }
+      .knowledge-hold.visible { opacity: 1; }
+      .hold-viewport { position: absolute; inset: 14px; overflow: hidden; border-radius: 9px; background: #fff; }
+      .hold-viewport img { position: absolute; left: -17px; top: -126px; display: block; width: 465px; height: auto; }
+      .knowledge-evidence-hold .hold-viewport img { top: -130px; }
+      .knowledge-source-link { position: absolute; left: 1090px; top: 720px; width: 120px; height: 170px; z-index: 1; pointer-events: none; opacity: 0; transition: opacity .24s ease; }
+      .knowledge-source-link.visible { opacity: 1; }
+      .knowledge-source-link svg { display: block; width: 100%; height: 100%; }
+      .demo-replay { position: absolute; right: 97px; bottom: 22px; padding: 7px 13px; border: 1px solid transparent; border-radius: 8px; background: transparent; color: #1f6b5e; font: 700 24px 'Inspiral DM Sans', Arial, sans-serif; cursor: pointer; z-index: 6; }
+      .demo-replay:hover, .demo-replay:focus-visible { border-color: #abcdbd; background: #eef7f0; outline: none; }
+      .content-studio-link { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 3; pointer-events: none; }
+      .content-studio-demo, .content-studio-poster { position: absolute; left: 870px; top: 145px; width: 1020px; height: 594px; display: block; object-fit: cover; background: #fff; border: 2px solid #b9cec4; border-radius: 20px; box-shadow: 0 24px 58px rgba(31, 58, 49, .16); }
+      .content-studio-poster { z-index: 4; }
+      .content-studio-demo { z-index: 5; }
+      .content-studio-create-hold { z-index: 6; opacity: 0; pointer-events: none; }
+      .content-studio-create-hold.visible { opacity: 1; }
+      .content-studio-cluster-hold { position: absolute; left: 870px; top: 145px; width: 1020px; height: 594px; overflow: hidden; background: #fff; border: 2px solid #b9cec4; border-radius: 20px; box-shadow: 0 24px 58px rgba(31, 58, 49, .16); z-index: 6; opacity: 0; pointer-events: none; }
+      .content-studio-cluster-hold.visible { opacity: 1; }
+      .content-studio-cluster-hold > img { position: absolute; width: 4000px; max-width: none; height: auto; left: -40px; top: -480px; }
+      .content-studio-cluster-callout { position: absolute; left: 77px; top: 414px; width: 414px; box-sizing: border-box; padding: 9px 12px 10px; border: 2px solid #9d8ce4; border-radius: 10px; background: #f8f6ff; box-shadow: 0 4px 12px rgba(48, 41, 104, .09); color: #5145a2; }
+      .content-studio-cluster-callout span { display: block; margin-bottom: 3px; font: 700 15px 'Inspiral DM Sans', Arial, sans-serif; letter-spacing: .04em; }
+      .content-studio-cluster-callout code { display: block; font: 600 18px/1.18 monospace; }
+      .content-studio-replay { position: absolute; right: 82px; top: 750px; padding: 7px 13px; border: 1px solid transparent; border-radius: 8px; background: transparent; color: #1f6b5e; font: 700 24px 'Inspiral DM Sans', Arial, sans-serif; cursor: pointer; z-index: 6; }
+      .content-studio-replay:hover, .content-studio-replay:focus-visible { border-color: #abcdbd; background: #eef7f0; outline: none; }
+    
+      #knowledge-discovery-copy .use-subtitle { width:680px; }
+</style>
+  </head>
+  <body>
+    <script type="application/hyperframes-slideshow+json">
+      {"slides": [{"sceneId": "what-is-inspiral", "startTime": 0, "endTime": 8, "fragments": [0.2], "notes": "Inspiral makes business knowledge ready for people and AI agents. The shared knowledge feeds AI agents and apps for people. Agentic workflows within Inspiral develop the meanings, research the connections and support content development. The foundation is Controlled AI, Quality, Validation and Human Accountability."}, {"sceneId": "why-slide", "startTime": 8, "endTime": 16, "fragments": [8.1], "notes": "Records and conversations can remain while context fades. People and AI agents repeat the work of reconstructing that context. Inspiral develops reusable business meanings and researched knowledge in context: data readiness for people and AI agents."}, {"sceneId": "meaning-slide", "startTime": 16, "endTime": 24, "fragments": [16.1], "notes": "Agentic workflows identify and validate meanings, retaining source, scope and conditions. The central Capability Document passage connects a proposition about reduced drift to its baseline condition and outcome. Meanings appear above the passage; sources remain below. The animation also includes policy and formula examples. Validation does not make unsupported claims true."}, {"sceneId": "discovery-slide", "startTime": 24, "endTime": 32, "fragments": [24.1], "notes": "Agentic workflows research connections and qualify supported knowledge paths. This capability example follows Capability, Problem, Risk and Consequence. The relationship to consequence must be supported; the illustration shows the qualified path retained in context."}, {"sceneId": "memory-slide", "startTime": 32, "endTime": 40, "fragments": [32.1], "notes": "Retain meanings and knowledge from agentic workflows, ready for the next task. Organizational Memory brings together sources, meanings and researched knowledge clusters for reuse by people, apps and AI agents. The Capability source is highlighted. Controlled AI, Quality, Validation and Human Accountability underpin the work."}, {"sceneId": "knowledge-discovery-only", "startTime": 40, "endTime": 600, "fragments": [40.1], "notes": "ChatGPT demonstrates reuse of qualified Inspiral knowledge. The ten-second recording plays twice with three-second holds on the question and provenance details and a two-second hold on the AI-agent conclusion. The provenance shows the basis for the response. Replay is available. The homepage uses normal playback without these presentation callouts."}, {"sceneId": "knowledge-discovery-copy", "startTime": 600, "endTime": 1160, "fragments": [600.1], "notes": "ContentStudio uses agentic workflows to develop content from qualified knowledge, with checks and human approval. Pause for two seconds on Create Asset, then three seconds on the selected source cluster and verified knowledge handoff. The cluster callout shows the article's origin. Continue through the workflow, source lineage, checks and publication. This demonstrates an Article; do not claim the ChatGPT demo used this exact same cluster without verifying its identifier."}], "slideSequences": []}
+    </script>
+    <div id="what-is-inspiral" data-composition-id="what-is-inspiral" data-start="0" data-duration="8" data-label="What Inspiral is" data-width="1920" data-height="1080">
+      <section id="inspiral-opening-slide" class="clip" data-start="0" data-duration="8" data-track-index="1">
+        <div class="eyebrow">INSPIRAL</div>
+        <div class="rule"></div>
+        <h1><!-- HERO_TITLE --></h1>
+        <p class="definition"><!-- HERO_SUBTITLE --></p>
+        <div class="master-hero"><img src="assets/hero-master.svg" width="726" height="570" alt="Knowledge Discovery connects reusable knowledge to AI agents and apps for people" /></div>
+        <div class="master-foundation-strip"><span>Controlled AI</span><span>Quality</span><span>Validation</span><span>Human Accountability</span></div>
+      </section>
+    </div>
+    <div id="why-slide" data-composition-id="why-slide" data-start="8" data-duration="8" data-label="Why Inspiral" data-width="1920" data-height="1080">
+      <section id="why-slide-content" class="clip">
+        <div class="eyebrow">INSPIRAL</div>
+        <div class="rule"></div>
+        <p class="meaning-home-eyebrow">WHY INSPIRAL</p>
+        <h2 class="why-title">Records remain.<br />Context can fade.</h2>
+        <p class="why-intro">As context fades, people and AI agents repeat the work of piecing it together.</p>
+        <div class="why-art is-complete"><!-- WHY_SVG --></div>
+        <div class="why-definition">
+          <p class="why-definition-label">BEYOND DOCUMENT Q&amp;A<span>Data readiness for people and AI agents</span></p>
+          <p class="why-definition-text">Inspiral develops reusable business meanings and researched knowledge in context.</p>
+        </div>
+      </section>
+    </div>
+    <div id="meaning-slide" data-composition-id="meaning-slide" data-start="16" data-duration="8" data-label="Meaning" data-width="1920" data-height="1080">
+      <section id="meaning-slide-content" class="clip">
+        <div class="eyebrow">INSPIRAL</div>
+        <div class="rule"></div>
+        <p class="meaning-home-eyebrow">MEANING</p>
+        <h2 class="meaning-home-title">Identify business meanings<br />in source passages.</h2>
+        <p class="meaning-home-subtitle">Agentic workflows identify and validate meanings, retaining source, scope and conditions.</p>
+        <div class="meaning-home-art">
+          <!-- MEANING_SVG -->
+        </div>
+      </section>
+    </div>
+    <div id="discovery-slide" data-composition-id="discovery-slide" data-start="24" data-duration="8" data-label="Knowledge Discovery" data-width="1920" data-height="1080">
+      <section id="discovery-slide-content" class="clip">
+        <div class="eyebrow">INSPIRAL</div>
+        <div class="rule"></div>
+        <p class="meaning-home-eyebrow">KNOWLEDGE DISCOVERY</p>
+        <h2 class="meaning-home-title">Research how meanings connect.</h2>
+        <p class="meaning-home-subtitle">Agentic workflows research connections and qualify supported knowledge paths.</p>
+        <figure class="discovery-home-art is-complete">
+          <!-- DISCOVERY_HOME_SVG -->
+          <figcaption>A supported path connects risk to consequence.<span>Capability Document</span></figcaption>
+        </figure>
+      </section>
+    </div>
+    <div id="memory-slide" data-composition-id="memory-slide" data-start="32" data-duration="8" data-label="Organizational Memory" data-width="1920" data-height="1080">
+      <section id="memory-slide-content" class="clip">
+        <div class="eyebrow">INSPIRAL</div>
+        <div class="rule"></div>
+        <p class="meaning-home-eyebrow memory-home-eyebrow">ORGANIZATIONAL MEMORY</p>
+        <h2 class="meaning-home-title memory-home-title">Retain understanding<br />for the next task.</h2>
+        <p class="meaning-home-subtitle memory-home-subtitle">Retain meanings and knowledge from agentic workflows, ready for the next task.</p>
+        <div class="memory-hero-svg">
+          <img src="assets/organizational-memory-master.svg" width="726" height="614" alt="Organizational Memory connects sources, meanings and knowledge clusters to people, apps and AI agents" />
+        </div>
+        <div class="controls memory-controls"><span>Controlled AI</span><span>Quality</span><span>Validation</span><span>Human Accountability</span></div>
+      </section>
+    </div>
+    <div id="knowledge-discovery-only" data-composition-id="knowledge-discovery-only" data-start="40" data-duration="560" data-label="Use the knowledge" data-width="1920" data-height="1080">
+      <section id="knowledge-discovery-slide">
+        <div class="eyebrow">INSPIRAL</div>
+        <div class="rule"></div>
+        <img class="discovery-only-layer" src="assets/knowledge-discovery-only.svg" alt="Knowledge Discovery layer with three bounded knowledge clusters" />
+        <div class="knowledge-flow" aria-hidden="true"><svg viewBox="0 0 340 520" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="flow-colour" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#38bfae" stop-opacity=".85"/><stop offset=".5" stop-color="#b4d7e4" stop-opacity=".66"/><stop offset="1" stop-color="#c4a5ed" stop-opacity=".76"/></linearGradient><linearGradient id="flow-light" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#baf2df" stop-opacity=".7"/><stop offset="1" stop-color="#e7d9fc" stop-opacity=".5"/></linearGradient></defs><path d="M25 485 C83 420 107 326 161 250 C209 183 269 125 340 88 L340 120 C276 157 230 218 185 281 C129 359 93 441 25 485 Z" fill="url(#flow-light)"/><path d="M25 485 C92 413 115 329 174 247 C223 178 286 130 340 104 L340 148 C287 169 242 224 201 287 C139 382 95 455 25 485 Z" fill="url(#flow-colour)"/><path d="M25 485 C106 425 147 352 207 270 C253 207 299 167 340 148" fill="none" stroke="#77c9b4" stroke-opacity=".68" stroke-width="3"/></svg></div>
+        <p class="use-eyebrow">USE THE KNOWLEDGE</p>
+        <h2 class="use-title">Ask. Explore. Reuse.</h2>
+        <p class="use-subtitle">Qualified knowledge, ready where the next question is asked.</p>
+        <img class="knowledge-poster" src="assets/inspiral-knowledge-chatgpt-demo-poster.jpg" alt="ChatGPT with Inspiral Knowledge selected" />
+        <div id="knowledge-video-mount"></div>
+        <button id="knowledge-demo-replay" class="demo-replay" type="button" aria-label="Replay ChatGPT demo from the beginning">↻ Replay demo</button>
+        <div id="knowledge-question-hold" class="knowledge-hold"><div class="hold-viewport"><img src="assets/knowledge-question-response-frame.png" alt="ChatGPT question on the right with Inspiral Knowledge search response below on the left" /></div></div>
+        <div id="knowledge-evidence-hold" class="knowledge-hold knowledge-evidence-hold"><div class="hold-viewport"><img src="assets/knowledge-evidence-frame.png" alt="Inspiral Knowledge predicate, relationship, run, and complete path reference" /></div></div>
+        <div id="knowledge-source-link" class="knowledge-source-link" aria-hidden="true"><svg viewBox="0 0 120 170" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="knowledge-branch-colour" x1=".1" y1="1" x2=".8" y2="0"><stop stop-color="#36baa6" stop-opacity=".54"/><stop offset=".55" stop-color="#83ccb8" stop-opacity=".39"/><stop offset="1" stop-color="#bde4d6" stop-opacity=".08"/></linearGradient></defs><path d="M36 150 C28 124 41 82 65 51 C79 34 91 19 102 0 L116 0 C107 28 92 52 75 70 C54 96 47 125 60 150Z" fill="url(#knowledge-branch-colour)"/></svg></div>
+      </section>
+    </div>
+    <div id="knowledge-discovery-copy" data-composition-id="knowledge-discovery-copy" data-start="600" data-duration="560" data-label="Use the knowledge" data-width="1920" data-height="1080">
+      <section id="knowledge-discovery-copy-slide">
+        <div class="eyebrow">INSPIRAL</div>
+        <div class="rule"></div>
+        <img class="discovery-only-layer" src="assets/knowledge-discovery-only.svg" alt="Knowledge Discovery layer with three bounded knowledge clusters" />
+        <svg class="content-studio-link" viewBox="0 0 1920 1080" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="content-studio-link-fill" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#40bba4" stop-opacity=".56"/><stop offset="1" stop-color="#bfd9e7" stop-opacity=".26"/></linearGradient></defs><path d="M1120 839 C1128 807 1152 774 1204 738 L1224 738 C1171 778 1148 811 1138 839 Z" fill="url(#content-studio-link-fill)"/><path d="M1129 839 C1141 800 1166 771 1214 738" fill="none" stroke="#83bcad" stroke-width="2" stroke-opacity=".66"/></svg>
+        <p class="use-eyebrow">USE THE KNOWLEDGE</p>
+        <h2 class="use-title">Ask. Explore. Reuse.</h2>
+        <p class="use-subtitle">Agentic workflows develop content from qualified knowledge, with checks and human approval.</p>
+        <img class="content-studio-poster" src="assets/content-studio-demo-poster.jpg" alt="Content Studio workflow run" />
+        <div id="content-studio-demo-mount"></div>
+        <img id="content-studio-create-hold" class="content-studio-demo content-studio-create-hold" src="assets/content-studio-create-asset-v2.png" alt="Create Asset button selected in Content Studio" />
+        <div id="content-studio-cluster-hold" class="content-studio-cluster-hold" role="img" aria-label="The article originates from selected source cluster 8D7F2412-126B-4592-B820-7FDCD858C4D6, with verified knowledge handoff">
+          <img src="assets/content-studio-cluster-source.png" alt="" />
+          <div class="content-studio-cluster-callout" aria-hidden="true"><span>ARTICLE FROM THIS CLUSTER</span><code>8D7F2412-126B-4592-<br />B820-7FDCD858C4D6</code></div>
+        </div>
+        <button id="content-studio-replay" class="content-studio-replay" type="button" aria-label="Replay Content Studio demo">↻ Replay demo</button>
+      </section>
+    </div>
+    <script src="assets/live-demo.js"></script>
+    <script>
+      const whyScene = document.querySelector('#why-slide');
+      const whyArt = whyScene.querySelector('.why-art');
+      const whyReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let whyPlayed = false;
+      let whyTimer = null;
+      function syncWhyAnimation() {
+        const visible = Number.parseFloat(getComputedStyle(whyScene).opacity) > 0.5;
+        if (!visible) {
+          if (whyTimer) clearTimeout(whyTimer);
+          whyTimer = null;
+          whyArt.classList.remove('is-playing');
+          whyArt.classList.add('is-complete');
+          return;
+        }
+        if (whyPlayed || whyReducedMotion) return;
+        whyPlayed = true;
+        whyArt.classList.remove('is-complete');
+        void whyArt.offsetWidth;
+        whyArt.classList.add('is-playing');
+        whyTimer = setTimeout(() => {
+          whyArt.classList.remove('is-playing');
+          whyArt.classList.add('is-complete');
+          whyTimer = null;
+        }, 3400);
+      }
+      new MutationObserver(syncWhyAnimation).observe(whyScene, {
+        attributes: true,
+        attributeFilter: ['style'],
+      });
+      syncWhyAnimation();
+
+      const discoveryScene = document.querySelector('#discovery-slide');
+      const discoveryArt = discoveryScene.querySelector('.discovery-home-art');
+      const discoveryReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let discoveryPlayed = false;
+      let discoveryTimer = null;
+      function syncDiscoveryAnimation() {
+        const visible = Number.parseFloat(getComputedStyle(discoveryScene).opacity) > 0.5;
+        if (!visible) {
+          if (discoveryTimer) clearTimeout(discoveryTimer);
+          discoveryTimer = null;
+          discoveryArt.classList.add('is-complete');
+          return;
+        }
+        if (discoveryPlayed || discoveryReducedMotion) return;
+        discoveryPlayed = true;
+        discoveryArt.classList.remove('is-complete');
+        void discoveryArt.offsetWidth;
+        discoveryArt.getAnimations({ subtree: true }).forEach(animation => { animation.currentTime = 0; });
+        discoveryTimer = setTimeout(() => {
+          discoveryArt.classList.add('is-complete');
+          discoveryTimer = null;
+        }, 3400);
+      }
+      new MutationObserver(syncDiscoveryAnimation).observe(discoveryScene, {
+        attributes: true,
+        attributeFilter: ['style'],
+      });
+      syncDiscoveryAnimation();
+
+      const meaningScene = document.querySelector('#meaning-slide');
+      const meaningArt = meaningScene.querySelector('.meaning-home-art');
+      let meaningWasVisible = false;
+      function syncMeaningAnimation() {
+        const visible = Number.parseFloat(getComputedStyle(meaningScene).opacity) > 0.5;
+        if (visible && !meaningWasVisible) {
+          meaningArt.getAnimations({ subtree: true }).forEach(animation => {
+            animation.currentTime = 0;
+            animation.play();
+          });
+        }
+        meaningWasVisible = visible;
+      }
+      new MutationObserver(syncMeaningAnimation).observe(meaningScene, {
+        attributes: true,
+        attributeFilter: ['style'],
+      });
+      syncMeaningAnimation();
+
+      const memoryScene = document.querySelector('#memory-slide');
+      const memoryArt = memoryScene.querySelector('.memory-hero-svg');
+      let memoryWasVisible = false;
+      function syncMemoryAnimation() {
+        const visible = Number.parseFloat(getComputedStyle(memoryScene).opacity) > 0.5;
+        if (visible && !memoryWasVisible) {
+          memoryArt.getAnimations({ subtree: true }).forEach(animation => {
+            animation.currentTime = 0;
+            animation.play();
+          });
+        }
+        memoryWasVisible = visible;
+      }
+      new MutationObserver(syncMemoryAnimation).observe(memoryScene, {
+        attributes: true,
+        attributeFilter: ['style'],
+      });
+      syncMemoryAnimation();
+    </script>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      tl.set('#what-is-inspiral', { opacity: 0, pointerEvents: 'none' }, 8);
+      tl.set('#why-slide', { opacity: 1, pointerEvents: 'auto' }, 8);
+      tl.set('#why-slide', { opacity: 0, pointerEvents: 'none' }, 16);
+      tl.set('#meaning-slide', { opacity: 1, pointerEvents: 'auto' }, 16);
+      tl.set('#meaning-slide', { opacity: 0, pointerEvents: 'none' }, 24);
+      tl.set('#discovery-slide', { opacity: 1, pointerEvents: 'auto' }, 24);
+      tl.set('#discovery-slide', { opacity: 0, pointerEvents: 'none' }, 32);
+      tl.set('#memory-slide', { opacity: 1, pointerEvents: 'auto' }, 32);
+      tl.set('#memory-slide', { opacity: 0, pointerEvents: 'none' }, 40);
+      tl.set('#knowledge-discovery-only', { opacity: 1, pointerEvents: 'auto' }, 40);
+      tl.set('#knowledge-discovery-only', { opacity: 0, pointerEvents: 'none' }, 600);
+      tl.set('#knowledge-discovery-copy', { opacity: 1, pointerEvents: 'auto' }, 600);
+      window.__timelines['what-is-inspiral'] = tl;
+      window.__timelines['why-slide'] = gsap.timeline({ paused: true });
+      window.__timelines['meaning-slide'] = gsap.timeline({ paused: true });
+      window.__timelines['memory-slide'] = gsap.timeline({ paused: true });
+      window.__timelines['discovery-slide'] = gsap.timeline({ paused: true });
+      window.__timelines['knowledge-discovery-only'] = gsap.timeline({ paused: true });
+      window.__timelines['knowledge-discovery-copy'] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>

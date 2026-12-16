@@ -1,13 +1,10 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
-import heroSvg from '../assets/hero-foundation.svg?raw';
-import heroMobileSvg from '../assets/hero-foundation-mobile.svg?raw';
-import meaningSvg from '../assets/meaning-cycle.svg?raw';
-import discoverySvg from '../assets/knowledge-discovery-cycle.svg?raw';
-import MemorySources from '../components/MemorySources.astro';
-import agentSvg from '../assets/ai-agent-conversation.svg?raw';
-import tallAgentSvg from '../assets/ai-agent-conversation-tall.svg?raw';
-import explorerCluster from '../assets/knowledge-explorer-cluster.svg?raw';
+import heroSvg from '../assets/hero-master.svg?url';
+import heroCopy from '../assets/hero-copy.json';
+import meaningSvg from '../assets/meaning-capability.svg?raw';
+import discoverySvg from '../assets/knowledge-discovery-capability.svg?raw';
+import memoryHero from '../assets/organizational-memory-master.svg?url';
 import whyContextSvg from '../assets/why-inspiral-context.svg?raw';
 import whyContextMobileSvg from '../assets/why-inspiral-context-mobile.svg?raw';
 import openaiWordmark from '../assets/openai-wordmark-black.svg?url';
@@ -21,17 +18,17 @@ const useCases = [
 <SiteLayout title="Inspiral — Build on what your business already knows" {description} currentPage="home">
 
   <main id="main">
-    <section class="hero" aria-labelledby="hero-title">
+    <section class="hero hero--shared" aria-labelledby="hero-title">
       <div class="hero-copy">
-        <h1 id="hero-title">Build on what your business already knows.</h1>
-        <p class="hero-intro">Reusable business knowledge for people and AI agents.</p>
+        <h1 id="hero-title">{heroCopy.title}</h1>
+        <p class="hero-intro">{heroCopy.subtitle}</p>
         <a class="button button-primary hero-cta hero-cta--desktop" href="#why-inspiral">See how it works <span aria-hidden="true">↓</span></a>
       </div>
       <figure class="hero-art hero-art--desktop">
-        <div class="hero-svg" set:html={heroSvg}></div>
+        <img src={heroSvg} width="726" height="570" alt="Knowledge Discovery connects reusable knowledge to AI agents and apps for people" />
       </figure>
       <figure class="hero-art hero-art--mobile">
-        <div class="hero-svg" set:html={heroMobileSvg}></div>
+        <img src={heroSvg} width="726" height="570" alt="Knowledge Discovery connects reusable knowledge to AI agents and apps for people" />
       </figure>
       <p class="hero-caption hero-caption--compact">· Controlled AI · Quality · Validation <span class="caption-final">· Human&nbsp;Accountability</span></p>
       <p class="hero-caption hero-caption--desktop">
@@ -48,14 +45,14 @@ const useCases = [
         <p class="eyebrow">Why Inspiral</p>
         <h2 id="why-title">Records remain. Context can fade.</h2>
         <p class="capability-intro">As context fades, people and AI agents repeat the work of piecing it together.</p>
-        <p class="why-payoff why-payoff-desktop">Inspiral connects that context for people, apps and AI agents.</p>
+
         <a class="capability-explore why-link-desktop" href="#beyond-document-qa">See how knowledge becomes reusable <span aria-hidden="true">↓</span></a>
       </div>
       <figure class="why-visual is-complete" data-once-art>
         <div class="why-art why-art--desktop" set:html={whyContextSvg}></div>
         <div class="why-art why-art--mobile" set:html={whyContextMobileSvg}></div>
       </figure>
-      <p class="why-payoff why-payoff-mobile">Inspiral connects that context for people, apps and AI agents.</p>
+
       <a class="capability-explore why-link-mobile" href="#beyond-document-qa">See how knowledge becomes reusable <span aria-hidden="true">↓</span></a>
     </section>
 
@@ -64,7 +61,7 @@ const useCases = [
         <div class="why-definition">
           <h2 id="definition-title" class="why-definition-label">
             Beyond document Q&amp;A
-            <span>Data readiness for AI agents</span>
+            <span>Data readiness for people and AI agents</span>
           </h2>
           <p class="why-definition-text">Inspiral develops reusable business meanings and researched knowledge in context.</p>
         </div>
@@ -75,13 +72,13 @@ const useCases = [
       <div class="section-copy">
         <p class="eyebrow">Meaning</p>
         <h2 id="meaning-title">Identify business meanings in source passages.</h2>
-        <p class="capability-intro">Reuse each meaning with its source, scope and conditions intact.</p>
+        <p class="capability-intro">Agentic workflows identify and validate meanings, retaining source, scope and conditions.</p>
         <a class="capability-explore" href="/meaning">Explore Meaning <span aria-hidden="true">→</span></a>
       </div>
       <figure id="meaning-cycle" class="story-art animated-art meaning-art" data-loop-art>
         <div class="svg-frame meaning-cycle-art" set:html={meaningSvg}></div>
         <button class="motion-toggle" type="button" aria-controls="meaning-cycle" aria-label="Pause illustration" aria-pressed="false"><span class="motion-toggle-label">Pause</span></button>
-        <figcaption class="sr-only">Formula Specification → one passage → Ingredient, Formula, Sample and Test.</figcaption>
+        <figcaption class="sr-only">Capability Document → one passage → Proposition, Condition and Outcome. Meanings appear above the passage, with source documents below.</figcaption>
       </figure>
     </section>
 
@@ -89,12 +86,12 @@ const useCases = [
       <div class="section-copy">
         <p class="eyebrow">Knowledge Discovery</p>
         <h2 id="discovery-title">Research how meanings connect.</h2>
-        <p class="capability-intro">A sample links a test to a formula. Research what that connection supports and where its limits lie.</p>
+        <p class="capability-intro">Agentic workflows research connections and qualify supported knowledge paths.</p>
         <a class="capability-explore" href="/knowledge-discovery">Explore Knowledge Discovery <span aria-hidden="true">→</span></a>
       </div>
       <figure class="story-art animated-art discovery-art is-complete" data-once-art>
         <div class="svg-frame" set:html={discoverySvg}></div>
-        <figcaption>The sample connects the test to the formula.<span class="discovery-source">Formula Specification</span></figcaption>
+        <figcaption>A supported path connects risk to consequence.<span class="discovery-source">Capability Document</span></figcaption>
       </figure>
     </section>
 
@@ -102,10 +99,13 @@ const useCases = [
       <div class="section-copy">
         <p class="eyebrow">Organizational Memory</p>
         <h2 id="memory-title">Retain understanding for the next task.</h2>
-        <p class="capability-intro">Build on earlier interpretations and research, with their sources and conditions intact.</p>
+        <p class="capability-intro">Retain meanings and knowledge from agentic workflows, ready for the next task.</p>
         <a class="capability-explore" href="/organizational-memory">Explore Organizational Memory <span aria-hidden="true">→</span></a>
       </div>
-      <MemorySources />
+      <figure class="memory-master-art">
+        <img src={memoryHero} width="726" height="614" loading="lazy" alt="Organizational Memory connects a Capability source through meanings and Knowledge Discovery to people, apps and AI agents." />
+      </figure>
+      <div class="memory-foundation-strip" aria-label="Operating foundations"><span>Controlled AI</span><span>Quality</span><span>Validation</span><span>Human Accountability</span></div>
       <a id="contentstudio" class="legacy-studio-link" href="/organizational-memory#contentstudio">Explore the ContentStudio example →</a>
     </section>
 
@@ -114,37 +114,23 @@ const useCases = [
         <p class="eyebrow">Use the knowledge</p>
         <h2 id="use-title">Ask. Explore. Reuse.</h2>
       </header>
-      <div class="use-selector" role="group" aria-label="Choose an example">
-        <button type="button" aria-controls="ai-agent" aria-pressed="true" aria-label="ChatGPT with MCP, illustrative view"><span>ChatGPT with MCP</span><span class="example-qualifier" aria-hidden="true">Illustrative view</span></button>
-        <button type="button" aria-controls="knowledge-explorer" aria-pressed="false" aria-label="Knowledge Explorer app, illustrative view"><span>Knowledge Explorer</span><span class="example-qualifier" aria-hidden="true">Illustrative view</span></button>
+      <div class="use-selector" role="group" aria-label="Choose a demo">
+        <button type="button" aria-controls="ai-agent" aria-pressed="true"><span>ChatGPT with Inspiral</span></button>
+        <button type="button" aria-controls="contentstudio-demo" aria-pressed="false"><span>ContentStudio</span></button>
       </div>
-      <div class="use-examples">
+      <div class="use-examples use-video-examples">
         <article id="ai-agent" aria-labelledby="agent-title">
-          <h3 id="agent-title"><span>ChatGPT with MCP</span><span class="example-qualifier">Illustrative view</span></h3>
-          <figure class="animated-art agent-art is-complete" data-once-art>
-            <div class="svg-frame agent-svg-frame">
-              <div class="agent-chat-compact" set:html={agentSvg}></div>
-              <div class="agent-chat-tall" set:html={tallAgentSvg}></div>
-            </div>
+          <h3 id="agent-title"><span>ChatGPT with Inspiral</span><span class="example-qualifier">Product demo</span></h3>
+          <figure class="demo-video-frame demo-video-frame--phone">
+            <video controls playsinline preload="none" poster="/videos/inspiral-knowledge-chatgpt-demo-poster.jpg" aria-label="ChatGPT using Inspiral Knowledge" src="/videos/inspiral-knowledge-chatgpt-demo-10s.mp4"></video>
+            <figcaption>Ask questions using qualified Inspiral knowledge.</figcaption>
           </figure>
         </article>
-        <article id="knowledge-explorer" aria-labelledby="explorer-title">
-          <h3 id="explorer-title"><span>App</span><span class="example-qualifier">Illustrative view</span></h3>
-          <figure class="explorer-finding is-complete" data-once-art>
-            <span class="explorer-app-label">Knowledge Explorer</span>
-            <div class="cluster-frame svg-frame" set:html={explorerCluster}></div>
-            <figcaption>
-              <strong>Selected: Test</strong>
-              <p>Test is linked to the formula through its sample.</p>
-              <div class="test-conditions">
-                <b>Conditions</b>
-                <p class="test-condition-detail">Applies to the test and sample described in this specification.</p>
-              </div>
-              <div class="explorer-source">
-                <span>Source</span>
-                <strong>Formula Specification</strong>
-              </div>
-            </figcaption>
+        <article id="contentstudio-demo" aria-labelledby="studio-demo-title">
+          <h3 id="studio-demo-title"><span>ContentStudio</span><span class="example-qualifier">Product demo</span></h3>
+          <figure class="demo-video-frame demo-video-frame--studio">
+            <video controls playsinline preload="none" poster="/videos/content-studio-demo-poster.jpg" aria-label="ContentStudio develops an article from a selected knowledge cluster" src="/videos/content-studio-demo-v2.mp4"></video>
+            <figcaption>Agentic workflows develop content from qualified knowledge, with checks and human approval.</figcaption>
           </figure>
         </article>
       </div>
@@ -152,7 +138,7 @@ const useCases = [
         <div class="use-product-links">
           <span class="use-product-context">Extensions built on Inspiral knowledge clusters</span>
           <nav class="use-routes" aria-label="Explore product extensions">
-            <a href="/knowledge-explorer">Knowledge Explorer <span aria-hidden="true">→</span></a>
+            <a href="/knowledge-mcp">ChatGPT integration <span aria-hidden="true">→</span></a>
             <a href="/contentstudio">ContentStudio <span aria-hidden="true">→</span></a>
           </nav>
         </div>
@@ -169,7 +155,7 @@ const useCases = [
     <section id="controlled-ai-work" class="story-section controls-section" aria-labelledby="controls-title">
       <div class="section-copy">
         <p class="eyebrow">Quality &amp; Control</p>
-        <p class="control-intro">Throughout interpretation and research</p>
+        <p class="control-intro">Keep agentic work bounded and accountable.</p>
         <h2 id="controls-title">Defined tasks. Evidence checks. Human decisions.</h2>
         <ul class="operations-capabilities" aria-label="Quality &amp; Control capabilities" role="list">
           {['Bounded AI execution', 'Validation & qualification', 'Source traceability', 'Human review'].map(label => <li>{label}</li>)}
@@ -186,6 +172,7 @@ const useCases = [
       <div class="section-copy">
         <p class="eyebrow">Shared Operations</p>
         <h2 id="operations-title">Manage the work behind the result.</h2>
+        <p class="capability-intro">Run agentic workflows with oversight and recovery.</p>
         <ul class="operations-capabilities operations-capabilities--desktop" aria-label="Shared Operations capabilities" role="list">
           {['Durable workflows', 'AI usage & cost', 'Human approvals', 'Run recovery', 'Performance'].map(label => <li>{label}</li>)}
         </ul>
@@ -316,7 +303,7 @@ const useCases = [
   .use-routes a { display:inline-flex; align-items:center; min-height:2.75rem; color:var(--teal); font-weight:600; text-underline-offset:.2em; }
   .operations-summary { width:100%; max-width:38rem; margin-inline:auto; padding:1.25rem; border:1px solid var(--line); border-radius:1rem; background:white; }
   .operations-summary-title { display:flex; justify-content:space-between; gap:1rem; padding-bottom:1rem; border-bottom:1px solid var(--line); font-weight:650; }
-  .operations-summary-title strong { color:#176653; }
+  .operations-summary-title strong { color:#1f6b5e; }
   .operations-summary-facts { display:grid; gap:.75rem; padding:1rem 0; }
   .operations-summary-facts div { display:grid; gap:.15rem; }
   .operations-summary-facts small { color:var(--muted); }
@@ -337,7 +324,7 @@ const useCases = [
   .example-qualifier { color:#637173; font:600 .75rem/1.2 var(--sans); white-space:nowrap; }
   .use-examples figure { width:100%; max-width:none; margin:0; padding: .75rem; border:0; }
   .use-examples .agent-svg-frame { max-width:22rem; margin:auto; }
-  #knowledge-explorer { display:flex; flex-direction:column; }
+  #contentstudio-demo { display:flex; flex-direction:column; }
   .explorer-finding { position:relative; flex:1; display:flex; flex-direction:column; justify-content:center; gap:1rem; }
   .explorer-finding .explorer-app-label { position:absolute; top:1rem; left:1.25rem; color:var(--ink); font:650 .95rem/1.3 var(--sans); }
   .explorer-finding .cluster-frame { display:block; width:100%; max-width:34rem; height:auto; margin:0 auto; }
@@ -365,7 +352,7 @@ const useCases = [
   .meaning-cycle-art svg * { animation-play-state:paused; }
   .meaning-art.is-playing:not(.is-paused) .meaning-cycle-art svg * { animation-play-state:running; }
   .explorer-source { display:flex; flex-direction:column; align-items:flex-start; gap:.5rem; margin-top:.25rem; }
-  .explorer-source strong { color:#176653; font-size:.9rem; font-weight:650; }
+  .explorer-source strong { color:#1f6b5e; font-size:.9rem; font-weight:650; }
   .use-footer { margin-top:.25rem; }
   .use-selector { display:none; }
   @media (min-width:821px) {
@@ -393,9 +380,9 @@ const useCases = [
     .use-selector { display:flex; margin-bottom:.75rem; }
     .use-selector button { display:flex; flex:1; flex-direction:column; align-items:center; justify-content:center; gap:.1rem; min-height:2.75rem; padding:.25rem; border:0; border-bottom:1px solid var(--line); background:transparent; color:var(--ink); font:600 .85rem/1.3 var(--sans); cursor:pointer; }
     .use-selector .example-qualifier { font-size:.6875rem; font-weight:500; line-height:1.2; }
-    .use-selector button[aria-pressed="true"] { background:#edf5ef; color:#176653; box-shadow:inset 0 -3px #176653; }
-    .use-section:has([aria-controls="ai-agent"][aria-pressed="true"]) #knowledge-explorer,
-    .use-section:has([aria-controls="knowledge-explorer"][aria-pressed="true"]) #ai-agent { visibility:hidden; }
+    .use-selector button[aria-pressed="true"] { background:#edf5ef; color:#1f6b5e; box-shadow:inset 0 -3px #1f6b5e; }
+    .use-section:has([aria-controls="ai-agent"][aria-pressed="true"]) #contentstudio-demo,
+    .use-section:has([aria-controls="contentstudio-demo"][aria-pressed="true"]) #ai-agent { visibility:hidden; }
     .use-examples h3 { position:absolute; width:1px; height:1px; overflow:hidden; padding:0; clip-path:inset(100%); }
     .use-examples figure { padding:.4rem; }
     .use-examples .agent-svg-frame { max-width:22rem; }
@@ -438,6 +425,7 @@ const useCases = [
     for (const button of exampleButtons) {
       button.setAttribute('aria-pressed', String(button.getAttribute('aria-controls') === id));
     }
+    document.querySelectorAll<HTMLVideoElement>('.use-examples video').forEach(video => { if (video.closest('article')?.id !== id) video.pause(); });
     document.dispatchEvent(new Event('use-example-change'));
   }
   for (const button of exampleButtons) {
@@ -445,11 +433,56 @@ const useCases = [
   }
   function followExampleLink() {
     const id = location.hash.slice(1);
-    if (id === 'ai-agent' || id === 'knowledge-explorer') {
+    if (id === 'ai-agent' || id === 'contentstudio-demo') {
       selectExample(id);
       if (matchMedia('(max-width:820px)').matches) document.getElementById('use-the-knowledge')?.scrollIntoView();
     }
   }
   window.addEventListener('hashchange', followExampleLink);
   followExampleLink();
+  const demoVideos = document.querySelectorAll<HTMLVideoElement>('.use-examples video');
+  demoVideos.forEach(video => video.addEventListener('play', () => {
+    demoVideos.forEach(other => { if (other !== video) other.pause(); });
+  }));
+  const demoVisibility = new IntersectionObserver(entries => {
+    entries.forEach(entry => { if (!entry.isIntersecting) (entry.target as HTMLVideoElement).pause(); });
+  });
+  demoVideos.forEach(video => demoVisibility.observe(video));
 </script>
+
+<style>
+  .hero--shared { background:#fffefa; }
+  .hero--shared .hero-intro { color:#596366; font-weight:400; line-height:1.5; }
+  .hero--shared h1 { font-weight:600; line-height:1.06; letter-spacing:-.025em; }
+  .hero--shared .hero-caption { color:#596366; }
+  @media(min-width:1200px) {
+    .hero--shared { align-items:center; }
+    .hero--shared .hero-art { width:100%; margin:0; }
+    .hero--shared .hero-caption { margin-top:1.5rem; }
+  }
+</style>
+
+<style>
+  .memory-master-art { width:100%; max-width:46rem; margin:0 auto; }
+  .memory-master-art img { display:block; width:100%; height:auto; }
+  .memory-foundation-strip { grid-column:1 / -1; display:flex; justify-content:center; flex-wrap:wrap; gap:.5rem 1.5rem; color:#596366; font-family:var(--sans); font-size:1rem; line-height:1.4; }
+  .memory-foundation-strip span::before { content:'•'; margin-right:.5rem; }
+  @media(min-width:821px) { .memory-section .section-copy { align-self:center; } }
+  @media(max-width:820px) { .memory-master-art { margin:1rem auto; } .memory-foundation-strip { font-size:.8125rem; gap:.5rem 1rem; } }
+</style>
+
+<style>
+  .use-section .use-video-examples { grid-template-columns:minmax(0,.65fr) minmax(0,1.35fr); }
+  .use-video-examples article { display:flex; flex-direction:column; }
+  .use-video-examples .demo-video-frame { flex:1; display:flex; flex-direction:column; justify-content:center; gap:1rem; padding:1.25rem; background:#fffefa; }
+  .demo-video-frame video { display:block; width:100%; height:auto; object-fit:contain; border:1px solid #cbd8d0; border-radius:.75rem; background:#fffefa; }
+  .demo-video-frame--phone video { max-height:30rem; width:auto; max-width:100%; margin:auto; }
+  .demo-video-frame figcaption { margin:0; color:#596366; font:400 .875rem/1.4 var(--sans); text-align:center; }
+  @media(max-width:820px) {
+    .use-section .use-video-examples { grid-template-columns:minmax(0,1fr); }
+    .use-video-examples article { grid-area:auto; }
+    .use-section:has([aria-controls="ai-agent"][aria-pressed="true"]) #contentstudio-demo,
+    .use-section:has([aria-controls="contentstudio-demo"][aria-pressed="true"]) #ai-agent { display:none; }
+    .demo-video-frame--phone video { max-height:28rem; }
+  }
+</style>

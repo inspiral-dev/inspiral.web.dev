@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="726" height="570" viewBox="0 0 726 570" role="img" aria-label="Knowledge Discovery connects reusable knowledge to AI agents and apps for people" font-family="Arial, Helvetica, sans-serif">
+<defs xmlns="http://www.w3.org/2000/svg">
+<filter id="hero-desktop-memory-shadow" x="-5%" y="-5%" width="110%" height="112%">
+      <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#203434" flood-opacity=".10" />
+    </filter>
+    <linearGradient id="hero-desktop-plate" x2="0" y2="1">
+      <stop stop-color="#ffffff" /><stop offset=".75" stop-color="#fffefd" /><stop offset="1" stop-color="#f8fafb" />
+    </linearGradient>
+    <linearGradient id="hero-desktop-depth">
+      <stop stop-color="#f4f7f8" /><stop offset=".5" stop-color="#e4ebef" /><stop offset="1" stop-color="#eff3f5" />
+    </linearGradient>
+  </defs>
+  <style>.hero-desktop-cluster{stroke:#287c6a;fill:#e5f4ed;stroke-width:1}.hero-desktop-trace{stroke:#247a69;stroke-width:2;fill:none;stroke-linejoin:round;stroke-linecap:round}</style>
+<g xmlns="http://www.w3.org/2000/svg" class="hero-desktop-discovery-layer" transform="translate(-755 -5)">
+  <g transform="translate(0 0)" stroke="#acbdc3" stroke-linejoin="round">
+    <path d="M795 390Q943 321 1119 303Q1295 321 1443 390V404Q1287 458 1119 492Q951 458 795 404Z" fill="#89ADA5" />
+    <path d="M795 390Q943 321 1119 303Q1295 321 1443 390Q1287 450 1119 484Q951 450 795 390Z" fill="url(#hero-desktop-plate)" />
+  </g>
+  <g transform="translate(787.5 112) scale(1.7)">
+    
+      <g fill="#f4f6f8" fill-opacity=".78" stroke="#bbc7ca" stroke-width=".75">
+        <ellipse class="hero-desktop-cluster" cx="110" cy="157" rx="30" ry="19" />
+        <ellipse cx="195" cy="164" rx="42" ry="20" />
+        <ellipse cx="283" cy="152" rx="35" ry="16" />
+      </g>
+      <g fill="none" stroke="#748f99" stroke-width="1.1764705882352942" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M72 152 91 162 108 153" transform="translate(20 0)" />
+        <path d="M172 160 C176 154 178 150 183.5 150 C192 150 198 164 206.5 164 C212 164 214 160 218 154" transform="translate(0 7)" />
+        <path d="M270 151 283 164 297 148 312 159" transform="translate(-8 -4)" />
+      </g>
+      <g stroke="#fff" stroke-width="1">
+        <circle cx="72" cy="152" r="4.5" fill="#12bdb7" transform="translate(20 0)" /><circle cx="91" cy="162" r="4.5" fill="#3998d5" transform="translate(20 0)" /><circle cx="108" cy="153" r="4.5" fill="#5c176f" transform="translate(20 0)" />
+        <circle cx="172" cy="160" r="4.5" fill="#12bdb7" transform="translate(0 7)" /><circle cx="183.5" cy="150" r="4.5" fill="#3998d5" transform="translate(0 7)" /><circle cx="195" cy="157" r="4.5" fill="#76502e" transform="translate(0 7)" /><circle cx="206.5" cy="164" r="4.5" fill="#5c176f" transform="translate(0 7)" /><circle cx="218" cy="154" r="4.5" fill="#13bdb7" transform="translate(0 7)" />
+        <circle cx="270" cy="151" r="4.5" fill="#3998d5" transform="translate(-8 -4)" /><circle cx="283" cy="164" r="4.5" fill="#12bdb7" transform="translate(-8 -4)" /><circle cx="297" cy="148" r="4.5" fill="#5c176f" transform="translate(-8 -4)" /><circle cx="312" cy="159" r="4.5" fill="#76502e" transform="translate(-8 -4)" />
+      </g>
+  </g>
+  <text transform="translate(1412 400) rotate(-15)" text-anchor="end" fill="#203643" font-size="16" font-weight="600">KNOWLEDGE DISCOVERY</text>
+  <path d="M1119 291H1268.6V343.2M1119 356.8V291" fill="none" stroke="#9cafb5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /><path class="hero-desktop-trace" pathLength="1" d="M974.5 346.6V291H1119V257" />
+  </g>
+  
+<g fill="#263a40" font-size="23" font-weight="600" text-anchor="middle"><text x="210" y="55">AI agents</text><text x="505" y="55">Apps for people</text></g>
+<path d="M364 252V220H210V173M364 220H505V194" fill="none" stroke="#247a69" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" x="160" y="88" width="100" height="100" viewBox="0 0 32 32">
+  <title>Inspiral AI agent</title>
+  <g stroke="#235a70" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path fill="#dcd2eb" d="M14 4c-3-3-7-1-7 3-4 0-6 4-4 7-3 3-1 7 2 8-1 5 5 8 9 4 3 3 7 0 7-3V9c0-4-4-7-7-5Z" />
+    <path d="M14 5v20M7 8c0 3 1 4 4 4m-6 9c3 0 4-2 4-4m8-2h12m-3.8-4 4 4-4 4" />
+  </g>
+</svg>
+
+  
+<g transform="translate(423 82)">
+<rect width="164" height="112" rx="9" fill="#fffefa" stroke="#477482" stroke-width="2"/>
+<path d="M0 21H164" stroke="#8daab1"/>
+<g fill="#477482"><circle cx="10" cy="10.5" r="2"/><circle cx="18" cy="10.5" r="2"/><circle cx="26" cy="10.5" r="2"/></g>
+<g transform="translate(12 32)"><path d="M0 4Q0 0 4 0H53L65 10V28Q65 32 61 32H4Q0 32 0 28Z" fill="#f0e9f6" stroke="#a5b6b7" stroke-width=".8"/><path d="M53 0V10H65" fill="none" stroke="#a5b6b7" stroke-width=".8"/><text x="30" y="21" text-anchor="middle" font-size="10" font-weight="600" fill="#263a40">POLICY</text></g><g transform="translate(87 32)"><path d="M0 4Q0 0 4 0H53L65 10V28Q65 32 61 32H4Q0 32 0 28Z" fill="#e5f4ed" stroke="#a5b6b7" stroke-width=".8"/><path d="M53 0V10H65" fill="none" stroke="#a5b6b7" stroke-width=".8"/><text x="30" y="21" text-anchor="middle" font-size="10" font-weight="600" fill="#263a40">MEMO</text></g><g transform="translate(12 70)"><path d="M0 4Q0 0 4 0H53L65 10V28Q65 32 61 32H4Q0 32 0 28Z" fill="#e8f1f7" stroke="#a5b6b7" stroke-width=".8"/><path d="M53 0V10H65" fill="none" stroke="#a5b6b7" stroke-width=".8"/><text x="30" y="21" text-anchor="middle" font-size="10" font-weight="600" fill="#263a40">PAPER</text></g><g transform="translate(87 70)"><path d="M0 4Q0 0 4 0H53L65 10V28Q65 32 61 32H4Q0 32 0 28Z" fill="#f0e9f6" stroke="#a5b6b7" stroke-width=".8"/><path d="M53 0V10H65" fill="none" stroke="#a5b6b7" stroke-width=".8"/><text x="30" y="21" text-anchor="middle" font-size="10" font-weight="600" fill="#263a40">ARTICLE</text></g></g></svg>

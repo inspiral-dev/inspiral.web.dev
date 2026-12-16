@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="knowledge-discovery-only" viewBox="780 350 680 225" role="img" aria-label="Knowledge Discovery layer with three bounded knowledge clusters"><defs>
+<style>
+.hero-desktop-source,.hero-desktop-audience,.hero-desktop-cluster{stroke:#287c6a;fill:#e5f4ed}
+.hero-desktop-source{stroke-width:2}
+.hero-desktop-audience{fill:#ebf6f2;stroke:#6ea598}
+.hero-desktop-cluster{stroke-width:1;fill-opacity:1}
+.hero-desktop-link{stroke:#247a69}
+.hero-desktop-trace{stroke:#247a69;stroke-width:3.2;fill:none;stroke-linejoin:round;stroke-linecap:round}
+.hero-desktop-ring{stroke-width:2;fill:none;opacity:.56}
+@media(prefers-reduced-motion:no-preference){
+.hero-desktop-source{animation:hero-desktop-source .55s ease-out both}
+.hero-desktop-link{animation:hero-desktop-link .55s ease-out .68s both}
+.hero-desktop-ring{animation:hero-desktop-ring .75s ease-out .68s both;transform-box:fill-box;transform-origin:center}
+.hero-desktop-cluster{animation:hero-desktop-cluster .65s ease-out 1.43s both}
+.hero-desktop-trace{stroke-dasharray:1;animation:hero-desktop-travel .76s ease-in-out 1.95s both}
+.hero-desktop-audience{animation:hero-desktop-audience .65s ease-out 2.65s both}
+@keyframes hero-desktop-source{from{fill:#fff;stroke:#c4d3db}55%{fill:#b4e3d0}}
+@keyframes hero-desktop-link{from{stroke:#a8b8bd}}
+@keyframes hero-desktop-ring{from{transform:scale(.55);opacity:0}55%{transform:scale(1.18);opacity:.85}}
+@keyframes hero-desktop-cluster{from{stroke:#bbc7ca;fill:#f4f6f8}60%{fill:#c7eadc}}
+@keyframes hero-desktop-travel{from{stroke-dashoffset:1;opacity:0}10%{opacity:1}to{stroke-dashoffset:0}}
+@keyframes hero-desktop-audience{from{fill:#eff6f6;stroke:#a8babc}50%{fill:#cdeadd;stroke:#247a69}}
+}
+
+.hero-desktop-bridge{fill:none;stroke:#247a69;stroke-width:3;stroke-linecap:round;opacity:.64}
+@media(prefers-reduced-motion:no-preference){
+.hero-desktop-bridge{stroke-dasharray:1;animation:hero-desktop-rise .54s ease-in-out .24s both}
+.hero-desktop-bridge.next{animation-delay:1.04s}
+@keyframes hero-desktop-rise{0%{stroke-dashoffset:1;opacity:0}15%{opacity:1}80%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:.64}}
+}
+</style>
+    <filter id="hero-desktop-memory-shadow" x="-5%" y="-5%" width="110%" height="112%">
+      <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#203434" flood-opacity=".10" />
+    </filter>
+    <linearGradient id="hero-desktop-plate" x2="0" y2="1">
+      <stop stop-color="#ffffff" /><stop offset=".75" stop-color="#fffefd" /><stop offset="1" stop-color="#f8fafb" />
+    </linearGradient>
+    <linearGradient id="hero-desktop-depth">
+      <stop stop-color="#f4f7f8" /><stop offset=".5" stop-color="#e4ebef" /><stop offset="1" stop-color="#eff3f5" />
+    </linearGradient>
+  <style>.knowledge-discovery-only * { animation: none !important; }</style></defs>
+  <g class="hero-desktop-discovery-layer" transform="translate(0 52)">
+  <g transform="translate(0 0)" stroke="#acbdc3" stroke-linejoin="round">
+    <path d="M795 390Q943 321 1119 303Q1295 321 1443 390V404Q1287 458 1119 492Q951 458 795 404Z" fill="#89ADA5" />
+    <path d="M795 390Q943 321 1119 303Q1295 321 1443 390Q1287 450 1119 484Q951 450 795 390Z" fill="url(#hero-desktop-plate)" />
+  </g>
+  <g transform="translate(787.5 112) scale(1.7)">
+    
+      <g fill="#f4f6f8" fill-opacity=".78" stroke="#bbc7ca" stroke-width=".75">
+        <ellipse cx="110" cy="157" rx="30" ry="19" fill="#f4f6f8" stroke="#bbc7ca" />
+        <ellipse cx="195" cy="164" rx="42" ry="20" />
+        <ellipse cx="283" cy="152" rx="35" ry="16" class="hero-desktop-cluster" fill="#e5f4ed" stroke="#287c6a" stroke-width="1" />
+      </g>
+      <g fill="none" stroke="#748f99" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M72 152 91 162 108 153" transform="translate(20 0)" />
+        <path d="M172 160 C176 154 178 150 183.5 150 C192 150 198 164 206.5 164 C212 164 214 160 218 154" transform="translate(0 7)" />
+        <path d="M270 151 283 164 297 148 312 159" transform="translate(-8 -4)" />
+      </g>
+      <g stroke="#fff" stroke-width="1">
+        <circle cx="72" cy="152" r="4.5" fill="#12bdb7" transform="translate(20 0)" /><circle cx="91" cy="162" r="4.5" fill="#3998d5" transform="translate(20 0)" /><circle cx="108" cy="153" r="4.5" fill="#5c176f" transform="translate(20 0)" />
+        <circle cx="172" cy="160" r="4.5" fill="#12bdb7" transform="translate(0 7)" /><circle cx="183.5" cy="150" r="4.5" fill="#3998d5" transform="translate(0 7)" /><circle cx="195" cy="157" r="4.5" fill="#76502e" transform="translate(0 7)" /><circle cx="206.5" cy="164" r="4.5" fill="#5c176f" transform="translate(0 7)" /><circle cx="218" cy="154" r="4.5" fill="#13bdb7" transform="translate(0 7)" />
+        <circle cx="270" cy="151" r="4.5" fill="#3998d5" transform="translate(-8 -4)" /><circle cx="283" cy="164" r="4.5" fill="#12bdb7" transform="translate(-8 -4)" /><circle cx="297" cy="148" r="4.5" fill="#5c176f" transform="translate(-8 -4)" /><circle cx="312" cy="159" r="4.5" fill="#76502e" transform="translate(-8 -4)" />
+      </g>
+  </g>
+  <text transform="translate(1412 400) rotate(-15)" text-anchor="end" fill="#203643" font-size="13.04" font-weight="600">KNOWLEDGE DISCOVERY</text>
+  </g>
+  </svg>

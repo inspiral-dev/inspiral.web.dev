@@ -22,7 +22,14 @@ pnpm-debug.log*
 zarchive/
 
 # local review output
-artifacts/
+artifacts/*
+!artifacts/gtm-first-conversation/
+artifacts/gtm-first-conversation/*
+!artifacts/gtm-first-conversation/inspiral-board-slideshow/
+artifacts/gtm-first-conversation/inspiral-board-slideshow/**/__pycache__/
+artifacts/gtm-first-conversation/inspiral-board-slideshow/**/.hyperframes/
+artifacts/gtm-first-conversation/inspiral-board-slideshow/*preview/
+artifacts/gtm-first-conversation/inspiral-board-slideshow/check.json
 playwright-report/
 test-results/
 coverage/

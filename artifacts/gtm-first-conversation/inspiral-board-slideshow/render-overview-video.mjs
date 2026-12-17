@@ -1,11 +1,49 @@
 // Capture the approved slideshow as a linear viewing copy. The slideshow
 // itself remains the editable, interactive source of truth.
 import { chromium } from 'playwright';
-import { mkdir, link, rm } from 'node:fs/promises';
-import { join } from 'node:path';
+import { createReadStream } from 'node:fs';
+import { mkdir, link, rm, stat } from 'node:fs/promises';
+import { createServer } from 'node:http';
+import { extname, join, resolve, sep } from 'node:path';
 import { performance } from 'node:perf_hooks';
 
-const url = process.env.INSPIRAL_PRESENTATION_URL ?? 'http://localhost:4321/presentation/index.html?mode=audience';
+// Serve the disk-only source on a loopback port while rendering. The slideshow
+// player needs an HTTP origin to seek its timeline and play the demo videos.
+const root = resolve(import.meta.dirname);
+const mime = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.mp4': 'video/mp4', '.woff2': 'font/woff2' };
+let localServer;
+let url = process.env.INSPIRAL_PRESENTATION_URL;
+if (!url) {
+  localServer = createServer(async (request, response) => {
+    const path = resolve(root, `.${decodeURIComponent(new URL(request.url, 'http://localhost').pathname)}`);
+    if (path !== root && !path.startsWith(root + sep)) {
+      response.writeHead(403).end();
+      return;
+    }
+    try {
+      const file = (await stat(path)).isDirectory() ? join(path, 'index.html') : path;
+      const size = (await stat(file)).size;
+      const match = /^bytes=(\d+)-(\d*)$/.exec(request.headers.range ?? '');
+      const start = match ? Number(match[1]) : 0;
+      const end = match && match[2] ? Math.min(Number(match[2]), size - 1) : size - 1;
+      if (start > end || start >= size) {
+        response.writeHead(416, { 'Content-Range': `bytes */${size}` }).end();
+        return;
+      }
+      response.writeHead(match ? 206 : 200, {
+        'Content-Type': mime[extname(file)] ?? 'application/octet-stream',
+        'Content-Length': end - start + 1,
+        'Accept-Ranges': 'bytes',
+        ...(match ? { 'Content-Range': `bytes ${start}-${end}/${size}` } : {}),
+      });
+      createReadStream(file, { start, end }).pipe(response);
+    } catch {
+      response.writeHead(404).end();
+    }
+  });
+  await new Promise(resolve => localServer.listen(0, '127.0.0.1', resolve));
+  url = `http://127.0.0.1:${localServer.address().port}/index.html?mode=audience`;
+}
 const output = process.env.INSPIRAL_FRAMES_DIR ?? '/tmp/inspiral-overview-frames';
 const fps = 15;
 const slides = [
@@ -61,4 +99,5 @@ for (let slide = 0; slide < slides.length; slide++) {
   console.log(`Captured slide ${slide + 1}/${slides.length}: ${seconds}s (${frame} frames total)`);
 }
 await browser.close();
+if (localServer) await new Promise(resolve => localServer.close(resolve));
 console.log(`Captured ${frame} frames at ${fps} fps in ${output}`);

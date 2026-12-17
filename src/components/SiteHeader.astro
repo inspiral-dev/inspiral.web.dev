@@ -1,5 +1,5 @@
 ---
-type CurrentPage = 'home' | 'meaning' | 'knowledge-discovery' | 'organizational-memory' | 'quality-control' | 'shared-operations' | 'inspiral-app' | 'knowledge-explorer' | 'knowledge-mcp' | 'contentstudio' | 'use-cases' | 'architecture' | 'roadmap' | 'about';
+type CurrentPage = 'home' | 'meaning' | 'knowledge-discovery' | 'organizational-memory' | 'quality-control' | 'shared-operations' | 'inspiral-app' | 'knowledge-explorer' | 'knowledge-mcp' | 'contentstudio' | 'use-cases' | 'architecture' | 'overview' | 'roadmap' | 'about';
 interface Props { currentPage?: CurrentPage }
 const { currentPage = 'home' } = Astro.props;
 const isHome = currentPage === 'home';
@@ -47,7 +47,7 @@ const homeSection = (id: string) => `${isHome ? '' : '/'}#${id}`;
       <div class="mega-panel-head"><strong>Resources</strong><button type="button" data-menu-close aria-label="Close Resources menu">×</button></div>
       <div class="mega-resource-list">
         <a class="mega-item" href="/architecture" aria-current={currentPage === 'architecture' ? 'page' : undefined}><strong>Architecture</strong><span class="mega-description">How Inspiral's technologies work together.</span></a>
-        <a class="mega-item" href="/presentation/index.html"><strong>Presentation</strong><span class="mega-description">Explore the Inspiral product story.</span></a>
+        <a class="mega-item" href="/overview" aria-current={currentPage === 'overview' ? 'page' : undefined}><strong>Overview</strong><span class="mega-description">Watch Inspiral in use and explore the product story.</span></a>
         <a class="mega-item" href="/roadmap" aria-current={currentPage === 'roadmap' ? 'page' : undefined}><strong>Roadmap</strong><span class="mega-description">What can be explored now and what is planned.</span></a>
       </div>
     </div>

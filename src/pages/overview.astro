@@ -1,0 +1,66 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+---
+<SiteLayout title="Overview — Inspiral" description="Watch Inspiral in use and explore the product story." currentPage="overview">
+  <main id="main" class="brief-page overview-page">
+    <p class="brief-eyebrow">Overview</p>
+    <h1>Build on what your business already knows.</h1>
+    <p class="brief-lead">Reusable business knowledge for people and AI agents.</p>
+
+    <div class="overview-intro">
+      <p>Controlled agentic workflows develop qualified knowledge. These recordings show it in use.</p>
+      <a class="overview-deck-link" href="/presentation/index.html">Open the 12-slide presentation <span aria-hidden="true">↗</span></a>
+    </div>
+
+    <section class="overview-videos" aria-labelledby="overview-videos-heading">
+      <h2 id="overview-videos-heading">Inspiral in use</h2>
+      <div class="overview-video-grid">
+        <article class="overview-video-card overview-video-card--phone">
+          <div class="overview-video-copy"><span>01 / Ask</span><h3>AI agents use qualified knowledge.</h3><p>ChatGPT asks Inspiral Knowledge about RAG and Organizational Memory.</p></div>
+          <div class="overview-video-surface">
+            <video controls preload="metadata" poster="/videos/inspiral-knowledge-chatgpt-demo-poster.jpg" aria-label="ChatGPT using Inspiral Knowledge" src="/videos/inspiral-knowledge-chatgpt-demo-10s.mp4"></video>
+          </div>
+        </article>
+        <article class="overview-video-card overview-video-card--studio">
+          <div class="overview-video-copy"><span>02 / Develop</span><h3>ContentStudio builds on the same foundation.</h3><p>A selected knowledge cluster becomes a source-linked Article.</p></div>
+          <div class="overview-video-surface">
+            <video controls preload="metadata" poster="/videos/content-studio-demo-poster.jpg" aria-label="ContentStudio develops an article from a selected knowledge cluster" src="/videos/content-studio-demo-v2.mp4"></video>
+          </div>
+        </article>
+      </div>
+    </section>
+    <a class="overview-deck-link overview-deck-link--mobile" href="/presentation/index.html">Open the 12-slide presentation <span aria-hidden="true">↗</span></a>
+  </main>
+</SiteLayout>
+
+<style>
+  .overview-page h1 { max-width: 16ch; }
+  .overview-page .brief-lead { margin-bottom: 1.75rem; }
+  .overview-intro { display: flex; align-items: center; justify-content: space-between; gap: 2rem; padding: 1.5rem 0 2.5rem; border-top: 1px solid var(--line); }
+  .overview-intro p { max-width: 46rem; margin: 0; color: var(--body); font-size: clamp(1rem, 1.35vw, 1.16rem); line-height: 1.55; }
+  .overview-deck-link { flex: none; display: inline-flex; align-items: center; gap: .65rem; padding: .85rem 1.1rem; border: 1px solid #91b8aa; border-radius: .65rem; color: var(--teal); font-weight: 700; text-decoration: none; }
+  .overview-deck-link:hover, .overview-deck-link:focus-visible { background: #ecf5f0; }
+  .overview-deck-link--mobile { display: none; }
+  .overview-videos { border-top: 1px solid var(--line); padding-top: 2.2rem; }
+  .overview-videos h2 { margin: 0 0 1.3rem; font-family: var(--serif); font-size: clamp(2rem, 3.5vw, 3.25rem); font-weight: 600; line-height: 1.1; }
+  .overview-video-grid { display: grid; grid-template-columns: minmax(16rem, .78fr) minmax(0, 1.4fr); gap: 1.2rem; align-items: stretch; }
+  .overview-video-card { display: flex; flex-direction: column; min-width: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 1rem; background: #fffefa; }
+  .overview-video-copy { padding: 1.3rem 1.45rem 1.2rem; }
+  .overview-video-copy span { color: var(--teal); font-size: .77rem; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; }
+  .overview-video-copy h3 { margin: .55rem 0 .4rem; color: var(--ink); font-family: var(--serif); font-size: clamp(1.5rem, 2.1vw, 2.1rem); font-weight: 600; line-height: 1.12; }
+  .overview-video-copy p { margin: 0; color: var(--body); line-height: 1.5; }
+  .overview-video-surface { flex: 1; display: flex; align-items: center; justify-content: center; min-height: 24rem; padding: 1.1rem; background: #f1f6f3; }
+  .overview-video-surface video { display: block; width: 100%; max-height: 30rem; border: 1px solid #c9d8d0; border-radius: .7rem; background: #111; object-fit: contain; }
+  .overview-video-card--phone video { width: auto; max-width: 100%; }
+  @media (max-width: 850px) {
+    .overview-page h1 { font-size: clamp(2.6rem, 9vw, 3.7rem); }
+    .overview-page .brief-lead { margin-bottom: 1rem; }
+    .overview-intro { padding: .9rem 0 1.4rem; }
+    .overview-intro .overview-deck-link { display: none; }
+    .overview-deck-link--mobile { display: inline-flex; margin-top: 1.5rem; }
+    .overview-videos { padding-top: 1.4rem; }
+    .overview-video-grid { grid-template-columns: 1fr; }
+    .overview-video-surface { min-height: 0; }
+    .overview-video-card--phone video { max-height: 27rem; }
+  }
+</style>

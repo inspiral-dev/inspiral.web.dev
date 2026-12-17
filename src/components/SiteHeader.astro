@@ -26,10 +26,7 @@ const isHome = currentPage === 'home';
           <a class="mega-item" href="/inspiral-app" aria-current={currentPage === 'inspiral-app' ? 'page' : undefined}><span class="mega-item-line"><strong>Inspiral App (macOS)</strong></span><span class="mega-description">Develop and inspect source-grounded knowledge.</span></a>
           <a class="mega-item" href="/contentstudio" aria-current={currentPage === 'contentstudio' ? 'page' : undefined}><span class="mega-item-line"><strong>ContentStudio</strong></span><span class="mega-description">Discover questions and develop source-grounded content.</span></a>
           <h3 class="mega-integrations">Inspiral MCP</h3>
-          <div class="mega-integration-group">
-            <a class="mega-item mega-integrations" href="/knowledge-mcp" aria-current={currentPage === 'knowledge-mcp' ? 'page' : undefined}><span class="mega-item-line"><strong>Knowledge MCP</strong><small class="mega-badge">Internal use</small></span></a>
-            <div class="mega-integration-child"><strong>ChatGPT</strong><small class="mega-badge">Internal use</small></div>
-          </div>
+          <a class="mega-item mega-item--mcp" href="/knowledge-mcp" aria-current={currentPage === 'knowledge-mcp' ? 'page' : undefined}><span class="mega-item-line"><strong>Knowledge MCP</strong><small class="mega-badge">Internal use</small></span><span class="mega-integration-note">ChatGPT integration</span></a>
         </section>
         <section class="mega-column" aria-labelledby="operate-menu-heading">
           <h2 id="operate-menu-heading">Control and Operate</h2>
@@ -37,7 +34,6 @@ const isHome = currentPage === 'home';
           <a class="mega-item" href="/shared-operations" aria-current={currentPage === 'shared-operations' ? 'page' : undefined}><strong>Shared Operations</strong><span class="mega-description">Track runs, usage, recovery, and decisions.</span><span class="mega-features"><small>Durable workflows</small><small>AI FinOps</small><small>Run recovery</small></span></a>
         </section>
       </div>
-      <a class="mega-mobile-roadmap" href="/roadmap">View roadmap <span aria-hidden="true">→</span></a>
     </div>
     <a class="mega-top-link" href="/use-cases" aria-current={currentPage === 'use-cases' ? 'page' : undefined}>Use Cases</a>
     <button class="mega-trigger" type="button" data-menu-trigger="resources" aria-expanded="false" aria-controls="resources-panel">Resources <svg class="nav-chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m4 6 4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg></button>

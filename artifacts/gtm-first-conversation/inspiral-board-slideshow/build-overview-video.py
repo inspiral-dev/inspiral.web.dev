@@ -1,0 +1,51 @@
+"""Encode the 12-slide capture and its approved narration as one MP4."""
+from pathlib import Path
+import subprocess
+
+root = Path(__file__).resolve().parent
+audio = root / "narration"
+frames = Path("/tmp/inspiral-overview-frames")
+output = Path("public/videos/inspiral-overview-full-story.mp4")
+silent = output.with_name("inspiral-overview-visual.tmp.mp4")
+
+clips = [
+    (0, "ai-narration-20261217-221440.wav"),
+    (6, "ai-narration-20261217-221514.wav"),
+    (13, "ai-narration-20261217-221645.wav"),
+    (21, "ai-narration-20261217-221639.wav"),
+    (29, "ai-narration-20261217-221645-2.wav"),
+    (37, "ai-narration-20261217-221646.wav"),
+    (45, "ai-narration-20261217-221646-2.wav"),
+    (53, "ai-narration-20261217-221517.wav"),
+    (90, "ai-narration-20261217-221517-2.wav"),
+    (137, "ai-narration-20261217-221518.wav"),
+    (148, "ai-narration-20261217-221518-2.wav"),
+    (158, "ai-narration-20261217-221646-3.wav"),
+]
+
+subprocess.run([
+    "ffmpeg", "-hide_banner", "-loglevel", "error", "-y",
+    "-framerate", "15", "-i", str(frames / "frame-%06d.jpg"),
+    "-c:v", "libx264", "-preset", "medium", "-crf", "21",
+    "-pix_fmt", "yuv420p", "-movflags", "+faststart", "-an", str(silent),
+], check=True)
+
+command = ["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-i", str(silent)]
+for _, name in clips:
+    command += ["-i", str(audio / name)]
+filters = [
+    f"[{index}:a]adelay={start * 1000},aformat=sample_rates=48000:channel_layouts=mono[a{index}]"
+    for index, (start, _) in enumerate(clips, 1)
+]
+filters.append(
+    "".join(f"[a{index}]" for index in range(1, len(clips) + 1))
+    + f"amix=inputs={len(clips)}:normalize=0:duration=longest,atrim=0:166,alimiter=limit=0.9[aout]"
+)
+command += [
+    "-filter_complex", ";".join(filters), "-map", "0:v:0", "-map", "[aout]",
+    "-c:v", "copy", "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart",
+    str(output),
+]
+subprocess.run(command, check=True)
+silent.unlink()
+print(output)

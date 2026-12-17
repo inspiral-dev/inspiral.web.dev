@@ -46,8 +46,8 @@ const homeSection = (id: string) => `${isHome ? '' : '/'}#${id}`;
     <div id="resources-panel" class="mega-panel mega-panel--resources" hidden>
       <div class="mega-panel-head"><strong>Resources</strong><button type="button" data-menu-close aria-label="Close Resources menu">×</button></div>
       <div class="mega-resource-list">
-        <a class="mega-item" href="/architecture" aria-current={currentPage === 'architecture' ? 'page' : undefined}><strong>Architecture</strong><span class="mega-description">How Inspiral's technologies work together.</span></a>
         <a class="mega-item" href="/overview" aria-current={currentPage === 'overview' ? 'page' : undefined}><strong>Overview</strong><span class="mega-description">Watch Inspiral in use and explore the product story.</span></a>
+        <a class="mega-item" href="/architecture" aria-current={currentPage === 'architecture' ? 'page' : undefined}><strong>Architecture</strong><span class="mega-description">How Inspiral's technologies work together.</span></a>
         <a class="mega-item" href="/roadmap" aria-current={currentPage === 'roadmap' ? 'page' : undefined}><strong>Roadmap</strong><span class="mega-description">What can be explored now and what is planned.</span></a>
       </div>
     </div>

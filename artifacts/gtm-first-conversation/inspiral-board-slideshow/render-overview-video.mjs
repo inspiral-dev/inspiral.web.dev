@@ -16,7 +16,7 @@ const slides = [
   { seconds: 8, animated: true },
   { seconds: 8, animated: true },
   { seconds: 8, animated: false },
-  { seconds: 37, animated: true },
+  { seconds: 18, animated: true },
   { seconds: 47, animated: true },
   { seconds: 11, animated: false },
   { seconds: 10, animated: false },
@@ -36,6 +36,17 @@ let frame = 0;
 for (let slide = 0; slide < slides.length; slide++) {
   const { seconds, animated } = slides[slide];
   await page.evaluate(index => document.querySelector('hyperframes-slideshow').controller.goToSlide(index), slide);
+  if (slide === 7) {
+    // The interactive deck intentionally replays this demo. The linear film
+    // shows one complete pass, including its three timed holds.
+    const composition = page.frames().find(frame => frame.url().includes('/composition/index.html'));
+    await composition.locator('#knowledge-demo-video').waitFor();
+    await composition.evaluate(() => {
+      document.querySelector('#knowledge-demo-video').addEventListener('ended', event => {
+        event.stopImmediatePropagation();
+      }, { capture: true });
+    });
+  }
   if (!animated) await page.waitForTimeout(350);
   const count = Math.round(seconds * fps);
   const first = join(output, `frame-${String(frame).padStart(6, '0')}.jpg`);

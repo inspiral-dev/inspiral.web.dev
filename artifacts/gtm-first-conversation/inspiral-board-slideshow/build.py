@@ -89,6 +89,7 @@ shutil.copyfile(DISCOVERY_RUN_SOURCE, DISCOVERY_RUN_OUTPUT)
 
 # Homepage and slide 5 use the exact same static, capability-focused illustration.
 shutil.copyfile(ROOT / "src/assets/organizational-memory-master.svg", FONT_OUTPUT / "organizational-memory-master.svg")
+shutil.copyfile(ROOT / "public/favicon.svg", FONT_OUTPUT / "inspiral-logo.svg")
 
 template = TEMPLATE.read_text()
 hero_copy = json.loads((ROOT / "src/assets/hero-copy.json").read_text())

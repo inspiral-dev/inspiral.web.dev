@@ -14,6 +14,8 @@
       #why-slide, #meaning-slide, #memory-slide, #discovery-slide, #knowledge-discovery-only, #knowledge-discovery-copy { opacity: 0; pointer-events: none; }
       .clip { position: absolute; inset: 0; }
       .eyebrow { position: absolute; top: 65px; left: 100px; font: 700 34px/1.2 'Inspiral DM Sans', Arial, sans-serif; letter-spacing: .06em; color: #1f6b5e; }
+      .clip > .eyebrow, #knowledge-discovery-only .eyebrow, #knowledge-discovery-copy .eyebrow, .brand { padding-left: 60px; }
+      .clip > .eyebrow::before, #knowledge-discovery-only .eyebrow::before, #knowledge-discovery-copy .eyebrow::before, .brand::before { content: ''; position: absolute; left: 0; top: -6px; width: 48px; height: 48px; background: url('assets/inspiral-logo.svg') center / contain no-repeat; }
       .rule { position: absolute; top: 126px; left: 100px; right: 100px; height: 2px; background: #d1d6d4; }
       :is(#why-slide, #meaning-slide, #memory-slide, #discovery-slide, #knowledge-discovery-only, #knowledge-discovery-copy) .eyebrow { top: 55px; left: 90px; }
       :is(#why-slide, #meaning-slide, #memory-slide, #discovery-slide, #knowledge-discovery-only, #knowledge-discovery-copy) .rule { top: 116px; left: 90px; right: 90px; }

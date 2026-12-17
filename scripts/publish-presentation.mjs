@@ -15,6 +15,7 @@ const files = [
   'composition/assets/content-studio-demo-v2.mp4',
   'composition/assets/dm-sans-latin.woff2',
   'composition/assets/hero-master.svg',
+  'composition/assets/inspiral-logo.svg',
   'composition/assets/inspiral-knowledge-chatgpt-demo-10s.mp4',
   'composition/assets/inspiral-knowledge-chatgpt-demo-poster.jpg',
   'composition/assets/knowledge-discovery-only.svg',

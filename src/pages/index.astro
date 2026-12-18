@@ -121,24 +121,14 @@ const useCases = [
         <article id="ai-agent" aria-labelledby="agent-title">
           <h3 id="agent-title"><span>ChatGPT with Inspiral</span><span class="example-qualifier">Product demo</span></h3>
           <figure class="demo-video-frame demo-video-frame--phone">
-            <div class="demo-playback" hidden>
-              <button class="demo-play-toggle" type="button">Play demo</button>
-              <input class="demo-seek" type="range" min="0" max="1000" value="0" disabled aria-label="Seek ChatGPT demo" />
-              <span class="demo-time" aria-live="off">0:00 / 0:00</span>
-            </div>
-            <video controls playsinline preload="none" poster="/videos/inspiral-knowledge-chatgpt-demo-poster.jpg" aria-label="ChatGPT using Inspiral Knowledge" src="/videos/inspiral-knowledge-chatgpt-demo-10s.mp4"></video>
+            <video controls playsinline preload="metadata" poster="/videos/inspiral-knowledge-chatgpt-demo-poster.jpg" aria-label="ChatGPT using Inspiral Knowledge" src="/videos/inspiral-knowledge-chatgpt-demo-10s.mp4"></video>
             <figcaption>Ask questions using qualified Inspiral knowledge.</figcaption>
           </figure>
         </article>
         <article id="contentstudio-demo" aria-labelledby="studio-demo-title">
           <h3 id="studio-demo-title"><span>ContentStudio</span><span class="example-qualifier">Product demo</span></h3>
           <figure class="demo-video-frame demo-video-frame--studio">
-            <div class="demo-playback" hidden>
-              <button class="demo-play-toggle" type="button">Play demo</button>
-              <input class="demo-seek" type="range" min="0" max="1000" value="0" disabled aria-label="Seek ContentStudio demo" />
-              <span class="demo-time" aria-live="off">0:00 / 0:00</span>
-            </div>
-            <video controls playsinline preload="none" poster="/videos/content-studio-demo-poster.jpg" aria-label="ContentStudio develops an article from a selected knowledge cluster" src="/videos/content-studio-demo-v2.mp4"></video>
+            <video controls playsinline preload="metadata" poster="/videos/content-studio-demo-poster.jpg" aria-label="ContentStudio develops an article from a selected knowledge cluster" src="/videos/content-studio-demo-v2.mp4"></video>
             <figcaption>Agentic workflows develop content from qualified knowledge, with checks and human approval.</figcaption>
           </figure>
         </article>
@@ -450,42 +440,6 @@ const useCases = [
   window.addEventListener('hashchange', followExampleLink);
   followExampleLink();
   const demoVideos = document.querySelectorAll<HTMLVideoElement>('.use-examples video');
-  function formatDemoTime(seconds: number) {
-    if (!Number.isFinite(seconds)) return '0:00';
-    const rounded = Math.floor(seconds);
-    return `${Math.floor(rounded / 60)}:${String(rounded % 60).padStart(2, '0')}`;
-  }
-  demoVideos.forEach(video => {
-    const frame = video.closest<HTMLElement>('.demo-video-frame');
-    const playback = frame?.querySelector<HTMLElement>('.demo-playback');
-    const toggle = playback?.querySelector<HTMLButtonElement>('.demo-play-toggle');
-    const seek = playback?.querySelector<HTMLInputElement>('.demo-seek');
-    const time = playback?.querySelector<HTMLElement>('.demo-time');
-    if (!playback || !toggle || !seek || !time) return;
-    const update = () => {
-      const duration = Number.isFinite(video.duration) ? video.duration : 0;
-      seek.disabled = duration <= 0;
-      seek.value = duration > 0 ? String(Math.round(video.currentTime / duration * 1000)) : '0';
-      time.textContent = `${formatDemoTime(video.currentTime)} / ${formatDemoTime(duration)}`;
-      toggle.textContent = video.ended ? 'Replay demo' : video.paused ? 'Play demo' : 'Pause demo';
-    };
-    toggle.addEventListener('click', () => {
-      if (!video.paused) { video.pause(); return; }
-      if (video.ended) video.currentTime = 0;
-      video.play().catch(update);
-    });
-    seek.addEventListener('input', () => {
-      if (Number.isFinite(video.duration) && video.duration > 0) {
-        video.currentTime = Number(seek.value) / 1000 * video.duration;
-      }
-    });
-    for (const event of ['loadedmetadata', 'timeupdate', 'play', 'pause', 'ended']) {
-      video.addEventListener(event, update);
-    }
-    video.controls = false;
-    playback.hidden = false;
-    update();
-  });
   demoVideos.forEach(video => video.addEventListener('play', () => {
     demoVideos.forEach(other => { if (other !== video) other.pause(); });
   }));
@@ -522,13 +476,6 @@ const useCases = [
   .use-section .use-video-examples { grid-template-columns:minmax(0,.65fr) minmax(0,1.35fr); }
   .use-video-examples article { display:flex; flex-direction:column; }
   .use-video-examples .demo-video-frame { flex:1; display:flex; flex-direction:column; justify-content:center; gap:1rem; padding:1.25rem; background:#fffefa; }
-  .demo-playback { display:grid; grid-template-columns:auto minmax(3rem,1fr) auto; align-items:center; gap:.75rem; width:100%; max-width:38rem; margin-inline:auto; font-family:var(--sans); }
-  .demo-playback[hidden] { display:none; }
-  .demo-play-toggle { min-height:2.5rem; padding:.45rem .85rem; border:1px solid #87b2a3; border-radius:999px; background:#edf5ef; color:#1f6b5e; font:600 .875rem/1.2 var(--sans); cursor:pointer; }
-  .demo-play-toggle:hover, .demo-play-toggle:focus-visible { background:#dceee3; }
-  .demo-seek { width:100%; min-width:0; margin:0; accent-color:#1f6b5e; cursor:pointer; }
-  .demo-seek:disabled { cursor:default; }
-  .demo-time { color:#596366; font-size:.8125rem; font-variant-numeric:tabular-nums; white-space:nowrap; }
   .demo-video-frame video { display:block; width:100%; height:auto; object-fit:contain; border:1px solid #cbd8d0; border-radius:.75rem; background:#fffefa; }
   .demo-video-frame--phone video { max-height:30rem; width:auto; max-width:100%; margin:auto; }
   .demo-video-frame figcaption { margin:0; color:#596366; font:400 .875rem/1.4 var(--sans); text-align:center; }
@@ -537,9 +484,6 @@ const useCases = [
     .use-video-examples article { grid-area:auto; }
     .use-section:has([aria-controls="ai-agent"][aria-pressed="true"]) #contentstudio-demo,
     .use-section:has([aria-controls="contentstudio-demo"][aria-pressed="true"]) #ai-agent { display:none; }
-    .demo-playback { gap:.5rem; }
-    .demo-play-toggle { padding-inline:.65rem; }
-    .demo-time { font-size:.75rem; }
     .demo-video-frame--phone video { max-height:28rem; }
   }
 </style>

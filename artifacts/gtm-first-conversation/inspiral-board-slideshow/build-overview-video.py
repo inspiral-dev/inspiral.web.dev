@@ -38,7 +38,7 @@ clips = [
     (139, "ai-narration-20261217-221518-2.wav"),
     (149, "ai-narration-20261217-221646-3.wav"),
     (154.1, "enterprise-roadmap-bridge.wav"),
-    (157, "closing-20261218.wav"),
+    (157, "closing-reference-20261218.wav"),
 ]
 
 if visual_source:

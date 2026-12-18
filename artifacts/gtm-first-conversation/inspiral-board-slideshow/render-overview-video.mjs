@@ -58,6 +58,8 @@ const slides = [
   { seconds: 47, animated: true },
   { seconds: 11, animated: false },
   { seconds: 10, animated: false },
+  { seconds: 10, animated: false },
+  { seconds: 8, animated: false },
   { seconds: 8, animated: false },
 ];
 

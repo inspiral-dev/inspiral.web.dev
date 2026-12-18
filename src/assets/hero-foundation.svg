@@ -143,7 +143,7 @@
         <circle cx="270" cy="151" r="4.5" fill="#3998d5" transform="translate(-8 -4)"/><circle cx="283" cy="164" r="4.5" fill="#12bdb7" transform="translate(-8 -4)"/><circle cx="297" cy="148" r="4.5" fill="#5c176f" transform="translate(-8 -4)"/><circle cx="312" cy="159" r="4.5" fill="#76502e" transform="translate(-8 -4)"/>
       </g>
   </g>
-  <text transform="translate(1412 400) rotate(-15)" text-anchor="end" fill="#203643" font-size="16" font-weight="600">KNOWLEDGE DISCOVERY</text>
+  <text transform="translate(1412 400) rotate(-15)" text-anchor="end" fill="#203643" font-size="16" font-weight="600">KNOWLEDGE CLUSTERS</text>
   <path d="M974.5 346.6V291H1268.6V343.2M1119 356.8V257" fill="none" stroke="#9cafb5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path class="hero-desktop-trace" pathLength="1" d="M974.5 346.6V291H1119V257"/>
   </g>
   <path d="M816 778h166m279 0h160" stroke="#bcc8c9"/>

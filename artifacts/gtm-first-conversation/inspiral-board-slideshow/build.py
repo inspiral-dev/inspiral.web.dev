@@ -55,7 +55,7 @@ cluster_ellipses[0].attrib.pop("class", None)
 cluster_ellipses[0].attrib.update({"fill": "#f4f6f8", "stroke": "#bbc7ca"})
 cluster_ellipses[2].attrib.update({"class": "hero-desktop-cluster", "fill": "#e5f4ed", "stroke": "#287c6a", "stroke-width": "1"})
 for element in discovery.iter(f"{{{namespace}}}text"):
-    if (element.text or "").strip() == "KNOWLEDGE DISCOVERY":
+    if (element.text or "").strip() == "KNOWLEDGE CLUSTERS":
         # Keep the label at its original position on the unchanged plate.
         # The extracted slide SVG is displayed at a larger scale than the hero.
         element.set("font-size", str(round(float(element.get("font-size", "16")) * (870 / 726) / (1000 / 680), 2)))
@@ -68,7 +68,7 @@ discovery_root = ET.Element(f"{{{namespace}}}svg", {
     "font-family": source_root.get("font-family", "Arial, Helvetica, sans-serif"),
     "viewBox": "780 350 680 225",
     "role": "img",
-    "aria-label": "Knowledge Discovery layer with three bounded knowledge clusters",
+    "aria-label": "Knowledge Clusters layer with three bounded clusters",
 })
 discovery_root.append(defs)
 discovery_root.append(discovery)

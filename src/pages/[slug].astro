@@ -53,6 +53,15 @@ const description = 'Meaning identifies and validates business interpretations i
         </figure>
       </section>
 
+      <section class="capability-section meaning-video-section" aria-labelledby="meaning-video-heading">
+        <div class="meaning-video-heading">
+          <small>Meaning in action</small>
+          <h2 id="meaning-video-heading">From source passage to checked meaning.</h2>
+          <p>Watch the Bounded AI capability document move through Source Readiness, Meaning and source-linked review.</p>
+        </div>
+        <video controls playsinline preload="metadata" poster="/videos/inspiral-meaning-story-poster.jpg" aria-label="Narrated Meaning demonstration, 1 minute 8 seconds" src="/videos/inspiral-meaning-story.mp4"></video>
+      </section>
+
       <section class="capability-section" id="meaning-example" aria-labelledby="validation-heading">
         <div>
           <h2 id="validation-heading">Why this counts as a Problem.</h2>
@@ -130,3 +139,11 @@ const description = 'Meaning identifies and validates business interpretations i
     </main>
   </div>
 </SiteLayout>}
+
+<style>
+  .meaning-video-section { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(1rem, 2vw, 1.5rem); }
+  .meaning-video-heading { max-width: 52rem; }
+  .meaning-video-heading h2 { margin: .4rem 0 .65rem; }
+  .meaning-video-heading p { margin: 0; }
+  .meaning-video-section video { display: block; width: 100%; max-width: 1100px; height: auto; aspect-ratio: 1782 / 1080; margin-inline: auto; border: 1px solid #c9d8d0; border-radius: .8rem; background: #fffefa; }
+</style>

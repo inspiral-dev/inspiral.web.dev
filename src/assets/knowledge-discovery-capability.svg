@@ -1,9 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 620" role="img" aria-label="Knowledge Discovery researches a path from Capability through Problem and Risk to Consequence" aria-describedby="kd-opt3-desc" preserveAspectRatio="xMidYMid meet">
+<svg xmlns="http://www.w3.org/2000/svg" id="knowledge-discovery-capability-art" viewBox="0 0 720 620" role="img" aria-label="Knowledge Discovery researches a path from Capability through Problem and Risk to Consequence" aria-describedby="kd-opt3-desc" preserveAspectRatio="xMidYMid meet">
   <desc id="kd-opt3-desc">A possible Risk-to-Consequence link is researched. The supported link solidifies and the cluster boundary expands to include Consequence.</desc>
 
   <defs>
     <style>
-      :root {
+      #knowledge-discovery-capability-art {
         --ink: #172126;
         --muted: #7c8589;
         --muted-light: #c8cecf;

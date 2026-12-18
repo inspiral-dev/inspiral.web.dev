@@ -1,10 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 620" role="img" aria-labelledby="meaning-cycle-title meaning-cycle-desc" preserveAspectRatio="xMidYMid meet">
+<svg xmlns="http://www.w3.org/2000/svg" id="meaning-capability-art" viewBox="0 0 900 620" role="img" aria-labelledby="meaning-cycle-title meaning-cycle-desc" preserveAspectRatio="xMidYMid meet">
   <title id="meaning-cycle-title">Different business sources reveal distinct meanings</title>
   <desc id="meaning-cycle-desc">A capability document in the center states a proposition about reduced drift and its baseline condition. A cyber policy requires screen locking to reduce the risk of data leaks. A formula specification calls for testing a sample for the active ingredient.</desc>
 
   <defs>
     <style>
-      :root {
+      #meaning-capability-art {
         --ink: #172126;
         --muted: #778187;
         --passage: #c8cdce;

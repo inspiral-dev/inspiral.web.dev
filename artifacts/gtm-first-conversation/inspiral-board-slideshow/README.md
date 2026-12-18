@@ -11,6 +11,8 @@ Shared Operations, Technology architecture, Roadmap, closing contact.
 Slides 10 and 11 separate the original nine capabilities while retaining its
 icons, embedded fonts and colours.
 Existing demo pauses and replay behavior remain.
+Meaning opens on the Capability example for the narrated hold, then cycles to
+the other sources. The homepage SVG keeps its own animation timing.
 The original full layered SVG stays on Organizational Memory.
 
 Run `python3 build.py` after changing shared assets or slide sources.

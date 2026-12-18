@@ -16,7 +16,7 @@ removes quiet end holds after the audio is assembled. The untouched WAVs in
 | 94.8 | `enterprise-contentstudio-approval.wav` | The workflow presents the article for human approval. |
 | 106.3 | `enterprise-contentstudio-published.wav` | The published article keeps its source context available to readers. |
 | 154.1 | `enterprise-roadmap-bridge.wav` | Each builds on the same knowledge foundation. |
-| 157 | `closing-reference-shiftby-20261218.wav` | ShiftBy uses Inspiral internally to develop content. This is a reference solution and architecture. |
+| 157 | `closing-reference-website-20261218.wav` | ShiftBy uses Inspiral internally as a reference solution. For more details, visit inspiral.dev. |
 
 The ContentStudio recording shows an Article. The other formats in the
 introductory line are potential reviewable outputs, not outputs demonstrated

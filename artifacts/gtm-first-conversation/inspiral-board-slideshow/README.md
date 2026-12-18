@@ -18,9 +18,10 @@ Run `npx hyperframes present ./composition` to present. The HTML composition is
 also the video source; rebuilding does not export a new MP4 or PowerPoint file.
 The 14-slide narrated master is `public/videos/inspiral-overview-full-story.mp4`.
 The enterprise narration WAVs and their cues are in `narration/` and
-`build-overview-video.py`. `tighten-overview-video.py` removes quiet end holds
-from the linear video while preserving the ChatGPT and ContentStudio demo holds.
-(2 minutes 45 seconds). The previous 12-slide cut is preserved in `baselines/`.
+`build-overview-video.py`. `tighten-overview-video.py` leaves a roughly
+1.3-second quiet beat at ordinary slide changes while preserving the ChatGPT
+and ContentStudio demo holds. The current cut is 2 minutes 38 seconds. The
+previous 12-slide cut is preserved in `baselines/`.
 To render it again, run `node render-overview-video.mjs`, then
 `python3 build-overview-video.py` into a temporary MP4, then
 `python3 tighten-overview-video.py TEMP.mp4 FINAL.mp4` from this directory.

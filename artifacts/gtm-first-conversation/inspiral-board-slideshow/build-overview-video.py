@@ -19,17 +19,17 @@ if not visual_source:
         )
 
 clips = [
-    (0, "enterprise-opening.wav"),
+    (0, "enterprise-opening-clear-ai.wav"),
     (6, "enterprise-why.wav"),
     (13, "enterprise-meaning.wav"),
     (21, "ai-narration-20261217-221639.wav"),
     (29, "enterprise-discovery.wav"),
     (37, "enterprise-memory.wav"),
     (45, "enterprise-use-cases.wav"),
-    (53, "ai-narration-20261217-221517.wav"),
-    (71, "enterprise-contentstudio-intro.wav"),
+    (53, "enterprise-chatgpt-clear.wav"),
+    (71, "enterprise-contentstudio-agentic-intro.wav"),
     (86.4, "ai-narration-20261217-223540.wav"),
-    (94.8, "enterprise-contentstudio-approval.wav"),
+    (94.8, "enterprise-contentstudio-agentic-approval.wav"),
     (98.9, "ai-narration-20261217-223540-2.wav"),
     (106.3, "enterprise-contentstudio-published.wav"),
     (110.9, "ai-narration-20261217-223540-3.wav"),

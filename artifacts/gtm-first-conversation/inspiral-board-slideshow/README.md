@@ -16,7 +16,13 @@ The original full layered SVG stays on Organizational Memory.
 Run `python3 build.py` after changing shared assets or slide sources.
 Run `npx hyperframes present ./composition` to present. The HTML composition is
 also the video source; rebuilding does not export a new MP4 or PowerPoint file.
-The 14-slide narrated master is `public/videos/inspiral-overview-full-story.mp4`
+The 14-slide narrated master is `public/videos/inspiral-overview-full-story.mp4`.
+The enterprise narration WAVs and their cues are in `narration/` and
+`build-overview-video.py`. `tighten-overview-video.py` removes quiet end holds
+from the linear video while preserving the ChatGPT and ContentStudio demo holds.
 (2 minutes 45 seconds). The previous 12-slide cut is preserved in `baselines/`.
-To render it again, run `node render-overview-video.mjs` and then
-`python3 build-overview-video.py` from this directory.
+To render it again, run `node render-overview-video.mjs`, then
+`python3 build-overview-video.py` into a temporary MP4, then
+`python3 tighten-overview-video.py TEMP.mp4 FINAL.mp4` from this directory.
+Set `INSPIRAL_VISUAL_SOURCE` on the build step to remux an existing picture
+track without recapturing the slideshow.

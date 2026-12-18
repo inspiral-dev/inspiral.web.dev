@@ -8,40 +8,51 @@ audio = root / "narration"
 frames = Path("/tmp/inspiral-overview-frames")
 output = Path(os.environ.get("INSPIRAL_VIDEO_OUTPUT", "public/videos/inspiral-overview-full-story.mp4"))
 silent = output.with_name("inspiral-overview-visual.tmp.mp4")
+visual_source = os.environ.get("INSPIRAL_VISUAL_SOURCE")
 
 # The cue sheet covers the fourteen-slide, 165-second cut.
-frame_count = len(list(frames.glob("frame-*.jpg")))
-if frame_count != 165 * 15:
-    raise RuntimeError(
-        f"Narration cues cover 165 seconds, but the capture has {frame_count / 15:.1f} seconds."
-    )
+if not visual_source:
+    frame_count = len(list(frames.glob("frame-*.jpg")))
+    if frame_count != 165 * 15:
+        raise RuntimeError(
+            f"Narration cues cover 165 seconds, but the capture has {frame_count / 15:.1f} seconds."
+        )
 
 clips = [
-    (0, "ai-narration-20261217-221440.wav"),
-    (6, "ai-narration-20261217-221514.wav"),
-    (13, "ai-narration-20261217-221645.wav"),
+    (0, "enterprise-opening.wav"),
+    (6, "enterprise-why.wav"),
+    (13, "enterprise-meaning.wav"),
     (21, "ai-narration-20261217-221639.wav"),
-    (29, "ai-narration-20261217-221645-2.wav"),
-    (37, "ai-narration-20261217-221646.wav"),
-    (45, "ai-narration-20261217-221646-2.wav"),
+    (29, "enterprise-discovery.wav"),
+    (37, "enterprise-memory.wav"),
+    (45, "enterprise-use-cases.wav"),
     (53, "ai-narration-20261217-221517.wav"),
-    (71, "ai-narration-20261217-221517-2.wav"),
+    (71, "enterprise-contentstudio-intro.wav"),
     (86.4, "ai-narration-20261217-223540.wav"),
-    (99, "ai-narration-20261217-223540-2.wav"),
-    (110, "ai-narration-20261217-223540-3.wav"),
+    (94.8, "enterprise-contentstudio-approval.wav"),
+    (98.9, "ai-narration-20261217-223540-2.wav"),
+    (106.3, "enterprise-contentstudio-published.wav"),
+    (110.9, "ai-narration-20261217-223540-3.wav"),
     (118, "quality-control-20261218.wav"),
     (129, "shared-operations-20261218.wav"),
     (139, "ai-narration-20261217-221518-2.wav"),
     (149, "ai-narration-20261217-221646-3.wav"),
+    (154.1, "enterprise-roadmap-bridge.wav"),
     (157, "closing-20261218.wav"),
 ]
 
-subprocess.run([
-    "ffmpeg", "-hide_banner", "-loglevel", "error", "-y",
-    "-framerate", "15", "-i", str(frames / "frame-%06d.jpg"),
-    "-c:v", "libx264", "-preset", "medium", "-crf", "21",
-    "-pix_fmt", "yuv420p", "-movflags", "+faststart", "-an", str(silent),
-], check=True)
+if visual_source:
+    subprocess.run([
+        "ffmpeg", "-hide_banner", "-loglevel", "error", "-y",
+        "-i", visual_source, "-map", "0:v:0", "-c:v", "copy", "-an", str(silent),
+    ], check=True)
+else:
+    subprocess.run([
+        "ffmpeg", "-hide_banner", "-loglevel", "error", "-y",
+        "-framerate", "15", "-i", str(frames / "frame-%06d.jpg"),
+        "-c:v", "libx264", "-preset", "medium", "-crf", "21",
+        "-pix_fmt", "yuv420p", "-movflags", "+faststart", "-an", str(silent),
+    ], check=True)
 
 command = ["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-i", str(silent)]
 for _, name in clips:

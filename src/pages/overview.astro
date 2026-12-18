@@ -7,8 +7,15 @@ import SiteLayout from '../layouts/SiteLayout.astro';
     <h1>See Inspiral in action.</h1>
 
     <section class="overview-videos" aria-label="Inspiral product overview">
+      <div class="overview-controls" hidden>
+        <button class="overview-play" type="button">Play video</button>
+        <input class="overview-seek" type="range" min="0" max="1000" value="0" disabled aria-label="Seek overview video" />
+        <span class="overview-time" aria-live="off">0:00 / 0:00</span>
+        <button class="overview-mute" type="button">Mute</button>
+        <button class="overview-fullscreen" type="button">Full screen</button>
+      </div>
       <div class="overview-video-surface">
-        <video controls preload="metadata" poster="/videos/inspiral-overview-full-story-poster.jpg" aria-label="Full Inspiral product overview, narrated, 2 minutes 45 seconds" src="/videos/inspiral-overview-full-story.mp4?v=4"></video>
+        <video controls playsinline preload="metadata" poster="/videos/inspiral-overview-full-story-poster.jpg" aria-label="Full Inspiral product overview, narrated, 2 minutes 45 seconds" src="/videos/inspiral-overview-full-story.mp4?v=4"></video>
       </div>
     </section>
   </main>
@@ -17,9 +24,78 @@ import SiteLayout from '../layouts/SiteLayout.astro';
 <style>
   .overview-page { padding-top: clamp(1.5rem, 3vw, 2.75rem); }
   .overview-page h1 { max-width: none; margin-bottom: clamp(1.25rem, 2vw, 2rem); font-size: clamp(2.5rem, 4vw, 4.25rem); line-height: 1.05; }
+  .overview-controls { display:grid; grid-template-columns:auto minmax(3rem,1fr) auto auto auto; align-items:center; gap:.75rem; margin-bottom:.75rem; font-family:var(--sans); }
+  .overview-controls[hidden] { display:none; }
+  .overview-controls button { min-height:2.5rem; padding:.45rem .85rem; border:1px solid #87b2a3; border-radius:999px; background:#edf5ef; color:#1f6b5e; font:600 .875rem/1.2 var(--sans); cursor:pointer; }
+  .overview-controls button:hover, .overview-controls button:focus-visible { background:#dceee3; }
+  .overview-seek { width:100%; min-width:0; margin:0; accent-color:#1f6b5e; cursor:pointer; }
+  .overview-seek:disabled { cursor:default; }
+  .overview-time { color:#596366; font-size:.8125rem; font-variant-numeric:tabular-nums; white-space:nowrap; }
   .overview-video-surface { overflow: hidden; border: 1px solid #c9d8d0; border-radius: .8rem; background: #111; }
   .overview-video-surface video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #111; }
+  .overview-video-surface:fullscreen { display:grid; place-items:center; }
+  .overview-video-surface:fullscreen video { max-height:100%; }
   @media (max-width: 850px) {
     .overview-page h1 { font-size: clamp(2.35rem, 8vw, 3.25rem); }
   }
+  @media (max-width: 600px) {
+    .overview-controls { grid-template-columns:auto 1fr auto auto; gap:.5rem; }
+    .overview-controls button { padding-inline:.65rem; font-size:.75rem; }
+    .overview-time { font-size:.75rem; }
+    .overview-seek { grid-column:1 / -1; grid-row:2; }
+  }
 </style>
+
+<script>
+  const video = document.querySelector<HTMLVideoElement>('.overview-video-surface video');
+  const controls = document.querySelector<HTMLElement>('.overview-controls');
+  const play = controls?.querySelector<HTMLButtonElement>('.overview-play');
+  const seek = controls?.querySelector<HTMLInputElement>('.overview-seek');
+  const time = controls?.querySelector<HTMLElement>('.overview-time');
+  const mute = controls?.querySelector<HTMLButtonElement>('.overview-mute');
+  const fullscreen = controls?.querySelector<HTMLButtonElement>('.overview-fullscreen');
+  const surface = document.querySelector<HTMLElement>('.overview-video-surface');
+  if (video && controls && play && seek && time && mute && fullscreen && surface) {
+    const formatTime = (seconds: number) => {
+      if (!Number.isFinite(seconds)) return '0:00';
+      const rounded = Math.floor(seconds);
+      return `${Math.floor(rounded / 60)}:${String(rounded % 60).padStart(2, '0')}`;
+    };
+    const update = () => {
+      const duration = Number.isFinite(video.duration) ? video.duration : 0;
+      seek.disabled = duration <= 0;
+      seek.value = duration > 0 ? String(Math.round(video.currentTime / duration * 1000)) : '0';
+      time.textContent = `${formatTime(video.currentTime)} / ${formatTime(duration)}`;
+      play.textContent = video.ended ? 'Replay' : video.paused ? 'Play video' : 'Pause';
+      mute.textContent = video.muted ? 'Unmute' : 'Mute';
+    };
+    const safariVideo = video as HTMLVideoElement & { webkitEnterFullscreen?: () => void; webkitSupportsFullscreen?: boolean };
+    const updateFullscreen = () => {
+      fullscreen.hidden = !surface.requestFullscreen && !safariVideo.webkitSupportsFullscreen;
+    };
+    play.addEventListener('click', () => {
+      if (!video.paused) { video.pause(); return; }
+      if (video.ended) video.currentTime = 0;
+      video.play().catch(update);
+    });
+    seek.addEventListener('input', () => {
+      if (Number.isFinite(video.duration) && video.duration > 0) {
+        video.currentTime = Number(seek.value) / 1000 * video.duration;
+      }
+    });
+    mute.addEventListener('click', () => { video.muted = !video.muted; update(); });
+    fullscreen.addEventListener('click', () => {
+      if (document.fullscreenElement) { document.exitFullscreen(); return; }
+      if (surface.requestFullscreen) { surface.requestFullscreen().catch(() => {}); return; }
+      if (safariVideo.webkitSupportsFullscreen) safariVideo.webkitEnterFullscreen?.();
+    });
+    for (const event of ['loadedmetadata', 'timeupdate', 'play', 'pause', 'ended', 'volumechange']) {
+      video.addEventListener(event, update);
+    }
+    video.addEventListener('loadedmetadata', updateFullscreen);
+    video.controls = false;
+    controls.hidden = false;
+    update();
+    updateFullscreen();
+  }
+</script>

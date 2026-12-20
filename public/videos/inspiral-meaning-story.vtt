@@ -1,0 +1,50 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.020
+ Inspiral connects business sources, meanings, and knowledge clusters for reuse.
+
+2
+00:00:05.020 --> 00:00:09.060
+ First, we import the Bounded AI capability document.
+
+3
+00:00:09.060 --> 00:00:14.000
+ Source readiness prepares its passages, then checks each one in context.
+
+4
+00:00:14.000 --> 00:00:22.000
+ An approved business taxonomy defines the types of meaning Inspiral looks for, such as claims and conditions.
+
+5
+00:00:22.000 --> 00:00:29.940
+ Inspiral uses those definitions to extract meanings from the Bounded AI source passages and link each one to its source.
+
+6
+00:00:29.940 --> 00:00:35.940
+ Within defined instructions, AI extracts one or more meanings from each passage.
+
+7
+00:00:35.940 --> 00:00:40.940
+ Inspiral checks that each result has the required information and form.
+
+8
+00:00:40.940 --> 00:00:45.940
+ Then it checks each meaning against its definition and source passage.
+
+9
+00:00:45.940 --> 00:00:50.940
+ The map shows which meaning types appear in each passage. Let's inspect one.
+
+10
+00:00:50.940 --> 00:00:54.940
+ Here is one extracted meaning beside its source passage.
+
+11
+00:00:54.940 --> 00:00:59.940
+ You can inspect each meaning with its source, conditions, and lineage.
+
+12
+00:00:59.940 --> 00:01:06.940
+ These source-linked meanings are ready for knowledge discovery to qualify connections and form clusters.
+

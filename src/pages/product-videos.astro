@@ -18,14 +18,22 @@ const videos = [
     poster: '/videos/inspiral-knowledge-discovery-story-poster.jpg',
     page: '/knowledge-discovery',
   },
+  {
+    title: 'ContentStudio',
+    description: 'Follow qualified knowledge into an agentic content workflow, through quality checks, human review and publication on shiftby.sg.',
+    duration: '2:53',
+    file: 'inspiral-contentstudio-story',
+    poster: '/videos/inspiral-contentstudio-story-poster.jpg',
+    page: '/contentstudio',
+  },
 ];
 ---
-<SiteLayout title="Product Videos — Inspiral" description="Explore narrated Inspiral walkthroughs for Meaning and Knowledge Discovery." currentPage="product-videos">
+<SiteLayout title="Product Videos — Inspiral" description="Explore narrated walkthroughs for Meaning, Knowledge Discovery and ContentStudio." currentPage="product-videos">
   <main id="main" class="brief-page video-library">
     <header class="library-heading">
       <p class="brief-eyebrow">Resources</p>
       <h1>Product Videos</h1>
-      <p class="brief-lead">Explore how Inspiral turns source passages into business meanings and connected knowledge.</p>
+      <p class="brief-lead">Follow source passages through Meaning and Knowledge Discovery, then see how ContentStudio develops reviewed content from qualified knowledge.</p>
     </header>
     <section class="video-grid" aria-label="Capability walkthroughs">
       {videos.map(({ title, description, duration, file, poster, page }, index) => (

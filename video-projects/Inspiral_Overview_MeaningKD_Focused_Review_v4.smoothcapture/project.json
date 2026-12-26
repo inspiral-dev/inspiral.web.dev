@@ -1,0 +1,387 @@
+{
+  "cursorFollowSafeZone" : 0.7,
+  "systemTrackVolume" : 1,
+  "deviceHideNotchEnabled" : false,
+  "motionBlurScreenAmount" : 0.6,
+  "keystrokeAppearDuration" : 0.5,
+  "deviceShadowEnabled" : false,
+  "lensIntensity" : 0.3,
+  "environmentStudioLights" : true,
+  "webcamBackgroundColor" : {
+    "z" : 0.16,
+    "y" : 0.11,
+    "x" : 0.09
+  },
+  "cursorSpringBounce" : 0.2,
+  "deviceShadowLightAzimuth" : 135,
+  "deviceShadowLightElevation" : 72,
+  "cameraLayouts" : [
+
+  ],
+  "cursorLoopEnabled" : false,
+  "micVolumeRegions" : [
+
+  ],
+  "cameraTransforms" : [
+
+  ],
+  "createdDate" : "2026-12-26T19:07:54Z",
+  "keystrokeHoldDuration" : 1,
+  "keystrokeDisplayEnabled" : false,
+  "environmentDepthOfFieldAmount" : 0.5,
+  "environmentExposure" : 1,
+  "fireSpeed" : 0.2,
+  "webcamBorderWidth" : 0.015,
+  "keystrokeDisappearDuration" : 0.35,
+  "webcamBackgroundEffect" : "none",
+  "autoZoomGenerated" : false,
+  "backgroundCornerRadius" : 0.06,
+  "cursorAutoHideEnabled" : true,
+  "webcamShape" : "square",
+  "magnifyRadius" : 0.15,
+  "caretFollowEnabled" : false,
+  "recordingAudioVolume" : 1,
+  "environmentRotation" : 150,
+  "webcamShadowOffset" : {
+    "y" : -0.005,
+    "x" : 0
+  },
+  "motionBlurCursorAmount" : 0.6,
+  "cursorLoopDuration" : 1,
+  "magnifyEnabled" : false,
+  "systemTrackMuted" : false,
+  "cursorSpringEnabled" : false,
+  "lastModified" : "2026-12-26T19:07:54Z",
+  "lensRadius" : 0.1,
+  "fireIntensity" : 0.06,
+  "deviceReflectionEnabled" : false,
+  "keystrokePosition" : "Bottom Right",
+  "audioLaneMixes" : [
+
+  ],
+  "systemAudioVolume" : 1,
+  "borderWidth" : 0.01,
+  "zoomEffects" : [
+
+  ],
+  "useEnvironmentAsBackground" : false,
+  "revealFraction" : 0.08,
+  "keystrokeBackgroundOpacity" : 1,
+  "keystrokeMaxVisibleKeys" : 3,
+  "projectName" : "Inspiral_Overview_MeaningKD_Focused_Review_v4",
+  "environmentPitch" : 0,
+  "audioClips" : [
+    {
+      "fadeOut" : 0,
+      "sourceStartTime" : 0,
+      "fadeCurve" : "easeInOut",
+      "delay" : 0,
+      "assetTotalDuration" : 6.625,
+      "fadeIn" : 0,
+      "volume" : 1,
+      "id" : "5D25DCB1-D27B-4E62-BF35-4A3565369983",
+      "kind" : "audio",
+      "originalDuration" : 6.625,
+      "fileName" : "audio-B34D0A9D-4C75-46FA-B4D3-E2EA1DC9AD0B.wav",
+      "name" : "Meaning live proof narration",
+      "speed" : 1,
+      "lockedToPicture" : false,
+      "timelineStartTime" : 20.0666666667
+    },
+    {
+      "fadeOut" : 0,
+      "sourceStartTime" : 0,
+      "fadeCurve" : "easeInOut",
+      "delay" : 0,
+      "assetTotalDuration" : 6.85,
+      "fadeIn" : 0,
+      "volume" : 1,
+      "id" : "73FE3524-3D51-4D2F-B896-8B9EFD8C0275",
+      "kind" : "audio",
+      "originalDuration" : 6.85,
+      "fileName" : "audio-3925A318-03B4-405B-8FFE-D87F3F668385.wav",
+      "name" : "Knowledge Discovery live proof narration",
+      "speed" : 1,
+      "lockedToPicture" : false,
+      "timelineStartTime" : 34.6833333334
+    }
+  ],
+  "effectBlocks" : [
+
+  ],
+  "graphics" : [
+
+  ],
+  "cursorVisualDelay" : 0,
+  "webcamShadowIntensity" : 1,
+  "deviceFrameRect" : {
+    "width" : 1,
+    "y" : 0,
+    "height" : 1,
+    "x" : 0
+  },
+  "webcamBorderStyle" : "solid",
+  "borderGlowEnabled" : false,
+  "voicePreset" : "asRecorded",
+  "webcamCustomPosition" : {
+    "y" : 0,
+    "x" : 0
+  },
+  "borderGradientColor2" : {
+    "z" : 1,
+    "y" : 0.5,
+    "x" : 0.5
+  },
+  "micTrackMuted" : false,
+  "videoSegments" : [
+    {
+      "name" : "Main Segment",
+      "endTime" : 20.0666666667,
+      "originalEndTime" : 20.0666666667,
+      "timelineStartTime" : 0,
+      "isStillImage" : false,
+      "startTime" : 0,
+      "sourceTakeId" : "take-1",
+      "originalStartTime" : 0,
+      "transitionStyle" : "cut",
+      "speed" : 1
+    },
+    {
+      "name" : "Completed Meaning animation hold",
+      "endTime" : 1,
+      "originalEndTime" : 1,
+      "timelineStartTime" : 20.0666666667,
+      "isStillImage" : true,
+      "startTime" : 0,
+      "sourceTakeId" : "take-0236CB7F-0597-423A-8D00-09E8EB1C27D3",
+      "originalStartTime" : 0,
+      "transitionStyle" : "cut",
+      "speed" : 1
+    },
+    {
+      "name" : "Meaning live proof without purpose flash",
+      "endTime" : 6.616666666666666,
+      "originalEndTime" : 6.616666666666666,
+      "timelineStartTime" : 21.0666666667,
+      "isStillImage" : false,
+      "startTime" : 0,
+      "sourceTakeId" : "take-94181D4D-3EA2-4C72-99D5-BBD2C3D0D08C",
+      "originalStartTime" : 0,
+      "transitionStyle" : "cut",
+      "speed" : 1
+    },
+    {
+      "name" : "Main Segment",
+      "endTime" : 34.2666666667,
+      "originalEndTime" : 34.2666666667,
+      "timelineStartTime" : 27.68333333336667,
+      "isStillImage" : false,
+      "startTime" : 27.2666666667,
+      "sourceTakeId" : "take-1",
+      "originalStartTime" : 27.2666666667,
+      "transitionStyle" : "cut",
+      "speed" : 1
+    },
+    {
+      "name" : "Knowledge Discovery live network",
+      "endTime" : 3.4,
+      "originalEndTime" : 3.4,
+      "timelineStartTime" : 34.68333333336666,
+      "isStillImage" : false,
+      "startTime" : 0,
+      "sourceTakeId" : "take-568F89ED-2589-4E21-95FD-09FF7F4A5914",
+      "originalStartTime" : 0,
+      "transitionStyle" : "cut",
+      "speed" : 1
+    },
+    {
+      "name" : "Knowledge Discovery qualified relationship",
+      "endTime" : 3.6,
+      "originalEndTime" : 3.6,
+      "timelineStartTime" : 38.08333333336666,
+      "isStillImage" : false,
+      "startTime" : 0,
+      "sourceTakeId" : "take-C8DB70C8-837D-4D40-ABBC-B84193B60B26",
+      "originalStartTime" : 0,
+      "transitionStyle" : "cut",
+      "speed" : 1
+    },
+    {
+      "name" : "Main Segment",
+      "endTime" : 168.33333333333334,
+      "originalEndTime" : 168.33333333333334,
+      "timelineStartTime" : 41.68333333336666,
+      "isStillImage" : false,
+      "startTime" : 51.2666666667,
+      "sourceTakeId" : "take-1",
+      "originalStartTime" : 51.2666666667,
+      "transitionStyle" : "cut",
+      "speed" : 1
+    }
+  ],
+  "clickSoundProfile" : "crisp",
+  "webcamSize" : 0.2,
+  "webcamBorderGap" : false,
+  "borderGradientColor1" : {
+    "z" : 0.5,
+    "y" : 0.5,
+    "x" : 1
+  },
+  "titles" : [
+
+  ],
+  "motionBlurDeviceAmount" : 0.6,
+  "environmentTableEnabled" : false,
+  "clickSoundVolume" : 0.05,
+  "lensEnabled" : false,
+  "systemAudioDelay" : 0,
+  "webcamGap" : 0.15,
+  "webcamShadowEnabled" : true,
+  "backgroundPadding" : 0.9,
+  "cursorSpringDuration" : 0.3,
+  "deviceReflectionStrength" : 0.35,
+  "fireEnabled" : false,
+  "clickRippleEnabled" : false,
+  "webcamFlipped" : false,
+  "showCursor" : false,
+  "deviceShadowSoftness" : 0.85,
+  "environmentDepthOfFieldEnabled" : true,
+  "annotations" : [
+
+  ],
+  "selectedEnvironmentImage" : "studio_cinematic.exr",
+  "subtitleSize" : 0.08,
+  "keystrokeDisappearBounce" : 0,
+  "deviceShadowStrength" : 0.45,
+  "selectedBackgroundImage" : "",
+  "magnifyScale" : 2,
+  "environmentLightingExposure" : 1,
+  "keystrokePillOpacity" : 1,
+  "keystrokeFont" : 14,
+  "webcamShadowOpacity" : 0.3,
+  "cursorBehavior" : {
+    "stopAtEnd" : false,
+    "hideAfter" : 2,
+    "tiltAmount" : 1,
+    "alwaysPointer" : false,
+    "removeShakes" : true,
+    "stopBeforeEnd" : 1
+  },
+  "borderEnabled" : false,
+  "webcamBorderColor" : {
+    "z" : 1,
+    "y" : 1,
+    "x" : 1
+  },
+  "voiceTrackMuted" : false,
+  "webcamContentOffset" : {
+    "y" : 0,
+    "x" : 0
+  },
+  "motionBlurEnabled" : true,
+  "nestedFrames" : [
+
+  ],
+  "webcamPosition" : "bottomLeft",
+  "cinematicCursorEnabled" : true,
+  "webcamShadowBlur" : 8,
+  "privacyMasking" : {
+    "categories" : 191,
+    "enabled" : false,
+    "customTerms" : [
+
+    ],
+    "allowedValues" : [
+
+    ],
+    "hideFaces" : false
+  },
+  "environmentScreenLightDiffusion" : 0,
+  "keystrokeOverlay" : {
+    "trayFinish" : "black",
+    "modifierFinish" : "graphite",
+    "size" : 0.04148148,
+    "escapeFinish" : "graphite",
+    "anchorX" : 1,
+    "customCategories" : 3,
+    "transition" : "jump",
+    "mode" : "shortcuts",
+    "holdDuration" : 1.2,
+    "style" : "keycap",
+    "keyFinish" : "silver",
+    "opacity" : 1,
+    "maxTypedKeys" : 8,
+    "anchorY" : -1
+  },
+  "keystrokeAppearBounce" : 0.15,
+  "systemVolumeRegions" : [
+    {
+      "endTime" : 27.68333333336667,
+      "gain" : 0,
+      "fadeIn" : 0,
+      "track" : "system",
+      "id" : "C8E3268C-568C-4466-BB8F-8D2CEFEDB1BC",
+      "startTime" : 21.0666666667,
+      "fadeOut" : 0,
+      "curve" : "easeInOut"
+    },
+    {
+      "endTime" : 38.08333333336666,
+      "gain" : 0,
+      "fadeIn" : 0,
+      "track" : "system",
+      "id" : "93908225-58C8-4213-B397-47CDBDCEA035",
+      "startTime" : 34.68333333336666,
+      "fadeOut" : 0,
+      "curve" : "easeInOut"
+    },
+    {
+      "endTime" : 41.68333333336666,
+      "gain" : 0,
+      "fadeIn" : 0,
+      "track" : "system",
+      "id" : "88583A54-CD3C-4929-8468-3AC8E5527428",
+      "startTime" : 38.08333333336666,
+      "fadeOut" : 0,
+      "curve" : "easeInOut"
+    }
+  ],
+  "environmentScreenLight" : 1,
+  "cursorFollowSpringBounce" : 0,
+  "borderGradientEnabled" : false,
+  "cursorFollowSpringDuration" : 0.8,
+  "cursorFollowEnabled" : false,
+  "coverScreenClips" : [
+
+  ],
+  "webcamEnabled" : false,
+  "borderColor" : {
+    "z" : 1,
+    "y" : 1,
+    "x" : 1
+  },
+  "version" : 4,
+  "webcamBorderEnabled" : false,
+  "borderWidthPixels" : 4,
+  "micTrackVolume" : 1,
+  "clickSoundEnabled" : false,
+  "webcamCornerRadius" : 0.25,
+  "voiceTrackVolume" : 1,
+  "captionStyle" : {
+    "highlightColor" : "#FFFFFF",
+    "preset" : "glass",
+    "maxLineCharacters" : 42,
+    "font" : "sfPro",
+    "position" : "bottom",
+    "verticalPosition" : 0.82,
+    "highlight" : "word"
+  },
+  "recordingAudioDelay" : 0,
+  "environmentScreenReflection" : 0,
+  "previewAspectRatio" : "Match Video",
+  "borderGlowIntensity" : 0.5,
+  "subtitlesEnabled" : false,
+  "motionBlurWebcamAmount" : 0.6,
+  "keystrokePillCornerRadius" : 0.5,
+  "borderStyle" : "Solid"
+}

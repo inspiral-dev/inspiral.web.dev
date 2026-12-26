@@ -1,0 +1,108 @@
+{
+  "takes" : [
+    {
+      "relativePath" : "",
+      "name" : "inspiral-overview-full-story",
+      "settingsFileName" : "take-settings.json",
+      "transcriptFileName" : "transcript.json",
+      "id" : "take-1",
+      "createdDate" : "2026-12-26T17:46:44Z",
+      "bundleInfo" : {
+        "recordingDate" : "2026-12-26T17:46:44Z",
+        "isIOSRecording" : false,
+        "duration" : 168.33333333333334,
+        "hasEmbeddedSystemAudio" : true,
+        "files" : [
+          {
+            "filename" : "inspiral-overview-full-story.mp4",
+            "type" : "screen"
+          }
+        ]
+      }
+    },
+    {
+      "relativePath" : "Takes\/take-0236CB7F-0597-423A-8D00-09E8EB1C27D3",
+      "name" : "Completed Meaning animation hold",
+      "settingsFileName" : "take-settings.json",
+      "transcriptFileName" : "transcript.json",
+      "id" : "take-0236CB7F-0597-423A-8D00-09E8EB1C27D3",
+      "createdDate" : "2026-12-26T18:58:27Z",
+      "bundleInfo" : {
+        "isIOSRecording" : false,
+        "files" : [
+          {
+            "filename" : "Meaning_Completed_Formula_Hold.mov",
+            "type" : "screen"
+          }
+        ],
+        "isStillImage" : true,
+        "duration" : 1,
+        "hasEmbeddedSystemAudio" : false,
+        "stillImageSource" : "Meaning_Completed_Formula_Hold.png",
+        "recordingDate" : "2026-12-26T18:58:27Z"
+      }
+    },
+    {
+      "relativePath" : "Takes\/take-94181D4D-3EA2-4C72-99D5-BBD2C3D0D08C",
+      "name" : "Meaning live proof without purpose flash",
+      "settingsFileName" : "take-settings.json",
+      "transcriptFileName" : "transcript.json",
+      "id" : "take-94181D4D-3EA2-4C72-99D5-BBD2C3D0D08C",
+      "createdDate" : "2026-12-26T18:58:27Z",
+      "bundleInfo" : {
+        "recordingDate" : "2026-12-26T18:58:27Z",
+        "duration" : 6.616666666666666,
+        "isIOSRecording" : false,
+        "files" : [
+          {
+            "type" : "screen",
+            "filename" : "Meaning_Proof_NoFlash_6p63s.mp4"
+          }
+        ],
+        "hasEmbeddedSystemAudio" : true
+      }
+    },
+    {
+      "relativePath" : "Takes\/take-568F89ED-2589-4E21-95FD-09FF7F4A5914",
+      "name" : "Knowledge Discovery live network",
+      "settingsFileName" : "take-settings.json",
+      "transcriptFileName" : "transcript.json",
+      "id" : "take-568F89ED-2589-4E21-95FD-09FF7F4A5914",
+      "createdDate" : "2026-12-26T18:58:27Z",
+      "bundleInfo" : {
+        "recordingDate" : "2026-12-26T18:58:27Z",
+        "isIOSRecording" : false,
+        "duration" : 3.4,
+        "hasEmbeddedSystemAudio" : true,
+        "files" : [
+          {
+            "filename" : "KD_Network_3p4s.mp4",
+            "type" : "screen"
+          }
+        ]
+      }
+    },
+    {
+      "relativePath" : "Takes\/take-C8DB70C8-837D-4D40-ABBC-B84193B60B26",
+      "name" : "Knowledge Discovery qualified relationship",
+      "settingsFileName" : "take-settings.json",
+      "transcriptFileName" : "transcript.json",
+      "id" : "take-C8DB70C8-837D-4D40-ABBC-B84193B60B26",
+      "createdDate" : "2026-12-26T18:58:27Z",
+      "bundleInfo" : {
+        "isIOSRecording" : false,
+        "recordingDate" : "2026-12-26T18:58:27Z",
+        "files" : [
+          {
+            "filename" : "KD_Relationship_3p6s.mp4",
+            "type" : "screen"
+          }
+        ],
+        "hasEmbeddedSystemAudio" : true,
+        "duration" : 3.6
+      }
+    }
+  ],
+  "version" : 1,
+  "selectedTakeId" : "take-1"
+}

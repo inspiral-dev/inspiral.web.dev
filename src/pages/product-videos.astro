@@ -26,9 +26,17 @@ const videos = [
     poster: '/videos/inspiral-contentstudio-story-poster.jpg',
     page: '/contentstudio',
   },
+  {
+    title: 'Inspiral Knowledge in conversation',
+    description: 'See an AI agent use qualified knowledge clusters in ChatGPT, trace an answer to its source, and state when inspected knowledge cannot verify an answer.',
+    duration: '2:46',
+    file: 'inspiral-knowledge-conversation-story',
+    poster: '/videos/inspiral-knowledge-conversation-story-poster.jpg',
+    page: '/knowledge-mcp',
+  },
 ];
 ---
-<SiteLayout title="Product Videos — Inspiral" description="Explore narrated walkthroughs for Meaning, Knowledge Discovery and ContentStudio." currentPage="product-videos">
+<SiteLayout title="Product Videos — Inspiral" description="Explore narrated walkthroughs for Meaning, Knowledge Discovery, ContentStudio and Inspiral Knowledge." currentPage="product-videos">
   <main id="main" class="brief-page video-library">
     <header class="library-heading">
       <p class="brief-eyebrow">Resources</p>
@@ -38,7 +46,7 @@ const videos = [
     <section class="video-grid" aria-label="Capability walkthroughs">
       {videos.map(({ title, description, duration, file, poster, page }, index) => (
         <article class="video-card" aria-labelledby={'video-title-' + index}>
-          <video controls playsinline preload="none" poster={poster} aria-label={title + ' narrated walkthrough'}>
+          <video id={'video-' + index} controls playsinline={file !== 'inspiral-knowledge-conversation-story'} preload="none" poster={poster} aria-label={title + ' narrated walkthrough'}>
             <source src={'/videos/' + file + '.mp4'} type="video/mp4" />
             <track kind="captions" src={'/videos/' + file + '.vtt'} srclang="en" label="English" />
             Your browser does not support video playback. <a href={'/videos/' + file + '.mp4'}>Open video</a>.
@@ -47,7 +55,9 @@ const videos = [
             <p class="video-meta">Narrated walkthrough · {duration}</p>
             <h2 id={'video-title-' + index}>{title}</h2>
             <p>{description}</p>
-            <a href={page}>Explore {title} <span aria-hidden="true">→</span></a>
+            {file === 'inspiral-knowledge-conversation-story' && <button class="fullscreen-link" type="button" data-video-fullscreen={'video-' + index}>Open full-screen video <span aria-hidden="true">↗</span></button>}
+            {file === 'inspiral-knowledge-conversation-story' && <p class="mobile-viewing-hint">On a phone, rotate to landscape for the clearest view.</p>}
+            <a href={page}>Explore {title === 'Inspiral Knowledge in conversation' ? 'Inspiral Knowledge' : title} <span aria-hidden="true">→</span></a>
           </div>
         </article>
       ))}
@@ -55,6 +65,24 @@ const videos = [
     <p class="library-overview">Looking for the complete story? <a href="/overview">Watch the Inspiral overview →</a></p>
   </main>
 </SiteLayout>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-video-fullscreen]').forEach((button) => {
+    button.addEventListener('click', async () => {
+      const video = document.getElementById(button.dataset.videoFullscreen ?? '') as
+        (HTMLVideoElement & { webkitEnterFullscreen?: () => void }) | null;
+      if (!video) return;
+
+      try {
+        if (video.requestFullscreen) await video.requestFullscreen();
+        else if (video.webkitEnterFullscreen) video.webkitEnterFullscreen();
+        else await video.play();
+      } catch {
+        await video.play();
+      }
+    });
+  });
+</script>
 
 <style>
   .video-library { padding-top: clamp(2rem, 4vw, 4rem); }
@@ -68,7 +96,13 @@ const videos = [
   .video-meta { margin: 0 0 .5rem; color: var(--teal); font-size: .8rem; font-weight: 700; letter-spacing: .035em; }
   .video-copy h2 { margin: 0 0 .65rem; color: var(--ink); font-family: var(--serif); font-size: clamp(1.7rem, 3vw, 2.5rem); font-weight: 600; line-height: 1.12; }
   .video-copy p:not(.video-meta) { margin: 0 0 1.15rem; color: var(--body); line-height: 1.55; }
-  .video-copy a, .library-overview a { color: var(--teal); font-weight: 700; text-underline-offset: .2em; }
+  .video-copy a, .video-copy button.fullscreen-link, .library-overview a { color: var(--teal); font-weight: 700; text-underline-offset: .2em; }
+  .video-copy .fullscreen-link { display: block; width: fit-content; margin-bottom: .65rem; }
+  .video-copy button.fullscreen-link { padding: 0; border: 0; background: none; font: inherit; cursor: pointer; text-decoration: underline; }
+  .video-copy .mobile-viewing-hint { display: none; font-size: .9rem; }
+  @media (max-width: 640px) {
+    .video-copy .mobile-viewing-hint { display: block; }
+  }
   .library-overview { margin: 2rem 0 0; padding-top: 1.4rem; border-top: 1px solid var(--line); color: var(--body); line-height: 1.5; }
   @media (min-width: 800px) {
     .video-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }

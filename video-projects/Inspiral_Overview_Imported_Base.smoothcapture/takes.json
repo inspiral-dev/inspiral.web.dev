@@ -1,0 +1,26 @@
+{
+  "takes" : [
+    {
+      "bundleInfo" : {
+        "hasEmbeddedSystemAudio" : true,
+        "duration" : 168.33333333333334,
+        "recordingDate" : "2026-12-26T17:46:44Z",
+        "files" : [
+          {
+            "type" : "screen",
+            "filename" : "inspiral-overview-full-story.mp4"
+          }
+        ],
+        "isIOSRecording" : false
+      },
+      "name" : "inspiral-overview-full-story",
+      "settingsFileName" : "take-settings.json",
+      "transcriptFileName" : "transcript.json",
+      "id" : "take-1",
+      "relativePath" : "",
+      "createdDate" : "2026-12-26T17:46:44Z"
+    }
+  ],
+  "selectedTakeId" : "take-1",
+  "version" : 1
+}

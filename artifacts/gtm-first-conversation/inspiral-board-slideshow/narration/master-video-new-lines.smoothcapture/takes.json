@@ -1,0 +1,27 @@
+{
+  "takes" : [
+    {
+      "transcriptFileName" : "transcript.json",
+      "relativePath" : "Takes\/take-A249D9FC-80F5-4E8E-8B29-58877CCB7345",
+      "name" : "Slide",
+      "createdDate" : "2026-12-18T00:05:23Z",
+      "settingsFileName" : "take-settings.json",
+      "bundleInfo" : {
+        "duration" : 1,
+        "isIOSRecording" : false,
+        "isStillImage" : true,
+        "hasEmbeddedSystemAudio" : false,
+        "recordingDate" : "2026-12-18T00:05:23Z",
+        "files" : [
+          {
+            "filename" : "slide.mov",
+            "type" : "screen"
+          }
+        ]
+      },
+      "id" : "take-A249D9FC-80F5-4E8E-8B29-58877CCB7345"
+    }
+  ],
+  "selectedTakeId" : "take-A249D9FC-80F5-4E8E-8B29-58877CCB7345",
+  "version" : 1
+}

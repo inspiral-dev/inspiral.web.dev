@@ -1,0 +1,13 @@
+{
+  "recordingDate" : "2026-12-18T00:44:50Z",
+  "isIOSRecording" : false,
+  "isStillImage" : true,
+  "hasEmbeddedSystemAudio" : false,
+  "files" : [
+    {
+      "filename" : "slide.mov",
+      "type" : "screen"
+    }
+  ],
+  "duration" : 1
+}

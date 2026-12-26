@@ -1,0 +1,1475 @@
+{
+  "borderGradientEnabled" : false,
+  "keystrokeBackgroundOpacity" : 1,
+  "keystrokeDisappearDuration" : 0.35,
+  "cameraTransforms" : [
+
+  ],
+  "subtitleSize" : 0.08,
+  "webcamShape" : "square",
+  "motionBlurEnabled" : true,
+  "deviceHideNotchEnabled" : false,
+  "systemAudioDelay" : 0,
+  "backgroundPadding" : 1,
+  "webcamShadowEnabled" : true,
+  "deviceFrameRect" : {
+    "width" : 1,
+    "x" : 0,
+    "y" : 0,
+    "height" : 1
+  },
+  "environmentDepthOfFieldEnabled" : true,
+  "deviceReflectionEnabled" : false,
+  "clickSoundEnabled" : false,
+  "webcamEnabled" : false,
+  "deviceShadowStrength" : 0.45,
+  "webcamFlipped" : false,
+  "environmentLightingExposure" : 1,
+  "annotations" : [
+
+  ],
+  "recordingAudioVolume" : 1,
+  "projectName" : "overview-enterprise-voice",
+  "environmentScreenReflection" : 0.1,
+  "cursorLoopEnabled" : false,
+  "deviceReflectionStrength" : 0.35,
+  "cursorVisualDelay" : 0,
+  "webcamBackgroundEffect" : "none",
+  "cursorAutoHideEnabled" : true,
+  "subtitlesEnabled" : false,
+  "environmentExposure" : 1,
+  "audioLaneMixes" : [
+
+  ],
+  "magnifyRadius" : 0.15,
+  "borderEnabled" : false,
+  "videoSegments" : [
+    {
+      "originalEndTime" : 165,
+      "startTime" : 0,
+      "endTime" : 165,
+      "timelineStartTime" : 0,
+      "speed" : 1,
+      "name" : "Slide",
+      "sourceTakeId" : "take-C850BE5C-5F8F-44C6-80D9-46521A6685F4",
+      "isStillImage" : true,
+      "transitionStyle" : "cut",
+      "originalStartTime" : 0,
+      "slide" : {
+        "animation" : "glowReveal",
+        "verticalPosition" : 0.5,
+        "fitToWidth" : true,
+        "highlightColor" : {
+          "red" : 1,
+          "blue" : 0.1,
+          "green" : 0.82,
+          "alpha" : 1
+        },
+        "alignment" : "center",
+        "pinAlignedEdge" : false,
+        "driftDelay" : 0,
+        "shadow" : 0,
+        "driftX" : 0,
+        "fontWeight" : "semibold",
+        "animationDuration" : 2,
+        "text" : "",
+        "glowIntensity" : 1,
+        "animationDelay" : 0.4,
+        "textColor" : {
+          "red" : 1,
+          "green" : 1,
+          "blue" : 1,
+          "alpha" : 1
+        },
+        "lineHeight" : 1.2,
+        "driftY" : 0,
+        "horizontalPosition" : 0.5,
+        "driftDuration" : 0,
+        "highlightStyle" : "marker",
+        "layoutInFreeArea" : true,
+        "letterSpacing" : 0,
+        "sendToBack" : false,
+        "fontSize" : 0.085,
+        "anchor" : "canvas",
+        "exitDuration" : 0.35,
+        "exit" : "fade"
+      }
+    }
+  ],
+  "cursorLoopDuration" : 1,
+  "revealFraction" : 0,
+  "useEnvironmentAsBackground" : false,
+  "voiceTrackVolume" : 1,
+  "voicePreset" : "asRecorded",
+  "cinematicCursorEnabled" : true,
+  "autoZoomGenerated" : false,
+  "borderStyle" : "Solid",
+  "keystrokePillOpacity" : 1,
+  "fireIntensity" : 0.3,
+  "deviceShadowLightElevation" : 72,
+  "systemTrackVolume" : 1,
+  "cursorSpringDuration" : 0.3,
+  "environmentRotation" : 150,
+  "environmentTableEnabled" : false,
+  "privacyMasking" : {
+    "enabled" : false,
+    "hideFaces" : false,
+    "categories" : 191,
+    "allowedValues" : [
+
+    ],
+    "customTerms" : [
+
+    ]
+  },
+  "audioClips" : [
+    {
+      "fileName" : "ai-narration-20261218-084456.wav",
+      "name" : "Opening enterprise",
+      "fadeIn" : 0,
+      "fadeCurve" : "easeInOut",
+      "fadeOut" : 0,
+      "volume" : 1,
+      "id" : "3E35AE95-C567-4BAE-801F-D3269D8F6CDF",
+      "timelineStartTime" : 0,
+      "kind" : "aiNarration",
+      "assetTotalDuration" : 7.325,
+      "lockedToPicture" : false,
+      "delay" : 0,
+      "speed" : 1,
+      "sourceStartTime" : 0,
+      "originalDuration" : 7.325
+    },
+    {
+      "fileName" : "ai-narration-20261218-084512.wav",
+      "name" : "Opening final",
+      "fadeIn" : 0,
+      "fadeCurve" : "easeInOut",
+      "fadeOut" : 0,
+      "transcript" : [
+        {
+          "start" : 0.12,
+          "text" : "In",
+          "end" : 0.42
+        },
+        {
+          "start" : 0.42,
+          "text" : "Spiral",
+          "end" : 0.9
+        },
+        {
+          "start" : 0.9,
+          "text" : "makes",
+          "end" : 1.08
+        },
+        {
+          "start" : 1.08,
+          "text" : "enterprise",
+          "end" : 1.68
+        },
+        {
+          "start" : 1.68,
+          "text" : "knowledge",
+          "end" : 2.04
+        },
+        {
+          "start" : 2.04,
+          "text" : "reusable",
+          "end" : 2.58
+        },
+        {
+          "start" : 2.58,
+          "text" : "for",
+          "end" : 2.76
+        },
+        {
+          "start" : 2.76,
+          "text" : "people,",
+          "end" : 3.18
+        },
+        {
+          "start" : 3.18,
+          "text" : "and",
+          "end" : 3.66
+        },
+        {
+          "start" : 3.66,
+          "text" : "AI",
+          "end" : 4.2
+        },
+        {
+          "start" : 4.2,
+          "text" : "agents.",
+          "end" : 4.86
+        }
+      ],
+      "volume" : 1,
+      "id" : "14C5AB7A-BEF3-484F-B2AB-72161FD7A465",
+      "timelineStartTime" : 0,
+      "kind" : "aiNarration",
+      "assetTotalDuration" : 5.15,
+      "lockedToPicture" : false,
+      "delay" : 0,
+      "speed" : 1,
+      "sourceStartTime" : 0,
+      "originalDuration" : 5.15
+    },
+    {
+      "fileName" : "ai-narration-20261218-084512-2.wav",
+      "name" : "Why enterprise",
+      "fadeIn" : 0,
+      "fadeCurve" : "easeInOut",
+      "fadeOut" : 0,
+      "transcript" : [
+        {
+          "start" : 0.12,
+          "text" : "Polishies",
+          "end" : 0.9
+        },
+        {
+          "start" : 0.9,
+          "text" : "and",
+          "end" : 1.08
+        },
+        {
+          "start" : 1.08,
+          "text" : "procedures",
+          "end" : 1.5
+        },
+        {
+          "start" : 1.5,
+          "text" : "remain.",
+          "end" : 2.04
+        },
+        {
+          "start" : 2.34,
+          "text" : "Their",
+          "end" : 2.76
+        },
+        {
+          "start" : 2.76,
+          "text" : "reasons,",
+          "end" : 3.24
+        },
+        {
+          "start" : 3.24,
+          "text" : "exceptions,",
+          "end" : 4.2
+        },
+        {
+          "start" : 4.2,
+          "text" : "and",
+          "end" : 4.26
+        },
+        {
+          "start" : 4.26,
+          "text" : "conditions",
+          "end" : 4.68
+        },
+        {
+          "start" : 4.68,
+          "text" : "can",
+          "end" : 4.92
+        },
+        {
+          "start" : 4.92,
+          "text" : "fade.",
+          "end" : 5.52
+        }
+      ],
+      "volume" : 1,
+      "id" : "9F9CAE5B-1EA8-43A5-A476-BD365A3CE93D",
+      "timelineStartTime" : 6,
+      "kind" : "aiNarration",
+      "assetTotalDuration" : 5.925,
+      "lockedToPicture" : false,
+      "delay" : 0,
+      "speed" : 1,
+      "sourceStartTime" : 0,
+      "originalDuration" : 5.925
+    },
+    {
+      "fileName" : "ai-narration-20261218-084513.wav",
+      "name" : "Meaning enterprise",
+      "fadeIn" : 0,
+      "fadeCurve" : "easeInOut",
+      "fadeOut" : 0,
+      "transcript" : [
+        {
+          "start" : 0.18,
+          "text" : "A",
+          "end" : 0.48
+        },
+        {
+          "start" : 0.48,
+          "text" : "capability",
+          "end" : 1.14
+        },
+        {
+          "start" : 1.14,
+          "text" : "document",
+          "end" : 1.44
+        },
+        {
+          "start" : 1.44,
+          "text" : "claims",
+          "end" : 2.16
+        },
+        {
+          "start" : 2.16,
+          "text" : "reduced",
+          "end" : 2.58
+        },
+        {
+          "start" : 2.58,
+          "text" : "drift.",
+          "end" : 3.24
+        },
+        {
+          "start" : 3.66,
+          "text" : "In",
+          "end" : 3.96
+        },
+        {
+          "start" : 3.96,
+          "text" : "spiral",
+          "end" : 4.32
+        },
+        {
+          "start" : 4.32,
+          "text" : "retains",
+          "end" : 4.62
+        },
+        {
+          "start" : 4.62,
+          "text" : "its",
+          "end" : 4.8
+        },
+        {
+          "start" : 4.8,
+          "text" : "baseline",
+          "end" : 5.28
+        },
+        {
+          "start" : 5.28,
+          "text" : "condition",
+          "end" : 5.52
+        },
+        {
+          "start" : 5.52,
+          "text" : "and",
+          "end" : 6
+        },
+        {
+          "start" : 6,
+          "text" : "source.",
+          "end" : 6.66
+        }
+      ],
+      "volume" : 1,
+      "id" : "1CA3680E-A518-48CD-B8A5-09374F22AD74",
+      "timelineStartTime" : 13,
+      "kind" : "aiNarration",
+      "assetTotalDuration" : 7,
+      "lockedToPicture" : false,
+      "delay" : 0,
+      "speed" : 1,
+      "sourceStartTime" : 0,
+      "originalDuration" : 7
+    },
+    {
+      "fileName" : "ai-narration-20261218-084513-2.wav",
+      "name" : "Discovery enterprise",
+      "fadeIn" : 0,
+      "fadeCurve" : "easeInOut",
+      "fadeOut" : 0,
+      "transcript" : [
+        {
+          "start" : 0.18,
+          "text" : "Supported",
+          "end" : 0.84
+        },
+        {
+          "start" : 0.84,
+          "text" : "meanings",
+          "end" : 1.2
+        },
+        {
+          "start" : 1.2,
+          "text" : "connect",
+          "end" : 1.5
+        },
+        {
+          "start" : 1.5,
+          "text" : "a",
+          "end" : 1.86
+        },
+        {
+          "start" : 1.86,
+          "text" : "capability",
+          "end" : 2.34
+        },
+        {
+          "start" : 2.34,
+          "text" : "to",
+          "end" : 2.58
+        },
+        {
+          "start" : 2.58,
+          "text" : "a",
+          "end" : 2.7
+        },
+        {
+          "start" : 2.7,
+          "text" : "business",
+          "end" : 2.88
+        },
+        {
+          "start" : 2.88,
+          "text" : "problem,",
+          "end" : 3.9
+        },
+        {
+          "start" : 3.9,
+          "text" : "its",
+          "end" : 4.2
+        },
+        {
+          "start" : 4.2,
+          "text" : "risk",
+          "end" : 4.62
+        },
+        {
+          "start" : 4.62,
+          "text" : "and",
+          "end" : 4.8
+        },
+        {
+          "start" : 4.8,
+          "text" : "possible",
+          "end" : 5.04
+        },
+        {
+          "start" : 5.04,
+          "text" : "consequence.",
+          "end" : 6.06
+        }
+      ],
+      "volume" : 1,
+      "id" : "1272DCA3-2BE1-476B-B18A-A33B16C455A2",
+      "timelineStartTime" : 29,
+      "kind" : "aiNarration",
+      "assetTotalDuration" : 6.475,
+      "lockedToPicture" : false,
+      "delay" : 0,
+      "speed" : 1,
+      "sourceStartTime" : 0,
+      "originalDuration" : 6.475
+    },
+    {
+      "fileName" : "ai-narration-20261218-084513-3.wav",
+      "name" : "Memory enterprise",
+      "fadeIn" : 0,
+      "fadeCurve" : "easeInOut",
+      "fadeOut" : 0,
+      "transcript" : [
+        {
+          "start" : 0.18,
+          "text" : "Sources,",
+          "end" : 0.96
+        },
+        {
+          "start" : 0.96,
+          "text" : "meanings,",
+          "end" : 1.44
+        },
+        {
+          "start" : 1.44,
+          "text" : "and",
+          "end" : 1.5
+        },
+        {
+          "start" : 1.5,
+          "text" : "evidence",
+          "end" : 1.86
+        },
+        {
+          "start" : 1.86,
+          "text" : "stay",
+          "end" : 2.1
+        },
+        {
+          "start" : 2.1,
+          "text" : "connected,",
+          "end" : 2.76
+        },
+        {
+          "start" : 2.76,
+          "text" : "ready",
+          "end" : 3.24
+        },
+        {
+          "start" : 3.24,
+          "text" : "for",
+          "end" : 3.48
+        },
+        {
+          "start" : 3.48,
+          "text" : "the",
+          "end" : 3.6
+        },
+        {
+          "start" : 3.6,
+          "text" : "next",
+          "end" : 3.9
+        },
+        {
+          "start" : 3.9,
+          "text" : "team,",
+          "end" : 4.26
+        },
+        {
+          "start" : 4.26,
+          "text" : "application,",
+          "end" : 5.16
+        },
+        {
+          "start" : 5.16,
+          "text" : "or",
+          "end" : 5.28
+        },
+        {
+          "start" : 5.28,
+          "text" : "agent.",
+          "end" : 5.94
+        }
+      ],
+      "volume" : 1,
+      "id" : "929B482C-20F8-4EF7-BAAB-D4E91262C2FC",
+      "timelineStartTime" : 37,
+      "kind" : "aiNarration",
+      "assetTotalDuration" : 6.3,
+      "lockedToPicture" : false,
+      "delay" : 0,
+      "speed" : 1,
+      "sourceStartTime" : 0,
+      "originalDuration" : 6.3
+    },
+    {
+      "fileName" : "ai-narration-20261218-084514.wav",
+      "name" : "Use cases enterprise",
+      "fadeIn" : 0,
+      "fadeCurve" : "easeInOut",
+      "fadeOut" : 0,
+      "transcript" : [
+        {
+          "start" : 0.24,
+          "text" : "Legal",
+          "end" : 0.78
+        },
+        {
+          "start" : 0.78,
+          "text" : "research,",
+          "end" : 1.5
+        },
+        {
+          "start" : 1.5,
+          "text" : "supply",
+          "end" : 1.98
+        },
+        {
+          "start" : 1.98,
+          "text" : "chain,",
+          "end" : 2.46
+        },
+        {
+          "start" : 2.46,
+          "text" : "security,",
+          "end" : 3.24
+        },
+        {
+          "start" : 3.24,
+          "text" : "and",
+          "end" : 3.36
+        },
+        {
+          "start" : 3.36,
+          "text" : "HR",
+          "end" : 3.9
+        },
+        {
+          "start" : 3.9,
+          "text" : "teams",
+          "end" : 4.14
+        },
+        {
+          "start" : 4.14,
+          "text" : "can",
+          "end" : 4.5
+        },
+        {
+          "start" : 4.5,
+          "text" : "develop",
+          "end" : 4.68
+        },
+        {
+          "start" : 4.68,
+          "text" : "work",
+          "end" : 5.1
+        },
+        {
+          "start" : 5.1,
+          "text" : "that",
+          "end" : 5.28
+        },
+        {
+          "start" : 5.28,
+          "text" : "people",
+          "end" : 5.46
+        },
+        {
+          "start" : 5.46,
+          "text" : "review.",
+          "end" : 6.12
+        }
+      ],
+      "volume" : 1,
+      "id" : "D453F79E-83B7-4558-AF3C-2B736C3BF3FB",
+      "timelineStartTime" : 45,
+      "kind" : "aiNarration",
+      "assetTotalDuration" : 6.575,
+      "lockedToPicture" : false,
+      "delay" : 0,
+      "speed" : 1,
+      "sourceStartTime" : 0,
+      "originalDuration" : 6.575
+    },
+    {
+      "fileName" : "ai-narration-20261218-084546.wav",
+      "name" : "ContentStudio enterprise intro",
+      "fadeIn" : 0,
+      "fadeCurve" : "easeInOut",
+      "fadeOut" : 0,
+      "transcript" : [
+        {
+          "start" : 0.12,
+          "text" : "Qualified",
+          "end" : 0.78
+        },
+        {
+          "start" : 0.78,
+          "text" : "knowledge",
+          "end" : 1.2
+        },
+        {
+          "start" : 1.2,
+          "text" : "can",
+          "end" : 1.5
+        },
+        {
+          "start" : 1.5,
+          "text" : "guide",
+          "end" : 1.86
+        },
+        {
+          "start" : 1.86,
+          "text" : "enterprise",
+          "end" : 2.46
+        },
+        {
+          "start" : 2.46,
+          "text" : "outputs",
+          "end" : 2.94
+        },
+        {
+          "start" : 2.94,
+          "text" : "such",
+          "end" : 3.12
+        },
+        {
+          "start" : 3.12,
+          "text" : "as",
+          "end" : 3.3
+        },
+        {
+          "start" : 3.3,
+          "text" : "policy",
+          "end" : 3.72
+        },
+        {
+          "start" : 3.72,
+          "text" : "drafts,",
+          "end" : 4.38
+        },
+        {
+          "start" : 4.38,
+          "text" : "research",
+          "end" : 4.92
+        },
+        {
+          "start" : 4.92,
+          "text" : "memos,",
+          "end" : 5.7
+        },
+        {
+          "start" : 5.7,
+          "text" : "assessments,",
+          "end" : 6.6
+        },
+        {
+          "start" : 6.6,
+          "text" : "and",
+          "end" : 6.72
+        },
+        {
+          "start" : 6.72,
+          "text" : "articles.",
+          "end" : 7.74
+        },
+        {
+          "start" : 7.86,
+          "text" : "Content",
+          "end" : 8.4
+        },
+        {
+          "start" : 8.4,
+          "text" : "a",
+          "end" : 8.58
+        },
+        {
+          "start" : 8.58,
+          "text" : "Studio",
+          "end" : 8.94
+        },
+        {
+          "start" : 8.94,
+          "text" : "starts",
+          "end" : 9.18
+        },
+        {
+          "start" : 9.18,
+          "text" : "with",
+          "end" : 9.42
+        },
+        {
+          "start" : 9.42,
+          "text" : "a",
+          "end" : 9.6
+        },
+        {
+          "start" : 9.6,
+          "text" : "selected",
+          "end" : 10.02
+        },
+        {
+          "start" : 10.02,
+          "text" : "cluster.",
+          "end" : 10.62
+        },
+        {
+          "start" : 10.98,
+          "text" : "This",
+          "end" : 11.28
+        },
+        {
+          "start" : 11.28,
+          "text" : "recording",
+          "end" : 11.64
+        },
+        {
+          "start" : 11.64,
+          "text" : "follows",
+          "end" : 12.12
+        },
+        {
+          "start" : 12.12,
+          "text" : "an",
+          "end" : 12.24
+        },
+        {
+          "start" : 12.24,
+          "text" : "article",
+          "end" : 12.6
+        },
+        {
+          "start" : 12.6,
+          "text" : "through",
+          "end" : 12.78
+        },
+        {
+          "start" : 12.78,
+          "text" : "its",
+          "end" : 12.96
+        },
+        {
+          "start" : 12.96,
+          "text" : "workflow.",
+          "end" : 13.68
+        }
+      ],
+      "volume" : 1,
+      "id" : "FD596FD8-63A0-4CCB-B916-9C47362CC18F",
+      "timelineStartTime" : 71,
+      "kind" : "aiNarration",
+      "assetTotalDuration" : 14.175,
+      "lockedToPicture" : false,
+      "delay" : 0,
+      "speed" : 1,
+      "sourceStartTime" : 0,
+      "originalDuration" : 14.175
+    },
+    {
+      "fileName" : "ai-narration-20261218-084546-2.wav",
+      "name" : "ContentStudio approval",
+      "fadeIn" : 0,
+      "fadeCurve" : "easeInOut",
+      "fadeOut" : 0,
+      "transcript" : [
+        {
+          "start" : 0.24,
+          "text" : "A",
+          "end" : 0.54
+        },
+        {
+          "start" : 0.54,
+          "text" : "person",
+          "end" : 0.9
+        },
+        {
+          "start" : 0.9,
+          "text" : "reviews",
+          "end" : 1.68
+        },
+        {
+          "start" : 1.68,
+          "text" : "the",
+          "end" : 1.86
+        },
+        {
+          "start" : 1.86,
+          "text" : "proposed",
+          "end" : 2.28
+        },
+        {
+          "start" : 2.28,
+          "text" : "article",
+          "end" : 2.76
+        },
+        {
+          "start" : 2.76,
+          "text" : "before",
+          "end" : 3.12
+        },
+        {
+          "start" : 3.12,
+          "text" : "publication.",
+          "end" : 4.08
+        }
+      ],
+      "volume" : 1,
+      "id" : "8EDE2488-6BA8-4F5B-8742-BA0EA307C903",
+      "timelineStartTime" : 94.8,
+      "kind" : "aiNarration",
+      "assetTotalDuration" : 4.475,
+      "lockedToPicture" : false,
+      "delay" : 0,
+      "speed" : 1,
+      "sourceStartTime" : 0,
+      "originalDuration" : 4.475
+    },
+    {
+      "fileName" : "ai-narration-20261218-084546-3.wav",
+      "name" : "ContentStudio published article",
+      "fadeIn" : 0,
+      "fadeCurve" : "easeInOut",
+      "fadeOut" : 0,
+      "transcript" : [
+        {
+          "start" : 0.12,
+          "text" : "The",
+          "end" : 0.42
+        },
+        {
+          "start" : 0.42,
+          "text" : "published",
+          "end" : 0.84
+        },
+        {
+          "start" : 0.84,
+          "text" : "article",
+          "end" : 1.32
+        },
+        {
+          "start" : 1.32,
+          "text" : "keeps",
+          "end" : 1.86
+        },
+        {
+          "start" : 1.86,
+          "text" : "its",
+          "end" : 1.98
+        },
+        {
+          "start" : 1.98,
+          "text" : "source",
+          "end" : 2.34
+        },
+        {
+          "start" : 2.34,
+          "text" : "context",
+          "end" : 2.7
+        },
+        {
+          "start" : 2.7,
+          "text" : "available",
+          "end" : 3.06
+        },
+        {
+          "start" : 3.06,
+          "text" : "to",
+          "end" : 3.42
+        },
+        {
+          "start" : 3.42,
+          "text" : "readers.",
+          "end" : 4.2
+        }
+      ],
+      "volume" : 1,
+      "id" : "69022FF2-0BEB-4B7F-AE61-04CD8C991FB3",
+      "timelineStartTime" : 105.9,
+      "kind" : "aiNarration",
+      "assetTotalDuration" : 4.475,
+      "lockedToPicture" : false,
+      "delay" : 0,
+      "speed" : 1,
+      "sourceStartTime" : 0,
+      "originalDuration" : 4.475
+    },
+    {
+      "fileName" : "ai-narration-20261218-084546-4.wav",
+      "name" : "Roadmap bridge",
+      "fadeIn" : 0,
+      "fadeCurve" : "easeInOut",
+      "fadeOut" : 0,
+      "transcript" : [
+        {
+          "start" : 0.18,
+          "text" : "Each",
+          "end" : 0.54
+        },
+        {
+          "start" : 0.54,
+          "text" : "builds",
+          "end" : 0.9
+        },
+        {
+          "start" : 0.9,
+          "text" : "on",
+          "end" : 1.02
+        },
+        {
+          "start" : 1.02,
+          "text" : "the",
+          "end" : 1.14
+        },
+        {
+          "start" : 1.14,
+          "text" : "same",
+          "end" : 1.26
+        },
+        {
+          "start" : 1.26,
+          "text" : "knowledge",
+          "end" : 1.68
+        },
+        {
+          "start" : 1.68,
+          "text" : "foundation.",
+          "end" : 2.4
+        }
+      ],
+      "volume" : 1,
+      "id" : "4635FDD9-1200-488A-808E-648B5D9BEC48",
+      "timelineStartTime" : 153.4,
+      "kind" : "aiNarration",
+      "assetTotalDuration" : 2.9,
+      "lockedToPicture" : false,
+      "delay" : 0,
+      "speed" : 1,
+      "sourceStartTime" : 0,
+      "originalDuration" : 2.9
+    },
+    {
+      "fileName" : "ai-narration-20261218-084632.wav",
+      "name" : "Why enterprise final",
+      "fadeIn" : 0,
+      "fadeCurve" : "easeInOut",
+      "fadeOut" : 0,
+      "transcript" : [
+        {
+          "start" : 0.12,
+          "text" : "Policy",
+          "end" : 0.66
+        },
+        {
+          "start" : 0.66,
+          "text" : "documents",
+          "end" : 1.2
+        },
+        {
+          "start" : 1.2,
+          "text" : "and",
+          "end" : 1.38
+        },
+        {
+          "start" : 1.38,
+          "text" : "procedures",
+          "end" : 1.86
+        },
+        {
+          "start" : 1.86,
+          "text" : "remain.",
+          "end" : 2.4
+        },
+        {
+          "start" : 2.76,
+          "text" : "Their",
+          "end" : 3.18
+        },
+        {
+          "start" : 3.18,
+          "text" : "reasons,",
+          "end" : 3.9
+        },
+        {
+          "start" : 3.9,
+          "text" : "exceptions,",
+          "end" : 4.56
+        },
+        {
+          "start" : 4.56,
+          "text" : "and",
+          "end" : 4.68
+        },
+        {
+          "start" : 4.68,
+          "text" : "conditions",
+          "end" : 5.1
+        },
+        {
+          "start" : 5.1,
+          "text" : "can",
+          "end" : 5.34
+        },
+        {
+          "start" : 5.34,
+          "text" : "fade.",
+          "end" : 6
+        }
+      ],
+      "volume" : 1,
+      "id" : "29DCDAFE-0B28-441E-B0C9-FDC3EBF4EB98",
+      "timelineStartTime" : 6,
+      "kind" : "aiNarration",
+      "assetTotalDuration" : 6.35,
+      "lockedToPicture" : false,
+      "delay" : 0,
+      "speed" : 1,
+      "sourceStartTime" : 0,
+      "originalDuration" : 6.35
+    },
+    {
+      "fileName" : "ai-narration-20261218-084632-2.wav",
+      "name" : "Content Studio enterprise intro final",
+      "fadeIn" : 0,
+      "fadeCurve" : "easeInOut",
+      "fadeOut" : 0,
+      "transcript" : [
+        {
+          "start" : 0.12,
+          "text" : "Qualified",
+          "end" : 0.78
+        },
+        {
+          "start" : 0.78,
+          "text" : "knowledge",
+          "end" : 1.2
+        },
+        {
+          "start" : 1.2,
+          "text" : "can",
+          "end" : 1.5
+        },
+        {
+          "start" : 1.5,
+          "text" : "guide",
+          "end" : 1.86
+        },
+        {
+          "start" : 1.86,
+          "text" : "enterprise",
+          "end" : 2.46
+        },
+        {
+          "start" : 2.46,
+          "text" : "outputs",
+          "end" : 2.94
+        },
+        {
+          "start" : 2.94,
+          "text" : "such",
+          "end" : 3.18
+        },
+        {
+          "start" : 3.18,
+          "text" : "as",
+          "end" : 3.36
+        },
+        {
+          "start" : 3.36,
+          "text" : "policy",
+          "end" : 3.72
+        },
+        {
+          "start" : 3.72,
+          "text" : "drafts,",
+          "end" : 4.44
+        },
+        {
+          "start" : 4.44,
+          "text" : "research",
+          "end" : 4.92
+        },
+        {
+          "start" : 4.92,
+          "text" : "memos,",
+          "end" : 5.7
+        },
+        {
+          "start" : 5.7,
+          "text" : "assessments,",
+          "end" : 6.6
+        },
+        {
+          "start" : 6.6,
+          "text" : "and",
+          "end" : 6.72
+        },
+        {
+          "start" : 6.72,
+          "text" : "articles.",
+          "end" : 7.74
+        },
+        {
+          "start" : 7.92,
+          "text" : "Content",
+          "end" : 8.46
+        },
+        {
+          "start" : 8.46,
+          "text" : "Studio",
+          "end" : 8.94
+        },
+        {
+          "start" : 8.94,
+          "text" : "starts",
+          "end" : 9.24
+        },
+        {
+          "start" : 9.24,
+          "text" : "with",
+          "end" : 9.54
+        },
+        {
+          "start" : 9.54,
+          "text" : "a",
+          "end" : 9.66
+        },
+        {
+          "start" : 9.66,
+          "text" : "selected",
+          "end" : 10.08
+        },
+        {
+          "start" : 10.08,
+          "text" : "cluster.",
+          "end" : 10.68
+        },
+        {
+          "start" : 11.16,
+          "text" : "This",
+          "end" : 11.46
+        },
+        {
+          "start" : 11.46,
+          "text" : "recording",
+          "end" : 11.76
+        },
+        {
+          "start" : 11.76,
+          "text" : "follows",
+          "end" : 12.3
+        },
+        {
+          "start" : 12.3,
+          "text" : "an",
+          "end" : 12.42
+        },
+        {
+          "start" : 12.42,
+          "text" : "article",
+          "end" : 12.78
+        },
+        {
+          "start" : 12.78,
+          "text" : "through",
+          "end" : 12.96
+        },
+        {
+          "start" : 12.96,
+          "text" : "its",
+          "end" : 13.14
+        },
+        {
+          "start" : 13.14,
+          "text" : "workflow.",
+          "end" : 13.86
+        }
+      ],
+      "volume" : 1,
+      "id" : "FEC3E57B-8690-44AF-B92A-2006CB65662C",
+      "timelineStartTime" : 71,
+      "kind" : "aiNarration",
+      "assetTotalDuration" : 14.375,
+      "lockedToPicture" : false,
+      "delay" : 0,
+      "speed" : 1,
+      "sourceStartTime" : 0,
+      "originalDuration" : 14.375
+    },
+    {
+      "fileName" : "ai-narration-20261218-085011.wav",
+      "name" : "ContentStudio approval final",
+      "fadeIn" : 0,
+      "fadeCurve" : "easeInOut",
+      "fadeOut" : 0,
+      "transcript" : [
+        {
+          "start" : 0.12,
+          "text" : "The",
+          "end" : 0.42
+        },
+        {
+          "start" : 0.42,
+          "text" : "workflow",
+          "end" : 1.02
+        },
+        {
+          "start" : 1.02,
+          "text" : "presents",
+          "end" : 1.44
+        },
+        {
+          "start" : 1.44,
+          "text" : "the",
+          "end" : 1.62
+        },
+        {
+          "start" : 1.62,
+          "text" : "article",
+          "end" : 1.98
+        },
+        {
+          "start" : 1.98,
+          "text" : "for",
+          "end" : 2.16
+        },
+        {
+          "start" : 2.16,
+          "text" : "human",
+          "end" : 2.34
+        },
+        {
+          "start" : 2.34,
+          "text" : "approval.",
+          "end" : 3.18
+        }
+      ],
+      "volume" : 1,
+      "id" : "2B42F39D-55DE-43CA-8CB2-E94A868823BF",
+      "timelineStartTime" : 94.8,
+      "kind" : "aiNarration",
+      "assetTotalDuration" : 3.475,
+      "lockedToPicture" : false,
+      "delay" : 0,
+      "speed" : 1,
+      "sourceStartTime" : 0,
+      "originalDuration" : 3.475
+    }
+  ],
+  "borderGlowIntensity" : 0.5,
+  "lensIntensity" : 0.3,
+  "cursorFollowSpringDuration" : 0.8,
+  "borderWidth" : 0.01,
+  "nestedFrames" : [
+
+  ],
+  "backgroundCornerRadius" : 0,
+  "keystrokeOverlay" : {
+    "anchorY" : -1,
+    "holdDuration" : 1.2,
+    "modifierFinish" : "graphite",
+    "size" : 0.07,
+    "maxTypedKeys" : 8,
+    "style" : "keycap",
+    "customCategories" : 3,
+    "opacity" : 1,
+    "keyFinish" : "silver",
+    "transition" : "jump",
+    "mode" : "shortcuts",
+    "anchorX" : 0,
+    "escapeFinish" : "graphite",
+    "trayFinish" : "black"
+  },
+  "recordingAudioDelay" : 0,
+  "version" : 4,
+  "motionBlurWebcamAmount" : 0.6,
+  "selectedBackgroundImage" : "Solid\/FFFEFA",
+  "deviceShadowLightAzimuth" : 135,
+  "caretFollowEnabled" : false,
+  "webcamBorderWidth" : 0.015,
+  "keystrokeDisplayEnabled" : false,
+  "keystrokeHoldDuration" : 1,
+  "webcamContentOffset" : {
+    "x" : 0,
+    "y" : 0
+  },
+  "webcamBorderGap" : false,
+  "showCursor" : true,
+  "keystrokeAppearDuration" : 0.5,
+  "cursorFollowSpringBounce" : 0,
+  "effectBlocks" : [
+
+  ],
+  "environmentPitch" : 0,
+  "borderGradientColor1" : {
+    "z" : 0.5,
+    "x" : 1,
+    "y" : 0.5
+  },
+  "keystrokePosition" : "Bottom Center",
+  "motionBlurScreenAmount" : 0.6,
+  "createdDate" : "2026-12-18T01:56:35Z",
+  "webcamShadowOpacity" : 0.3,
+  "deviceShadowSoftness" : 0.85,
+  "webcamBackgroundColor" : {
+    "z" : 0.16,
+    "x" : 0.09,
+    "y" : 0.11
+  },
+  "captionStyle" : {
+    "verticalPosition" : 0.82,
+    "font" : "sfPro",
+    "preset" : "glass",
+    "position" : "bottom",
+    "maxLineCharacters" : 42,
+    "highlightColor" : "#FFFFFF",
+    "highlight" : "word"
+  },
+  "zoomEffects" : [
+
+  ],
+  "voiceTrackMuted" : false,
+  "webcamShadowIntensity" : 1,
+  "cursorSpringEnabled" : false,
+  "lensRadius" : 0.1,
+  "lastModified" : "2026-12-18T01:56:35Z",
+  "keystrokeAppearBounce" : 0.15,
+  "systemAudioVolume" : 1,
+  "environmentScreenLight" : 1,
+  "environmentStudioLights" : true,
+  "clickSoundProfile" : "crisp",
+  "fireSpeed" : 0.2,
+  "cursorBehavior" : {
+    "stopBeforeEnd" : 1,
+    "tiltAmount" : 1,
+    "hideAfter" : 2,
+    "stopAtEnd" : false,
+    "removeShakes" : true,
+    "alwaysPointer" : false
+  },
+  "motionBlurDeviceAmount" : 0.6,
+  "webcamPosition" : "bottomLeft",
+  "selectedEnvironmentImage" : "studio_cinematic.exr",
+  "graphics" : [
+
+  ],
+  "webcamBorderStyle" : "solid",
+  "keystrokeDisappearBounce" : 0,
+  "previewAspectRatio" : "16:9",
+  "borderWidthPixels" : 4,
+  "webcamCustomPosition" : {
+    "x" : 0,
+    "y" : 0
+  },
+  "environmentScreenLightDiffusion" : 0,
+  "keystrokeMaxVisibleKeys" : 3,
+  "coverScreenClips" : [
+
+  ],
+  "cameraLayouts" : [
+
+  ],
+  "clickSoundVolume" : 0.4,
+  "keystrokeFont" : 14,
+  "webcamShadowBlur" : 8,
+  "borderColor" : {
+    "z" : 1,
+    "x" : 1,
+    "y" : 1
+  },
+  "deviceShadowEnabled" : true,
+  "cursorSpringBounce" : 0.2,
+  "webcamShadowOffset" : {
+    "x" : 0,
+    "y" : -0.005
+  },
+  "magnifyEnabled" : false,
+  "webcamBorderColor" : {
+    "z" : 1,
+    "x" : 1,
+    "y" : 1
+  },
+  "fireEnabled" : false,
+  "cursorFollowSafeZone" : 0.7,
+  "systemVolumeRegions" : [
+
+  ],
+  "micTrackMuted" : false,
+  "webcamGap" : 0.15,
+  "webcamCornerRadius" : 0.3,
+  "webcamSize" : 0.2,
+  "motionBlurCursorAmount" : 0.6,
+  "webcamBorderEnabled" : false,
+  "lensEnabled" : false,
+  "micTrackVolume" : 1,
+  "micVolumeRegions" : [
+
+  ],
+  "cursorFollowEnabled" : false,
+  "titles" : [
+
+  ],
+  "magnifyScale" : 2,
+  "borderGradientColor2" : {
+    "z" : 1,
+    "x" : 0.5,
+    "y" : 0.5
+  },
+  "clickRippleEnabled" : false,
+  "borderGlowEnabled" : false,
+  "keystrokePillCornerRadius" : 0.5,
+  "environmentDepthOfFieldAmount" : 0.5,
+  "systemTrackMuted" : false
+}

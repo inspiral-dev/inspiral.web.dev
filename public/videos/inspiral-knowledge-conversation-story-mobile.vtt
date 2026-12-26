@@ -1,0 +1,70 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.750
+Knowledge Discovery retains qualified connections in knowledge clusters.
+
+00:00:04.750 --> 00:00:09.800
+AI agents can use Inspiral Knowledge to find clusters relevant to a question
+
+00:00:09.800 --> 00:00:13.150
+and inspect the sources behind an answer.
+
+00:00:13.250 --> 00:00:18.250
+The agent retrieves relevant clusters and inspects their qualified paths.
+
+00:00:18.600 --> 00:00:24.100
+Here, the question asks what Bounded AI means and how it differs from autonomy.
+
+00:00:24.500 --> 00:00:29.200
+The answer starts with Bounded AI’s recorded definition and its five boundaries:
+
+00:00:29.200 --> 00:00:33.830
+inputs, reasoning, execution, outputs, and resources.
+
+00:00:34.040 --> 00:00:41.150
+The answer moves from Bounded AI’s recorded meaning to the enterprise need and its relationship with autonomy.
+
+00:00:41.150 --> 00:00:49.495
+It separates inspected knowledge from interpretation, with qualified relationships and source passages available for review.
+
+00:00:49.695 --> 00:00:53.095
+The agent now inspects one cluster and its source.
+
+00:00:53.400 --> 00:00:58.800
+The agent shows the cluster’s recorded relationship and its qualification.
+
+00:00:58.800 --> 00:01:04.217
+The qualification limits where that connection applies. It does not turn it into proof of an outcome.
+
+00:01:04.350 --> 00:01:10.640
+The qualification remains available when the cluster is used again, alongside its source evidence.
+
+00:01:10.850 --> 00:01:17.900
+Next, it reads the supporting passage and shows the source reference.
+
+00:01:17.900 --> 00:01:25.900
+A reviewer can trace the explanation from the answer through the qualified cluster back to the source wording. The agent also states what this evidence does not establish.
+
+00:01:26.245 --> 00:01:34.570
+Now ask about cloud security. The agent checks whether the available qualified clusters directly support an explanation.
+
+00:01:34.995 --> 00:01:38.495
+It inspects four clusters across three capabilities.
+
+00:01:38.495 --> 00:01:44.495
+Their topics are adjacent or indirect, so none can verify a definition of cloud security.
+
+00:01:44.495 --> 00:01:48.490
+The agent makes that limit clear instead of presenting an unsupported answer.
+
+00:01:48.512 --> 00:01:56.495
+When qualified knowledge supports a question, the agent answers with traceable clusters and source evidence.
+
+00:01:56.495 --> 00:02:02.295
+When the inspected knowledge is only adjacent, it states that limit.
+
+00:02:02.295 --> 00:02:06.487
+Reviewers, auditors, quality control, and legal teams can examine both the answer and its evidence.
+
+00:02:06.495 --> 00:02:16.185
+Inspiral Knowledge makes qualified knowledge usable in conversation, while its relationships, qualifications, and sources remain open to inspection.

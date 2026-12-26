@@ -1,0 +1,771 @@
+{
+  "borderGradientEnabled" : false,
+  "keystrokeBackgroundOpacity" : 1,
+  "keystrokeDisappearDuration" : 0.35,
+  "cameraTransforms" : [
+
+  ],
+  "subtitleSize" : 0.08,
+  "webcamShape" : "square",
+  "motionBlurEnabled" : true,
+  "deviceHideNotchEnabled" : false,
+  "systemAudioDelay" : 0,
+  "webcamShadowEnabled" : true,
+  "backgroundPadding" : 1,
+  "deviceFrameRect" : {
+    "x" : 0,
+    "y" : 0,
+    "height" : 1,
+    "width" : 1
+  },
+  "environmentDepthOfFieldEnabled" : true,
+  "clickSoundEnabled" : false,
+  "deviceReflectionEnabled" : false,
+  "webcamEnabled" : false,
+  "deviceShadowStrength" : 0.45,
+  "webcamFlipped" : false,
+  "environmentLightingExposure" : 1,
+  "annotations" : [
+
+  ],
+  "deviceReflectionStrength" : 0.35,
+  "projectName" : "master-video-new-lines",
+  "environmentScreenReflection" : 0.1,
+  "cursorLoopEnabled" : false,
+  "cursorVisualDelay" : 0,
+  "recordingAudioVolume" : 1,
+  "webcamBackgroundEffect" : "none",
+  "cursorAutoHideEnabled" : true,
+  "subtitlesEnabled" : false,
+  "environmentExposure" : 1,
+  "audioLaneMixes" : [
+
+  ],
+  "magnifyRadius" : 0.15,
+  "borderEnabled" : false,
+  "videoSegments" : [
+    {
+      "startTime" : 0,
+      "timelineStartTime" : 0,
+      "isStillImage" : true,
+      "originalEndTime" : 40,
+      "name" : "Slide",
+      "sourceTakeId" : "take-A249D9FC-80F5-4E8E-8B29-58877CCB7345",
+      "speed" : 1,
+      "slide" : {
+        "exit" : "fade",
+        "driftDelay" : 0,
+        "fontWeight" : "semibold",
+        "animation" : "glowReveal",
+        "fitToWidth" : true,
+        "animationDuration" : 2,
+        "sendToBack" : false,
+        "driftDuration" : 0,
+        "animationDelay" : 0.4,
+        "fontSize" : 0.085,
+        "highlightColor" : {
+          "blue" : 0.1,
+          "red" : 1,
+          "green" : 0.82,
+          "alpha" : 1
+        },
+        "text" : "",
+        "lineHeight" : 1.2,
+        "horizontalPosition" : 0.5,
+        "glowIntensity" : 1,
+        "letterSpacing" : 0,
+        "layoutInFreeArea" : true,
+        "alignment" : "center",
+        "driftX" : 0,
+        "highlightStyle" : "marker",
+        "textColor" : {
+          "blue" : 1,
+          "green" : 1,
+          "red" : 1,
+          "alpha" : 1
+        },
+        "anchor" : "canvas",
+        "exitDuration" : 0.35,
+        "verticalPosition" : 0.5,
+        "shadow" : 0,
+        "driftY" : 0,
+        "pinAlignedEdge" : false
+      },
+      "endTime" : 40,
+      "transitionStyle" : "cut",
+      "originalStartTime" : 0
+    }
+  ],
+  "cursorLoopDuration" : 1,
+  "revealFraction" : 0,
+  "useEnvironmentAsBackground" : false,
+  "voiceTrackVolume" : 1,
+  "voicePreset" : "asRecorded",
+  "cinematicCursorEnabled" : true,
+  "autoZoomGenerated" : false,
+  "borderStyle" : "Solid",
+  "keystrokePillOpacity" : 1,
+  "fireIntensity" : 0.3,
+  "deviceShadowLightElevation" : 72,
+  "systemTrackVolume" : 1,
+  "cursorSpringDuration" : 0.3,
+  "environmentRotation" : 150,
+  "environmentTableEnabled" : false,
+  "privacyMasking" : {
+    "customTerms" : [
+
+    ],
+    "allowedValues" : [
+
+    ],
+    "hideFaces" : false,
+    "enabled" : false,
+    "categories" : 191
+  },
+  "audioClips" : [
+    {
+      "fileName" : "ai-narration-20261218-080529.wav",
+      "name" : "Quality and human accountability",
+      "fadeCurve" : "easeInOut",
+      "lockedToPicture" : false,
+      "id" : "D5AE6BB0-D1EC-46C7-A91C-857D0CE7B43B",
+      "delay" : 0,
+      "kind" : "aiNarration",
+      "transcript" : [
+        {
+          "start" : 0.12,
+          "end" : 0.42,
+          "text" : "In"
+        },
+        {
+          "start" : 0.42,
+          "end" : 0.9,
+          "text" : "spiral"
+        },
+        {
+          "start" : 0.9,
+          "end" : 1.2,
+          "text" : "bounds"
+        },
+        {
+          "start" : 1.2,
+          "end" : 1.56,
+          "text" : "each"
+        },
+        {
+          "start" : 1.56,
+          "end" : 2.16,
+          "text" : "AI"
+        },
+        {
+          "start" : 2.16,
+          "end" : 2.76,
+          "text" : "task,"
+        },
+        {
+          "start" : 2.76,
+          "end" : 3.54,
+          "text" : "checks"
+        },
+        {
+          "start" : 3.54,
+          "end" : 3.96,
+          "text" : "meanings"
+        },
+        {
+          "start" : 3.96,
+          "end" : 4.08,
+          "text" : "and"
+        },
+        {
+          "start" : 4.08,
+          "end" : 4.44,
+          "text" : "paths"
+        },
+        {
+          "start" : 4.44,
+          "end" : 4.62,
+          "text" : "against"
+        },
+        {
+          "start" : 4.62,
+          "end" : 4.86,
+          "text" : "their"
+        },
+        {
+          "start" : 4.86,
+          "end" : 5.46,
+          "text" : "sources,"
+        },
+        {
+          "start" : 5.46,
+          "end" : 6.3,
+          "text" : "protects"
+        },
+        {
+          "start" : 6.3,
+          "end" : 6.78,
+          "text" : "evidence,"
+        },
+        {
+          "start" : 6.78,
+          "end" : 7.02,
+          "text" : "and"
+        },
+        {
+          "start" : 7.02,
+          "end" : 7.38,
+          "text" : "roots"
+        },
+        {
+          "start" : 7.38,
+          "end" : 7.86,
+          "text" : "require"
+        },
+        {
+          "start" : 7.86,
+          "end" : 8.28,
+          "text" : "decisions"
+        },
+        {
+          "start" : 8.28,
+          "end" : 8.4,
+          "text" : "to"
+        },
+        {
+          "start" : 8.4,
+          "end" : 8.7,
+          "text" : "people."
+        }
+      ],
+      "volume" : 1,
+      "sourceStartTime" : 0,
+      "fadeOut" : 0,
+      "speed" : 1,
+      "originalDuration" : 9.425,
+      "timelineStartTime" : 0,
+      "assetTotalDuration" : 9.425,
+      "fadeIn" : 0
+    },
+    {
+      "fileName" : "ai-narration-20261218-080535.wav",
+      "name" : "Shared operations",
+      "fadeCurve" : "easeInOut",
+      "lockedToPicture" : false,
+      "id" : "360D7B59-D4C8-4F1D-A9C1-15C910718108",
+      "delay" : 0,
+      "kind" : "aiNarration",
+      "transcript" : [
+        {
+          "start" : 0.18,
+          "end" : 0.6,
+          "text" : "Shared"
+        },
+        {
+          "start" : 0.6,
+          "end" : 1.14,
+          "text" : "operations"
+        },
+        {
+          "start" : 1.14,
+          "end" : 1.44,
+          "text" : "track"
+        },
+        {
+          "start" : 1.44,
+          "end" : 1.8,
+          "text" : "run"
+        },
+        {
+          "start" : 1.8,
+          "end" : 2.46,
+          "text" : "progress."
+        },
+        {
+          "start" : 2.82,
+          "end" : 3.42,
+          "text" : "AI"
+        },
+        {
+          "start" : 3.42,
+          "end" : 4.08,
+          "text" : "spending,"
+        },
+        {
+          "start" : 4.08,
+          "end" : 4.74,
+          "text" : "recovery,"
+        },
+        {
+          "start" : 4.74,
+          "end" : 4.86,
+          "text" : "and"
+        },
+        {
+          "start" : 4.86,
+          "end" : 5.34,
+          "text" : "performance"
+        },
+        {
+          "start" : 5.34,
+          "end" : 5.64,
+          "text" : "across"
+        },
+        {
+          "start" : 5.64,
+          "end" : 6.3,
+          "text" : "meaning,"
+        },
+        {
+          "start" : 6.3,
+          "end" : 6.96,
+          "text" : "knowledge"
+        },
+        {
+          "start" : 6.96,
+          "end" : 7.74,
+          "text" : "discovery,"
+        },
+        {
+          "start" : 7.74,
+          "end" : 7.8,
+          "text" : "and"
+        },
+        {
+          "start" : 7.8,
+          "end" : 8.1,
+          "text" : "contend"
+        },
+        {
+          "start" : 8.1,
+          "end" : 8.22,
+          "text" : "a"
+        },
+        {
+          "start" : 8.22,
+          "end" : 8.58,
+          "text" : "studio."
+        }
+      ],
+      "volume" : 1,
+      "sourceStartTime" : 0,
+      "fadeOut" : 0,
+      "speed" : 1,
+      "originalDuration" : 9.15,
+      "timelineStartTime" : 11,
+      "assetTotalDuration" : 9.15,
+      "fadeIn" : 0
+    },
+    {
+      "fileName" : "ai-narration-20261218-080542.wav",
+      "name" : "Closing",
+      "fadeCurve" : "easeInOut",
+      "lockedToPicture" : false,
+      "id" : "80826418-3E42-48E1-807F-085DCEDF7040",
+      "delay" : 0,
+      "kind" : "aiNarration",
+      "transcript" : [
+        {
+          "start" : 0.18,
+          "end" : 0.6,
+          "text" : "Build"
+        },
+        {
+          "start" : 0.6,
+          "end" : 0.78,
+          "text" : "on"
+        },
+        {
+          "start" : 0.78,
+          "end" : 0.9,
+          "text" : "what"
+        },
+        {
+          "start" : 0.9,
+          "end" : 1.02,
+          "text" : "your"
+        },
+        {
+          "start" : 1.02,
+          "end" : 1.26,
+          "text" : "business"
+        },
+        {
+          "start" : 1.26,
+          "end" : 1.62,
+          "text" : "already"
+        },
+        {
+          "start" : 1.62,
+          "end" : 2.16,
+          "text" : "knows."
+        },
+        {
+          "start" : 2.58,
+          "end" : 3.12,
+          "text" : "Explore"
+        },
+        {
+          "start" : 3.12,
+          "end" : 3.36,
+          "text" : "and"
+        },
+        {
+          "start" : 3.36,
+          "end" : 3.78,
+          "text" : "spiral"
+        },
+        {
+          "start" : 3.78,
+          "end" : 3.96,
+          "text" : "at"
+        },
+        {
+          "start" : 3.96,
+          "end" : 5.28,
+          "text" : "inspiral.dev."
+        }
+      ],
+      "volume" : 1,
+      "sourceStartTime" : 0,
+      "fadeOut" : 0,
+      "speed" : 1,
+      "originalDuration" : 5.6,
+      "timelineStartTime" : 22,
+      "assetTotalDuration" : 5.6,
+      "fadeIn" : 0
+    },
+    {
+      "fileName" : "ai-narration-20261218-080607.wav",
+      "name" : "Shared operations final",
+      "fadeCurve" : "easeInOut",
+      "lockedToPicture" : false,
+      "id" : "173D2E67-A6F6-4CCB-A37C-23FECD22432C",
+      "delay" : 0,
+      "kind" : "aiNarration",
+      "transcript" : [
+        {
+          "start" : 0.18,
+          "end" : 0.6,
+          "text" : "Shared"
+        },
+        {
+          "start" : 0.6,
+          "end" : 1.14,
+          "text" : "operations"
+        },
+        {
+          "start" : 1.14,
+          "end" : 1.44,
+          "text" : "track"
+        },
+        {
+          "start" : 1.44,
+          "end" : 1.8,
+          "text" : "run"
+        },
+        {
+          "start" : 1.8,
+          "end" : 2.46,
+          "text" : "progress."
+        },
+        {
+          "start" : 2.76,
+          "end" : 3.36,
+          "text" : "AI"
+        },
+        {
+          "start" : 3.36,
+          "end" : 4.02,
+          "text" : "spending,"
+        },
+        {
+          "start" : 4.02,
+          "end" : 4.68,
+          "text" : "recovery,"
+        },
+        {
+          "start" : 4.68,
+          "end" : 4.8,
+          "text" : "and"
+        },
+        {
+          "start" : 4.8,
+          "end" : 5.22,
+          "text" : "performance"
+        },
+        {
+          "start" : 5.22,
+          "end" : 5.52,
+          "text" : "across"
+        },
+        {
+          "start" : 5.52,
+          "end" : 6.12,
+          "text" : "meaning,"
+        },
+        {
+          "start" : 6.12,
+          "end" : 6.72,
+          "text" : "knowledge"
+        },
+        {
+          "start" : 6.72,
+          "end" : 7.62,
+          "text" : "discovery,"
+        },
+        {
+          "start" : 7.62,
+          "end" : 7.74,
+          "text" : "and"
+        },
+        {
+          "start" : 7.74,
+          "end" : 8.04,
+          "text" : "content"
+        },
+        {
+          "start" : 8.04,
+          "end" : 8.46,
+          "text" : "studio."
+        }
+      ],
+      "volume" : 1,
+      "sourceStartTime" : 0,
+      "fadeOut" : 0,
+      "speed" : 1,
+      "originalDuration" : 9.1,
+      "timelineStartTime" : 30,
+      "assetTotalDuration" : 9.1,
+      "fadeIn" : 0
+    },
+    {
+      "fileName" : "ai-narration-20261218-080620.wav",
+      "name" : "Closing final",
+      "fadeCurve" : "easeInOut",
+      "lockedToPicture" : false,
+      "id" : "8C22A655-5132-4FCC-85CF-314ED1D01EC9",
+      "delay" : 0,
+      "kind" : "aiNarration",
+      "transcript" : [
+        {
+          "end" : 0.6,
+          "text" : "Build",
+          "start" : 0.18
+        },
+        {
+          "end" : 0.78,
+          "text" : "on",
+          "start" : 0.6
+        },
+        {
+          "end" : 0.9,
+          "text" : "what",
+          "start" : 0.78
+        },
+        {
+          "end" : 1.02,
+          "text" : "your",
+          "start" : 0.9
+        },
+        {
+          "end" : 1.2,
+          "text" : "business",
+          "start" : 1.02
+        },
+        {
+          "end" : 1.56,
+          "text" : "already",
+          "start" : 1.2
+        },
+        {
+          "end" : 2.04,
+          "text" : "knows.",
+          "start" : 1.56
+        },
+        {
+          "end" : 2.88,
+          "text" : "Visit",
+          "start" : 2.4
+        },
+        {
+          "end" : 4.26,
+          "text" : "inspiral.dev.",
+          "start" : 2.88
+        }
+      ],
+      "volume" : 1,
+      "sourceStartTime" : 0,
+      "fadeOut" : 0,
+      "speed" : 1,
+      "originalDuration" : 4.55,
+      "timelineStartTime" : 40,
+      "assetTotalDuration" : 4.55,
+      "fadeIn" : 0
+    }
+  ],
+  "borderGlowIntensity" : 0.5,
+  "lensIntensity" : 0.3,
+  "cursorFollowSpringDuration" : 0.8,
+  "borderWidth" : 0.01,
+  "nestedFrames" : [
+
+  ],
+  "backgroundCornerRadius" : 0,
+  "keystrokeOverlay" : {
+    "size" : 0.07,
+    "holdDuration" : 1.2,
+    "anchorX" : 0,
+    "mode" : "shortcuts",
+    "trayFinish" : "black",
+    "keyFinish" : "silver",
+    "escapeFinish" : "graphite",
+    "transition" : "jump",
+    "anchorY" : -1,
+    "style" : "keycap",
+    "customCategories" : 3,
+    "modifierFinish" : "graphite",
+    "maxTypedKeys" : 8,
+    "opacity" : 1
+  },
+  "recordingAudioDelay" : 0,
+  "version" : 4,
+  "motionBlurWebcamAmount" : 0.6,
+  "selectedBackgroundImage" : "Solid\/FFFEFA",
+  "deviceShadowLightAzimuth" : 135,
+  "caretFollowEnabled" : false,
+  "webcamBorderWidth" : 0.015,
+  "keystrokeDisplayEnabled" : false,
+  "keystrokeHoldDuration" : 1,
+  "webcamContentOffset" : {
+    "x" : 0,
+    "y" : 0
+  },
+  "webcamBorderGap" : false,
+  "showCursor" : true,
+  "keystrokeAppearDuration" : 0.5,
+  "cursorFollowSpringBounce" : 0,
+  "effectBlocks" : [
+
+  ],
+  "environmentPitch" : 0,
+  "borderGradientColor1" : {
+    "x" : 1,
+    "y" : 0.5,
+    "z" : 0.5
+  },
+  "keystrokePosition" : "Bottom Center",
+  "motionBlurScreenAmount" : 0.6,
+  "createdDate" : "2026-12-18T00:44:50Z",
+  "webcamShadowOpacity" : 0.3,
+  "deviceShadowSoftness" : 0.85,
+  "webcamBackgroundColor" : {
+    "x" : 0.09,
+    "y" : 0.11,
+    "z" : 0.16
+  },
+  "captionStyle" : {
+    "font" : "sfPro",
+    "verticalPosition" : 0.82,
+    "highlightColor" : "#FFFFFF",
+    "position" : "bottom",
+    "highlight" : "word",
+    "maxLineCharacters" : 42,
+    "preset" : "glass"
+  },
+  "zoomEffects" : [
+
+  ],
+  "voiceTrackMuted" : false,
+  "webcamShadowIntensity" : 1,
+  "cursorSpringEnabled" : false,
+  "lensRadius" : 0.1,
+  "lastModified" : "2026-12-18T00:44:50Z",
+  "keystrokeAppearBounce" : 0.15,
+  "environmentScreenLight" : 1,
+  "systemAudioVolume" : 1,
+  "environmentStudioLights" : true,
+  "clickSoundProfile" : "crisp",
+  "fireSpeed" : 0.2,
+  "cursorBehavior" : {
+    "alwaysPointer" : false,
+    "tiltAmount" : 1,
+    "stopAtEnd" : false,
+    "removeShakes" : true,
+    "stopBeforeEnd" : 1,
+    "hideAfter" : 2
+  },
+  "motionBlurDeviceAmount" : 0.6,
+  "webcamPosition" : "bottomLeft",
+  "selectedEnvironmentImage" : "studio_cinematic.exr",
+  "graphics" : [
+
+  ],
+  "webcamBorderStyle" : "solid",
+  "keystrokeDisappearBounce" : 0,
+  "previewAspectRatio" : "16:9",
+  "borderWidthPixels" : 4,
+  "webcamCustomPosition" : {
+    "x" : 0,
+    "y" : 0
+  },
+  "environmentScreenLightDiffusion" : 0,
+  "keystrokeMaxVisibleKeys" : 3,
+  "coverScreenClips" : [
+
+  ],
+  "cameraLayouts" : [
+
+  ],
+  "clickSoundVolume" : 0.4,
+  "keystrokeFont" : 14,
+  "webcamShadowBlur" : 8,
+  "borderColor" : {
+    "x" : 1,
+    "y" : 1,
+    "z" : 1
+  },
+  "deviceShadowEnabled" : true,
+  "webcamShadowOffset" : {
+    "x" : 0,
+    "y" : -0.005
+  },
+  "cursorSpringBounce" : 0.2,
+  "magnifyEnabled" : false,
+  "webcamBorderColor" : {
+    "x" : 1,
+    "y" : 1,
+    "z" : 1
+  },
+  "fireEnabled" : false,
+  "cursorFollowSafeZone" : 0.7,
+  "systemVolumeRegions" : [
+
+  ],
+  "micTrackMuted" : false,
+  "webcamGap" : 0.15,
+  "webcamCornerRadius" : 0.3,
+  "webcamSize" : 0.2,
+  "motionBlurCursorAmount" : 0.6,
+  "webcamBorderEnabled" : false,
+  "lensEnabled" : false,
+  "micTrackVolume" : 1,
+  "micVolumeRegions" : [
+
+  ],
+  "cursorFollowEnabled" : false,
+  "magnifyScale" : 2,
+  "titles" : [
+
+  ],
+  "borderGradientColor2" : {
+    "x" : 0.5,
+    "y" : 0.5,
+    "z" : 1
+  },
+  "clickRippleEnabled" : false,
+  "borderGlowEnabled" : false,
+  "keystrokePillCornerRadius" : 0.5,
+  "environmentDepthOfFieldAmount" : 0.5,
+  "systemTrackMuted" : false
+}

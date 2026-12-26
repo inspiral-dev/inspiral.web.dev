@@ -1,0 +1,27 @@
+{
+  "backgroundCornerRadius" : 0,
+  "micVolume" : 1,
+  "cursorSet" : "macos",
+  "selectedBackgroundImage" : "Solid\/FFFEFA",
+  "cursorSize" : 1,
+  "cursorStyle" : 0,
+  "cropHeight" : 1,
+  "deviceFrameRect" : {
+    "width" : 1,
+    "x" : 0,
+    "y" : 0,
+    "height" : 1
+  },
+  "cropY" : 0,
+  "cropWidth" : 1,
+  "cropEnabled" : false,
+  "showCursor" : false,
+  "cropX" : 0,
+  "backgroundPadding" : 1,
+  "environmentTableEnabled" : false,
+  "micDelay" : 0,
+  "revealFraction" : 0,
+  "previewAspectRatio" : "16:9",
+  "systemVolume" : 1,
+  "systemDelay" : 0
+}

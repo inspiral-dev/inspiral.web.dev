@@ -1,0 +1,133 @@
+WEBVTT
+
+1
+00:00:00.630 --> 00:00:05.290
+Inspiral retains source grounded meanings as organizational memory.
+
+2
+00:00:05.990 --> 00:00:10.590
+Knowledge Discovery connects those meanings into qualified knowledge clusters.
+
+3
+00:00:11.262 --> 00:00:18.028
+People, apps, and artificial intelligence agents can reuse qualified clusters with their source context preserved.
+
+4
+00:00:18.350 --> 00:00:22.650
+ContentStudio develops different forms of content from qualified knowledge.
+
+5
+00:00:22.650 --> 00:00:26.975
+ShiftBy uses it to prepare articles for its website.
+
+6
+00:00:28.050 --> 00:00:31.100
+Create Asset starts the agentic workflow.
+
+7
+00:00:31.100 --> 00:00:35.450
+It selects a qualified cluster and path, then verifies the knowledge handoff.
+
+8
+00:00:36.350 --> 00:00:42.641
+The proposal asks why a plausible artificial intelligence result can be wrong for the job.
+
+9
+00:00:42.641 --> 00:00:46.975
+Semantic validation checks that question before qualification.
+
+10
+00:00:47.857 --> 00:00:50.421
+It identifies primary and supporting readers.
+
+11
+00:00:50.643 --> 00:00:54.707
+Semantic validation checks the brief's message, evidence, and limits.
+
+12
+00:00:55.070 --> 00:01:01.050
+The article writer uses that brief to draft the content around the selected business question.
+
+13
+00:01:01.970 --> 00:01:05.919
+QA checks meaning, facts, legal risk, and editorial quality.
+
+14
+00:01:06.102 --> 00:01:09.881
+Factual QA requests revision here, any check can do so.
+
+15
+00:01:10.121 --> 00:01:12.938
+Bounded correction changes only flagged issues.
+
+16
+00:01:13.121 --> 00:01:14.919
+Review repeats up to 3 rounds.
+
+17
+00:01:15.978 --> 00:01:19.999
+Source grounding checks the article against knowledge and source passages.
+
+18
+00:01:20.196 --> 00:01:22.910
+Unsupported claims can halt publication.
+
+19
+00:01:23.920 --> 00:01:33.140
+The resulting article examines why a plausible artificial intelligence result may still be unsuitable for the business task, it is meant to support.
+
+20
+00:01:34.350 --> 00:01:38.873
+Article context identifies the audience and selected knowledge path.
+
+21
+00:01:38.873 --> 00:01:44.925
+Evidence shows the passage supporting the explanation, so reviewers can examine its source.
+
+22
+00:01:45.450 --> 00:01:48.114
+Graph View makes the evidence trail visible.
+
+23
+00:01:48.114 --> 00:01:55.075
+Follow the cited passage through its meaning and qualified cluster to the article, where a reviewer can inspect it.
+
+24
+00:01:55.250 --> 00:02:00.273
+After reviewing the article and evidence, a person approves publication.
+
+25
+00:02:00.273 --> 00:02:02.855
+ContentStudio sends it to the target website.
+
+26
+00:02:02.855 --> 00:02:08.925
+The live article gives readers the finished explanation, its audience, and its purpose.
+
+27
+00:02:09.350 --> 00:02:13.780
+On the published page, View source references opens the supporting passage.
+
+28
+00:02:13.780 --> 00:02:18.475
+Readers can trace the article back through its selected knowledge path.
+
+29
+00:02:19.930 --> 00:02:29.300
+Without ContentStudio, ShiftBy teams would research sources, prepare a brief, draft, and check the article, then assemble its evidence across separate steps.
+
+30
+00:02:29.600 --> 00:02:36.823
+ContentStudio carries qualified knowledge into a brief and draft, then applies quality checks and source grounding.
+
+31
+00:02:36.823 --> 00:02:39.650
+Flagged issues return for bounded correction.
+
+32
+00:02:40.100 --> 00:02:45.775
+A person reviews the article with its evidence and decides when it is ready to publish.
+
+33
+00:02:46.720 --> 00:02:51.140
+Qualified knowledge becomes reviewed content, with its sources preserved.

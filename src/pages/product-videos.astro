@@ -18,14 +18,30 @@ const videos = [
     poster: '/videos/inspiral-knowledge-discovery-story-poster.jpg',
     page: '/knowledge-discovery',
   },
+  {
+    title: 'ContentStudio',
+    description: 'Follow qualified knowledge into an agentic content workflow, through quality checks, human review and publication on shiftby.sg.',
+    duration: '2:52',
+    file: 'inspiral-contentstudio-story',
+    poster: '/videos/inspiral-contentstudio-story-poster.jpg',
+    page: '/contentstudio',
+  },
+  {
+    title: 'Inspiral Knowledge in conversation',
+    description: 'See an AI agent use qualified knowledge clusters in ChatGPT, trace an answer to its source, and state when inspected knowledge cannot verify an answer.',
+    duration: '2:46',
+    file: 'inspiral-knowledge-conversation-story',
+    poster: '/videos/inspiral-knowledge-conversation-story-poster.jpg',
+    page: '/knowledge-mcp',
+  },
 ];
 ---
-<SiteLayout title="Product Videos — Inspiral" description="Explore narrated Inspiral walkthroughs for Meaning and Knowledge Discovery." currentPage="product-videos">
+<SiteLayout title="Product Videos — Inspiral" description="Explore narrated walkthroughs for Meaning, Knowledge Discovery, ContentStudio and Inspiral Knowledge." currentPage="product-videos">
   <main id="main" class="brief-page video-library">
     <header class="library-heading">
       <p class="brief-eyebrow">Resources</p>
       <h1>Product Videos</h1>
-      <p class="brief-lead">Explore how Inspiral turns source passages into business meanings and connected knowledge.</p>
+      <p class="brief-lead">Follow source passages through Meaning and Knowledge Discovery, then see how ContentStudio and an AI agent use qualified knowledge.</p>
     </header>
     <section class="video-grid" aria-label="Capability walkthroughs">
       {videos.map(({ title, description, duration, file, poster, page }, index) => (
@@ -39,7 +55,8 @@ const videos = [
             <p class="video-meta">Narrated walkthrough · {duration}</p>
             <h2 id={'video-title-' + index}>{title}</h2>
             <p>{description}</p>
-            <a href={page}>Explore {title} <span aria-hidden="true">→</span></a>
+            <p class="mobile-viewing-hint">On a phone, rotate to landscape for the clearest view.</p>
+            <a href={page}>Explore {title === 'Inspiral Knowledge in conversation' ? 'Inspiral Knowledge' : title} <span aria-hidden="true">→</span></a>
           </div>
         </article>
       ))}
@@ -55,14 +72,18 @@ const videos = [
   .library-heading .brief-lead { margin: 0; }
   .video-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.4rem; }
   .video-card { min-width: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 1rem; background: #fffefa; }
-  .video-card video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #141c1f; object-fit: contain; }
+  .video-card video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #fffefa; object-fit: contain; }
   .video-copy { padding: clamp(1.15rem, 2.5vw, 2rem); }
   .video-meta { margin: 0 0 .5rem; color: var(--teal); font-size: .8rem; font-weight: 700; letter-spacing: .035em; }
   .video-copy h2 { margin: 0 0 .65rem; color: var(--ink); font-family: var(--serif); font-size: clamp(1.7rem, 3vw, 2.5rem); font-weight: 600; line-height: 1.12; }
   .video-copy p:not(.video-meta) { margin: 0 0 1.15rem; color: var(--body); line-height: 1.55; }
   .video-copy a, .library-overview a { color: var(--teal); font-weight: 700; text-underline-offset: .2em; }
+  .video-copy .mobile-viewing-hint { display: none; font-size: .9rem; }
+  @media (max-width: 640px) {
+    .video-copy .mobile-viewing-hint { display: block; }
+  }
   .library-overview { margin: 2rem 0 0; padding-top: 1.4rem; border-top: 1px solid var(--line); color: var(--body); line-height: 1.5; }
-  @media (min-width: 800px) {
+  @media (min-width: 1100px) {
     .video-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
 </style>

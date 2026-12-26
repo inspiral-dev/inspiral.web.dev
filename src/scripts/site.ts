@@ -61,6 +61,17 @@ document.addEventListener('keydown', (event) => {
   }
 });
 
+// Chromium can use the first tap on an unloaded gallery poster only to reveal
+// native controls. Preloaded videos already start on the first tap.
+document.querySelectorAll<HTMLVideoElement>('video[controls][preload="none"]').forEach((video) => {
+  video.addEventListener('click', (event) => {
+    if (!video.paused || video.currentTime > 0 || video.ended) return;
+    const bounds = video.getBoundingClientRect();
+    if (event.clientY >= bounds.top + bounds.height * 0.75) return;
+    void video.play().catch(() => {});
+  });
+});
+
 const deferredBackgrounds = [...document.querySelectorAll<HTMLElement>('[data-defer-bg]')];
 const deferredImages = [...document.querySelectorAll<HTMLImageElement>('img[data-lazy-src]:not([data-load-on-open])')];
 const deferredPictures = [...document.querySelectorAll<HTMLElement>('[data-defer-srcset]')];

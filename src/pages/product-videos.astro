@@ -52,7 +52,15 @@ const videos = [
             <track kind="captions" src={file === 'inspiral-knowledge-conversation-story' ? '/videos/inspiral-knowledge-conversation-story-v23.vtt' : '/videos/' + file + '.vtt'} srclang="en" label="English" />
             Your browser does not support video playback. <a href={file === 'inspiral-knowledge-conversation-story' ? '/videos/inspiral-knowledge-conversation-story-desktop-v23.mp4' : '/videos/' + file + '.mp4'}>Open video</a>.
           </video>
+          {file === 'inspiral-knowledge-conversation-story' && <button class="knowledge-phone-start" type="button" data-start-video={'video-' + index} hidden><span>▶ Play large video</span></button>}
+          {file === 'inspiral-knowledge-conversation-story' && <button class="knowledge-player-surface" type="button" data-show-controls={'video-' + index} aria-label="Show playback controls" hidden></button>}
           {file === 'inspiral-knowledge-conversation-story' && <button class="knowledge-player-close" type="button" data-close-video={'video-' + index} aria-label="Close large video" hidden>×</button>}
+          {file === 'inspiral-knowledge-conversation-story' && <div class="knowledge-phone-controls" data-controls-for={'video-' + index} hidden>
+            <button type="button" data-toggle-play={'video-' + index} aria-label="Pause video">Pause</button>
+            <input type="range" min="0" max="165.833" step="0.1" value="0" data-video-seek={'video-' + index} aria-label="Seek video" />
+            <span data-video-time={'video-' + index}>0:00 / 2:46</span>
+            <button type="button" data-toggle-captions={'video-' + index} aria-label="Turn captions off">CC on</button>
+          </div>}
           <div class="video-copy">
             <p class="video-meta">Narrated walkthrough · {duration}</p>
             <h2 id={'video-title-' + index}>{title}</h2>
@@ -69,18 +77,92 @@ const videos = [
 </SiteLayout>
 
 <script>
+  const phoneMode = window.matchMedia('(max-width: 950px)');
+  const knowledgeVideo = document.querySelector<HTMLVideoElement>('.knowledge-video');
+  let controlsTimer: number | undefined;
+
+  function formatTime(seconds: number) {
+    const value = Math.floor(Number.isFinite(seconds) ? seconds : 0);
+    return `${Math.floor(value / 60)}:${String(value % 60).padStart(2, '0')}`;
+  }
+
+  function updateControls(video: HTMLVideoElement) {
+    const seek = document.querySelector<HTMLInputElement>(`[data-video-seek="${video.id}"]`);
+    const time = document.querySelector<HTMLElement>(`[data-video-time="${video.id}"]`);
+    const play = document.querySelector<HTMLButtonElement>(`[data-toggle-play="${video.id}"]`);
+    if (seek) {
+      seek.max = String(Number.isFinite(video.duration) ? video.duration : 165.833);
+      seek.value = String(video.currentTime);
+    }
+    if (time) time.textContent = `${formatTime(video.currentTime)} / ${formatTime(video.duration || 165.833)}`;
+    if (play) {
+      play.textContent = video.paused ? 'Play' : 'Pause';
+      play.setAttribute('aria-label', video.paused ? 'Play video' : 'Pause video');
+    }
+  }
+
+  function showControls(video: HTMLVideoElement) {
+    const controls = document.querySelector<HTMLElement>(`[data-controls-for="${video.id}"]`);
+    if (!controls) return;
+    controls.hidden = false;
+    window.clearTimeout(controlsTimer);
+    controlsTimer = window.setTimeout(() => { controls.hidden = true; }, 3500);
+  }
+
+  function closeExpandedVideo() {
+    const video = document.querySelector<HTMLVideoElement>('.knowledge-video.is-expanded');
+    if (!video) return;
+    video.pause();
+    video.classList.remove('is-expanded');
+    document.body.classList.remove('video-focus-open');
+    window.clearTimeout(controlsTimer);
+    const close = document.querySelector<HTMLButtonElement>(`[data-close-video="${video.id}"]`);
+    const surface = document.querySelector<HTMLButtonElement>(`[data-show-controls="${video.id}"]`);
+    const controls = document.querySelector<HTMLElement>(`[data-controls-for="${video.id}"]`);
+    const start = document.querySelector<HTMLButtonElement>(`[data-start-video="${video.id}"]`);
+    if (close) close.hidden = true;
+    if (surface) surface.hidden = true;
+    if (controls) controls.hidden = true;
+    if (start) start.hidden = !phoneMode.matches;
+  }
+
+  async function openExpandedVideo(video: HTMLVideoElement) {
+    video.controls = false;
+    video.playsInline = true;
+    video.setAttribute('webkit-playsinline', '');
+    video.classList.add('is-expanded');
+    document.body.classList.add('video-focus-open');
+    const close = document.querySelector<HTMLButtonElement>(`[data-close-video="${video.id}"]`);
+    const surface = document.querySelector<HTMLButtonElement>(`[data-show-controls="${video.id}"]`);
+    const start = document.querySelector<HTMLButtonElement>(`[data-start-video="${video.id}"]`);
+    if (close) close.hidden = false;
+    if (surface) surface.hidden = false;
+    if (start) start.hidden = true;
+    if (video.textTracks.length) video.textTracks[0].mode = 'showing';
+    updateControls(video);
+    try { await video.play(); } catch { /* The Play control remains available. */ }
+    showControls(video);
+  }
+
+  function configurePhonePlayback() {
+    if (!knowledgeVideo) return;
+    if (!phoneMode.matches) closeExpandedVideo();
+    knowledgeVideo.controls = !phoneMode.matches;
+    const start = document.querySelector<HTMLButtonElement>(`[data-start-video="${knowledgeVideo.id}"]`);
+    if (start) start.hidden = !phoneMode.matches;
+  }
+
+  configurePhonePlayback();
+  phoneMode.addEventListener('change', configurePhonePlayback);
+
   document.querySelectorAll<HTMLButtonElement>('[data-video-fullscreen]').forEach((button) => {
     button.addEventListener('click', async () => {
       const video = document.getElementById(button.dataset.videoFullscreen ?? '') as
         (HTMLVideoElement & { webkitEnterFullscreen?: () => void }) | null;
       if (!video) return;
 
-      if (video.classList.contains('knowledge-video') && window.matchMedia('(max-width: 950px) and (pointer: coarse)').matches) {
-        video.classList.add('is-expanded');
-        document.body.classList.add('video-focus-open');
-        const close = document.querySelector<HTMLButtonElement>(`[data-close-video="${video.id}"]`);
-        if (close) close.hidden = false;
-        await video.play();
+      if (video.classList.contains('knowledge-video') && phoneMode.matches) {
+        await openExpandedVideo(video);
         return;
       }
 
@@ -94,16 +176,39 @@ const videos = [
     });
   });
 
-  function closeExpandedVideo() {
-    const video = document.querySelector<HTMLVideoElement>('.knowledge-video.is-expanded');
-    if (!video) return;
-    video.classList.remove('is-expanded');
-    document.body.classList.remove('video-focus-open');
-    const close = document.querySelector<HTMLButtonElement>(`[data-close-video="${video.id}"]`);
-    if (close) close.hidden = true;
-  }
-
+  document.querySelector<HTMLButtonElement>('[data-start-video]')?.addEventListener('click', (event) => {
+    const id = event.currentTarget instanceof HTMLButtonElement ? event.currentTarget.dataset.startVideo : '';
+    const video = document.getElementById(id ?? '') as HTMLVideoElement | null;
+    if (video) void openExpandedVideo(video);
+  });
   document.querySelector('[data-close-video]')?.addEventListener('click', closeExpandedVideo);
+  document.querySelector<HTMLButtonElement>('[data-show-controls]')?.addEventListener('click', () => {
+    if (knowledgeVideo) showControls(knowledgeVideo);
+  });
+  document.querySelector<HTMLButtonElement>('[data-toggle-play]')?.addEventListener('click', async () => {
+    if (!knowledgeVideo) return;
+    if (knowledgeVideo.paused) await knowledgeVideo.play();
+    else knowledgeVideo.pause();
+    showControls(knowledgeVideo);
+  });
+  document.querySelector<HTMLInputElement>('[data-video-seek]')?.addEventListener('input', (event) => {
+    if (!knowledgeVideo || !(event.currentTarget instanceof HTMLInputElement)) return;
+    knowledgeVideo.currentTime = Number(event.currentTarget.value);
+    updateControls(knowledgeVideo);
+    showControls(knowledgeVideo);
+  });
+  document.querySelector<HTMLButtonElement>('[data-toggle-captions]')?.addEventListener('click', (event) => {
+    if (!knowledgeVideo?.textTracks.length || !(event.currentTarget instanceof HTMLButtonElement)) return;
+    const track = knowledgeVideo.textTracks[0];
+    track.mode = track.mode === 'showing' ? 'disabled' : 'showing';
+    event.currentTarget.textContent = track.mode === 'showing' ? 'CC on' : 'CC off';
+    event.currentTarget.setAttribute('aria-label', track.mode === 'showing' ? 'Turn captions off' : 'Turn captions on');
+    showControls(knowledgeVideo);
+  });
+  knowledgeVideo?.addEventListener('timeupdate', () => updateControls(knowledgeVideo));
+  knowledgeVideo?.addEventListener('loadedmetadata', () => updateControls(knowledgeVideo));
+  knowledgeVideo?.addEventListener('play', () => { updateControls(knowledgeVideo); showControls(knowledgeVideo); });
+  knowledgeVideo?.addEventListener('pause', () => { updateControls(knowledgeVideo); showControls(knowledgeVideo); });
   document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape') closeExpandedVideo();
   });
@@ -115,12 +220,58 @@ const videos = [
   .library-heading h1 { max-width: none; margin-bottom: .85rem; }
   .library-heading .brief-lead { margin: 0; }
   .video-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.4rem; }
-  .video-card { min-width: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 1rem; background: #fffefa; }
+  .video-card { position: relative; min-width: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 1rem; background: #fffefa; }
   .video-card video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #141c1f; object-fit: contain; }
   .video-card video.knowledge-video { background: #fafaf8; }
-  .knowledge-player-close {
+  .knowledge-phone-start {
+    position: absolute;
+    z-index: 1;
+    top: 0;
+    left: 0;
+    width: 100%;
+    aspect-ratio: 13 / 6;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+  }
+  .knowledge-phone-start span {
+    display: inline-block;
+    padding: .7rem 1rem;
+    border-radius: 2rem;
+    background: #183d38;
+    color: white;
+    font: 700 1rem system-ui, sans-serif;
+  }
+  .knowledge-player-surface {
     position: fixed;
     z-index: 1001;
+    inset: 0;
+    width: 100vw;
+    height: 100dvh;
+    border: 0;
+    background: transparent;
+    cursor: default;
+  }
+  .knowledge-phone-controls {
+    position: fixed;
+    z-index: 1002;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    display: flex;
+    align-items: center;
+    gap: .55rem;
+    padding: .35rem max(.65rem, env(safe-area-inset-right)) max(.35rem, env(safe-area-inset-bottom)) max(.65rem, env(safe-area-inset-left));
+    background: rgb(250 250 248 / 95%);
+    color: #183d38;
+    font: 600 .8rem system-ui, sans-serif;
+  }
+  .knowledge-phone-controls button { border: 0; background: transparent; color: inherit; font: inherit; cursor: pointer; white-space: nowrap; }
+  .knowledge-phone-controls input { flex: 1; min-width: 0; accent-color: #008777; }
+  .knowledge-phone-controls span { white-space: nowrap; }
+  .knowledge-player-close {
+    position: fixed;
+    z-index: 1003;
     top: max(.65rem, env(safe-area-inset-top));
     right: max(.65rem, env(safe-area-inset-right));
     width: 2.15rem;
@@ -133,7 +284,7 @@ const videos = [
     font: 400 1.35rem system-ui, sans-serif;
     cursor: pointer;
   }
-  .knowledge-player-close[hidden] { display: none; }
+  .knowledge-phone-start[hidden], .knowledge-player-surface[hidden], .knowledge-player-close[hidden], .knowledge-phone-controls[hidden] { display: none; }
   :global(body.video-focus-open) { overflow: hidden; }
   @media (max-width: 950px) {
     .video-card video.knowledge-video { aspect-ratio: 13 / 6; }
@@ -146,6 +297,7 @@ const videos = [
       aspect-ratio: auto;
       object-fit: contain;
       background: #fafaf8;
+      pointer-events: none;
     }
   }
   .video-copy { padding: clamp(1.15rem, 2.5vw, 2rem); }

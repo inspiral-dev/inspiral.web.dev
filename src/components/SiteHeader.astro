@@ -1,5 +1,5 @@
 ---
-type CurrentPage = 'home' | 'meaning' | 'knowledge-discovery' | 'organizational-memory' | 'quality-control' | 'shared-operations' | 'inspiral-app' | 'knowledge-explorer' | 'knowledge-mcp' | 'contentstudio' | 'use-cases' | 'architecture' | 'governance' | 'human-ai-accountability' | 'overview' | 'product-videos' | 'roadmap' | 'about';
+type CurrentPage = 'home' | 'meaning' | 'knowledge-discovery' | 'organizational-memory' | 'quality-control' | 'shared-operations' | 'inspiral-app' | 'knowledge-explorer' | 'knowledge-mcp' | 'contentstudio' | 'use-cases' | 'architecture' | 'inside-inspiral' | 'governance' | 'human-ai-accountability' | 'overview' | 'product-videos' | 'roadmap' | 'about';
 interface Props { currentPage?: CurrentPage }
 const { currentPage = 'home' } = Astro.props;
 const isHome = currentPage === 'home';
@@ -43,6 +43,7 @@ const isHome = currentPage === 'home';
         <a class="mega-item" href="/overview" aria-current={currentPage === 'overview' ? 'page' : undefined}><strong>Overview</strong><span class="mega-description">Watch Inspiral in use and explore the product story.</span></a>
         <a class="mega-item" href="/product-videos" aria-current={currentPage === 'product-videos' ? 'page' : undefined}><strong>Product Videos</strong><span class="mega-description">Explore individual Inspiral capability walkthroughs.</span></a>
         <a class="mega-item" href="/architecture" aria-current={currentPage === 'architecture' ? 'page' : undefined}><strong>Architecture</strong><span class="mega-description">How Inspiral's technologies work together.</span></a>
+        <a class="mega-item mega-item--architecture-child" href="/inside-inspiral" aria-current={currentPage === 'inside-inspiral' ? 'page' : undefined}><strong>Inside Inspiral</strong></a>
         <a class="mega-item mega-item--architecture-child" href="/governance" aria-current={currentPage === 'governance' ? 'page' : undefined}><strong>Governance by Design &amp; Standards</strong></a>
         <a class="mega-item mega-item--architecture-child" href="/human-ai-accountability" aria-current={currentPage === 'human-ai-accountability' ? 'page' : undefined}><strong>Human–AI Accountability</strong></a>
         <a class="mega-item" href="/roadmap" aria-current={currentPage === 'roadmap' ? 'page' : undefined}><strong>Roadmap</strong><span class="mega-description">What can be explored now and what is planned.</span></a>

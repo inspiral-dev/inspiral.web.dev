@@ -1,0 +1,100 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+---
+
+<SiteLayout title="Inside Inspiral — Inspiral" description="Inspect the workflows, AI tasks, checks and recorded run behind ShiftBy’s Inspiral reference architecture." currentPage="inside-inspiral">
+  <main id="main" class="inside-page">
+    <section class="scene" id="workflows" aria-labelledby="workflows-title">
+      <div class="wrap">
+        <div class="intro"><small>Inside Inspiral</small><h1 id="workflows-title">Agentic workflows develop and use knowledge.</h1><p>ShiftBy built Inspiral as a non-commercial reference architecture and uses it in its own work.</p></div>
+        <div class="body"><small>Implementation inventory · 23 December 2026</small><div class="pair counts" role="img" aria-label="Six agentic workflows in this inventory snapshot: four Knowledge Foundation and two ContentStudio"><div><strong>4</strong><span>Knowledge Foundation</span></div><div><strong>2</strong><span>ContentStudio</span></div></div><details><summary>Which agentic workflows are counted?</summary><p>Source Readiness, Meaning, Relationship Discovery and Knowledge Discovery form the four foundation agentic workflows. ContentStudio runs core production and metadata classification. Relationship Discovery also runs within Knowledge Discovery and is counted once.</p><p class="source">Implementation inventory reconciled 23 December 2026. This is a snapshot, not a live total.</p></details><a class="next" href="#reuse">Follow a finding ↓</a></div>
+      </div>
+    </section>
+
+    <section class="scene tint" id="reuse" aria-labelledby="reuse-title">
+      <div class="wrap"><div class="intro"><small>Knowledge reuse</small><h2 id="reuse-title">From validated meaning to qualified knowledge.</h2></div><div class="body"><small>Organizational Memory · recorded example</small><div class="source-card"><small>Source passage</small><q>Records may remain while meaning fades.</q></div><div class="meaning-card"><small>Validated meaning · Problem</small><strong>Records can survive while the context needed to use them becomes scattered.</strong></div><div class="fork"><div><strong>Reuse directly</strong><span>Carry the meaning with its source.</span></div><div><strong>Research relationships</strong><span>Retain a cluster qualified for Explain.</span></div></div><details><summary>Inspect qualification</summary><p>Four knowledge purposes are configured in the inventory. Explain is currently executable. The recorded finding retains its source and qualification.</p><a href="/organizational-memory#retained-work">Inspect the retained finding and source ↗</a></details><a class="next" href="#tasks">Inspect an AI task ↓</a></div></div>
+    </section>
+
+    <section class="scene" id="tasks" aria-labelledby="tasks-title">
+      <div class="wrap"><div class="intro"><small>Bounded AI tasks</small><h2 id="tasks-title">AI works within defined limits.</h2><p>Extraction, research and drafting use task guidance. Applicable checks govern progression.</p></div><div class="body"><small>Meaning extraction · one example</small><div class="steps"><div><small>Input</small><strong>Passage + business definition</strong></div><div><small>AI task</small><strong>Propose a candidate meaning</strong><span>Task-specific skill guidance</span></div><div><small>Result</small><strong>Awaiting source and definition checks</strong></div></div><div class="inventory-line" aria-label="Implementation inventory"><span><strong>42</strong> AI task families</span><span><strong>37</strong> named skill resources</span></div><details><summary>Explore tasks and skills</summary><p>In the implementation inventory reconciled 23 December 2026, <strong>42 AI task families</strong> comprise 38 language-model, three embedding and one reranking family. It separately identifies <strong>37 named skill resources</strong> that provide reusable guidance.</p><a href="/meaning">Inspect the Meaning workflow ↗</a></details><a class="next" href="#checks">See a reassessment ↓</a></div></div>
+    </section>
+
+    <section class="scene tint" id="checks" aria-labelledby="checks-title">
+      <div class="wrap"><div class="intro"><small>Quality and grounding</small><h2 id="checks-title">Check quality and source grounding.</h2></div><div class="body"><small>ContentStudio Article · recorded title example</small><div class="steps compact"><div><small>Title repair</small><strong>Correct the title</strong></div><div><small>Title reassessment</small><strong>Check the revised title again</strong></div><div class="separate"><small>Separate check</small><strong>Ground the article in its sources</strong></div></div><div class="signal">Recorded corpus totals: two title repairs and two revalidations.</div><details><summary>What do the counts include?</summary><p>In the implementation inventory reconciled 23 December 2026, five Article assessment mechanisms contain <strong>39 dimensions</strong>. Source Grounding adds <strong>six</strong>. These 45 sit within <strong>157 instruction-level dimensions across 21 mechanisms</strong>. The <strong>33 application validation responsibility groups</strong> have a separate counting rule. The inventory separately counts <strong>six Article checks</strong> and <strong>17 Explain checks</strong>. These are checks, not dimensions.</p><p>The recorded title repairs and revalidations are corpus totals. The ContentStudio walkthrough separately shows a person approving publication before the article goes to the target website.</p><a href="/contentstudio#review-control">Inspect the Article checks ↗</a><a href="/product-videos?video=contentstudio&t=115#video-title-2">Watch the publication decision at 1:55 ↗</a></details><a class="next" href="#access">See who can inspect it ↓</a></div></div>
+    </section>
+
+    <section class="scene" id="access" aria-labelledby="access-title">
+      <div class="wrap"><div class="intro"><small>Knowledge access</small><h2 id="access-title">Develop, explore and apply knowledge.</h2></div>
+        <div class="body access-body">
+          <div class="access-group"><small>Inspiral App</small><div class="access-list">
+            <div><strong><a href="/inspiral-app">Develop knowledge</a></strong><span>Review meanings and qualify clusters</span></div>
+            <div><strong><a href="/knowledge-explorer">Knowledge Explorer</a> · in development</strong><span>Natural-language search of qualified cluster paths</span></div>
+          </div></div>
+          <div class="access-group"><small>ContentStudio App</small><div class="access-list">
+            <div><strong><a href="/contentstudio">Develop an article</a></strong><span>Start with a qualified cluster</span></div>
+            <div><strong>Ask ContentStudio Agent</strong><span>Ask follow-up questions about evidence · controlled evaluation</span></div>
+            <div class="explain-agent"><strong>Explain Agent</strong><span>Explain a selected record in one response</span></div>
+          </div></div>
+          <div class="access-group"><small>Inspiral Knowledge Agent</small><div class="access-list">
+            <div><strong>Conversational access</strong><span>Explore qualified knowledge and its evidence</span></div>
+          </div></div>
+          <details><summary>Inspect access and permissions</summary><p>Native inspection and the scoped Knowledge Read API provide access to qualified findings. Internal ChatGPT uses MCP as an external consumer. Passage access depends on permission.</p><a href="/knowledge-mcp">Inspect the scoped ChatGPT example ↗</a></details>
+          <a class="next" href="#run">See a recorded run ↓</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="scene tint" id="run" aria-labelledby="run-title">
+      <div class="wrap"><div class="intro"><small>Run observability</small><h2 id="run-title">Inspect execution and AI spending.</h2></div><div class="body"><small>Recorded example · Bounded AI · Meaning</small><div class="pair counts" role="img" aria-label="This recorded Meaning run processed 591 of 591 objects in 131 AI calls"><div><strong>591</strong><span>of 591 objects processed</span></div><div><strong>131</strong><span>AI calls</span></div></div><div class="signal"><strong>74 findings</strong> routed to the Inbox · <strong>US$2.95 calculated cost</strong> for this recorded run</div><details><summary>Inspect the run record</summary><p>This separate historical run reports <strong>732,725 tokens</strong> and <strong>US$2.95 calculated cost</strong>. The public run record does not identify whether reviewers resolved the findings. Its observation date is unconfirmed in that record. These figures describe this run, not a live total.</p><a href="/shared-operations#run-record">Inspect the Meaning run record ↗</a></details><nav class="related" aria-label="Related architecture pages"><a href="/architecture">Solution Architecture</a><a href="/governance">Governance by Design &amp; Standards</a></nav></div></div>
+    </section>
+  </main>
+</SiteLayout>
+
+<style>
+  .inside-page{container:inside / inline-size;color:#18332d;background:#fcfaf6;font-family:var(--sans)}
+  .scene{border-top:1px solid #d3ded7}.scene.tint{background:#edf4ef}
+  .wrap{width:min(1340px,90%);margin:auto;padding:clamp(30px,5vw,70px) 0;display:grid;grid-template-columns:minmax(0,1fr);gap:1.7rem;align-items:center}
+  .intro,.body,.steps>div,.fork>div,.access-list>div{min-width:0}
+  small{display:block;color:#176b5c;font-size:.78rem;font-weight:750;letter-spacing:.08em;text-transform:uppercase}
+  h1,h2{font-family:var(--serif);font-size:clamp(1.8rem,8vw,3.2rem);font-weight:600;line-height:1.07;letter-spacing:-.035em;margin:.45rem 0 1rem;text-wrap:balance;overflow-wrap:anywhere}
+  .intro p{color:#476158;line-height:1.45;max-width:35rem;margin:0}
+  .body,.steps{display:grid;grid-template-columns:minmax(0,1fr);gap:1rem}a{color:#176d5c;font-weight:700;text-underline-offset:.2em}.next{width:max-content;max-width:100%;margin-top:.3rem}
+  .pair,.fork,.run-result{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem}
+  .counts{grid-template-columns:repeat(auto-fit,minmax(min(100%,9rem),1fr))}
+  .counts>div,.fork>div,.source-card,.meaning-card,.steps>div,.access-list>div,.run-result>span{background:#fffdf9;border:1px solid #cbddd2;border-radius:12px;padding:1rem;overflow-wrap:anywhere}
+  .counts strong{display:block;font:600 2.8rem/1 var(--serif);color:#176d5c}.counts span,.fork span,.steps span,.access-list span{display:block;color:#496157;line-height:1.4}.fork strong,.steps strong,.access-list strong{display:block}
+  .source-card q{display:block;font:600 1.35rem/1.25 var(--serif);margin-top:.35rem}.meaning-card{border-left:4px solid #176d5c}.meaning-card strong{display:block;margin-top:.35rem}
+
+  .fork { position: relative; padding-top: 1rem; gap: 1rem; }
+  .fork::before { content: ''; position: absolute; left: calc(25% - .25rem); right: calc(25% - .25rem); top: 0; border-top: 2px solid #83ab9b; }
+  .fork::after { content: ''; position: absolute; left: 50%; top: -1rem; height: 1rem; border-left: 2px solid #83ab9b; }
+  .fork > div { position: relative; }
+  .fork > div::before { content: ''; position: absolute; left: 50%; top: -1rem; height: 1rem; border-left: 2px solid #83ab9b; }
+
+  .steps{display:grid;gap:.55rem}.steps>div+div:before{content:'↓';display:block;color:#176d5c;font-weight:700}.steps small{margin-bottom:.2rem}.steps .separate{border-left:4px solid #927aa6;margin-top:.6rem}.steps>div+div.separate::before{content:none}
+  .inventory-line{display:flex;gap:1rem;flex-wrap:wrap;border-top:1px solid #bad0c4;border-bottom:1px solid #bad0c4;padding:.6rem 0;color:#496157}.inventory-line strong{color:#176d5c;font:600 1.5rem/1 var(--serif)}.signal{background:#e1eee7;border-left:4px solid #176d5c;padding:.75rem 1rem;color:#234d40;font-weight:650}.access-group{display:grid;align-content:start;gap:.55rem;min-width:0;background:#fffdf9;border:1px solid #cbddd2;border-radius:12px;padding:.9rem}.access-list{display:grid;gap:0}.access-list>div{border:0;border-radius:0;padding:.65rem 0;background:transparent}.access-list>div+div{border-top:1px solid #d8e5dc}.access-list .explain-agent{border-left:0}.access-list a{color:inherit;text-decoration-thickness:1px}
+  .run-result>span{line-height:1.3}.run-result strong{display:block;color:#176d5c;font:600 clamp(1.4rem,7vw,2.3rem)/1.1 var(--serif)}
+  details{border-top:1px solid #bad0c4;padding-top:.4rem}summary{color:#176d5c;font-weight:700;cursor:pointer;padding:.55rem 0}details p{color:#455e53;line-height:1.5;margin:.65rem 0}details a{display:block;margin:.6rem 0}.source{font-size:.87rem}.related{display:flex;gap:1rem;flex-wrap:wrap;border-top:1px solid #bad0c4;padding-top:1rem}
+  @media(max-width:420px){.wrap{width:auto;margin:0 20px;padding:27px 0;gap:1.2rem}.counts strong{font-size:2.3rem}}
+  @media(max-width:779px){#access .wrap{gap:.75rem}#access .body{gap:.7rem}#access .access-group{padding:.65rem .8rem;gap:.25rem}#access .access-list>div{padding:.45rem 0}}
+  @media(max-width:340px){.wrap{padding:20px 0;gap:.65rem}.body,.steps{gap:.6rem}.source-card,.meaning-card,.steps>div,.fork>div,.access-list>div{padding:.7rem}h1,h2{font-size:1.65rem;margin:.3rem 0 .6rem}}
+  @media(max-width:340px){#reuse .wrap{padding:16px 0}#reuse .body{gap:.4rem}#reuse .source-card,#reuse .meaning-card,#reuse .fork>div{padding:.6rem}}
+  @media(min-width:780px){.wrap{grid-template-columns:minmax(0,45%) minmax(0,50%);gap:5%;min-height:min(810px,90svh)}h1,h2{font-size:clamp(2.35rem,3.8vw,3.25rem)}}
+  @media(min-width:780px){#access .wrap{display:block;min-height:0}#access .intro{text-align:center;margin-bottom:2rem}#access .body{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.2rem;align-items:start}#access .access-group:nth-child(3){grid-column:1 / -1}#access details{grid-column:1}#access .next{grid-column:2;justify-self:end}}
+  @media(min-width:1000px){#access .body{grid-template-columns:repeat(3,minmax(0,1fr))}#access .access-group:nth-child(3){grid-column:auto}#access details{grid-column:1 / 3}#access .next{grid-column:3}}
+  @container inside (max-width: 48.7em){
+    .wrap { grid-template-columns: minmax(0,1fr); min-height: 0; }
+    #access .body {grid-template-columns:minmax(0,1fr)} #access details,#access .next{grid-column:1;justify-self:start}
+    .fork { grid-template-columns: minmax(0,1fr); margin-left: 1rem; padding-top: 0; }
+    .fork::before { left: -1rem; right: auto; top: -1rem; height: 1rem; border-top: 0; border-left: 2px solid #83ab9b; }
+    .fork::after { content: none; }
+    .fork > div::before { left: -1rem; top: 50%; width: 1rem; height: 0; border-left: 0; border-top: 2px solid #83ab9b; }
+    .fork > div::after { content: ''; position: absolute; left: -1rem; top: -1rem; bottom: -1px; border-left: 2px solid #83ab9b; }
+    .fork > div:last-child::after { bottom: 50%; }
+  }
+</style>
+<style is:global>
+  html:has(.inside-page){scroll-padding-top:4rem}
+  @media(max-width:800px){body:has(.inside-page) .site-header{padding-inline:12px;gap:8px}body:has(.inside-page) .site-header .wordmark{font-size:min(2rem,22px);gap:6px}body:has(.inside-page) .site-header .wordmark-icon{width:36px;height:36px}body:has(.inside-page) .site-header .menu-toggle{min-width:44px;gap:6px}body:has(.inside-page) .site-header .menu-label{font-size:14px}}
+  @media(max-width:800px){body:has(.inside-page) .site-footer--global{width:calc(100% - 24px)}body:has(.inside-page) .site-footer--global *{max-width:100%;overflow-wrap:anywhere}body:has(.inside-page) .site-footer--global .wordmark{font-size:min(2rem,24px)}body:has(.inside-page) .site-footer--global .wordmark-icon{width:36px;height:36px}}
+</style>

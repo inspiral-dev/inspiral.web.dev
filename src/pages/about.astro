@@ -2,78 +2,37 @@
 import SiteLayout from '../layouts/SiteLayout.astro';
 ---
 
-<SiteLayout
-  title="About | Inspiral"
-  description="Meet Ananda Krishna Marri, founder of ShiftBy and Inspiral, and learn how decades of enterprise experience led to building AI grounded in organizational understanding."
->
-  <main id="main" class="about-page">
-    <section class="about-hero content-wrap" aria-labelledby="about-title">
-      <p class="about-eyebrow">About Inspiral</p>
-      <h1 id="about-title">A career spent understanding change. Now building for what comes next.</h1>
-      <p class="about-lede">Ananda Krishna Marri has spent his career working where technology, operations, data, governance, and people meet. That experience led him to a question at the center of Inspiral: how can organizations help understanding endure as the work changes?</p>
-    </section>
-
-    <section class="about-story content-wrap" aria-labelledby="experience-title">
-      <div>
-        <p class="about-eyebrow">The experience behind the question</p>
-        <h2 id="experience-title">Different environments. The same need for context.</h2>
-      </div>
-      <div class="about-copy">
-        <p>Across enterprise environments including SAP, Johnson &amp; Johnson, and Kenvue, Ananda saw how decisions move through technology, architecture, cybersecurity, operational resilience, manufacturing, supply chains, data, and governance. The systems and operating models changed. The questions that mattered kept returning.</p>
-        <p>What had been decided? What evidence supported it? Which assumptions shaped it? Who understood the context, and how would accountability carry forward?</p>
-        <p>Organizations were preserving more information than ever. Yet the relationships that explain why information matters could still be difficult to recover.</p>
-      </div>
-    </section>
-
-    <section class="about-pivot" aria-labelledby="pivot-title">
-      <div class="content-wrap">
-        <p class="about-eyebrow">A shift in focus</p>
-        <h2 id="pivot-title">AI did not create this challenge. It made it harder to ignore.</h2>
-        <p>As work extends across people, systems, automation, and AI, preserving context becomes essential to trustworthy decisions. Ananda turned that observation into a new chapter of hands-on building: developing AI products and systems around source-grounded knowledge, traceable relationships, and human judgment.</p>
-      </div>
-    </section>
-
-    <section class="about-story content-wrap" aria-labelledby="inspiral-title">
-      <div>
-        <p class="about-eyebrow">Why Inspiral</p>
-        <h2 id="inspiral-title">Build on what an organization already knows.</h2>
-      </div>
-      <div class="about-copy">
-        <p>Inspiral is the product expression of that work. It connects source material to qualified meaning and relationships, so people and AI can work with knowledge in context.</p>
-        <p>The aim is not to replace professional judgment. It is to make the evidence, decisions, and context behind work easier to inspect, carry forward, and use.</p>
-        <p>Inspiral is being built from the practical questions Ananda encountered across enterprise work and continues to explore through ShiftBy.</p>
-        <a class="about-link" href="/organizational-memory">Explore how knowledge stays in context <span aria-hidden="true">→</span></a>
-      </div>
-    </section>
-
-    <section class="about-credentials content-wrap" aria-label="Founder">
-      <div><strong>Ananda Krishna Marri</strong><span>Founder, ShiftBy and Inspiral</span><span>IAPP Certified AI Governance Professional (AIGP)</span></div>
-      <div class="about-contact-links"><a href="mailto:anandakrishnam@shiftby.sg">anandakrishnam@shiftby.sg</a><a href="https://www.linkedin.com/in/anandakrishnam/" target="_blank" rel="noreferrer">LinkedIn profile <span aria-hidden="true">↗</span></a></div>
-    </section>
-  </main>
+<SiteLayout title="About | Inspiral" description="Meet Ananda Krishna Marri and learn how his enterprise experience led ShiftBy to build and use Inspiral as a non-commercial reference architecture." currentPage="about">
+  <main id="main" class="about-page"><section id="vp01" aria-labelledby="about-title"><div class="wrap"><div><small>About Inspiral</small><h1 id="about-title">A career spent understanding change. Now building for what comes next.</h1></div><div class="copy"><p>Ananda Krishna Marri, founder of ShiftBy and Inspiral, has spent his career where technology, operations, data, governance and people meet.</p><p>One question stayed with him. How can organizations help understanding endure as the work changes?</p></div></div></section><section id="vp02" aria-labelledby="experience-title"><div class="wrap"><div><small>The experience behind the question</small><h2 id="experience-title">Different environments. The same need for context.</h2></div><div class="copy"><p>Across enterprise environments including SAP, Johnson & Johnson and Kenvue, Ananda saw decisions travel between teams.</p><p>A decision could touch architecture, cybersecurity and operational resilience as well as manufacturing, supply chains, data and governance. The systems changed. The questions kept returning.</p></div></div></section><section id="vp03" aria-labelledby="questions-title"><div class="wrap"><div><small>The questions that stayed with him</small><h2 id="questions-title">The decision remained. The reasoning was harder to recover.</h2></div><div class="copy"><div class="questions"><p>What had been decided?</p><p>What evidence supported it?</p><p>Which assumptions shaped it?</p><p>Who understood the context, and how would accountability carry forward?</p></div></div></div></section><section id="vp04" aria-labelledby="pivot-title"><div class="wrap"><div><small>A shift in focus</small><h2 id="pivot-title">AI did not create this challenge. It made it harder to ignore.</h2></div><div class="copy"><p>When an AI agent draws on an earlier decision, people still need to know what evidence supported it and where it applies.</p><p>Through ShiftBy, Ananda began developing ways to preserve organizational knowledge and govern AI work. He built Inspiral to put those ideas into practice.</p></div></div></section><section id="vp05" aria-labelledby="inspiral-title"><div class="wrap"><div><small>ShiftBy and Inspiral</small><h2 id="inspiral-title">ShiftBy develops the approach. Inspiral shows it in practice.</h2></div><div class="copy"><div class="roles"><p><strong>ShiftBy</strong> develops capabilities for retaining organizational knowledge, setting limits on AI work and keeping people accountable for decisions. It defines governance standards and advises organizations on risk.</p><p><strong>Inspiral</strong> is the non-commercial reference architecture ShiftBy built and uses. It shows how selected standards work in software and records evidence for review.</p></div><a href="/organizational-memory">Explore how knowledge stays in context →</a></div></div></section><section id="vp06" aria-labelledby="work-title"><div class="wrap"><div><small>Inside ShiftBy’s own work</small><h2 id="work-title">ShiftBy uses what it builds.</h2><p>ShiftBy uses Inspiral to retain and reuse knowledge from its own research. ContentStudio draws on that knowledge to develop editorial proposals, briefs and articles.</p></div><div class="copy"><figure><ol><li>Article draft</li><li>Brief</li><li>Supporting knowledge</li></ol><figcaption>An editor can trace a draft back to its brief and supporting knowledge before deciding whether to approve it.</figcaption></figure><div class="more"><a href="/contentstudio">Explore ContentStudio →</a></div></div></div></section><section id="vp07" aria-labelledby="organization-title"><div class="wrap"><div><small>Your organization</small><h2 id="organization-title">What would this mean for your organization?</h2></div><div class="copy"><p>Consider a team taking over an existing policy. Which sources can it rely on? What may AI do with them? <strong>Who can approve an exception?</strong></p><p>ShiftBy helps organizations examine their own decisions, responsibilities and risks, then determine which knowledge and AI controls fit their operating environment. The aim is to help the next team recover the reasoning without repeating the research.</p><a target="_blank" rel="noreferrer" href="https://www.shiftby.sg/">Explore ShiftBy’s advisory work ↗</a></div></div></section><section id="vp08" aria-labelledby="contact-title"><div class="wrap"><div><small>Founder and enterprise advisory</small><h2 id="contact-title">Talk to ShiftBy about your organization.</h2><p>Bring one decision whose reasoning is difficult to recover, or one AI task where the limits of authority need to be clearer.</p><a target="_blank" rel="noreferrer" href="https://www.shiftby.sg/contact">Talk to ShiftBy ↗</a></div><div class="copy"><address><strong>Ananda Krishna Marri</strong><br>Founder, ShiftBy and Inspiral<br>IAPP Artificial Intelligence Governance Professional (AIGP)<div><a href="mailto:anandakrishnam@shiftby.sg">anandakrishnam@shiftby.sg</a><br><a target="_blank" rel="noreferrer" href="https://www.linkedin.com/in/anandakrishnam/">LinkedIn profile ↗</a></div></address></div></div></section></main>
 </SiteLayout>
 
 <style>
-  .about-page { color: var(--ink); }
-  .about-hero { padding-block: clamp(3.5rem, 9vw, 7rem) clamp(3rem, 7vw, 5.5rem); }
-  .about-eyebrow { margin: 0 0 .8rem; color: var(--teal); font-size: .78rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
-  .about-hero h1 { max-width: 15ch; margin: 0 0 1.4rem; font-family: var(--serif); font-size: clamp(2.75rem, 6.2vw, 5rem); font-weight: 600; letter-spacing: -.04em; line-height: 1.02; }
-  .about-lede { max-width: 48rem; margin: 0; color: var(--body); font-size: clamp(1.1rem, 2vw, 1.35rem); line-height: 1.55; }
-  .about-story { display: grid; grid-template-columns: minmax(15rem, .8fr) minmax(0, 1.2fr); gap: clamp(2rem, 7vw, 7rem); padding-block: clamp(3rem, 7vw, 5.5rem); border-top: 1px solid var(--line); }
-  .about-story h2, .about-pivot h2 { max-width: 18ch; margin: 0; font-family: var(--serif); font-size: clamp(2rem, 4vw, 3.25rem); font-weight: 500; letter-spacing: -.035em; line-height: 1.08; }
-  .about-copy { max-width: 42rem; color: var(--body); font-size: 1.06rem; line-height: 1.7; }
-  .about-copy p { margin: 0 0 1rem; }
-  .about-pivot { padding-block: clamp(3.5rem, 8vw, 6.5rem); background: #edf4f0; }
-  .about-pivot .content-wrap > p:last-child { max-width: 48rem; margin: 1.3rem 0 0; color: var(--body); font-size: 1.1rem; line-height: 1.7; }
-  .about-link { display: inline-flex; gap: .5rem; margin-top: .8rem; color: var(--teal); font-weight: 700; text-underline-offset: .25em; }
-  .about-credentials { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 2.2rem 3rem; border-top: 1px solid var(--line); }
-  .about-credentials div { display: grid; gap: .2rem; color: var(--body); font-size: .9rem; }
-  .about-credentials strong { color: var(--ink); font-size: 1rem; }
-  .about-credentials a { color: var(--teal); font-weight: 700; }
-  .about-contact-links { display: grid; gap: .55rem; justify-items: end; }
-  @media (max-width: 700px) {
-    .about-story { grid-template-columns: 1fr; gap: 1.2rem; }
-    .about-credentials { align-items: flex-start; flex-direction: column; }
-    .about-contact-links { justify-items: start; }
-  }
+/* Keep the shared navigation usable when text is enlarged on this page. */
+@media (max-width:600px) {
+  :global(body:has(> main.about-page) .site-header) { padding-inline:min(1.5rem,4vw); gap:2vw; }
+  :global(body:has(> main.about-page) .site-header .wordmark) { font-size:min(2rem,8vw); gap:2vw; min-width:0; }
+  :global(body:has(> main.about-page) .site-header .wordmark-icon) { width:min(3.5rem,14vw); height:auto; }
+  :global(body:has(> main.about-page) .site-header .menu-toggle) { min-width:44px; min-height:44px; flex:none; }
+  :global(body:has(> main.about-page) .site-nav.is-open) { display:flex; flex-direction:column; padding-inline:min(1.25rem,4vw); }
+  :global(body:has(> main.about-page) .site-footer-brand) { min-width:0; overflow-wrap:anywhere; }
+  :global(body:has(> main.about-page) .site-footer-brand .wordmark) { font-size:min(2rem,8vw); gap:2vw; }
+  :global(body:has(> main.about-page) .site-footer-brand .wordmark-icon) { width:min(3rem,14vw); height:auto; }
+}
+@media (max-width:300px) {
+  :global(body:has(> main.about-page) .site-header) { padding-inline:5vw; gap:2vw; }
+  :global(body:has(> main.about-page) .site-header .menu-label) { display:none; }
+  :global(body:has(> main.about-page) .site-header .wordmark) { font-size:min(2rem,9vw); gap:3vw; }
+  :global(body:has(> main.about-page) .site-header .wordmark-icon) { width:15vw; height:auto; }
+  :global(body:has(> main.about-page) .site-footer-brand) { min-width:0; overflow-wrap:anywhere; }
+  :global(body:has(> main.about-page) .site-footer-brand .wordmark) { font-size:min(2rem,9vw); gap:3vw; }
+  :global(body:has(> main.about-page) .site-footer-brand .wordmark-icon) { width:15vw; height:auto; }
+}
+main{width:100%;background:#fffefa;container-type:inline-size;overflow-wrap:anywhere}
+section{border-top:1px solid #d1d6d4}#vp01{border:0} .wrap{padding:clamp(2.5rem,9cqw,5.8rem) 5%;max-width:1250px;margin:auto}small{display:block;text-transform:uppercase;letter-spacing:.115em;color:#1f6b5e;font-size:.76rem;font-weight:700;margin-bottom:1rem}h1,h2{font:600 clamp(2rem,5cqw,3.2rem)/1.08 var(--serif),Georgia,serif;letter-spacing:-.035em;margin:0;text-wrap:balance}h1{font-size:clamp(2.65rem,6.2cqw,5rem);line-height:1.035;max-width:15ch;letter-spacing:-.04em}p,figure{margin:0}p+p,.copy, h2+p,address div{margin-top:1.1rem}p,address,figcaption{color:#485956;font-size:1.06rem;line-height:1.6;max-width:63ch}strong{color:#163e37}#vp01 p{font-size:1.1rem}#vp01 p+p{color:#173a34}#vp04,#vp07{background:#edf4f0}#vp04 .wrap,#vp07 .wrap{max-width:970px}#vp04 h2,#vp07 h2{max-width:24ch}a{display:inline-flex;align-items:center;min-height:44px;color:#1f6b5e;font-weight:700;text-underline-offset:.24em;margin-top:.8rem;max-width:100%}
+.questions{border-left:2px solid #80aaa1;padding-left:1.2rem}.questions p{color:#203e39;font-weight:500}
+.roles p{position:relative;padding-left:1.4rem}.roles p:first-child:before{content:'';position:absolute;left:5px;top:.8rem;height:calc(100% + 1.1rem);border-left:1px solid #81a6a2}.roles p:after{content:'';position:absolute;top:.48rem;left:0;width:11px;height:11px;border-radius:100%;background:#1f6b5e}.roles p+p:after{background:#8967a0}
+ol{list-style:none;padding:0;margin:0}li{font-weight:700;display:flex;gap:1rem;align-items:center;position:relative;padding:.6rem 0;color:#203e39}li:before{content:'';display:block;flex:none;width:.65rem;height:.65rem;border:2px solid #1f6b5e;background:#fffefa;border-radius:50%;z-index:1}li:not(:last-child):after{content:'';position:absolute;top:50%;height:100%;left:calc(.325rem + 1px);border-left:1px solid #81a6a2}li:first-child:before{background:#1f6b5e}li:last-child:before{background:#e9e0f3;border-color:#8967a0}figcaption{font-size:1rem;padding-top:.85rem;border-top:1px solid #d1d6d4;margin-top:.65rem}#vp08 .wrap>div:first-child a{background:#1f6b5e;color:white;text-decoration:none;border-radius:1.6rem;padding:.8rem 1.25rem;text-align:center;margin-top:1.5rem}address{font-style:normal;border-top:1px solid #d1d6d4;padding-top:1.6rem}address strong{font:600 1.65rem var(--serif),Georgia,serif}address a{margin:0;font-size:1rem}
+@container(min-width:52rem){.wrap{display:grid;grid-template-columns: .9fr 1.1fr;column-gap:7%;align-items:start}.copy{margin-top:0}#vp01 .wrap,#vp04 .wrap,#vp05 .wrap,#vp07 .wrap{display:block}#vp01 .copy,#vp04 .copy,#vp05 .copy,#vp07 .copy{margin-top:1.6rem}#vp01 p{font-size:1.3rem}#vp05 h2{max-width:24ch}.roles{display:grid;grid-template-columns:1fr 1fr;gap:6%}.roles p+p{margin:0}.roles p:first-child:before{display:none}#vp06 .copy{display:contents}figure{grid-area:1/2/3/3}.more{grid-column:1}address{border:0;border-left:1px solid #81a6a2;padding:1.25rem 0 1.25rem 10%}}
+@container(max-width:359px){.wrap{padding-block:1.6rem}h1{font-size:2.35rem}h2{font-size:1.875rem}p,address,figcaption,#vp01 p{font-size:1rem}.copy,p+p,h2+p,address div{margin-top:.8rem}.roles p:first-child:before{height:calc(100% + .8rem)}}
+@container(width < 17rem){h1{font-size:1.65rem}h2{font-size:1.5rem}.wrap{padding-inline:4%}p,figcaption,address{line-height:1.45}#vp08 .wrap>div:first-child a{padding-inline:.4rem}}
 </style>

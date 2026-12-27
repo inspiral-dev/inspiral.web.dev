@@ -1,0 +1,453 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import heroSvg from '../assets/hero-master.svg?url';
+
+const domains = [
+  {
+    name: 'Data & Knowledge Governance',
+    icon: 'M5 3h10l5 5v13H5zM14 3v6h6M8 13h9M8 17h6',
+    question: 'What supports the knowledge?',
+  },
+  {
+    name: 'AI Governance — Bounded AI',
+    icon: 'M4 5h16v14H4zM8 9h8v6H8zM9 2v3m6-3v3M9 19v3m6-3v3M1 9h3m-3 6h3m16-6h3m-3 6h3',
+    question: 'What may AI do?',
+  },
+  {
+    name: 'Human–AI Accountability',
+    icon: 'M8 7a4 4 0 1 1 8 0 4 4 0 1 1-8 0M3 21c0-10 18-10 18 0',
+    question: 'Who decides?',
+  },
+  {
+    name: 'Technology & Architecture Governance',
+    icon: 'M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5',
+    question: 'How are controls enforced?',
+  },
+];
+---
+<SiteLayout
+  title="Governance by Design & Standards — Inspiral"
+  description="See how Inspiral applies ShiftBy’s governance standards to knowledge, AI tasks, human decisions and operations."
+  currentPage="governance"
+>
+  <main id="main">
+    <section id="start" aria-labelledby="start-title">
+      <div class="wrap">
+        <div class="intro">
+          <div class="ey">Governance by Design &amp; Standards
+          </div>
+          <h1 id="start-title">Set limits on AI work.</h1>
+          <p>ShiftBy sets the governance standards. Inspiral checks what AI can use, what it can do and when people must decide.</p><a class="cta" href="#responsibilities">See the four domains ↓</a>
+        </div>
+        <figure class="art"><img src={heroSvg} width="726" height="570" alt="Knowledge clusters connect to AI agents and apps for people." />
+          <figcaption>Inspiral is ShiftBy’s non-commercial reference architecture.</figcaption>
+        </figure>
+      </div>
+    </section>
+    <section id="responsibilities" aria-labelledby="responsibilities-title">
+      <div class="wrap">
+        <div class="intro">
+          <div class="ey">Governance domains
+          </div>
+          <h2 id="responsibilities-title">Four domains. Shared responsibility.</h2>
+          <p>Each domain answers a different question about the same AI task.</p>
+        </div>
+        <div class="art">
+          <div class="bar">Risk, Compliance &amp; Assurance
+            <span>Applies across all four domains</span>
+          </div>
+          <div class="bracket">
+            {domains.map(domain => (
+              <div class="row">
+                <svg aria-hidden="true" viewBox="0 0 24 24">
+                  <path d={domain.icon} fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.55" />
+                </svg>
+                <b>{domain.name}</b>
+                <span>{domain.question}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="standards" aria-labelledby="standards-title">
+      <div class="wrap">
+        <div class="intro">
+          <div class="ey">Technical standards
+          </div>
+          <h2 id="standards-title">Nine standards guide the work.</h2>
+        </div>
+        <div class="art">
+          <p class="linkage"><b>Can this task spend more?</b> AI FinOps checks the <a href="#operations">spending limit</a>. Human–AI Accountability defines who can approve more.</p>
+          <div class="rail">
+            <details class="std">
+              <summary><b>Knowledge</b><span>Organizational Memory &amp; Reuse</span><span>Quality &amp; Qualification</span><span>Lineage &amp; Traceability</span>
+              </summary>
+              <p><b>Organizational Memory &amp; Reuse</b><br />Keep purpose, conditions and source context with the retained finding.</p>
+              <p><b>Quality &amp; Qualification</b><br />Assess source fit, connection and suitability for the intended purpose.</p>
+              <p><b>Lineage &amp; Traceability</b><br />Follow a meaning back to its passage and a relationship back to its supporting meanings.</p>
+            </details>
+            <details class="std">
+              <summary><b>AI and authority</b><span>Bounded Agentic Standard (BAS)</span><span>Human–AI Accountability</span><span>Security &amp; Access Control</span>
+              </summary>
+              <p><b>Bounded Agentic Standard (BAS)</b><br />Define permitted evidence, reasoning responsibility, execution, output and resource limits.</p>
+              <p><b>Human–AI Accountability</b><br />Distinguish assessment, application eligibility, authorized decisions and their effects.</p>
+              <p><b>Security &amp; Access Control</b><br />Check who may inspect a path or read a passage. A reference can remain visible when access to the passage is denied.</p>
+            </details>
+            <details class="std">
+              <summary><b>Architecture and operations</b><span>macOS Central Mechanism</span><span>Flow Execution &amp; Observability</span><span>AI FinOps</span>
+              </summary>
+              <p><b>macOS Central Mechanism</b><br />Apply shared execution rules to registered tasks through the native Swift implementation. BAS is provider-neutral. This implementation is platform-specific.</p>
+              <p><b>Flow Execution &amp; Observability</b><br />Retain progress and inspect waits, retries and recovery.</p>
+              <p><b>AI FinOps</b><br />Check spending before dispatch, reserve allowance and reconcile usage.</p>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="knowledge" aria-labelledby="knowledge-title">
+      <div class="wrap">
+        <div class="intro">
+          <div class="ey">Data &amp; Knowledge Governance
+          </div>
+          <h2 id="knowledge-title">Keep the evidence with the claim.</h2>
+          <p>Trace a claim to its source and see when it applies.</p>
+        </div>
+        <div class="art">
+          <div class="paper"><small><i class="glyph"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3h10l5 5v13H5zM14 3v6h6M8 13h9M8 17h6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.55"/></svg></i> Source · Organizational Memory</small>
+            <p class="quote">“Records <mark>may</mark> remain while meaning fades.”</p>
+          </div>
+          <div class="paper second"><small>Validated meaning · Problem</small>
+            <p>Records can survive even as their context becomes scattered.</p>
+          </div>
+          <div class="pair relation"><b>Organizational<br />Memory</b><em>addresses →</em><b>Loss of<br />context</b>
+          </div><svg class="fork rev" viewBox="0 0 320 25" preserveAspectRatio="none" aria-hidden="true"><path d="M160 0v5 Q160 12 151 12H90Q80 12 80 22v3M160 5Q160 12 169 12H230Q240 12 240 22v3" stroke="#578b80" stroke-width="1.5" fill="none"/></svg>
+          <div class="bar"><small>Knowledge cluster · Qualified for Explain</small>
+            <p>Preserving context <mark>can help</mark> people interpret records. Judgment still matters.</p>
+          </div>
+          <details>
+            <summary>Inspect the retained finding
+            </summary>
+            <p><a href="/organizational-memory#retained-work">Cluster 41495C50 · Explain</a></p>
+            <p>The relationship describes what Organizational Memory addresses. Its qualification leaves room for judgment about each record.</p>
+            <p><a href="/meaning">Meaning</a> · <a href="/knowledge-discovery">Knowledge Discovery</a> · <a href="/quality-control#path-qualification">Path qualification</a></p>
+          </details>
+        </div>
+      </div>
+    </section>
+    <section id="bounded-ai" aria-labelledby="bounded-ai-title">
+      <div class="wrap">
+        <div class="intro">
+          <div class="ey">AI Governance — Bounded AI
+          </div>
+          <h2 id="bounded-ai-title">Give AI a defined task.</h2>
+          <p>For a Meaning task, Inspiral sets the limits and checks what the agent returns.</p>
+        </div>
+        <div class="art">
+          <div class="center"><small>Inputs</small>
+            <div class="port"><i class="glyph"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3h10l5 5v13H5zM14 3v6h6M8 13h9M8 17h6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.55"/></svg></i> Assigned source passage
+            </div>
+            <div class="down">↓
+            </div>
+            <div class="enclosure"><small>Bounded AI task</small>
+              <h3>Identify business meanings</h3>
+              <div class="split">
+                <div><b>Reasoning</b>Use permitted business types
+                </div>
+                <div><b>Execution</b>Run the registered extraction task
+                </div>
+              </div>
+              <div class="cap"><b>Resources</b> · Token, attempt and time limits
+              </div>
+            </div>
+            <div class="down">↓
+            </div><small>Outputs</small>
+            <div class="port">Meaning checked against the passage
+            </div>
+          </div>
+          <details>
+            <summary>What gets checked?
+            </summary>
+            <p>Application rules check the response format and permitted types. Semantic checks assess whether the passage supports the meaning and its classification.</p><a href="/quality-control#bounded-execution-heading">Explore bounded execution →</a>
+          </details>
+        </div>
+      </div>
+    </section>
+    <section id="authority" aria-labelledby="authority-title">
+      <div class="wrap">
+        <div class="intro">
+          <div class="ey">Human–AI Accountability
+          </div>
+          <h2 id="authority-title">When must a person decide?</h2>
+          <p>Passage and meaning reviews affect work differently.</p>
+        </div>
+        <div class="art">
+          <div class="center"><i class="glyph"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5h16v14H4zM8 9h8v6H8zM9 2v3m6-3v3M9 19v3m6-3v3M1 9h3m-3 6h3m16-6h3m-3 6h3" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.55"/></svg></i> <b>AI assesses the work</b>
+            <div class="down">↓
+            </div>
+            <div class="bar">Inspiral checks what can proceed
+            </div><svg class="fork" viewBox="0 0 320 25" preserveAspectRatio="none" aria-hidden="true"><path d="M160 0v5 Q160 12 151 12H90Q80 12 80 22v3M160 5Q160 12 169 12H230Q240 12 240 22v3" stroke="#578b80" stroke-width="1.5" fill="none"/></svg>
+            <div class="duo">
+              <div><small class="amber">Passage review</small>
+                <h3>Affected work waits</h3>A reviewer can accept or reject the passage.
+              </div>
+              <div><small>Meaning review</small>
+                <h3>Other work can continue</h3>The flagged meaning stays out of Discovery.
+              </div>
+            </div>
+            <p class="note"><a href="/quality-control#human-review">Human review</a> · <a href="/shared-operations#decisions-title">Inbox decisions</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="operations" aria-labelledby="operations-title">
+      <div class="wrap">
+        <div class="intro">
+          <div class="ey">Technology &amp; Architecture Governance
+          </div>
+          <h2 id="operations-title">Can the task go ahead?</h2>
+          <p>Before an AI task starts, Inspiral checks its spending limit.</p>
+        </div>
+        <div class="art">
+          <div class="center">
+            <div class="bar">AI FinOps checks the budget</div>
+            <svg class="fork" viewBox="0 0 320 25" preserveAspectRatio="none" aria-hidden="true"><path d="M160 0v5 Q160 12 151 12H90Q80 12 80 22v3M160 5Q160 12 169 12H230Q240 12 240 22v3" stroke="#578b80" stroke-width="1.5" fill="none"/></svg>
+            <div class="duo">
+              <div><small class="amber">Approval needed</small>
+                <h3>Wait</h3>Save progress until an authorized person decides.
+              </div>
+              <div><small>Within budget</small>
+                <h3>Proceed</h3>Reserve the allowance and start the task.
+              </div>
+            </div>
+          </div>
+          <details>
+            <summary>How Inspiral enforces the limit</summary>
+            <p>Approval authorizes spending. The run record shows whether work resumed.</p>
+          <div class="coord"><b>Temporal · Workflow coordination</b>
+            <p>Preserve progress while work waits.</p>
+            <div class="checks">
+              <div class="unit"><i class="glyph"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5h16v14H4zM8 9h8v6H8zM9 2v3m6-3v3M9 19v3m6-3v3M1 9h3m-3 6h3m16-6h3m-3 6h3" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.55"/></svg></i>
+                <div><b>Swift · Application rules</b><span>Check whether the task is eligible.</span>
+                </div>
+              </div>
+              <div class="unit"><i class="glyph"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 .1 0M15 8h-5a2 2 0 0 0 0 4h4a2 2 0 0 1 0 4H9m3-10v2m0 8v2" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.55"/></svg></i>
+                <div><b>AI FinOps · Spending limit</b><span>Can the task go ahead?</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="bar center">Run record · Progress, waits and recovery
+          </div>
+          <div class="side"><i class="glyph"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3h10l5 5v13H5zM14 3v6h6M8 13h9M8 17h6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.55"/></svg></i> <b>NornicDB</b> · Knowledge and source lineage
+          </div>
+            <a href="/shared-operations#spending-title">Explore budget controls →</a>
+          </details>
+        </div>
+      </div>
+    </section>
+    <section id="evidence" aria-labelledby="evidence-title">
+      <div class="wrap">
+        <div class="intro">
+          <div class="ey">Risk, Compliance &amp; Assurance
+          </div>
+          <h2 id="evidence-title">Inspect the evidence behind AI work.</h2>
+          <p>Inspiral retains evidence across all four governance domains. ShiftBy uses it to assess risk and determine further action.</p>
+        </div>
+        <div class="art">
+          <div class="panel">
+            <small><a href="/shared-operations">Recorded run · Bounded AI · Meaning</a></small>
+            <div class="metric"><strong>591 of 591</strong> objects processed</div>
+            <div class="line"></div>
+            <p><b>74 findings</b> generated for review</p>
+            <p class="note">This run record does not show whether reviewers resolved the findings.</p>
+          </div>
+          <div class="evidence-summary">
+            <h3>Evidence available for inspection</h3>
+            <ul>
+              <li>Source references</li>
+              <li>Validation results</li>
+              <li>Review decisions</li>
+              <li>Execution records</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="faq" aria-labelledby="faq-title">
+      <div class="wrap">
+        <div>
+          <h2 id="faq-title">Common questions</h2>
+          <details>
+            <summary>Does a qualified claim remain valid forever?
+            </summary>
+            <p> Conditions and sources can change. Check the purpose, evidence and current circumstances before reuse.</p>
+          </details>
+          <details>
+            <summary>Does a person approve every cluster?
+            </summary>
+            <p> The application applies qualification rules. Specific review and spending decisions go to people where required.</p>
+          </details>
+          <details>
+            <summary>Does Inspiral control an external agent’s response?
+            </summary>
+            <p> Inspiral limits access to knowledge. The consuming application governs how it interprets evidence and acts on it.</p>
+          </details>
+          <details>
+            <summary>What does the evidence establish?
+            </summary>
+            <p> A retained record can substantiate a particular result within its scope. Broader assurance requires separate assessment.</p>
+          </details>
+        </div>
+        <div class="intro">
+          <h2>See how ShiftBy puts governance into practice.</h2>
+          <p>Inspiral is ShiftBy’s non-commercial working reference architecture for developing and applying organizational knowledge.</p><a class="cta" href="/architecture">Explore the architecture →</a>
+        </div>
+      </div>
+    </section>
+  </main>
+</SiteLayout>
+
+<style>
+  main { --t:var(--teal); --m:#e7f2ec; --l:#ccdad3; color:#19332e; line-height:1.4}
+  section { border-top:1px solid var(--l); scroll-margin-top:-1.5rem}
+  section:nth-child(even) { background:#f1f6f3}
+  .wrap { width:min(90%,74rem); margin:auto; display:grid; align-items:center; gap:1.5rem; padding-block:clamp(2rem,5vw,4.5rem)}
+  .intro,.art { min-width:0; margin:0}
+  h1,h2,h3,p { margin:0}
+  h1,h2,h3 { font-family:var(--serif); font-weight:600; letter-spacing:-.035em; line-height:1.06; text-wrap:balance}
+  h1 { max-width:100%; font-size:clamp(2.5rem,9vw,4.25rem)}
+  h2 { font-size:clamp(2rem,6vw,3.3rem)}
+  .ey,small { font-size:.77rem; color:var(--t); font-weight:700}
+  .ey { margin-bottom:.75rem; text-transform:uppercase; letter-spacing:.1em}
+  .intro p { margin-top:.85rem; color:#485d56; font-size:1.05rem; line-height:1.45; max-width:42ch}
+  a { font-weight:700}
+  .cta { display:inline-flex; align-items:center; min-height:44px; margin-top:.6rem; text-decoration:none}
+  figcaption,.note { font-size:.88rem; color:#52665f; text-align:center}
+  figcaption { margin-top:.6rem; text-wrap:balance}
+  .art { font-size:clamp(.94rem,2vw,1.08rem); overflow-wrap:break-word}
+  .bar,.panel { background:var(--m); border-radius:12px; padding:14px; color:var(--t); font-weight:700}
+  #responsibilities .bar { text-align:center; background:var(--t); color:white}
+  .bracket { border-left:2px solid #80ab9e; margin-left:12px; padding:12px 0 0 18px}
+  .row { position:relative; padding:14px 0 14px 36px}
+  .row+.row { border-top:1px solid var(--l)}
+  .row:before { content:""; position:absolute; left:-19px; top:26px; width:14px; border-top:2px solid #80ab9e}
+  .row svg { position:absolute; width:24px; left:0; top:14px; color:var(--t)}
+  .row span { display:block; margin-top:3px; color:#52665f}
+  details { border-top:1px solid var(--l); margin-top:16px}
+  summary { cursor:pointer; color:var(--t); font-weight:700; padding-block:13px}
+  details p,details>a { display:block; margin-bottom:14px}
+  .center { text-align:center}
+  .glyph { display:inline-flex; width:1.4em; vertical-align:middle; color:var(--t); margin-right:6px}
+  .glyph svg { width:100%}
+  .pair,.duo,.split { display:grid; grid-template-columns:1fr 1fr; gap:10px}
+  .pair b { font-size:.87em; padding:9px 2px; text-align:center; color:#164c44}
+  .pair b .glyph { width:1.25em}
+  .rail { margin-left:8px; border-left:2px solid #7ba89e; padding-left:18px}
+  .std { position:relative}
+  .std:before { content:""; position:absolute; left:-25px; top:50%; width:10px; height:10px; background:var(--t); border-radius:50%; border:1px solid #fff; transform:translateY(-50%)}
+  .std:before { top:26px; background:#fff; border:2px solid var(--t); left:-27px}
+  .std { margin:7px 0; background:white; border:1px solid var(--l); border-radius:12px; padding:0 13px}
+  .std summary { list-style:none; padding:9px 0; font-weight:400; font-size:.94em; line-height:1.4; color:#213332}
+  .std summary::-webkit-details-marker { display:none}
+  .std summary b { display:block; color:var(--t); margin-bottom:2px}
+  .std summary span { display:block}
+  .std summary:before { content:'+'; float:right; color:var(--t); font-weight:700}
+  .std[open] summary:before { content:'−'}
+  .std[open] summary { border-bottom:1px solid var(--l); margin-bottom:12px}
+  .linkage,.side { font-size:.92em; padding:12px; background:var(--m); border-radius:10px; margin-top:14px}
+  .split b { display:block; color:var(--t)}
+  #start .cta { background:var(--t); color:white; border-radius:2rem; padding:.85rem 1.25rem; margin-top:1.25rem }
+  #start .cta:hover { background:#124e45 }
+  .linkage { margin:0 0 1rem }
+  @media (max-height:700px) and (max-width:480px) {
+    #standards .wrap { padding-block:1.25rem; gap:1rem }
+    #standards .linkage { margin-bottom:.75rem }
+  }
+  .linkage b { display:block; color:var(--t); margin-bottom:4px }
+  .paper { width:93%; padding:14px; background:white; border:1px solid var(--l); border-radius:12px }
+  .second { margin:20px 0 0 auto; position:relative }
+  .second::before { content:""; position:absolute; bottom:100%; height:21px; left:20%; border-left:2px solid #578b80 }
+  .second::after { content:""; position:absolute; left:calc(20% - 3px); top:-5px; width:8px; height:8px; border-radius:50%; background:var(--t) }
+  #operations .side { margin-bottom:1rem }
+  .second p,.bar p { margin-top:5px; font-weight:500; color:#203833}
+  .relation { grid-template-columns:1fr auto .85fr; align-items:center; gap:5px; margin-top:17px}
+  .relation em { font-style:normal; font-size:.84em; color:var(--t); font-weight:700}
+  @media (max-width:480px) {
+    #knowledge .wrap { gap:18px }
+    #knowledge .paper { padding-block:10px }
+    #knowledge .second { margin-top:12px }
+    #knowledge .second::before { height:13px }
+    #knowledge .relation { margin-top:7px }
+  }
+  .fork { display:block; width:100%; height:24px}
+  .rev { transform:rotate(180deg)}
+  .down { line-height:1.3; font-size:22px; color:var(--t)}
+  .enclosure { border:2px solid var(--t); border-radius:16px; background:#fff; padding:16px 10px 0; overflow:hidden}
+  .enclosure h3 { font-size:1.55em; margin:10px 0 18px}
+  .split { font-size:.92em; gap:0}
+  .split>div { padding:0 7px}
+  .split>div+div { border-left:1px solid var(--l)}
+  .cap { font-size:.88em; margin:16px -10px 0; padding:12px 5px; background:var(--m)}
+  .port { margin:5px auto 0; max-width:90%; font-weight:700}
+  .duo>div { font-size:.94em; padding:16px 10px}
+  .duo h3 { font-size:1.45em; line-height:1.1; margin:13px 0}
+  .duo>div:first-child:has(.amber) { border-top:3px solid #be8739}
+  .duo>div:has(h3):last-child { border-top:3px solid var(--t)}
+  .unit span { display:block; color:#475653; font-size:.92em}
+  .side { background:#f0edf8; border:1px dashed #b3a4cc}
+  #responsibilities .bar { padding-block:10px }
+  #responsibilities .bar span { display:block; font-size:.9em; font-weight:400 }
+  #responsibilities .bracket { padding-top:4px }
+  .evidence-summary { margin-top:1.25rem }
+  .evidence-summary h3 { font-family:inherit; font-size:1rem; line-height:1.4; font-weight:700; letter-spacing:normal }
+  .evidence-summary ul { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); list-style:none; padding:0; margin:.5rem 0 0; font-size:.94rem }
+  .evidence-summary li { border-top:1px solid var(--l); padding:.6rem 0 }
+  .evidence-summary li:nth-child(even) { padding-left:.65rem; border-left:1px solid var(--l) }
+  @media (max-width:480px) and (max-height:700px) {
+    #evidence .wrap { padding-block:16px; gap:14px }
+    #evidence .ey { margin-bottom:6px }
+    #evidence .intro p { margin-top:8px }
+    #evidence .panel { padding:10px 12px }
+    #evidence .metric { margin-block:5px }
+    #evidence .line { margin:5px 0 7px }
+    .evidence-summary { margin-top:.9rem }
+    .evidence-summary li { padding-block:.4rem }
+  }
+  .panel .note { margin-top:6px}
+  .quote { font:600 1.45rem/1.2 var(--serif); margin-top:8px}
+  mark { background:#d4ecdf; color:#134e44}
+  .amber { color:#885316}
+  #authority .note { margin-top:18px}
+  .coord { margin:12px 0; padding:15px 10px 10px; border:1.5px solid var(--t); border-radius:16px; text-align:center; background:#e9f3ef}
+  .coord p { margin:4px 0 13px}
+  .checks { display:grid; grid-template-columns:1fr 1fr; gap:8px}
+  .unit { padding:12px 6px}
+  .unit b { display:block; margin:5px auto}
+  .panel { background:white; border:1px solid var(--l); color:var(--ink)}
+  .metric { margin:8px 0; font-weight:500}
+  .metric strong { font-size:1.5rem; color:var(--t); margin-right:.2rem }
+  .panel p { font-weight:400 }
+  .panel p b { color:var(--t) }
+  .line { height:4px; background:var(--t); margin:8px 0 12px; border-radius:3px}
+  .panel .note { text-align:left; font-weight:400}
+  #faq details { margin:0}
+  #faq h2 { margin-bottom:1rem}
+  @media(min-width:54rem) {
+  .wrap { grid-template-columns: .92fr 1.08fr; column-gap:7%; min-height:min(75svh,46rem)}
+  #start .wrap { min-height:min(82svh,50rem)}
+  .intro p { font-size:1.18rem}
+  #standards .art { align-self:start }
+  #standards .intro { position:sticky; top:7rem; align-self:start }
+  .quote { font-size:1.9rem}
+  .std summary { padding-block:14px}
+  }
+  @media(max-width:360px) { .duo h3 { font-size:1.25em}
+  .art { font-size:.9rem}
+  }
+  @media(prefers-reduced-motion:no-preference) {
+  @keyframes settle { from { transform:translateY(6px); opacity:.8}
+  }
+  section:target .art { animation:settle .4s ease-out}
+  }
+</style>

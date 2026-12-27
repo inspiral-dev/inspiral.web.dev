@@ -1,4 +1,5 @@
 ---
+import '../styles/governance-story.css';
 import SiteLayout from '../layouts/SiteLayout.astro';
 import heroSvg from '../assets/hero-master.svg?url';
 
@@ -30,7 +31,7 @@ const domains = [
   description="See how Inspiral applies ShiftBy’s governance standards to knowledge, AI tasks, human decisions and operations."
   currentPage="governance"
 >
-  <main id="main">
+  <main id="main" class="governance-story">
     <section id="start" aria-labelledby="start-title">
       <div class="wrap">
         <div class="intro">
@@ -129,7 +130,7 @@ const domains = [
             <summary>Inspect the retained finding
             </summary>
             <p><a href="/organizational-memory#retained-work">Cluster 41495C50 · Explain</a></p>
-            <p>The relationship describes what Organizational Memory addresses. Its qualification leaves room for judgment about each record.</p>
+            <p>Check the context of each record before reusing this finding.</p>
             <p><a href="/meaning">Meaning</a> · <a href="/knowledge-discovery">Knowledge Discovery</a> · <a href="/quality-control#path-qualification">Path qualification</a></p>
           </details>
         </div>
@@ -166,7 +167,7 @@ const domains = [
             </div>
           </div>
           <details>
-            <summary>What gets checked?
+            <summary>Inspect the task checks
             </summary>
             <p>Application rules check the response format and permitted types. Semantic checks assess whether the passage supports the meaning and its classification.</p><a href="/quality-control#bounded-execution-heading">Explore bounded execution →</a>
           </details>
@@ -195,7 +196,7 @@ const domains = [
                 <h3>Other work can continue</h3>The flagged meaning stays out of Discovery.
               </div>
             </div>
-            <p class="note"><a href="/quality-control#human-review">Human review</a> · <a href="/shared-operations#decisions-title">Inbox decisions</a></p>
+            <p class="note"><a href="/human-ai-accountability/#vp-04">Human review</a> · <a href="/human-ai-accountability/#vp-02">Inbox decisions</a></p>
           </div>
         </div>
       </div>
@@ -222,7 +223,7 @@ const domains = [
             </div>
           </div>
           <details>
-            <summary>How Inspiral enforces the limit</summary>
+            <summary>Inspect spending controls</summary>
             <p>Approval authorizes spending. The run record shows whether work resumed.</p>
           <div class="coord"><b>Temporal · Workflow coordination</b>
             <p>Preserve progress while work waits.</p>
@@ -252,15 +253,17 @@ const domains = [
           <div class="ey">Risk, Compliance &amp; Assurance
           </div>
           <h2 id="evidence-title">Inspect the evidence behind AI work.</h2>
-          <p>Inspiral retains evidence across all four governance domains. ShiftBy uses it to assess risk and determine further action.</p>
+          <p>Inspiral records what happened. ShiftBy assesses risk by checking which controls ran, what they flagged and what still needs review.</p>
         </div>
         <div class="art">
           <div class="panel">
-            <small><a href="/shared-operations">Recorded run · Bounded AI · Meaning</a></small>
-            <div class="metric"><strong>591 of 591</strong> objects processed</div>
-            <div class="line"></div>
-            <p><b>74 findings</b> generated for review</p>
-            <p class="note">This run record does not show whether reviewers resolved the findings.</p>
+            <small><a href="/shared-operations/#run-record">Recorded run · Bounded AI · Meaning</a></small>
+            <div class="metric"><strong>Processing complete</strong></div>
+            <p>Findings went to the Inbox. This record does not show whether reviewers resolved them.</p>
+            <details>
+              <summary>Inspect run totals</summary>
+              <p>591 of 591 objects processed. 74 findings sent for review.</p>
+            </details>
           </div>
           <div class="evidence-summary">
             <h3>Evidence available for inspection</h3>
@@ -312,7 +315,7 @@ const domains = [
   main { --t:var(--teal); --m:#e7f2ec; --l:#ccdad3; color:#19332e; line-height:1.4}
   section { border-top:1px solid var(--l); scroll-margin-top:-1.5rem}
   section:nth-child(even) { background:#f1f6f3}
-  .wrap { width:min(90%,74rem); margin:auto; display:grid; align-items:center; gap:1.5rem; padding-block:clamp(2rem,5vw,4.5rem)}
+  .wrap { width:min(90%,1340px); margin:auto; display:grid; align-items:center; gap:1.5rem; padding-block:clamp(2rem,5vw,4.5rem)}
   .intro,.art { min-width:0; margin:0}
   h1,h2,h3,p { margin:0}
   h1,h2,h3 { font-family:var(--serif); font-weight:600; letter-spacing:-.035em; line-height:1.06; text-wrap:balance}
@@ -410,7 +413,6 @@ const domains = [
     #evidence .intro p { margin-top:8px }
     #evidence .panel { padding:10px 12px }
     #evidence .metric { margin-block:5px }
-    #evidence .line { margin:5px 0 7px }
     .evidence-summary { margin-top:.9rem }
     .evidence-summary li { padding-block:.4rem }
   }
@@ -429,7 +431,6 @@ const domains = [
   .metric strong { font-size:1.5rem; color:var(--t); margin-right:.2rem }
   .panel p { font-weight:400 }
   .panel p b { color:var(--t) }
-  .line { height:4px; background:var(--t); margin:8px 0 12px; border-radius:3px}
   .panel .note { text-align:left; font-weight:400}
   #faq details { margin:0}
   #faq h2 { margin-bottom:1rem}
@@ -442,6 +443,7 @@ const domains = [
   .quote { font-size:1.9rem}
   .std summary { padding-block:14px}
   }
+  @media(max-width:820px) { .wrap { width:calc(100% - 36px) } }
   @media(max-width:360px) { .duo h3 { font-size:1.25em}
   .art { font-size:.9rem}
   }

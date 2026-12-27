@@ -1,13 +1,15 @@
 ---
+import '../styles/governance-story.css';
 import SiteLayout from '../layouts/SiteLayout.astro';
 ---
 <SiteLayout title="Human–AI Accountability — Inspiral" description="See how Inspiral distinguishes AI assessments, application controls, human decisions and their effects." currentPage="human-ai-accountability">
-<main class="accountability">
+<main class="accountability governance-story">
 <section class="vp vp-1" id="vp-01" aria-labelledby="vp-01-title">
 <div class="copy">
-<p class="eyebrow">01 / Human–AI Accountability</p>
+<p class="eyebrow">Human–AI Accountability</p>
 <h1 id="vp-01-title">Know who decided what.</h1>
 <p class="intro">Inspiral keeps AI assessments, application checks and human decisions distinguishable.</p>
+<a class="story-action" href="#vp-02">See who can act ↓</a>
 </div>
 <div class="visual"><div class="card">
 <p class="card-label">Illustrative record · Before submission</p>
@@ -19,12 +21,12 @@ import SiteLayout from '../layouts/SiteLayout.astro';
 </dl>
 <p class="outcome">The flag starts a review. The reviewer decides.</p>
 </div>
-<details><summary>Evidence and limits</summary><p>This passage record illustrates three distinct contributions before a human decision is submitted. ShiftBy defines the standard, and Inspiral demonstrates the review route. A reviewer’s name alone does not establish their authority. <a href="/shared-operations#decisions">See the Passage 8 review route</a></p></details>
+<details><summary>Inspect the review record</summary><p>This passage record illustrates three distinct contributions before a human decision is submitted. ShiftBy defines the standard, and Inspiral demonstrates the review route. A reviewer’s name alone does not establish their authority. <a href="/shared-operations#decisions">See the Passage 8 review route</a></p></details>
 </div>
 </section>
 <section class="vp vp-2" id="vp-02" aria-labelledby="vp-02-title">
 <div class="copy">
-<p class="eyebrow">02 / Human attention</p>
+<p class="eyebrow">Human attention</p>
 <h2 id="vp-02-title">What can I do with this finding?</h2>
 <p class="intro">The Inbox directs you to the work that needs attention. The action depends on the item.</p>
 </div>
@@ -39,12 +41,12 @@ import SiteLayout from '../layouts/SiteLayout.astro';
 </dl>
 <p class="outcome">Only some items need a decision.</p>
 </div>
-<details><summary>Evidence and limits</summary><p>These actions come from different workflows. The Inbox identifies work needing attention, while the source or relevant run shows where each action is available. <a href="/shared-operations#decisions">See the Inbox and run decisions</a></p></details>
+<details><summary>Inspect review routes</summary><p>These actions come from different workflows. The Inbox identifies work needing attention, while the source or relevant run shows where each action is available. <a href="/shared-operations#decisions">See the Inbox and run decisions</a></p></details>
 </div>
 </section>
 <section class="vp vp-3" id="vp-03" aria-labelledby="vp-03-title">
 <div class="copy">
-<p class="eyebrow">03 / Source Readiness</p>
+<p class="eyebrow">Source Readiness</p>
 <h2 id="vp-03-title">Decide on this passage.</h2>
 <p class="intro">A reviewer checks why Passage 8 was flagged before accepting or rejecting it in the source or run.</p>
 </div>
@@ -57,12 +59,12 @@ import SiteLayout from '../layouts/SiteLayout.astro';
 <p class="card-label">Choices shown before submission</p>
 <p class="outcome">This passage waits for a decision before it can advance.</p>
 </div>
-<details><summary>Evidence and limits</summary><p>Passage 8 is awaiting review. The draft approval message does not establish acceptance. Other passage assessments can finish while affected readiness work waits. A passage decision alone does not establish retrieval readiness. <a href="/shared-operations#decisions">See the Passage 8 example</a></p></details>
+<details><summary>Inspect the passage record</summary><p>Passage 8 is awaiting review. The draft approval message does not establish acceptance. Other passage assessments can finish while affected readiness work waits. A passage decision alone does not establish retrieval readiness. <a href="/shared-operations#decisions">See the Passage 8 example</a></p></details>
 </div>
 </section>
 <section class="vp vp-4" id="vp-04" aria-labelledby="vp-04-title">
 <div class="copy">
-<p class="eyebrow">04 / Meaning review</p>
+<p class="eyebrow">Meaning review</p>
 <h2 id="vp-04-title">A reviewer can disagree with AI.</h2>
 <p class="intro">The reviewer checks the meaning against its source and records an independent judgment.</p>
 </div>
@@ -72,12 +74,12 @@ import SiteLayout from '../layouts/SiteLayout.astro';
 <div class="assessment"><div><strong>AI assessment</strong><p>Flagged for review</p><small>Original finding retained</small></div><div><strong>Reviewer assessment</strong><p>Source fidelity · Business type fit</p><small>Reviewer name and reason</small><p class="choices">○ Approve &nbsp; ○ Reject</p></div></div>
 <p class="outcome">Inspiral retains the original AI finding alongside the reviewer’s decision.</p>
 </div>
-<details><summary>Evidence and limits</summary><p>The Inbox routes a flagged meaning to a reviewer. The displayed reviewer fields illustrate the available assessment. No completed decision is shown. A human approval alone does not make the meaning eligible for Knowledge Discovery. <a href="/quality-control#human-review">See meaning review</a></p></details>
+<details><summary>Inspect review evidence</summary><p>The Inbox routes a flagged meaning to a reviewer. The displayed reviewer fields illustrate the available assessment. No completed decision is shown. A human approval alone does not make the meaning eligible for Knowledge Discovery. <a href="/quality-control#human-review">See meaning review</a></p></details>
 </div>
 </section>
 <section class="vp vp-5" id="vp-05" aria-labelledby="vp-05-title">
 <div class="copy">
-<p class="eyebrow">05 / Knowledge Discovery</p>
+<p class="eyebrow">Knowledge Discovery</p>
 <h2 id="vp-05-title">Inspect a relationship without approving it.</h2>
 <p class="intro">Knowledge Run Detail lets a reviewer compare a proposed link with the source passages.</p>
 </div>
@@ -87,12 +89,12 @@ import SiteLayout from '../layouts/SiteLayout.astro';
 <div class="relationship"><div><small>From · AI autonomy</small><p>“An AI agent may exercise autonomy”</p></div><strong>↓ Proposed link · always requires ↓</strong><div><small>To · Human approval</small><p>“The agent does not necessarily need human approval for every action.”</p></div></div><p class="reason"><strong>Why review?</strong> The word “always” goes beyond what the passage supports.</p>
 <p class="outcome">Inspecting the link leaves it unconfirmed.</p>
 </div>
-<details><summary>Evidence and limits</summary><p>This proposed relationship is illustrative. Its wording draws on the Bounded AI walkthrough. A reviewer can inspect the pair, predicate and available source passages in Knowledge Run Detail. Inspection does not confirm the link, and the enclosing run can continue. <a href="/knowledge-discovery">Explore Knowledge Discovery</a> · <a href="/organizational-memory#retained-work">Inspect separate qualified cluster 41495C50</a></p></details>
+<details><summary>Inspect relationship evidence</summary><p>This proposed relationship is illustrative. Its wording draws on the Bounded AI walkthrough. A reviewer can inspect the pair, predicate and available source passages in Knowledge Run Detail. Inspection does not confirm the link, and the enclosing run can continue. <a href="/knowledge-discovery">Explore Knowledge Discovery</a> · <a href="/organizational-memory#retained-work">Inspect separate qualified cluster 41495C50</a></p></details>
 </div>
 </section>
 <section class="vp vp-6" id="vp-06" aria-labelledby="vp-06-title">
 <div class="copy">
-<p class="eyebrow">06 / Spending authority</p>
+<p class="eyebrow">Spending authority</p>
 <h2 id="vp-06-title">What does approval cover?</h2>
 <p class="intro">When the next task exceeds its allowance, an authorized person can approve more spending for the affected run.</p>
 </div>
@@ -106,12 +108,12 @@ import SiteLayout from '../layouts/SiteLayout.astro';
 </dl>
 <p class="outcome">Permission ends with this run.</p>
 </div>
-<details><summary>Evidence and limits</summary><p>The approval route applies to the affected run. The existing spending record shows US$14.12 used from a US$50 allowance. That record shows usage, without establishing a hold or approval. <a href="/shared-operations#spending">See spending controls</a></p></details>
+<details><summary>Inspect spending authority</summary><p>The global budget snapshot shows US$14.12 used from US$50. A spending approval applies only to the affected run. This snapshot does not establish that approval was requested or granted. <a href="/shared-operations#spending">See spending controls</a></p></details>
 </div>
 </section>
 <section class="vp vp-7" id="vp-07" aria-labelledby="vp-07-title">
 <div class="copy">
-<p class="eyebrow">07 / Decision traceability</p>
+<p class="eyebrow">Decision traceability</p>
 <h2 id="vp-07-title">Did the decision take effect?</h2>
 <p class="intro">In Knowledge Discovery, Inspiral can retry a pending notification using the decision it already applied.</p>
 </div>
@@ -127,12 +129,12 @@ import SiteLayout from '../layouts/SiteLayout.astro';
 </ol>
 <p class="outcome">Retry the notification. Keep the decision.</p>
 </div>
-<details><summary>Evidence and limits</summary><p>This timeline illustrates documented continuation behavior. A pending notification can be retried using the decision already applied. Check the run history to establish whether work resumed. <a href="/shared-operations#decisions">See run decisions</a></p></details>
+<details><summary>Inspect the decision trace</summary><p>This timeline illustrates documented continuation behavior. A pending notification can be retried using the decision already applied. Check the run history to establish whether work resumed. <a href="/shared-operations#decisions">See an example of waiting work</a></p></details>
 </div>
 </section>
 <section class="vp vp-8" id="vp-08" aria-labelledby="vp-08-title">
 <div class="copy">
-<p class="eyebrow">08 / Responsible reuse</p>
+<p class="eyebrow">Responsible reuse</p>
 <h2 id="vp-08-title">People remain accountable for reuse.</h2>
 <p class="intro">Before relying on an answer, check whether the evidence supports it.</p>
 </div>
@@ -147,7 +149,7 @@ import SiteLayout from '../layouts/SiteLayout.astro';
 <p class="outcome">Overall coverage remains unknown.</p>
 </div>
 <p class="human-action"><strong>Human decision</strong><br />Seek further evidence before relying on a definition of cloud security.</p>
-<details><summary>Evidence, limits and captioned walkthrough</summary><p>In the recorded cloud-security question, the four inspected paths were adjacent or indirect. None directly verified the definition. Coverage elsewhere in the knowledge base remains unknown. ContentStudio provides a separate example of downstream approval, without showing publication. <a href="/contentstudio">ContentStudio</a></p>
+<details><summary>Inspect evidence and captioned walkthrough</summary><p>In the recorded cloud-security question, the four inspected paths were adjacent or indirect. None directly verified the definition. Coverage elsewhere in the knowledge base remains unknown. ContentStudio provides a separate example of downstream approval, without showing publication. <a href="/contentstudio">ContentStudio</a></p>
 <p class="video-label">Cloud-security walkthrough · starts at 1:57 · English captions on</p>
 <video id="vp08-video" controls playsinline preload="metadata" poster="/videos/inspiral-knowledge-conversation-story-poster.jpg" aria-label="Cloud-security walkthrough with English captions">
 <source src="/videos/inspiral-knowledge-conversation-story.mp4#t=117" type="video/mp4" />
@@ -188,12 +190,16 @@ if (walkthrough) {
 @media (max-width: 430px) {
   .vp .intro, .vp .card-label { margin-bottom: 0; }
   .vp .card h3 { margin-block: 4px 10px; }
-  .vp-5, .vp-7 { padding-block: 20px; gap: 12px; }
+  .vp-1, .vp-5, .vp-7 { padding-block: 20px; gap: 12px; }
   .vp-5 .relationship > div { padding: 8px 10px; margin-top: 0; }
   .vp-5 .relationship p { margin: 2px 0 0; line-height: 1.4; }
   .vp-5 .relationship > strong { padding-block: 5px; }
   .vp-5 .reason { margin-block: 8px; }
   .vp-7 .decision-timeline li { padding-block: 8px; }
   .vp-7 .decision-timeline li::before { top: 14px; }
+}
+.vp .rows { container-type:inline-size; }
+@container (max-width: 17rem) {
+  .vp .rows > div { grid-template-columns:1fr; gap:.25rem; }
 }
 </style>

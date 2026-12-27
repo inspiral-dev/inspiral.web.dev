@@ -1,4 +1,5 @@
 ---
+import '../styles/governance-story.css';
 import MobileFaq from './MobileFaq.astro';
 import SiteLayout from '../layouts/SiteLayout.astro';
 import { recordContext as example } from './record-context';
@@ -10,7 +11,7 @@ const evidence = '/quality-control-assets';
 ---
 <SiteLayout title="Quality & Control — Inspiral" description="See how Inspiral checks the evidence, bounds AI execution, and routes decisions for human review." currentPage="quality-control">
   <div class="quality-page capability-page">
-    <main id="main">
+    <main id="main" class="governance-story">
       <section class="capability-section quality-hero" aria-labelledby="quality-heading">
         <div class="quality-heading">
           <small>QUALITY &amp; CONTROL</small>
@@ -26,7 +27,7 @@ const evidence = '/quality-control-assets';
 
       <section class="capability-section" id="data-protection" aria-labelledby="data-protection-heading">
         <header class="quality-heading">
-          <small>Data protection</small>
+          <small>Security &amp; Access Control</small>
           <h2 id="data-protection-heading">What may leave the system?</h2>
           <p class="quality-desktop-summary">Before sending a request, Inspiral checks the destination, privacy approval and permission to use the evidence.</p>
         </header>
@@ -43,7 +44,7 @@ const evidence = '/quality-control-assets';
         </header>
         <div>
           <article class="quality-card"><small>Illustration · Passage 1</small><h3>Permitted type · Problem</h3><p class="data-row">Returned type <strong>Problem ✓</strong></p><p class="data-row">Source passage <strong>Matches ✓</strong></p><p class="data-row">Required fields <strong>Present ✓</strong></p><p class="accepted">Ready for semantic assessment</p><p class="warn">An unassigned type would cause Inspiral to reject the candidate.</p></article>
-          <details class="task-illustration"><summary>Execution controls and assigned task</summary><figure class="workbench quality-card" aria-label="AI task controls">
+          <details class="task-illustration"><summary>Inspect task controls</summary><figure class="workbench quality-card" aria-label="AI task controls">
             <div class="workbench-flow" aria-hidden="true">
               <div class="source-sheet"><span></span><span></span><span></span><span></span></div>
               <div class="flow-arrow"></div>
@@ -117,7 +118,7 @@ const evidence = '/quality-control-assets';
             <strong>Loss of context</strong>
           </figure>
           <details>
-            <summary>See the relationship checks</summary>
+            <summary>Inspect relationship checks</summary>
             <p>The relationship catalogue defines permitted predicates, endpoint types, and direction. Purpose policy guides retrieval for Explain, and traversal policy governs which permitted connections Discovery can follow.</p>
             <p>Connection fidelity checks whether the source supports the link in this direction. Predicate fit checks whether “addresses” expresses that link.</p>
             <p class="cluster-reference">Recorded cluster · {example.cluster}</p>
@@ -147,7 +148,7 @@ const evidence = '/quality-control-assets';
             </div>
           </article>
           <details>
-            <summary>See the qualification checks</summary>
+            <summary>Inspect qualification checks</summary>
             <p>Correct interpretation still depends on judgment. Explain checks interpretation support, compatibility, coherence, supported connections, and visible limits. A separate assessment checks whether the description preserves the qualified path.</p>
             <p>An accepted path can proceed to clustering. Inspiral verifies the saved graph and operational records before confirming the cluster for reuse.</p>
             <p class="cluster-reference">Recorded cluster · {example.cluster}</p>
@@ -173,13 +174,13 @@ const evidence = '/quality-control-assets';
             <figcaption>Separate completed Meaning run · Bounded AI</figcaption>
             <img src={`${evidence}/review-inbox.webp`} width="331" height="52" alt="74 review findings → Inbox" loading="lazy" />
           </figure>
-          <p class="review-limit">The 74 findings count items sent for review. Their resolution remains unknown.</p>
+          <p class="review-limit">The Inbox shows referrals. Their resolution remains unknown.</p>
+          <a class="review-route" href="/human-ai-accountability/#vp-04">See how a reviewer assesses a meaning →</a>
           <details>
-            <summary>Inspect review and approval routes</summary>
-            <p><strong>Passage.</strong> A reviewer accepts or rejects the passage before affected readiness work continues.</p>
-            <p><strong>Meaning.</strong> The flagged meaning stays out of Knowledge Discovery until it passes structural and semantic checks.</p>
-            <p><strong>Relationship.</strong> A reviewer can inspect a concern about the pair and predicate. Inspecting a concern does not confirm the connection. Discovery can continue with supported connections.</p>
-            <p><strong>Budget.</strong> The Inbox and run view lead to the same spending decision. Work that would exceed the allowance waits for approval. Path qualification has no routine human sign-off.</p>
+            <summary>Inspect review requirements</summary>
+            <p>A required passage waits for a decision. A relationship can be inspected without confirming it. Path qualification has no routine human sign-off.</p>
+            <p>Work over budget waits for approval. The Inbox and run view lead to the same decision.</p>
+            <a href="/human-ai-accountability/#vp-02">Find the right review route →</a>
           </details>
         </div>
       </section>
@@ -193,8 +194,8 @@ const evidence = '/quality-control-assets';
           <div class="check-total"><strong>6</strong> Structural rules <span>+</span> <strong>11</strong> Content judgments</div>
           <small>Inside the 11 judgments</small>
           <p class="data-row">Passage suitability <strong>1</strong></p><p class="data-row">Meaning fidelity and type <strong>2</strong></p><p class="data-row">Relationship and verb <strong>2</strong></p><p class="data-row">Whole path <strong>5</strong></p><p class="data-row">Description fidelity <strong>1</strong></p>
-          <details><summary>How are checks counted?</summary><p>Each distinct check counts once, even when repeated. Model calls, execution controls, security checks and review decisions are counted separately.</p></details>
-          <nav class="quality-next-links" aria-label="Related evidence"><a href="/shared-operations">Shared Operations<span class="quality-link-arrow" aria-hidden="true"> →</span></a><a href="/governance">Governance<span class="quality-link-arrow" aria-hidden="true"> →</span></a></nav>
+          <details><summary>Inspect the check count</summary><p>Each distinct check counts once, even when repeated. Model calls, execution controls, security checks and review decisions are counted separately.</p></details>
+          <nav class="quality-next-links" aria-label="Related evidence"><a href="/human-ai-accountability/">Human–AI Accountability<span class="quality-link-arrow" aria-hidden="true"> →</span></a><a href="/shared-operations">Shared Operations<span class="quality-link-arrow" aria-hidden="true"> →</span></a><a href="/governance">Governance<span class="quality-link-arrow" aria-hidden="true"> →</span></a></nav>
         </article>
       </section>
       <section class="capability-section quality-faq capability-faq" aria-labelledby="quality-faq-title">

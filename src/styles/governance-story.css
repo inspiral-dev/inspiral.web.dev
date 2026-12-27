@@ -1,0 +1,35 @@
+/* Only the four governance stories opt in. Keep FAQ typography independent. */
+main.governance-story > section:first-child h1[id] {
+  font-size: clamp(2rem, 10vw, 2.5rem);
+  text-wrap: balance;
+}
+
+main.governance-story > section:not(.faq, .capability-faq, #faq) h2[id] {
+  font-size: clamp(1.8rem, 8vw, 2.4rem);
+  text-wrap: balance;
+}
+
+@media (min-width: 821px) {
+  main.governance-story > section:first-child h1[id] {
+    font-size: clamp(2.5rem, 4.4vw, 4rem);
+  }
+
+  main.governance-story > section:not(.faq, .capability-faq, #faq) h2[id] {
+    font-size: clamp(2.125rem, 3.7vw, 3.25rem);
+  }
+}
+
+main.governance-story .copy a.story-action {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 1rem;
+  padding: .75rem 1.25rem;
+  border-radius: var(--radius-control, 2rem);
+  background: var(--teal);
+  color: white;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+main.governance-story .copy a.story-action:hover { background: #155248; }

@@ -403,10 +403,8 @@
   .quality-page .explain-summary .quality-card { padding:10px; }
   .quality-page .explain-summary .check-total { padding:8px 4px; }
   .quality-page .explain-summary .quality-next-links { margin-top:6px; gap:12px; }
-  .quality-page .explain-summary .quality-next-links a { min-height:44px; display:flex; align-items:center; }
   .quality-page .explain-summary .data-row { font-size:14px; line-height:1.2; padding:2px 0; }
-  .quality-page .explain-summary .quality-next-links { display:grid; grid-template-columns:1fr 1fr; }
-  .quality-page .explain-summary .quality-next-links a { font-size:13px; white-space:nowrap; }
+  .quality-page .explain-summary .quality-next-links a { font-size:14px; }
   .quality-page .explain-summary .quality-link-arrow { display:none; }
   .quality-page .meaning-supported,.quality-page .meaning-overstated { padding:7px; }
 }
@@ -435,4 +433,21 @@
   .quality-page .capture { margin-top: 8px; }
   .quality-page main .explain-summary { gap: 6px; padding-block: 8px; }
   .quality-page .explain-summary .quality-card { padding-block: 8px; }
+}
+
+.quality-page .review-route { display:inline-block; margin-top:.5rem; }
+@media (max-width: 820px) {
+  .quality-page .explain-summary .quality-next-links {
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:0 .5rem;
+  }
+  .quality-page .quality-next-links a:first-child { grid-column:1 / -1; }
+  .quality-page .quality-next-links a { display:flex; align-items:center; min-height:44px; }
+}
+
+.quality-page .explain-summary .quality-card { container-type:inline-size; }
+@container (max-width: 17rem) {
+  .quality-page .explain-summary .check-total { flex-direction:column; gap:.25rem; }
+  .quality-page .explain-summary .quality-next-links { grid-template-columns:1fr; }
 }

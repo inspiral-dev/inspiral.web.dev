@@ -2,16 +2,11 @@
 import MobileFaq from './MobileFaq.astro';
 import { recordContext as example } from './record-context';
 import SiteLayout from '../layouts/SiteLayout.astro';
-import { getImage } from 'astro:assets';
-import memoryHeroDesktop from '../assets/org-memory-hero-desktop.webp';
-import memoryHeroMobile from '../assets/org-memory-hero-mobile.webp';
+import memoryHeroDesktopUrl from '../assets/org-memory-hero-desktop.webp?url';
+import memoryHeroMobileUrl from '../assets/org-memory-hero-mobile.webp?url';
 import '../styles/organizational-memory.css';
 
 const description = 'Organizational Memory is an organization’s ability to preserve, connect, recover and responsibly reuse significant knowledge and the context needed to understand it across time and change.';
-const [memoryHeroDesktopWebp, memoryHeroMobileWebp] = await Promise.all([
-  getImage({ src: memoryHeroDesktop, format: 'webp' }),
-  getImage({ src: memoryHeroMobile, format: 'webp' }),
-]);
 ---
 <SiteLayout title="Organizational Memory — Inspiral" {description} currentPage="organizational-memory">
   <div class="om-page capability-page">
@@ -26,9 +21,9 @@ const [memoryHeroDesktopWebp, memoryHeroMobileWebp] = await Promise.all([
             <a class="button" href="#retained-work">Inspect a retained cluster ↓</a>
           </div>
           <picture>
-            <source media="(max-width: 820px)" srcset={memoryHeroMobileWebp.src} type="image/webp" width="756" height="502" />
-            <source srcset={memoryHeroDesktopWebp.src} type="image/webp" />
-            <img src={memoryHeroDesktopWebp.src} width="756" height="502" decoding="async"
+            <source media="(max-width: 820px)" srcset={memoryHeroMobileUrl} type="image/webp" width="756" height="502" />
+            <source srcset={memoryHeroDesktopUrl} type="image/webp" />
+            <img src={memoryHeroDesktopUrl} width="756" height="502" decoding="async"
               alt="People, apps and AI agents can trace clusters through validated meanings to their original source passages." />
           </picture>
         </section>

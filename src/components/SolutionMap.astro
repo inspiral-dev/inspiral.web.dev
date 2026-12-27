@@ -1,0 +1,125 @@
+---
+const { view } = Astro.props;
+const shapes = {
+  person: 'M24 5a8 8 0 1 0 .01 0 M8 42v-4a16 13 0 0 1 32 0v4',
+  app: 'M5 9h38v30H5z M5 17h38 M12 13h.1 M17 13h.1 M22 13h.1',
+  doc: 'M10 4h19l10 10v30H10z M29 4v11h10 M17 22h15M17 29h15M17 36h9',
+  db: 'M5 12a19 8 0 1 0 38 0a19 8 0 1 0-38 0 M5 12v24a19 8 0 0 0 38 0V12 M5 24a19 8 0 0 0 38 0',
+  graph: 'M9 30L23 9l16 18-14 12zM23 9l2 30 M9 25a5 5 0 1 0 .01 0 M23 4a5 5 0 1 0 .01 0 M39 22a5 5 0 1 0 .01 0 M25 34a5 5 0 1 0 .01 0',
+  gate: 'M24 2 46 24 24 46 2 24z M15 24l6 6 12-13',
+  chat: 'M5 6h38v28H23L11 43v-9H5z M13 16h22M13 24h15',
+  pen: 'M7 41l3-12L35 4l9 9-25 25z M10 29l9 9 M30 9l9 9 M25 43h19',
+  search: 'M20 4a16 16 0 1 0 .01 0 M32 32l12 12',
+  shield: 'M24 3 6 10v12q0 15 18 23 18-8 18-23V10z M15 23l6 6 12-13',
+  run: 'M4 24h9l6-15 9 30 6-15h10 M5 12V5h38v7 M5 36v7h38v-7',
+};
+const maps = {
+  business: [
+    [['pen', 'Draft'], ['doc', 'Source passage']],
+    [['gate', 'Does the source support the claim?']],
+    [['person', 'Editor']],
+    [['doc', 'Keep wording'], ['pen', 'Revise wording']],
+  ],
+  readiness: [
+    [['doc', 'Source passage']],
+    [['gate', 'Apple Foundation Models', 'Assess suitability on device']],
+    [['graph', 'Ready', 'Embed passage'], ['person', 'Needs review', 'Pause for a reviewer']],
+  ],
+  finding: [
+    [['graph', 'OpenAI assists', 'Extract meanings from the passage']],
+    [['gate', 'Inspiral validates', 'Check the source and qualify connections']],
+    [['db', 'NornicDB', 'Store qualified knowledge']],
+    [['search', 'Vector search', 'Find candidates'], ['graph', 'Graph traversal', 'Trace to source']],
+  ],
+};
+const layers = maps[view];
+---
+{view === 'overview' ? (
+  <div class="drawing overview-drawing" role="img" aria-label="People, apps and AI agents connect to shared Inspiral workflows, supported by models, NornicDB, SwiftData and Temporal.">
+    <div class="actors">
+      {([['person','People'], ['app','Apps'], ['graph','AI agents']]).map(([icon,label]) => <div class="unit"><svg class={icon} viewBox="0 0 48 48" aria-hidden="true"><path d={shapes[icon]}/></svg><div><strong>{label}</strong></div></div>)}
+    </div>
+    <div class="hub"><div class="unit"><svg class="shield" viewBox="0 0 48 48" aria-hidden="true"><path d={shapes.shield}/></svg><div><strong>Inspiral workflows</strong><small>Bound AI tasks · check drafts against sources</small></div></div></div>
+    <div class="units">
+      {([['graph','Models','Apple · OpenAI'],['db','NornicDB','Knowledge'],['db','SwiftData','Local state'],['run','Temporal','Execution']]).map(([icon,title,caption]) => <div class="unit"><svg class={icon} viewBox="0 0 48 48" aria-hidden="true"><path d={shapes[icon]}/></svg><div><strong>{title}</strong><small>{caption}</small></div></div>)}
+    </div>
+  </div>
+) : view === 'uses' ? (
+  <div class="drawing uses-drawing" role="img" aria-label="Qualified knowledge in NornicDB passes through Inspiral identity and scope checks to the Inspiral App, ContentStudio, or scoped internal ChatGPT access.">
+    <div class="origin"><div class="unit"><svg class="db" viewBox="0 0 48 48" aria-hidden="true"><path d={shapes.db}/></svg><div><strong>NornicDB</strong><small>Qualified knowledge</small></div></div></div>
+    <div class="hub"><div class="unit"><svg class="shield" viewBox="0 0 48 48" aria-hidden="true"><path d={shapes.shield}/></svg><div><strong>Inspiral checks identity and scope</strong></div></div></div>
+    <div class="branches">
+      <div class="unit"><svg class="search" viewBox="0 0 48 48" aria-hidden="true"><path d={shapes.search}/></svg><div><strong>Inspect</strong><small>Inspiral App</small></div></div>
+      <div class="unit"><svg class="pen" viewBox="0 0 48 48" aria-hidden="true"><path d={shapes.pen}/></svg><div><strong>Draft</strong><small>ContentStudio</small></div></div>
+      <div class="unit"><svg class="chat" viewBox="0 0 48 48" aria-hidden="true"><path d={shapes.chat}/></svg><div><strong>Ask</strong><small>ChatGPT · internal MCP read access</small></div></div>
+    </div>
+  </div>
+) : view === 'review' ? (
+  <div class="drawing review-drawing" role="img" aria-label="A reviewer saves an illustrative passage decision in SwiftData; Temporal run history must separately confirm whether execution resumed.">
+    <div class="legend">Source Readiness · Illustrative review</div>
+    <div class="compare">
+      <div class="unit"><svg class="db" viewBox="0 0 48 48" aria-hidden="true"><path d={shapes.db}/></svg><div><strong>Decision saved</strong><small>SwiftData records acceptance</small></div></div>
+      <div class="unit"><svg class="run" viewBox="0 0 48 48" aria-hidden="true"><path d={shapes.run}/></svg><div><strong>Resumption unconfirmed</strong><small>Check this run’s Temporal history</small></div></div>
+    </div>
+  </div>
+) : view === 'adapt' ? (
+  <div class="drawing adapt-drawing" role="img" aria-label="Keep evidence lineage, AI boundaries, decision ownership and execution records while replacing models, knowledge stores, local state and workflow engines.">
+    <div class="band"><div class="legend">Controls to keep</div><div class="units">
+      {([['doc','Evidence lineage'],['shield','AI boundaries'],['person','Decision owner'],['run','Execution record']]).map(([icon,title]) => <div class="unit"><svg class={icon} viewBox="0 0 48 48" aria-hidden="true"><path d={shapes[icon]}/></svg><div><strong>{title}</strong></div></div>)}
+    </div></div>
+    <div class="band"><div class="legend">Replaceable technology · Inspiral examples</div><div class="units">
+      {([['graph','Apple · OpenAI','Models'],['db','NornicDB','Knowledge store'],['db','SwiftData','Local state'],['run','Temporal','Workflow engine']]).map(([icon,title,caption]) => <div class="unit"><svg class={icon} viewBox="0 0 48 48" aria-hidden="true"><path d={shapes[icon]}/></svg><div><strong>{title}</strong><small>{caption}</small></div></div>)}
+    </div></div>
+  </div>
+) : view === 'evidence' ? (
+  <div class="drawing evidence-drawing" role="img" aria-label="An editor revises an illustrative claim after comparing it with its supporting source passage.">
+    <div class="revision">
+      <div class="unit"><svg class="pen" viewBox="0 0 48 48" aria-hidden="true"><path d={shapes.pen}/></svg><div><strong>Original draft</strong><small>“Keeping records preserves understanding.”</small></div></div>
+      <div class="unit"><svg class="doc" viewBox="0 0 48 48" aria-hidden="true"><path d={shapes.doc}/></svg><div><strong>Source</strong><small>“Records may remain while meaning fades.”</small></div></div>
+      <div class="unit"><svg class="pen" viewBox="0 0 48 48" aria-hidden="true"><path d={shapes.pen}/></svg><div><strong>Editor’s illustrative revision</strong><small>“Records can outlast the context needed to understand them.”</small></div></div>
+    </div>
+  </div>
+) : (
+  <div class:list={['map', view]}>
+    {layers.map((layer, index) => <div class:list={['layer', `count-${layer.length}`, { join: layer.length > 1 && index === 0, fork: layer.length > 1 && index > 0 }]}>
+      {layer.map(([icon, title, caption]) => <div class="node"><svg class={icon} viewBox="0 0 48 48" aria-hidden="true"><path d={shapes[icon]}/></svg><strong>{title}</strong>{caption && <span>{caption}</span>}</div>)}
+    </div>)}
+  </div>
+)}
+
+<style>
+.drawing{--line:#77a798;color:#173831;container-type:inline-size;line-height:1.3;max-width:38rem;margin:auto}
+.drawing .unit{display:flex;align-items:center;gap:.65rem;min-width:0;padding:.7rem .25rem}
+.drawing .unit svg{width:1.8rem;height:1.8rem;flex:none;stroke:#156e60;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round;fill:#e2f2ec}
+.drawing .unit :is(.db,.doc){stroke:#396b85;fill:#dfedf5}.drawing .unit :is(.person,.pen,.chat){stroke:#78558f;fill:#eee6f6}
+.drawing .unit strong,.drawing .unit small{display:block;font:700 1rem/1.28 var(--sans);letter-spacing:normal;text-transform:none;color:#173831;overflow-wrap:anywhere}
+.drawing .unit small{font-size:.89rem;font-weight:450;color:#435850;margin-top:.18rem}
+.drawing .units,.drawing .actors,.drawing .compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.3rem}
+.drawing .actors{grid-template-columns:repeat(3,minmax(0,1fr));gap:0;align-items:stretch;padding-bottom:.55rem;position:relative}
+.drawing .actors:after{content:"";position:absolute;bottom:0;left:16.6667%;right:16.6667%;border-bottom:1.5px solid var(--line)}
+.drawing .actors .unit{position:relative;flex-direction:column;text-align:center;gap:.4rem;padding:.35rem .1rem}
+.drawing .actors .unit:after{content:"";position:absolute;top:100%;height:.55rem;left:50%;border-left:1.5px solid var(--line)}
+.drawing .actors .unit svg{width:1.8rem;height:1.8rem;stroke:#156e60;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round;fill:#e2f2ec}
+.drawing .actors .unit svg.graph{stroke:#78558f;fill:#eee6f6}
+.drawing .hub{background:#dcedE6;border-block:1px solid #a6c8bb;margin:1rem 0;position:relative}
+.drawing .hub .unit{justify-content:center;text-align:left;padding:.8rem}.drawing .hub:before,.drawing .hub:after{content:"";position:absolute;bottom:100%;height:calc(1rem + 1px);left:50%;border-left:1.5px solid var(--line)}.drawing .hub:after{top:100%;bottom:auto}
+.drawing.overview-drawing>.units{grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid #bad3c9;border-radius:14px;padding:.35rem}
+.drawing.overview-drawing>.units .unit{flex-direction:column;gap:.28rem;text-align:center;padding:.4rem .2rem}
+.drawing .origin{position:relative;display:grid;grid-template-columns:1fr;justify-items:center}.drawing .origin:after{content:"";position:absolute;top:100%;height:1rem;border-left:1.5px solid var(--line)}
+.drawing.uses-drawing .hub{margin-block:1rem}.drawing.uses-drawing .branches{margin-left:1rem;position:relative}.drawing.uses-drawing .branches:before{content:"";position:absolute;bottom:100%;left:0;right:calc(50% + .5rem);border-top:1.5px solid var(--line)}
+.drawing.uses-drawing .branches .unit{position:relative;padding-left:1.6rem}.drawing.uses-drawing .branches .unit:before{content:"";position:absolute;inset:0 auto 50% 0;width:1.15rem;border-left:1.5px solid var(--line);border-bottom:1.5px solid var(--line)}.drawing.uses-drawing .branches .unit:not(:last-child):after{content:"";position:absolute;inset:50% auto 0 0;border-left:1.5px solid var(--line)}
+.drawing .legend{color:#176858;font:750 .77rem/1.4 var(--sans);letter-spacing:.08em;text-transform:uppercase;margin-bottom:.6rem}
+.drawing .compare{border-block:1px solid #bad3c9;padding-block:.6rem}.drawing .compare .unit+.unit{border-left:1px solid #bad3c9}.drawing .compare .unit+.unit strong{color:#714e81}.drawing .compare .unit{flex-direction:column;align-items:center;text-align:center;padding:1rem .7rem}
+.drawing .band+.band{margin-top:1.5rem}.drawing .band:first-child .units{background:#eef5f2}.drawing .band .units{border-block:1px solid #bad3c9}
+.drawing.evidence-drawing .revision .unit{padding:.9rem .4rem;align-items:start;gap:1rem}.drawing.evidence-drawing .revision .unit small{font:600 1.28rem/1.24 var(--serif);margin-top:.45rem;color:#243e37}.drawing.evidence-drawing .revision .unit:last-child{background:#deeee7;border-left:3px solid #176858;padding-inline:.75rem}.drawing.evidence-drawing .revision .unit:last-child small{color:#116756}
+.map{--wire:#579688;--stem:16px;color:#173831;max-width:34rem;margin:auto;padding-block:.5rem;container-type:inline-size}.layer{display:grid;position:relative;grid-template-columns:repeat(var(--n,1),minmax(0,1fr))}.count-2{--n:2}.count-3{--n:3}.node{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:.22rem;min-width:0;padding:.35rem .2rem;overflow-wrap:anywhere;line-height:1.26}.node svg{height:2.15rem;width:2.15rem;stroke:#176e60;fill:#e2f2ec;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}.node :is(.person,.pen,.chat){stroke:#78558f;fill:#eee6f6}.node :is(.doc,.db){stroke:#396b85;fill:#dfedf5}.node strong{font-size:1rem;text-wrap:balance}.node span{font-size:.875rem;color:#425e56;text-wrap:balance}.layer+.layer{margin-top:calc(2 * var(--stem))}.layer+.layer:before,.node:before,.node:after{position:absolute;pointer-events:none}.layer+.layer:before{content:"";bottom:100%;left:50%;height:calc(2 * var(--stem));border-left:1.5px solid var(--wire)}.join,.fork{--edge:calc(50% / var(--n))}.join:after,.fork:after{content:"";position:absolute;left:var(--edge);right:var(--edge);border-top:1.5px solid var(--wire)}.join:after{top:calc(100% + var(--stem))}.fork:after{bottom:calc(100% + var(--stem))}.join .node:after,.fork .node:before{content:"";left:50%;height:var(--stem);border-left:1.5px solid var(--wire)}.join .node:after{top:100%}.fork .node:before{bottom:100%}.join+.layer:before{height:var(--stem)}.layer+.layer.fork:before{bottom:calc(100% + var(--stem));height:var(--stem)}.layer+.layer .node:after{content:"";top:-7px;left:calc(50% - 3px);width:6px;height:6px;border-right:2px solid #237866;border-bottom:2px solid #237866;transform:rotate(45deg)}
+@container(max-width:24rem){.drawing.overview-drawing>.units{grid-template-columns:repeat(2,minmax(0,1fr));gap:.3rem}.drawing.overview-drawing>.units .unit{flex-direction:row;text-align:left}.drawing.overview-drawing>.units .unit svg{width:1.5rem;height:1.5rem}}
+@container(max-width:20rem){.drawing.uses-drawing .branches .unit{flex-wrap:wrap}.drawing.uses-drawing .branches .unit>div{min-width:0}.drawing.evidence-drawing .revision .unit{flex-direction:column;gap:.4rem}}
+@container(max-width:18.5rem){.drawing.uses-drawing .branches .unit{flex-direction:column;align-items:flex-start}.drawing .compare,.drawing .units,.drawing .actors{grid-template-columns:1fr}.drawing :is(.compare,.units,.actors) .unit{flex-direction:row;text-align:left;padding:.4rem .2rem}.drawing .compare .unit+.unit{border-left:none;border-top:1px solid #bad3c9}.drawing.evidence-drawing .revision .unit{flex-direction:column}}
+@container(min-width:17rem) and (max-width:18.5rem){.drawing.overview-drawing>.units{grid-template-columns:repeat(2,minmax(0,1fr))}.drawing.overview-drawing>.units .unit{flex-direction:column;text-align:center;gap:.18rem}.drawing.overview-drawing>.units .unit svg{width:1.8rem;height:1.8rem}.drawing .actors{grid-template-columns:repeat(3,minmax(0,1fr))}.drawing .actors .unit{flex-direction:column;text-align:center;gap:.18rem}.drawing .actors .unit:before,.drawing .actors .unit:after{display:none}.drawing .actors:after{display:block}}
+@container(max-width:17rem){.drawing .actors{padding:0 0 .7rem 1.15rem}.drawing .actors:after{left:.45rem;right:50%}.drawing .actors .unit{flex-direction:row;text-align:left}.drawing .actors .unit:after{left:-.7rem;top:50%;width:.65rem;height:50%;border-top:1.5px solid var(--line)}.drawing .actors .unit+.unit:before{content:"";position:absolute;left:-.7rem;top:0;height:50%;border-left:1.5px solid var(--line)}.drawing .actors .unit:last-child:after{height:calc(50% + .7rem)}}
+@container(max-width:17rem){.drawing.overview-drawing>.units{grid-template-columns:1fr}.drawing.overview-drawing>.units .unit{flex-direction:row;text-align:left;gap:.5rem;padding:.3rem .4rem}.drawing.overview-drawing>.units .unit strong{overflow-wrap:normal}}
+@container(max-width:17rem){.map.finding .layer.count-2{grid-template-columns:1fr}.map.finding .layer.count-2 .node{padding-block:.55rem}.map.finding .layer.count-2 .node strong{overflow-wrap:normal}.map.finding .layer.count-2:after,.map.finding .layer.count-2 .node:before,.map.finding .layer.count-2 .node:after{display:none}}
+@container(max-width:17rem){.drawing.evidence-drawing .revision .unit small{font-size:1rem;overflow-wrap:normal}}
+@media(max-width:800px){.drawing .unit svg{width:1.5rem;height:1.5rem}.drawing.overview-drawing>.units .unit{padding:.4rem .1rem}.drawing.overview-drawing>.units .unit strong{font-size:.9rem}.drawing.overview-drawing>.units .unit small{font-size:.77rem}.drawing .hub{margin-block:.65rem}.drawing .hub:before,.drawing .hub:after{height:calc(.65rem + 1px)}.drawing .band+.band{margin-top:1rem}}
+</style>

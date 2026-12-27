@@ -1,4 +1,5 @@
 ---
+import SolutionMap from '../components/SolutionMap.astro';
 import SiteLayout from '../layouts/SiteLayout.astro';
 import ArchitectureOpenAIFlow from '../components/ArchitectureOpenAIFlow.astro';
 import ArchitectureAppleModels from '../components/ArchitectureAppleModels.astro';
@@ -11,93 +12,24 @@ import openaiBlossom from '../assets/openai-blossom-black.svg?url';
 import mcpMark from '../assets/mcp-mark.svg?url';
 import nornicLogo from '../assets/nornicdb-logo.svg?url';
 ---
-<SiteLayout title="Architecture — Inspiral" description="Follow a passage through meaning extraction, knowledge discovery and scoped retrieval in a ChatGPT integration." currentPage="architecture">
-<main id="main">
-
-<section class="architecture-hero">
-<div class="inner">
-<div class="hero-copy"><span class="label">Architecture</span>
-<h1>Architecture for reusable knowledge.</h1>
-</div>
-<figure class="architecture-system"><ArchitectureKnowledgeFlow /></figure>
-<a class="hero-follow" href="#source-readiness">Explore each part ↓</a>
-</div>
-</section>
-<section class="apple-models" id="source-readiness" aria-labelledby="apple-models-title">
-  <div class="apple-models-inner">
-    <div class="apple-models-copy">
-      <span class="label">Apple Foundation Models · on-device</span>
-      <h2 id="apple-models-title">Assess and embed on device.</h2>
-      <p>Apple Foundation Models assess passage suitability and embed passages and meanings.</p>
-    </div>
-    <figure class="apple-models-art" role="img" aria-label="On-device Source Readiness assesses passage suitability and embeds the passage. Meaning statements are also embedded on device.">
-      <ArchitectureAppleModels />
-    </figure>
-  </div>
-</section>
-<section class="knowledge-development" id="meaning" aria-labelledby="knowledge-development-title">
-  <div class="knowledge-development-inner">
-    <div class="knowledge-development-copy">
-      <div class="knowledge-development-brand">
-        <img class="knowledge-openai-mark" src={openaiBlossom} width="716" height="716" alt="" aria-hidden="true" />
-        <strong class="label">OpenAI in Inspiral</strong>
-      </div>
-      <h2 id="knowledge-development-title">Develop meaning.<br />Qualify knowledge.</h2>
-      <p>OpenAI assists Inspiral with meaning extraction, semantic validation and Knowledge Discovery.</p>
-    </div>
-    <figure class="knowledge-development-art" role="img" aria-label="A source passage becomes a validated meaning. Meanings connect into a qualified knowledge cluster. Both remain linked to their sources.">
-      <ArchitectureOpenAIFlow />
-    </figure>
-    <p class="knowledge-development-boundary">Inspiral definitions and checks govern what can be retained.</p>
-  </div>
-</section>
-<section class="temporal-workflow" id="workflow" aria-labelledby="temporal-workflow-title">
-  <div class="temporal-workflow-inner">
-    <div class="temporal-workflow-copy">
-      <strong class="label">Temporal in Inspiral</strong>
-      <h2 id="temporal-workflow-title">Pause work. Keep its place.</h2>
-      <p>Temporal coordinates two separate Swift workflows: Source Readiness can wait for passage review; Meaning can continue after interruption without repeating confirmed work.</p>
-    </div>
-    <figure class="temporal-workflow-art" role="img" aria-label="Two separate Swift workflows. Source Readiness can wait for a human passage decision and resume. Meaning retains completed provider and object work so an interrupted run can continue. Temporal keeps their execution progress.">
-      <ArchitectureTemporalFlow />
-    </figure>
-    <p class="temporal-workflow-boundary">Swift defines the work. Inspiral retains decisions and evidence. Temporal records execution progress.</p>
-  </div>
-</section>
-<section class="nornic-knowledge" id="knowledge" aria-labelledby="nornic-knowledge-title">
-  <div class="nornic-knowledge-inner">
-    <div class="nornic-knowledge-copy">
-      <strong class="label">NornicDB in Inspiral</strong>
-      <h2 id="nornic-knowledge-title">Find by meaning. Follow the graph.</h2>
-      <p>NornicDB finds candidates by text or vector search and follows their relationships back to source passages.</p>
-    </div>
-    <figure class="nornic-knowledge-art" role="img" aria-label="NornicDB uses text and vector retrieval to find relevant candidates. Graph traversal follows supported relationships from Organizational Memory to Problem. An exact read opens the supporting passage. Inspiral qualifies the path.">
-      <ArchitectureNornicDBFlow />
-    </figure>
-    <p class="nornic-knowledge-boundary">Inspiral qualifies relationships and paths; search rank alone does not establish truth.</p>
-  </div>
-</section>
-<section class="native-experience" id="native-experience" aria-labelledby="native-experience-title">
-  <div class="native-experience-inner">
-    <div class="native-experience-copy">
-      <strong class="label">Swift + SwiftData in Inspiral</strong>
-      <h2 id="native-experience-title">Run the work. Keep the record.</h2>
-      <p>Swift applies checked decisions. SwiftData keeps the local run record; SwiftUI shows it for review.</p>
-    </div>
-    <figure class="native-experience-art" role="img" aria-label="Illustrative Source Readiness passage review. A Swift operation applies a decision through required checks. SwiftData retains the run identity, execution trace and passage disposition. SwiftUI presents the recorded state in Inbox and Runs.">
-      <ArchitectureNativeFlow />
-    </figure>
-    <p class="native-experience-boundary">Temporal coordinates workflow progress. NornicDB holds source-linked knowledge. The application owns its operational record.</p>
-  </div>
-</section>
-<section class="mcp-integration" id="mcp" aria-labelledby="mcp-title">
-  <div class="mcp-integration-inner">
-    <div class="mcp-integration-copy">
-      <strong class="label">ChatGPT integration · Internal use</strong>
-      <h2 id="mcp-title">Ask in ChatGPT.<br />Trace the answer.</h2>
-      <p>ChatGPT answers from qualified Inspiral knowledge clusters and cites the relationships it uses.</p>
-    </div>
-    <figure class="mcp-integration-art" aria-label="Adapted from an internal ChatGPT conversation">
+<SiteLayout title="Solution Architecture — Inspiral" description="Follow a business task through evidence, qualified knowledge, AI work, human decisions and recorded execution in Inspiral." currentPage="architecture">
+<main id="main" class="solution-architecture">
+<section class="vp hero proposal" id="overview"><div class="wrap two"><div class="copy"><span class="eyebrow">Solution Architecture</span><h1>How Inspiral controls AI work</h1>
+<p>An editor checks a draft against its source in ShiftBy’s non-commercial reference architecture.</p><nav class="next desktop-next"><a href="#business">Who decides? ↓</a><a href="#source-readiness">Source readiness ↓</a></nav></div><div class="visual"><SolutionMap view="overview" /><details><summary>Explore the workflows</summary><ArchitectureKnowledgeFlow /></details></div><nav class="next mobile-next"><a href="#business">Who decides? ↓</a><a href="#source-readiness">Source readiness ↓</a></nav></div></section>
+<section class="vp tint" id="business"><div class="wrap two"><div class="copy"><span class="eyebrow">Business Architecture</span><h2>The editor controls the wording</h2>
+<small class="eyebrow">Illustrative draft</small><blockquote>“Keeping records preserves understanding.”</blockquote></div>
+<div class="visual"><SolutionMap view="business" />
+<details><summary>How the editor checks the claim</summary><p>The editor follows the draft back to its brief and supporting knowledge. Does the source support the wording and its limits? Accepting the wording leaves publication undecided.</p></details><a class="visual-next" href="#source-readiness">Read the source ↓</a></div></div></section>
+<section class="vp" id="source-readiness"><div class="wrap two"><div class="copy"><span class="eyebrow">Data & Knowledge Architecture</span><h2>Check the source on device</h2><blockquote>“Records may remain while meaning fades.”</blockquote></div><div class="visual"><SolutionMap view="readiness" />
+<a href="#finding">Check the interpretation ↓</a>
+<details><summary>On-device processing and embeddings</summary><figure id="readiness-diagram" class="diagram art apple" role="img" aria-label="On-device Source Readiness assesses passage suitability and embeds passages and meanings"><ArchitectureAppleModels /></figure><p>When a passage needs review, the affected work waits.</p><p>Inspiral keeps the passage with its source.</p><p>Preparing a passage for retrieval leaves its interpretation open. A reviewer may need to decide whether the passage can proceed.</p></details></div></div></section>
+<section class="vp tint" id="finding"><div class="wrap two"><div class="copy"><span class="eyebrow">Data & Knowledge Architecture</span><h2>From passage to searchable knowledge</h2><div class="copy-evidence-links"><a href="/organizational-memory#retained-work">Inspect the retained finding ↗</a><p><a href="#uses">Use the finding ↓</a></p></div></div><div class="visual"><SolutionMap view="finding" />
+<details class="technical"><summary>Explore search and meaning extraction</summary>
+<div class="switch" role="tablist" aria-label="Knowledge diagrams"><button type="button" id="knowledge-tab" role="tab" data-show="knowledge" aria-controls="knowledge" aria-selected="true">Find and trace</button><button type="button" id="meaning-tab" role="tab" data-show="meaning" aria-controls="meaning" aria-selected="false">Develop meaning</button></div><div class="pair" id="finding-diagrams" data-pair><figure class="diagram art" aria-describedby="trace-description" id="knowledge" role="tabpanel" aria-labelledby="knowledge-tab" tabindex="0"><ArchitectureNornicDBFlow /></figure><figure class="diagram art" id="meaning" role="tabpanel" aria-labelledby="meaning-tab" tabindex="0"><ArchitectureOpenAIFlow /></figure></div></details><div class="mobile-evidence-links"><a href="/organizational-memory#retained-work">Inspect the retained finding ↗</a><a href="#uses">Use the finding ↓</a></div><details><summary>How qualification works</summary><p class="finding-context" id="trace-description">Inspiral qualifies this path for explanation. Preserving context can help interpretation. Judgment still matters.</p>
+<p>Search finds candidates. Inspiral checks meanings against the source and business definitions. A validated meaning can be reused directly or researched for connections. Qualification depends on purpose and evidence.</p></details></div></div></section>
+<section class="vp proposal" id="uses"><div class="wrap two"><div class="copy"><span class="eyebrow">Application & AI Architecture</span><h2>Three ways to use one finding</h2></div>
+<div class="visual"><SolutionMap view="uses" />
+<details class="extras"><summary>Access controls and ChatGPT example</summary><details><summary>Access and draft controls</summary><p>Inspect the evidence in Inspiral. ChatGPT has scoped read access through the internal MCP connection. ContentStudio uses qualified knowledge to draft an article.</p><p>Inspiral bounds the task, a skill guides the AI and the application checks the result. Editorial quality and source grounding are assessed separately. A draft can be revised and reassessed or held. The editor decides on use.</p></details><details id="mcp"><summary>Inspect a separate ChatGPT example</summary><figure class="mcp-integration-art" aria-label="Adapted from an internal ChatGPT conversation">
       <div class="mcp-art-top"><span>Adapted from an internal conversation</span></div>
       <div class="mcp-question">How does RAG support organizational memory?</div>
       <div class="mcp-route" aria-hidden="true"><span></span></div>
@@ -118,10 +50,17 @@ import nornicLogo from '../assets/nornicdb-logo.svg?url';
       <div class="mcp-return" aria-hidden="true"><span></span></div>
       <div class="mcp-result"><strong>RAG helps recover material. Organizational memory preserves the context needed to reuse it over time.</strong>
         <small>Inspiral Knowledge · Organizational Memory<br />Cited relationship · APPLIES_UNDER</small></div>
-    </figure>
-    <p class="mcp-integration-boundary">Search finds a path; inspection opens its relationships and source support. The answer remains subject to human judgment.</p>
-  </div>
-</section>
+    </figure><p>The API checks identity and scope. The answer remains subject to human judgment.</p></details></details><a class="visual-next" href="#review">What happens when work pauses? ↓</a></div></div></section>
+<section class="vp tint proposal" id="review"><div class="wrap two"><div class="copy"><span class="eyebrow">Technology Architecture</span><h2>Did work resume after review?</h2></div>
+<div class="visual"><SolutionMap view="review" />
+<details class="extras"><summary>Decision and recovery evidence</summary><p>Recovery evidence comes from a separate Meaning run.</p>
+<details class="technical"><summary>Compare the decision and run records</summary>
+<div class="switch" role="tablist" aria-label="Technology diagrams"><button type="button" id="native-experience-tab" role="tab" data-show="native-experience" aria-controls="native-experience" aria-selected="true">Decision record</button><button type="button" id="workflow-tab" role="tab" data-show="workflow" aria-controls="workflow" aria-selected="false">Workflow progress</button></div><div class="pair" id="review-diagrams" data-pair><figure class="diagram art" id="native-experience" role="tabpanel" aria-labelledby="native-experience-tab" tabindex="0"><ArchitectureNativeFlow /></figure><figure class="diagram art" id="workflow" role="tabpanel" aria-labelledby="workflow-tab" tabindex="0"><ArchitectureTemporalFlow /></figure></div><p class="review-context">This passage review is illustrative. A separate Meaning run shows interruption recovery.</p></details><details><summary>Decision details</summary><dl class="rows" id="review-rows"><div><dt>Reviewer</dt><dd>Accepts the waiting passage.</dd></div><div><dt>SwiftData</dt><dd>Records “Accepted” after Swift checks the decision.</dd></div><div><dt>Temporal</dt><dd>Resumption unconfirmed. Check the run history.</dd></div></dl></details><details><summary>How recovery works</summary><p>Source Readiness can wait for review. Separately, Meaning can recover from an interruption using confirmed progress. An applied decision alone does not prove a resumed workflow.</p></details><a href="/shared-operations#recovery">Inspect recovery ↗</a></details><div class="review-next"><a href="#adapt">What transfers to another enterprise? ↓</a></div></div></div></section>
+<section class="vp proposal" id="adapt"><div class="wrap two"><div class="copy"><span class="eyebrow">Architectural adaptability</span><h2>Reuse the controls. Choose the technology.</h2></div><div class="visual"><SolutionMap view="adapt"/>
+<details class="extras"><summary>Transfer guidance and governance</summary><details class="transfer-detail"><summary>How the architecture carries over</summary><div class="transfer-areas"><div class="route"><strong>Business · assign authority</strong><p>In Inspiral · The editor decides on wording.</p></div><div class="route"><strong>Data & Knowledge · keep evidence traceable</strong><p>In Inspiral · NornicDB connects findings to passages.</p></div><div class="route"><strong>Application & AI · control progression</strong><p>In Inspiral · ContentStudio routes drafts for checks and revision.</p></div><div class="route"><strong>Technology · retain state and progress</strong><p>In Inspiral · SwiftData stores local records. Temporal tracks execution.</p></div></div></details><details><summary>Which technology choices can vary?</summary><p>An enterprise chooses its models, storage, APIs and runtime. ShiftBy uses a native macOS application, SwiftData, Temporal, NornicDB and scoped model access.</p></details><a class="visual-next" href="/governance">Governance by Design & Standards ↗</a></details><a class="forward" href="#evidence">Trace the draft ↓</a></div></div></section>
+<section class="vp tint proposal" id="evidence"><div class="wrap two"><div class="copy"><span class="eyebrow">Working evidence</span><h2>How the source changes the claim</h2></div>
+<div class="visual"><SolutionMap view="evidence" />
+<details class="extras"><summary>Separate evidence examples</summary><div class="evidence-paths"><a class="evidence-card" href="/organizational-memory#retained-work"><span>Finding</span><strong>Read the supporting passage</strong><b aria-hidden="true">↗</b></a><a class="evidence-card" href="/human-ai-accountability#vp-07"><span>Decision</span><strong>Check its effect</strong><b aria-hidden="true">↗</b></a><a class="evidence-card" href="/shared-operations#run-record"><span>Run</span><strong>Inspect execution</strong><b aria-hidden="true">↗</b></a></div><details><summary>Quality and editorial work</summary><p><a href="/quality-control">See qualification checks</a> · <a href="/contentstudio">Explore editorial work</a></p></details></details></div></div></section>
 <section class="architecture-faq capability-faq" aria-labelledby="architecture-faq-title">
   <div class="architecture-faq-inner">
     <h2 id="architecture-faq-title">Common questions</h2>
@@ -153,178 +92,227 @@ import nornicLogo from '../assets/nornicdb-logo.svg?url';
 </main>
 </SiteLayout>
 <style>
-.architecture-faq{background:#fbfaf6}
-.architecture-faq-inner{width:min(1180px,90%);margin:auto;padding:clamp(52px,6vw,84px) 0}
-.architecture-faq h2{margin:0}
-.architecture-faq :global([data-mobile-faq]){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:60px;margin-top:36px}
-.architecture-faq :global([data-mobile-faq] article){min-width:0;padding:20px 0;border:0;border-bottom:1px solid #cbdad1;border-radius:0;background:transparent}
-.architecture-faq :global([data-mobile-faq] h3){margin:0;color:#192725;font:700 20px/1.35 var(--sans);letter-spacing:normal}
-.architecture-faq :global([data-mobile-faq] p){max-width:58ch;margin:12px 0 0;color:#495c55;font:400 18px/1.48 var(--sans)}
-.third-party-note{max-width:none;margin:0;padding:1.5rem 5%;color:#60716a;font-size:.75rem;line-height:1.5}
-.architecture-hero { background: #fbfaf6; }
-.inner{width:min(1440px,90%);margin:auto}
- main{font-size:17px}
- section{border-top:1px solid #d7dfd9}
-.inner{min-height:min(76svh,750px);display:grid;grid-template-columns:1fr 1fr;gap:8%;align-items:center;padding:70px 0}
-h1,h2,blockquote{font-family:var(--serif);font-weight:600;line-height:1.04;letter-spacing:-.035em;margin:14px 0}
-h1{font-size:clamp(48px,5.2vw,80px);line-height:1.02}
-h2{font-size:clamp(38px,4vw,52px)}
-p{max-width:44ch;color:#495c55}
-.label{display:block;text-transform:uppercase;font-weight:700;font-size:12px;letter-spacing:.12em;color:#256c5d}
-a,summary{color:#176858;font-weight:650;cursor:pointer}
-article{padding:clamp(20px,3vw,45px);border-left:2px solid #8fb9aa;background:#ffffff91}
-blockquote{font-size:clamp(27px,2.6vw,40px);line-height:1.17}
-details{margin-top:20px;border-top:1px solid #c8d5ce;padding-top:12px;font-size:15px}
-.architecture-hero .inner{grid-template-rows:1fr auto;column-gap:6%;row-gap:0}
-.hero-copy{align-self:center}
-.hero-copy h1{max-width:10ch}
-.architecture-system{grid-column:2;grid-row:1/3;align-self:center;justify-self:center;width:min(100%,520px);height:auto;margin:0}
-.hero-follow{grid-column:1;grid-row:2;align-self:start;justify-self:start;margin-top:30px;font-size:1.05rem}
-.apple-models{background:#edf3f1}
-.apple-models-inner{width:min(1180px,90%);min-height:min(76svh,750px);margin:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:7%;align-items:center;padding:56px 0}
-.apple-models-copy h2{font-size:clamp(38px,4vw,52px)}
-.apple-models-copy p{font-size:1.08rem;line-height:1.45}
-.apple-models-art{height:590px;min-height:0;margin:0;overflow:hidden;border:1px solid #cddbd3;border-radius:19px;background:#f7faf8}
-.knowledge-development{background:#f4f7f4}
-.knowledge-development-inner{width:min(1180px,90%);min-height:min(76svh,750px);margin:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);grid-template-rows:1fr auto;column-gap:7%;align-items:center;padding:56px 0}
-.knowledge-development-copy{align-self:center}
-.knowledge-development-brand{position:relative;display:flex;align-items:center;min-height:1.25rem;padding-left:2rem}
-.knowledge-development-brand .label{font-size:.9rem;font-weight:700;letter-spacing:.1em}
-.knowledge-openai-mark{position:absolute;left:-.35rem;top:50%;display:block;width:2.75rem;height:2.75rem;object-fit:contain;transform:translateY(-50%)}
-.knowledge-development-copy h2{font-size:clamp(38px,4vw,52px)}
-.knowledge-development-copy p{font-size:1.08rem;line-height:1.45}
-.knowledge-development-art{grid-column:2;grid-row:1;align-self:center;height:610px;min-height:0;margin:0;overflow:hidden;border:1px solid #d5e0d9;border-radius:19px;background:linear-gradient(180deg,#f3f7f5,#fffefa)}
-.knowledge-development-boundary{grid-column:2;grid-row:2;justify-self:stretch;max-width:none;margin:13px 0 0;padding:10px 12px;border-radius:8px;background:#e6f0eb;color:#285f52;font-size:.85rem;font-weight:700;line-height:1.3}
-.temporal-workflow{background:#f2f5f2}
-.temporal-workflow-inner{width:min(1180px,90%);min-height:min(76svh,750px);margin:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);grid-template-rows:1fr auto;column-gap:7%;align-items:center;padding:56px 0}
-.temporal-workflow-copy h2{font-size:clamp(38px,4vw,52px)}
-.temporal-workflow-copy p{font-size:1.08rem;line-height:1.45}
-.temporal-workflow-art{grid-column:2;grid-row:1;height:560px;margin:0;border:1px solid #cbdad1;border-radius:19px;background:#f8fbf8;overflow:hidden}
-.temporal-workflow-boundary{grid-column:2;grid-row:2;max-width:none;margin:12px 0 0;color:#47675b;font-size:.83rem;line-height:1.35}
-.nornic-knowledge{background:#edf3f2}
-.nornic-knowledge-inner{width:min(1180px,90%);min-height:min(76svh,750px);margin:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);grid-template-rows:1fr auto;column-gap:7%;align-items:center;padding:56px 0}
-.nornic-knowledge-copy h2{font-size:clamp(38px,4vw,52px)}
-.nornic-knowledge-copy p{font-size:1.08rem;line-height:1.45}
-.nornic-knowledge-art{grid-column:2;grid-row:1;height:560px;margin:0;border:1px solid #cbdad1;border-radius:19px;background:#f8fbf8;overflow:hidden}
-.nornic-knowledge-boundary{grid-column:2;grid-row:2;max-width:none;margin:12px 0 0;color:#47675b;font-size:.83rem;line-height:1.35}
-.native-experience{background:#f4f3ef}
-.native-experience-inner{width:min(1180px,90%);min-height:min(76svh,750px);margin:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);grid-template-rows:1fr auto;column-gap:7%;align-items:center;padding:56px 0}
-.native-experience-copy h2{font-size:clamp(38px,4vw,52px)}
-.native-experience-copy p{font-size:1.08rem;line-height:1.45}
-.native-experience-art{grid-column:2;grid-row:1;height:560px;margin:0;border:1px solid #cbdad1;border-radius:19px;background:#f8fbf8;overflow:hidden}
-.native-experience-boundary{grid-column:2;grid-row:2;max-width:none;margin:12px 0 0;color:#47675b;font-size:.83rem;line-height:1.35}
-.mcp-integration{background:#f5f4f0}
-.mcp-integration-inner{width:min(1180px,90%);min-height:min(76svh,750px);margin:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);grid-template-rows:1fr auto;column-gap:7%;align-items:center;padding:56px 0}
-.mcp-integration-copy h2{font-size:clamp(38px,4vw,52px)}
-.mcp-integration-copy p{font-size:1.08rem;line-height:1.45}
-.mcp-integration-art{grid-column:2;grid-row:1;height:560px;margin:0;padding:25px;border:1px solid #cbdad1;border-radius:19px;background:#fffefa;overflow:hidden;display:flex;flex-direction:column;align-items:stretch}
-.mcp-art-top{display:flex;justify-content:space-between;gap:10px;padding-bottom:15px;border-bottom:1px solid #d9e1dc;color:#4a6c61;font-size:11px;font-weight:750;letter-spacing:.1em}
-.mcp-art-top span:last-child{color:#765a8d}
-.mcp-question{align-self:flex-end;max-width:82%;margin-top:18px;padding:13px 16px;border-radius:16px 16px 3px 16px;background:#eee8f2;color:#2c2931;font-size:17px;font-weight:600;line-height:1.3}
-.mcp-route,.mcp-return{height:29px;display:flex;justify-content:center;flex:none}
-.mcp-route span,.mcp-return span{height:100%;border-left:2px solid #8aa99c;position:relative}
-.mcp-route span::after,.mcp-return span::after{content:'';position:absolute;bottom:1px;left:-4px;width:6px;height:6px;border-right:2px solid #286f5d;border-bottom:2px solid #286f5d;transform:rotate(45deg)}
-.mcp-systems{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid #c7d9d0;border-radius:12px;background:#f5f8f5}
-.mcp-system{min-width:0;position:relative;padding:14px 12px;display:flex;flex-direction:column;justify-content:center;gap:6px}
-.mcp-system + .mcp-system{border-left:1px solid #c7d9d0}
-.mcp-system-heading{display:flex;align-items:center;gap:9px;min-height:38px}
-.mcp-brand-mark{display:block;width:34px;height:34px;flex:none;border-radius:5px}
-.nornic-brand-mark{display:block;width:34px;height:41px;flex:none;object-fit:contain}
-.mcp-gate-mark{display:grid;place-items:center;width:34px;height:34px;flex:none;border-radius:50%;background:#d6e9de;color:#176753;font-size:19px;font-weight:750}
-.mcp-system strong{color:#192424;font-size:16px;line-height:1.12}
-.mcp-system small{color:#53655e;font-size:12px;line-height:1.25}
-.mcp-role-mobile{display:none}
-.mcp-system-gate{background:#e8f1eb}
-.mcp-result span{color:#24695a;font-size:10px;font-weight:750;letter-spacing:.065em}
-.mcp-result{border-left:4px solid #2c7866;border-radius:5px;background:#edf4ef;padding:14px 17px;display:grid;gap:4px}
-.mcp-result strong{color:#1b2927;font-size:18px}
-.mcp-result small{color:#486157;font-size:13px}
-.mcp-integration-boundary{grid-column:2;grid-row:2;max-width:none;margin:12px 0 0;color:#47675b;font-size:.83rem;line-height:1.35}
-@media(min-width:721px){.mcp-question{margin-top:auto}.mcp-result{margin-bottom:auto}.mcp-system:not(:last-child)::after{content:'›';position:absolute;right:-7px;top:50%;z-index:1;color:#277260;font-size:25px;line-height:0;transform:translateY(-50%)}}
+.solution-architecture{font-family:var(--sans);color:#182925}
+.vp{border-top:1px solid #d5dfda;background:#fbfaf6;scroll-margin-top:5rem}.vp.tint{background:#edf3f1}
+.wrap{width:min(1180px,90%);margin:auto;padding:clamp(44px,6vw,76px) 0}.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:7%;align-items:center;min-height:clamp(600px,76svh,790px)}
+.copy,.visual,.diagram{min-width:0}.copy h1,.copy h2,.architecture-faq h2{font-family:var(--serif);font-weight:600;letter-spacing:-.035em;line-height:1.06}.copy h1{font-size:clamp(2.875rem,5vw,4.75rem);margin:.18em 0}.copy h2{font-size:clamp(2.3125rem,4vw,3.4375rem);margin:.2em 0}.copy p{font-size:clamp(1.125rem,1.5vw,1.4375rem);line-height:1.44;color:#435850}.eyebrow,.visual small{color:#176f60;text-transform:uppercase;font-size:.78rem;letter-spacing:.11em;font-weight:750}.copy a,.visual a,.next a{color:#176e5c;font-weight:700;text-underline-offset:.2em}.next{display:flex;flex-wrap:wrap;gap:1.2rem;margin-top:1.5rem}.diagram{margin:0}.art{border:1px solid #ccdbd3;border-radius:16px;background:#f9fbf8;overflow:hidden;height:500px}.art.apple{height:540px}.art :global(*){max-width:100%}.visual blockquote,.copy blockquote{font:600 clamp(26px,2.5vw,39px)/1.2 var(--serif);margin:1rem 0;color:#263b34}.rows{margin:1.5rem 0}.rows div,.route{border-top:1px solid #cedbd4;padding:.75rem 0}.rows dt,.route strong{font-weight:750;color:#176e5c}.rows dd{margin:.2rem 0;color:#344d45}.route p{margin:.35rem 0 0;color:#465d53}.signal{background:#dfeee7;border-left:3px solid #16806a;padding:.7rem;color:#284a3e;font-weight:600;line-height:1.4}.note{color:#5c6b65;font-size:.9rem;line-height:1.45}.switch{display:flex;gap:.5rem;margin-bottom:.8rem}.switch button{flex:1;min-width:0;padding:.8rem .3rem;border:1px solid #9cc6b6;border-radius:7px;background:transparent;color:#176e5c;font:600 1rem var(--sans);cursor:pointer}.switch button[aria-pressed=true]{background:#176e5c;color:white}.pair>[hidden]{display:none!important}details{margin:1rem 0;padding:.8rem 0;border-top:1px solid #cbdcd3}summary{cursor:pointer;color:#176e5c;font-weight:700}details p{line-height:1.5}.mcp-example{border:1px solid #cbdcd3;padding:1rem;border-radius:10px;background:white}.mcp-example img{vertical-align:middle;margin-right:.5rem}
+.architecture-faq{background:#fbfaf6}.architecture-faq-inner{width:min(1180px,90%);margin:auto;padding:clamp(44px,6vw,76px) 0}.architecture-faq h2{font-size:clamp(2.3125rem,4vw,3.4375rem)}.architecture-faq :global([data-mobile-faq]){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 2rem}.architecture-faq :global([data-mobile-faq] article){border-bottom:1px solid #cedbd4;padding:1rem 0}.architecture-faq :global([data-mobile-faq] h3){font-size:1.1rem}.architecture-faq :global([data-mobile-faq] p){color:#435850;line-height:1.5}.third-party-note{padding:1.5rem 5%;font-size:.8rem;color:#566c61;background:#fbfaf6}
+@media(max-width:800px){.two{grid-template-columns:1fr;gap:1.5rem;min-height:0}.wrap{padding:clamp(38px,8vw,64px) 0}.copy h1{font-size:clamp(2.375rem,9vw,3.75rem)}.copy h2{font-size:clamp(2.1875rem,8vw,3.125rem)}.copy p{font-size:1.08rem}.art,.art.apple{height:auto;max-height:none}.art :global(svg){height:auto!important}.next{margin-bottom:.5rem}.architecture-faq :global([data-mobile-faq]){grid-template-columns:1fr}}
+@media(min-width:1350px){.switch{display:none}.pair{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}.pair>[hidden]{display:block!important}.pair .art{height:auto}}
+</style>
 
-@media(min-width:721px){
-.architecture-hero .inner { grid-template-rows: 1fr auto; align-content: center; padding-top: 58px; }
-.hero-copy { align-self: center; padding: 0; margin: 0; }
-}
-[id]{scroll-margin-top:5rem}
-@media(max-width:720px){main{font-size:16px}
-.inner{min-height:auto;grid-template-columns:1fr;gap:24px;padding:36px 0}
-.architecture-hero .inner{box-sizing:border-box;min-height:calc(100svh - 61px);grid-template-columns:1fr;grid-template-rows:auto auto auto;gap:14px;padding:24px 0 16px}
-.hero-copy{align-self:end;justify-self:stretch;padding:0;margin:0}
-.hero-copy h1{max-width:none;margin:10px 0 0;font-size:43px;line-height:1.02}
-.architecture-system{grid-column:1;grid-row:2;width:100%;height:auto}
-.hero-follow{grid-column:1;grid-row:3;margin:0 0 0 2px;font-size:16px}
-article{padding:20px}
-h1{font-size:48px}
-h2{font-size:38px}
-p{margin:12px 0}
-.apple-models-inner{width:auto;min-height:calc(100svh - 60px);margin:0 20px;display:flex;flex-direction:column;align-items:stretch;justify-content:center;padding:30px 0 16px}
-.apple-models-copy h2{font-size:35px;line-height:1.04;margin:13px 0 0}
-.apple-models-copy p{font-size:15px;line-height:1.42;margin:13px 0 0}
-.apple-models-art{flex:none;align-self:stretch;height:420px;min-height:0;margin-top:20px}
-.knowledge-development-inner{width:auto;min-height:calc(100svh - 60px);margin:0 20px;display:flex;flex-direction:column;align-items:stretch;padding:30px 0 16px}
-.knowledge-development-copy h2{font-size:35px;line-height:1.04;margin:13px 0 0}
-.knowledge-openai-mark{width:2.5rem;height:2.5rem}
-.knowledge-development-copy p{font-size:15px;line-height:1.42;margin:13px 0 0}
-.knowledge-development-art{flex:1;align-self:stretch;height:auto;min-height:0;margin-top:20px}
-.knowledge-development-boundary{margin:13px 0 0;font-size:12px}
-.knowledge-workflow-detail{margin:0 20px;width:auto}
-.temporal-workflow-inner{width:auto;min-height:calc(100svh - 60px);margin:0 20px;display:flex;flex-direction:column;align-items:stretch;justify-content:center;padding:28px 0 16px}
-.temporal-workflow-copy h2{font-size:35px;line-height:1.04;margin:13px 0 0}
-.temporal-workflow-copy p{font-size:15px;line-height:1.42;margin:13px 0 0}
-.temporal-workflow-art{flex:none;align-self:stretch;height:420px;min-height:0;margin-top:18px}
-.temporal-workflow-boundary{margin:10px 0 0;font-size:11px}
-.nornic-knowledge-inner{width:auto;min-height:calc(100svh - 60px);margin:0 20px;display:flex;flex-direction:column;align-items:stretch;justify-content:center;padding:28px 0 16px}
-.nornic-knowledge-copy h2{font-size:35px;line-height:1.04;margin:13px 0 0}
-.nornic-knowledge-copy p{font-size:15px;line-height:1.42;margin:13px 0 0}
-.nornic-knowledge-art{flex:none;align-self:stretch;height:420px;min-height:0;margin-top:18px}
-.nornic-knowledge-boundary{margin:10px 0 0;font-size:11px}
-.native-experience-inner{width:auto;min-height:calc(100svh - 60px);margin:0 20px;display:flex;flex-direction:column;align-items:stretch;justify-content:center;padding:20px 0 12px}
-.native-experience-copy h2{font-size:35px;line-height:1.04;margin:13px 0 0}
-.native-experience-copy p{font-size:15px;line-height:1.42;margin:13px 0 0}
-.native-experience-art{flex:none;align-self:stretch;height:420px;min-height:0;margin-top:18px}
-.native-experience-boundary{display:none}
-.mcp-integration-inner{width:auto;min-height:calc(100svh - 60px);margin:0 20px;display:flex;flex-direction:column;align-items:stretch;justify-content:center;padding:28px 0 16px}
-.mcp-integration-copy h2{font-size:35px;line-height:1.04;margin:13px 0 0}
-.mcp-integration-copy p{font-size:15px;line-height:1.42;margin:13px 0 0}
-.mcp-integration-art{flex:none;align-self:stretch;height:420px;min-height:0;margin-top:18px;padding:15px}
-.mcp-art-top{font-size:9px;padding-bottom:10px}
-.mcp-question{margin-top:11px;padding:10px 12px;font-size:14px}
-.mcp-route,.mcp-return{height:13px}
-.mcp-systems{display:flex;flex-direction:column}
-.mcp-system{padding:3px 11px;gap:2px}
-.mcp-system + .mcp-system{border-left:0;border-top:1px solid #c7d9d0}
-.mcp-system-heading{min-height:27px;gap:8px}
-.mcp-brand-mark{width:32px;height:32px}
-.nornic-brand-mark{width:32px;height:38px}
-.mcp-gate-mark{width:32px;height:32px;font-size:18px}
-.mcp-system strong{font-size:16px}
-.mcp-system small{padding-left:40px;font-size:12px}
-.mcp-system{display:grid;grid-template-columns:1fr auto;align-items:center}.mcp-system small{padding-left:0}
-.mcp-role-desktop{display:none}
-.mcp-role-mobile{display:block}
-.mcp-result{padding:10px 13px;gap:2px}
-.mcp-result span{font-size:9px}
-.mcp-result strong{font-size:14px;line-height:1.3}
-.mcp-result small{font-size:11px}
-.mcp-integration-boundary{display:none}
-}
+<style is:global>
+@media(max-width:800px){html:has(.solution-architecture){scroll-padding-top:4rem}}
+</style>
 
-@media(max-width:820px){
-.architecture-faq-inner{width:auto;margin:0 20px;padding:52px 0}
-.architecture-faq h2{font-size:35px}
-.architecture-faq :global([data-mobile-faq]){grid-template-columns:1fr;column-gap:0;margin-top:24px}
-.architecture-faq :global([data-mobile-faq] article){padding:18px 0}
-.architecture-faq :global([data-mobile-faq] h3){font-size:18px}
-.architecture-faq :global([data-mobile-faq] p){font-size:16px}
+<script>
+function setArchitecturePair(id){const figure=document.getElementById(id);const pair=figure?.closest('[data-pair]');if(!pair)return;const showBoth=matchMedia('(min-width:1350px)').matches;for(const child of pair.children){child.hidden=!showBoth&&child!==figure}for(const button of pair.parentElement.querySelectorAll('.switch button')){const selected=button.dataset.show===id;button.setAttribute('aria-selected',String(selected));button.tabIndex=selected?0:-1}}
+for(const button of document.querySelectorAll('.solution-architecture [data-show]'))button.addEventListener('click',()=>{const id=button.dataset.show;setArchitecturePair(id);if(location.hash!==`#${id}`)history.pushState(null,'',`#${id}`);const controls=button.closest('.switch');const top=controls.getBoundingClientRect().top;const headerBottom=document.querySelector('.site-header')?.getBoundingClientRect().bottom??0;if(top<headerBottom+12)window.scrollBy({top:top-headerBottom-12,behavior:'instant'})})
+for(const list of document.querySelectorAll('.solution-architecture [role="tablist"]'))list.addEventListener('keydown',(event)=>{if(!['ArrowLeft','ArrowRight','Home','End'].includes(event.key))return;const tabs=[...list.querySelectorAll('[role="tab"]')];let index=tabs.indexOf(document.activeElement);if(index<0)return;event.preventDefault();index=event.key==='Home'?0:event.key==='End'?tabs.length-1:(index+(event.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length;tabs[index].click();tabs[index].focus()})
+function architectureHash(){
+  const id=location.hash.slice(1);
+  const target=document.getElementById(id);
+  let container=target?.closest('details');
+  while(container){container.open=true;container=container.parentElement?.closest('details')??null;}
+setArchitecturePair(id==='meaning'?'meaning':'knowledge');setArchitecturePair(id==='workflow'?'workflow':'native-experience');if(container) requestAnimationFrame(()=>target?.scrollIntoView({block:'start'}));
 }
+architectureHash();window.addEventListener('hashchange',architectureHash);window.addEventListener('popstate',architectureHash);
+window.addEventListener('resize',()=>{for(const pair of document.querySelectorAll('.solution-architecture [data-pair]')){const selected=pair.parentElement.querySelector('[role="tab"][aria-selected="true"]');if(selected)setArchitecturePair(selected.dataset.show)}});
+</script>
 
-@media (min-width: 393px) and (max-width: 720px) and (min-height: 852px) {
-  .apple-models-art, .nornic-knowledge-art, .native-experience-art, .mcp-integration-art { height: 480px; }
-  .temporal-workflow-art { height: 460px; }
-  .mcp-question { margin-top: 20px; }
-  .mcp-route, .mcp-return { height: 26px; }
-  .mcp-system { padding-block: 6px; }
-  .mcp-result { gap: 6px; padding-block: 14px; }
+<style is:global>
+@media(max-width:800px){body:has(.solution-architecture) .site-header{padding-inline:12px;gap:8px}body:has(.solution-architecture) .site-header .wordmark{font-size:min(2rem,22px);gap:6px}body:has(.solution-architecture) .site-header .wordmark-icon{width:36px;height:36px}body:has(.solution-architecture) .site-header .menu-toggle{min-width:44px;gap:6px}body:has(.solution-architecture) .site-header .menu-label{font-size:14px}}
+</style>
+<style>
+.mcp-integration-art{display:flex;flex-direction:column;gap:.5rem;min-width:0;padding:1rem;border:1px solid #ccdcd3;border-radius:14px;background:#fffefa}.mcp-art-top{color:#607368;font-size:.75rem}.mcp-question{align-self:flex-end;padding:.7rem;border-radius:12px;background:#eee8f2}.mcp-route,.mcp-return{height:18px;border-left:2px solid #85b4a1;margin:auto}.mcp-systems{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid #cbdcd3;border-radius:10px}.mcp-system{min-width:0;padding:.6rem;border-right:1px solid #cbdcd3}.mcp-system:last-child{border:0}.mcp-system-heading{display:flex;align-items:center;gap:.3rem;flex-wrap:wrap}.mcp-system-heading img{width:25px;height:25px}.mcp-system-heading strong{overflow-wrap:anywhere;font-size:.8rem}.mcp-system small{font-size:.65rem;line-height:1.25}.mcp-role-mobile{display:none}.mcp-result{padding:.7rem;border-left:3px solid #267562;background:#e8f1eb}.mcp-result strong{font-size:.9rem}.mcp-result small{display:block;margin-top:.5rem;font-size:.7rem}
+@media(max-width:500px){.mcp-systems{grid-template-columns:1fr}.mcp-system{border-right:0;border-bottom:1px solid #cbdcd3}.mcp-role-desktop{display:none}.mcp-role-mobile{display:block}}
+</style>
+<style is:global>
+@media(max-width:400px){.solution-architecture #knowledge .graph-path{flex-wrap:wrap}.solution-architecture #knowledge .graph-edge{flex:0 1 auto}}
+</style>
+<style is:global>
+@media(max-width:400px){.solution-architecture #knowledge .graph-node{font-size:10px;white-space:normal}.solution-architecture #knowledge .graph-path{gap:3px}}
+</style>
+<style is:global>
+@media(max-width:400px){.solution-architecture .switch{flex-direction:column}.solution-architecture .switch button{flex:auto;width:100%}.solution-architecture .mcp-integration-art,.solution-architecture .mcp-integration-art *{overflow-wrap:anywhere}}
+</style>
+<style is:global>
+@media(max-width:800px){body:has(.solution-architecture) .site-footer--global{width:calc(100% - 24px)}body:has(.solution-architecture) .site-footer--global *{max-width:100%;overflow-wrap:anywhere}body:has(.solution-architecture) .site-footer--global .wordmark{font-size:min(2rem,24px)}body:has(.solution-architecture) .site-footer--global .wordmark-icon{width:36px;height:36px}}
+</style>
+<style is:global>
+.solution-architecture .vp.hero{display:block;padding:0}
+</style>
+<style is:global>
+@media(min-width:1350px){.solution-architecture #finding .copy,.solution-architecture #review .copy{max-width:850px}.solution-architecture .technical .pair{display:grid;grid-template-columns:minmax(0,1fr);gap:1rem}.solution-architecture #finding .art,.solution-architecture #review .art{height:auto}}
+</style>
+
+<style is:global>
+@media(min-width:801px) and (max-width:1349px){.solution-architecture #finding .art,.solution-architecture #review .art{height:auto;min-height:500px}.solution-architecture #finding .art>* , .solution-architecture #review .art>*{max-width:100%}}
+.solution-architecture #knowledge .graph-path{flex-wrap:wrap}.solution-architecture #knowledge .graph-node{white-space:normal}.solution-architecture #knowledge .graph-edge{min-width:0;flex:1 1 60px}
+</style>
+<style>
+.mcp-integration-art{container-type:inline-size}.mcp-integration-art *{overflow-wrap:anywhere}.mcp-systems{min-width:0}
+@container (max-width:30rem){.mcp-systems{grid-template-columns:minmax(0,1fr)}.mcp-system{border-right:0;border-bottom:1px solid #cbdcd3}.mcp-system:last-child{border-bottom:0}.mcp-role-desktop{display:none}.mcp-role-mobile{display:block}}
+</style>
+<style is:global>
+.solution-architecture h1,.solution-architecture h2{overflow-wrap:anywhere}
+@media(min-width:801px){
+  .solution-architecture #overview .copy h1{font-size:clamp(2.35rem,5vw,4.75rem)}
+  .solution-architecture #finding .copy h2{font-size:clamp(2rem,5vw,3.4375rem)}
+}
+</style>
+<style>
+.mcp-integration-art{margin:0}
+</style>
+<style is:global>
+.solution-architecture .mobile-evidence-links,.solution-architecture .mobile-next{display:none}
+@media(max-width:800px){
+  .solution-architecture .wrap{padding-block:24px}
+  .solution-architecture .two{gap:1rem}
+  .solution-architecture .copy h1,.solution-architecture .copy h2{margin:.12em 0}
+  .solution-architecture .copy p{margin:.7rem 0;line-height:1.35}
+  .solution-architecture .copy a{line-height:1.3}
+  .solution-architecture .next{margin-top:.8rem}
+  .solution-architecture .rows{margin:.75rem 0}
+  .solution-architecture .rows div,.solution-architecture .route{padding:.55rem 0}
+  .solution-architecture .signal{padding:.5rem .65rem}
+  .solution-architecture .visual details{margin:.65rem 0;padding:.55rem 0}
+  .solution-architecture #overview .desktop-next{display:none}
+  .solution-architecture #overview .mobile-next{display:flex;margin-top:0}
+  .solution-architecture #finding .switch,.solution-architecture #review .switch{flex-direction:row;margin-bottom:.5rem}
+  .solution-architecture #finding .switch button,.solution-architecture #review .switch button{width:auto;flex:1;padding:.55rem .2rem;font-size:.85rem}
+  .solution-architecture #finding .copy-evidence-links{display:none}
+  .solution-architecture #finding .mobile-evidence-links{display:flex;flex-wrap:wrap;gap:.3rem .8rem;margin:.55rem 0 0}
+  .solution-architecture #finding .note{margin:.6rem 0 0}
+  .solution-architecture #overview .knowledge-flow{padding:10px;border-radius:14px}
+  .solution-architecture #overview .flow-kicker,.solution-architecture #overview .use-kicker{margin-bottom:6px}
+  .solution-architecture #overview .flow-card{gap:8px;min-height:45px;padding:6px 8px}
+  .solution-architecture #overview .flow-card svg{width:23px;height:23px}
+  .solution-architecture #overview .flow-card strong{font-size:14px}
+  .solution-architecture #overview .flow-card small{font-size:10px}
+  .solution-architecture #overview .spine{height:7px}
+  .solution-architecture #overview .qualified{min-height:50px}
+  .solution-architecture #overview .uses{gap:4px}
+  .solution-architecture #overview .use-card{min-height:45px}
+  .solution-architecture #overview .flow-foot{margin-top:6px}
+  .solution-architecture #adapt .wrap{padding-block:18px}
+  .solution-architecture #adapt .two{gap:.6rem}
+  .solution-architecture #adapt .route{padding:.35rem 0}
+  .solution-architecture #adapt .route p{margin:.18rem 0 0}
+}
+@media(max-width:340px){
+  .solution-architecture #source-readiness .wrap,.solution-architecture #finding .wrap{padding-block:18px}
+  .solution-architecture #source-readiness .two,.solution-architecture #finding .two{gap:.6rem}
+  .solution-architecture #source-readiness .copy h2{font-size:2rem}
+  .solution-architecture #finding .copy h2{font-size:1.5rem}
+  .solution-architecture #finding .copy .signal{font-size:.9rem}
+}
+</style>
+<style>
+#business .visual-next,#uses .visual-next{display:inline-block;margin-top:.4rem}
+.solution-architecture .switch{gap:0;margin-bottom:0;border-bottom:1px solid #aac8ba}
+.solution-architecture .switch button,.solution-architecture .switch button[aria-selected="true"]{flex:1;min-width:0;padding:.75rem .35rem;border:0;border-bottom:3px solid transparent;border-radius:0;background:transparent;color:#4b645a;font:700 1rem var(--sans);cursor:pointer}
+.solution-architecture .switch button[aria-selected="true"]{border-bottom-color:#176e5c;color:#145c4e}
+.solution-architecture .switch button:focus-visible{outline:2px solid #176e5c;outline-offset:-4px}
+.solution-architecture .switch+.pair{margin-top:.8rem}
+@media(max-width:800px){
+  .solution-architecture #finding .switch,.solution-architecture #review .switch{gap:0;margin-bottom:0}
+  .solution-architecture #finding .switch button,.solution-architecture #review .switch button{width:auto;flex:1;padding:.7rem .25rem;border:0;border-bottom:3px solid transparent;border-radius:0;background:transparent;color:#4b645a;font-size:.9rem}
+  .solution-architecture #finding .switch button[aria-selected="true"],.solution-architecture #review .switch button[aria-selected="true"]{border-bottom-color:#176e5c;color:#145c4e}
+  .solution-architecture #adapt .wrap{padding-block:24px}
+  .solution-architecture #adapt .two{gap:1rem}
+  .solution-architecture #adapt .route{padding:.65rem}
+}
+@media(max-width:400px){.solution-architecture .switch{flex-direction:row}}
+#adapt .transfer-areas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem;margin-top:.75rem}
+#adapt .transfer-areas .route{padding:.7rem;border:1px solid #c5d9cf;border-radius:10px;background:#fffefa}
+#adapt .transfer-areas .route strong{font-size:.9rem}
+#adapt .transfer-areas .route p{font-size:.85rem;line-height:1.35}
+#adapt .visual-next{display:inline-block;margin-top:.35rem}
+#evidence .evidence-intro{margin:0 0 .65rem;color:#176e5c;font-size:.8rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+#evidence .evidence-paths{display:grid;gap:.6rem}
+#evidence .evidence-card{position:relative;display:flex;flex-direction:column;gap:.25rem;min-width:0;padding:.85rem 2.3rem .85rem .9rem;border:1px solid #bdd5c9;border-radius:12px;background:#fffefa;text-decoration:none}
+#evidence .evidence-card span{color:#176e5c;font-size:.8rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase}
+#evidence .evidence-card strong{color:#183d34;font-size:1.07rem}
+#evidence .evidence-card b{position:absolute;right:.9rem;top:50%;transform:translateY(-50%);color:#176e5c;font-size:1.3rem}
+#evidence .evidence-card:focus-visible{outline:2px solid #176e5c;outline-offset:2px}
+#evidence .visual .signal{margin:.8rem 0}
+@media(max-width:500px){#adapt .transfer-areas{grid-template-columns:1fr}}
+</style>
+
+<style is:global>
+.solution-architecture #overview .flow-card small,.solution-architecture #overview .flow-foot,.solution-architecture #overview .tag{font-size:max(10px,.67rem)}
+.solution-architecture #overview .flow-kicker,.solution-architecture #overview .use-kicker{font-size:max(10px,.68rem)}
+.solution-architecture #knowledge .graph-node,.solution-architecture #knowledge .graph-edge,.solution-architecture #knowledge .path-check,.solution-architecture #knowledge .search-line,.solution-architecture #knowledge .board-head>span,.solution-architecture #knowledge .stage-name>span{font-size:max(10px,.68rem);white-space:normal;overflow-wrap:anywhere}
+.solution-architecture #native-experience .board-top,.solution-architecture #native-experience small,.solution-architecture #native-experience .view-step>span,.solution-architecture #native-experience .human-note,.solution-architecture #native-experience .record-points span,.solution-architecture #native-experience .swift-step>div>span{font-size:max(10px,.68rem);overflow-wrap:anywhere}
+.solution-architecture #knowledge .graph-path{flex-wrap:wrap}.solution-architecture #knowledge .graph-edge{min-width:0}.solution-architecture #native-experience .record-points{flex-wrap:wrap}
+@media(max-width:720px){
+  .solution-architecture #knowledge .board-head>span,.solution-architecture #knowledge .stage-name>span,.solution-architecture #knowledge .path-check{font-size:.75rem}
+  .solution-architecture #knowledge .graph-node,.solution-architecture #knowledge .graph-edge,.solution-architecture #knowledge .search-line{font-size:.8125rem;line-height:1.3}
+  .solution-architecture #knowledge .board-head{flex-wrap:wrap}
+  .solution-architecture #knowledge .stage-name>span{width:4.25rem;letter-spacing:.04em}
+  .solution-architecture #knowledge .search-line,.solution-architecture #knowledge .source-line{margin-left:75px}
+}
+</style>
+<style>
+#finding .finding-context{margin:.7rem 0;color:#435850;line-height:1.4}
+#review .review-context{margin:.8rem 0;color:#435850;line-height:1.4}
+#adapt .transfer-detail{border:0;padding:0;margin:.8rem 0}
+#adapt .transfer-detail summary{padding:.7rem;border:1px solid #bcd7c8;border-radius:8px;background:#fffefa}
+</style>
+
+<style>
+.vp .copy blockquote,#overview .visual{overflow-wrap:anywhere}
+#overview .visual :global(.uses){flex-wrap:wrap}
+#overview .visual :global(.use-card){flex-wrap:wrap;min-width:0}
+#evidence .evidence-paths{gap:0}
+#evidence .evidence-paths a{background:none;border:0;border-radius:0;border-top:1px solid #bcd2ca;padding:.65rem 0}
+#review .review-next{margin:.8rem 0}
+@media(max-width:800px){
+  #overview .copy p+p{margin-top:0}
+  #review .visual .switch{margin-top:.6rem}
+  .vp .copy h2{font-size:2rem;text-wrap:balance}
+  .vp .copy blockquote{font-size:1.35rem;margin:.65rem 0 0}
+  .vp .copy h1{font-size:2.35rem;text-wrap:balance}
+  .vp .copy p{font-size:1rem}
+  .vp .visual{min-width:0}
+}
+@media(min-width:801px){
+}
+</style>
+
+<style>
+#adapt .copy h2{font-size:clamp(1.7rem,7vw,3.4375rem)}
+.vp .visual,.vp .copy{overflow-wrap:anywhere}
+.vp .visual p{line-height:1.4;color:#405951;margin:.65rem 0}
+.vp .visual summary{line-height:1.4}
+.vp .visual .technical .art{height:auto;min-height:0}
+.vp .technical .art :global(>svg){height:auto;max-height:32rem}
+.vp .visual :is(figure,details){scroll-margin-top:5rem}
+.vp .visual .evidence-intro{margin-top:1rem;color:#176858}
+#knowledge :global(.nornic-board){container-type:inline-size;height:auto}
+#knowledge :global(.graph-path){display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:.35rem;align-items:center}
+#knowledge :global(.graph-edge){white-space:nowrap}
+@container(max-width:23rem){
+  #knowledge :global(.graph-path){grid-template-columns:minmax(0,1fr);justify-items:start;margin-left:0;gap:.45rem}
+  #knowledge :global(.graph-edge){margin-left:1rem}
+  #knowledge :global(.graph-node){overflow-wrap:anywhere}
+  #knowledge :global(.search-line),#knowledge :global(.source-line){margin-left:0}
+  #knowledge :global(.stage-name){flex-wrap:wrap}
+}
+@container(max-width:17rem){
+  #knowledge :global(.stage-name>span){width:100%}
+  #knowledge :global(.stage-name strong){font-size:1rem}
+  #knowledge :global(.source-line q){font-size:1rem;overflow-wrap:anywhere}
+}
+@media(max-width:800px){
+  .vp,.vp .visual :is(figure,details){scroll-margin-top:0}
+  .vp .visual details{margin:.5rem 0}
+  .vp .visual .technical .switch button{overflow-wrap:anywhere}
+  .vp .visual .transfer-areas{grid-template-columns:1fr}
+}
+@media(min-width:801px){
+  .vp .wrap.two{align-items:center}
+  .vp .visual:has(details[open]){align-self:start}
 }
 </style>

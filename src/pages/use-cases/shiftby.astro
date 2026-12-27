@@ -1,0 +1,297 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import '../../styles/shiftby-case.css';
+---
+<SiteLayout title="How ShiftBy uses Inspiral — Inspiral" description="A recorded ShiftBy working case showing qualified knowledge reuse, article development, quality checks and historical operating evidence." currentPage="use-cases">
+  <main id="main" class="shiftby-case">
+    <section>
+      <article>
+        <header>
+          <small>ShiftBy · Working business case</small>
+          <h1>How ShiftBy uses Inspiral.</h1>
+          <p>ShiftBy’s founder returns to the same sources for new questions and articles. Inspiral keeps the evidence with each finding so an AI agent can help investigate it and ContentStudio can use it to draft and assess articles.</p>
+        </header>
+        <figure>
+          <svg viewBox="0 0 340 126" aria-label="Source passages feed a shared cluster that supports questions and articles" role="img" fill="none" stroke="#237867" stroke-width="2.2">
+            <rect x="117" y="6" width="82" height="60" rx="6" fill="#fffefa" transform="rotate(-6 158 36)"/>
+            <rect x="137" y="14" width="72" height="52" rx="6" fill="#fffefa"/>
+            <path d="M147 26h51m-51 10h51m-51 10h34" stroke="#8fb9ac"/>
+            <path d="M148 36h43" stroke-width="6"/>
+            <path d="M170 38v34M146 91H72v9m122-9h74v9"/>
+            <circle cx="170" cy="90" r="28" fill="#def0e9"/>
+            <path d="M157 98l12-22 14 22Z"/>
+            <g fill="#247965">
+              <circle cx="157" cy="98" r="4"/>
+              <circle cx="169" cy="76" r="4"/>
+              <circle cx="183" cy="98" r="4"/>
+            </g>
+            <path fill="#fff" d="M51 90h42v24H68l-9 7v-7h-8Z"/>
+            <path d="M60 101h24"/>
+            <path stroke="#785592" fill="#f3ecf7" d="M252 81h31v39h-31zM258 91h19m-19 8h19m-19 8h13"/>
+          </svg>
+          <div class="labels">
+            <span>Ask an agent</span>
+            <span>Draft an article</span>
+          </div>
+          <div class="metrics">
+            <div>
+              <strong>3m 14s</strong>
+              <span>Median time from workflow start to review readiness · 22 articles</span>
+            </div>
+            <div>
+              <strong>73%</strong>
+              <span>Of 4.11 million AI tokens went to assessment, grounding and correction</span>
+            </div>
+          </div>
+          <figcaption>ContentStudio · 15–23 December 2026</figcaption>
+          <details>
+            <summary>How we measured this</summary>Of the 23 articles eligible for approval, 22 had completed classification. Only those 22 entered the timing sample. 20 of 22 review-ready articles reached that stage in under an hour. Timing runs from the Create Asset start record to completed classification after quality and grounding checks. Two longer intervals (2h 36m and 29h 45m) raised the mean to 91m 19s. Their causes are unknown. Human approval and publication follow separately. Token usage covers all 668 recorded core production responses.</details>
+            </figure>
+          </article>
+        </section>
+        <section>
+          <article>
+            <header>
+              <small>Source evidence · December 2026</small>
+              <h2>One passage can support several questions.</h2>
+              <p>ShiftBy keeps the source alongside each meaning so the team can check it again when another question arises.</p>
+            </header>
+            <figure>
+              <div class="paper">
+                <small>Illustration · one passage</small>
+                <q>Records may remain while <mark>meaning fades.</mark>
+                </q>
+                <div class="stem">↙　 Same evidence　 ↘</div>
+                <div class="pair">
+                  <div>What survived?</div>
+                  <div>What context was lost?</div>
+                </div>
+              </div>
+              <p>
+                <strong>13 of 23</strong>supporting passages appeared more than once across 90 evidence references.</p>
+                  <details>
+                    <summary>Inspect the knowledge foundation</summary>Three sources and 30 passages yielded 2,369 saved meanings. 2,068 were valid and 301 needed review. The foundation retained 55 relationships and 48 clusters qualified for Explain. The 23 passages were selected as supporting evidence.<br>
+                      <a href="https://inspiral.dev/organizational-memory#retained-work">Inspect the source&nbsp;↗</a>
+                    </details>
+                  </figure>
+                </article>
+              </section>
+              <section>
+                <article>
+                  <header>
+                    <small>Editorial reuse · December 2026</small>
+                    <h2>Nine clusters supported 54 proposals.</h2>
+                    <p>All nine supported multiple proposals. Seven also supported more than one article.</p>
+                  </header>
+                  <figure>
+                    <div class="stem">
+                      <strong>9</strong>ContentStudio clusters</div>
+                        <div class="pair">
+                          <div>
+                            <strong>54</strong>proposals</div>
+                              <div>
+                                <strong>34</strong>retained articles</div>
+                                </div>
+                                <div class="highlight">
+                                  <small>Cluster D <span>Organizational Memory</span>
+                                  </small>
+                                  <div class="dots">
+                                    <i>
+                                    </i>
+                                    <i>
+                                    </i>
+                                    <i>
+                                    </i>
+                                    <i>
+                                    </i>
+                                    <i>
+                                    </i>
+                                    <i>
+                                    </i>
+                                    <i>
+                                    </i>
+                                  </div>7 proposals<div class="dots purple">
+                                  <i>
+                                  </i>
+                                  <i>
+                                  </i>
+                                  <i>
+                                  </i>
+                                  <i>
+                                  </i>
+                                  <i>
+                                  </i>
+                                </div>5 retained articles</div>
+                                <div class="ask">
+                                  <small>Separate research example · ChatGPT</small>
+                                  <q>Does a vector store establish Organizational Memory?</q>Ask the agent, then inspect the source.</div>
+                                    <details>
+                                      <summary>Compare all nine clusters</summary>Nine of 47 local cluster records had proposal and article links. The collection also includes 35 opportunities, 94 audience records and 34 briefs. Letters A–I identify the nine clusters in this comparison.<table>
+                                        <tr>
+                                          <th>Cluster</th>
+                                          <th>Proposals</th>
+                                          <th>Articles</th>
+                                        </tr>
+                                        <tr>
+                                          <td>
+                                            <b>A</b> · Human–AI Accountability</td>
+                                              <td>7</td>
+                                              <td>7</td>
+                                            </tr>
+                                            <tr>
+                                              <td>
+                                                <b>B</b> · Bounded AI</td>
+                                                  <td>7</td>
+                                                  <td>6</td>
+                                                </tr>
+                                                <tr>
+                                                  <td>
+                                                    <b>C</b> · Bounded AI</td>
+                                                      <td>6</td>
+                                                      <td>6</td>
+                                                    </tr>
+                                                    <tr class="featured">
+                                                      <td>
+                                                        <b>D</b> · Organizational Memory</td>
+                                                          <td>7</td>
+                                                          <td>5</td>
+                                                        </tr>
+                                                        <tr>
+                                                          <td>
+                                                            <b>E</b> · Bounded AI</td>
+                                                              <td>4</td>
+                                                              <td>3</td>
+                                                            </tr>
+                                                            <tr>
+                                                              <td>
+                                                                <b>F</b> · Bounded AI</td>
+                                                                  <td>4</td>
+                                                                  <td>3</td>
+                                                                </tr>
+                                                                <tr>
+                                                                  <td>
+                                                                    <b>G</b> · Organizational Memory</td>
+                                                                      <td>4</td>
+                                                                      <td>2</td>
+                                                                    </tr>
+                                                                    <tr>
+                                                                      <td>
+                                                                        <b>H</b> · Bounded AI</td>
+                                                                          <td>8</td>
+                                                                          <td>1</td>
+                                                                        </tr>
+                                                                        <tr>
+                                                                          <td>
+                                                                            <b>I</b> · Bounded AI</td>
+                                                                              <td>7</td>
+                                                                              <td>1</td>
+                                                                            </tr>
+                                                                          </table>Retention alone does not establish publication.</details>
+                                                                          <details>
+                                                                            <summary>How the team checks an answer</summary>ShiftBy uses private ChatGPT access through Knowledge MCP. The researcher can follow the answer back to the source passage. Native search was tested in development. Ask ContentStudio was evaluated under controlled conditions. Explain gives one response.<br>
+                                                                              <a href="https://inspiral.dev/knowledge-mcp">See the private example&nbsp;↗</a>
+                                                                            </details>
+                                                                          </figure>
+                                                                        </article>
+                                                                      </section>
+                                                                      <section>
+                                                                        <article>
+                                                                          <header>
+                                                                            <small>Separate recorded example</small>
+                                                                            <h2>What did we know at the time?</h2>
+                                                                            <p>ShiftBy used Organizational Memory to examine how teams reconstruct past decisions.</p>
+                                                                          </header>
+                                                                          <figure>
+                                                                            <div class="paper">
+                                                                              <small>Recorded article lineage · §10</small>
+                                                                              <q>What We Can Reconstruct Now Is Not What We Knew Then</q>
+                                                                              <p>A later account can clarify a decision. It cannot change what we knew then.</p>
+                                                                              <aside>Article → Brief → Opportunity → Proposal → Cluster → §10</aside>
+                                                                            </div>
+                                                                            <div style="height:.75rem">
+                                                                            </div>
+                                                                            <div class="paper">
+                                                                              <small>Related source principle · §2</small>
+                                                                              <q>A later reconstruction may be useful, but it must remain identifiable as reconstruction, retain its evidence and uncertainty, and <mark>not be presented as contemporaneous knowledge.</mark>
+                                                                              </q>
+                                                                            </div>
+                                                                            <details>
+                                                                              <summary>Trace the article back to its cluster</summary>The reviewed brief followed an opportunity to explain when reconstruction helps. The proposal drew on a cluster about the capability and its supporting methods. The recorded path cites Organizational Memory §10 on those methods. Section 2 above gives the related source rule for comparison. This example is separate from the December totals.<br>
+                                                                                <a href="https://inspiral.dev/contentstudio-media/article-lineage-readable.svg">Recorded path&nbsp;↗</a>
+                                                                                <a href="https://inspiral.dev/contentstudio#article-example">Article&nbsp;↗</a>
+                                                                              </details>
+                                                                            </figure>
+                                                                          </article>
+                                                                        </section>
+                                                                        <section>
+                                                                          <article>
+                                                                            <header>
+                                                                              <small>Editorial responsibility</small>
+                                                                              <h2>Six articles were held for source grounding.</h2>
+                                                                              <p>ContentStudio checks the revised draft again after a correction. It also checks whether the sources support the claims. A person decides whether to publish.</p>
+                                                                            </header>
+                                                                            <figure>
+                                                                              <small>34 retained articles · December 2026</small>
+                                                                              <div class="bar" aria-hidden="true">
+                                                                                <i style="width:67.65%">
+                                                                                </i>
+                                                                                <i style="width:17.65%">
+                                                                                </i>
+                                                                              </div>
+                                                                              <div class="stats">
+                                                                                <div>
+                                                                                  <strong>23</strong>Eligible for approval</div>
+                                                                                    <div>
+                                                                                      <strong style="color:#79538e">6</strong>Held</div>
+                                                                                        <div>
+                                                                                          <strong>5</strong>Status unknown</div>
+                                                                                          </div>
+                                                                                          <div class="highlight">Revise → Reassess → Check sources</div>
+                                                                                          <details>
+                                                                                            <summary>Inspect corrections and decisions</summary>29 articles passed quality assessment. The team recorded 22 body corrections with further checks and two title repairs with two revalidations. Of the 23 articles eligible for approval, 22 had completed classification. Only those 22 entered the timing sample. The reviewed example passed six checks on version 2. Historical records show 16 public verification events for 15 distinct articles. Current availability is unconfirmed.<br>
+                                                                                              <a href="https://inspiral.dev/contentstudio#review-control">Inspect the checks&nbsp;↗</a>
+                                                                                            </details>
+                                                                                            <details>
+                                                                                              <summary>Where the 73% went</summary>
+                                                                                              <div class="bar">
+                                                                                                <i style="width:73%">
+                                                                                                </i>
+                                                                                              </div>3,004,341 of 4,111,121 tokens across 668 responses went to assessment, grounding and correction. Generation and selection used the other 27%.<p>Semantic and qualification checks used 1,822,383 tokens, other quality checks 670,388, grounding 267,749 and corrections 243,821. Token share measures workload. Cost and effectiveness require separate evidence.</p>
+                                                                                            </details>
+                                                                                            <a href="https://inspiral.dev/product-videos?video=contentstudio&amp;t=115#video-title-2">Watch a separate approval at 1:55&nbsp;↗</a>
+                                                                                          </figure>
+                                                                                        </article>
+                                                                                      </section>
+                                                                                      <section>
+                                                                                        <article>
+                                                                                          <header>
+                                                                                            <small>Enterprise application</small>
+                                                                                            <h2>Where does your team repeat the research?</h2>
+                                                                                            <p>Start with a recurring question. Identify the evidence you trust and who can approve its reuse.</p>
+                                                                                          </header>
+                                                                                          <figure>
+                                                                                            <small>Illustrative application · R&amp;D</small>
+                                                                                            <q>Can we reuse a finding in a new formulation?</q>
+                                                                                            <div class="step">
+                                                                                              <b>Original test</b>Check the recorded conditions.</div>
+                                                                                                <div class="step">
+                                                                                                  <b>Proposed change</b>Identify which assumptions still hold.</div>
+                                                                                                    <div class="step">
+                                                                                                      <b>Scientist’s review</b>Decide what needs retesting.</div>
+                                                                                                        <details>
+                                                                                                          <summary>Explore other applications</summary>Legal, HR, supply chain, education and technology teams each need their own criteria. Research across sources and reuse in training or multimedia would require fresh evidence, rights checks and approval.<br>
+                                                                                                            <a href="https://inspiral.dev/use-cases">Illustrative cases&nbsp;↗</a>
+                                                                                                          </details>
+                                                                                                          <a href="https://www.shiftby.sg/services">Explore ShiftBy services&nbsp;↗</a>
+                                                                                                          <a href="https://www.shiftby.sg/contact">Contact ShiftBy&nbsp;↗</a>
+                                                                                                          <details>
+                                                                                                            <summary>Choose an advisory service</summary>
+                                                                                                            <a href="https://www.shiftby.sg/services#ai-knowledge-context-architecture">Knowledge and context&nbsp;↗</a>
+                                                                                                            <a href="https://www.shiftby.sg/services#ai-task-agent-workflow-advisory">Agent workflows&nbsp;↗</a>
+                                                                                                            <a href="https://www.shiftby.sg/services#ai-governance-human-oversight">Governance and oversight&nbsp;↗</a>
+                                                                                                          </details>
+                                                                                                        </figure>
+                                                                                                      </article>
+                                                                                                    </section>
+  </main>
+</SiteLayout>

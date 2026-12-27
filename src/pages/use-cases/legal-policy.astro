@@ -1,8 +1,6 @@
 ---
 import SiteLayout from '../../layouts/SiteLayout.astro';
-import { Image } from 'astro:assets';
 import '../../styles/use-case-hero.css';
-import legalMatterHero from '../../assets/legal-matter-hero.webp';
 ---
 <SiteLayout
   title="Legal & Policy — Use Cases — Inspiral"
@@ -20,7 +18,7 @@ import legalMatterHero from '../../assets/legal-matter-hero.webp';
           <a class="text-action" href="#sources">See where Inspiral fits <span aria-hidden="true">↓</span></a>
         </div>
         <figure class="question-art">
-          <Image src={legalMatterHero} widths={[400, 800, 1200, 1448]} sizes="(max-width: 900px) calc(100vw - 42px), 45vw" loading="eager" fetchpriority="high" alt="An open legal matter file with an unresolved question, a law book, court judgment and locked firm memo nearby" />
+          <img src="/legal-matter-hero.webp" width="1448" height="1086" loading="eager" fetchpriority="high" alt="An open legal matter file with an unresolved question, a law book, court judgment and locked firm memo nearby" />
         </figure>
       </div>
     </section>
@@ -92,6 +90,7 @@ import legalMatterHero from '../../assets/legal-matter-hero.webp';
           </div>
           <figcaption>Illustrative ContentStudio output. No legal memo is presented as generated or approved here.</figcaption>
         </figure>
+        <div class="next-use"><h3>Reuse in a later matter</h3><p>For a later matter, the lawyer checks the claim type, dates and current treatment again before reusing the source path.</p></div>
       </div>
     </section>
 
@@ -212,4 +211,13 @@ import legalMatterHero from '../../assets/legal-matter-hero.webp';
     .mobile-review-checks{margin-top:0;padding-top:.35rem}
   }
   @media(min-width:901px) and (max-height:800px){.legal-section{padding-block:2rem}.legal-page h1{font-size:clamp(3rem,4.5vw,4.5rem)}.back-link{margin-bottom:.8rem}.legal-hero{min-height:calc(100svh - 5.25rem)}}
+  @media(max-width:600px){
+    .legal-contentstudio .legal-inner{container-type:inline-size}
+  }
+  /* Recover reading space when enlarged text makes the memo container narrow. */
+  @container(max-width:12rem){
+    #main.legal-page .memo-art{padding-inline:0!important}
+    #main.legal-page .memo-art :is(.memo-origin,.memo-discovery,.memo-draft){padding-inline:4px}
+    #main.legal-page .memo-columns>div{padding-inline:4px}
+  }
 </style>

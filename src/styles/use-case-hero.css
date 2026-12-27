@@ -13,3 +13,98 @@
 @media (min-width: 901px) and (max-height: 800px) {
   #main .use-case-hero .back-link { margin-bottom: .8rem; }
 }
+
+
+@media (max-width: 900px) {
+  #main:is(.legal-page,.rd-page,.sc-page,.cyber-page,.hr-page) :is(.legal-split,.rd-split,.sc-split,.cyber-split,.story-split) {
+    grid-template-columns: minmax(0,1fr);
+  }
+}
+#main:is(.legal-page,.rd-page,.sc-page,.cyber-page,.hr-page) :is(figure,.legal-copy,.rd-copy,.sc-copy,.cyber-copy,.story-copy) {
+  min-width: 0;
+  max-width: 100%;
+}
+#main:is(.legal-page,.rd-page,.sc-page,.cyber-page,.hr-page) figure {
+  container-type: inline-size;
+}
+@container (max-width: 24rem) {
+  #main :is(.source-pair,.source-trio,.source-row,.review-row,.compare-line,.review-limit,.review-check,.rule-timeline,.leave-comparison,.company-link,.memo-columns,.paper-columns,.report-options,.policy-points,.brief-evidence) {
+    grid-template-columns: minmax(0,1fr);
+  }
+  #main :is(.art-top,.answer-top,.memo-top,.paper-top,.report-top,.policy-top) {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: .4rem;
+  }
+  #main figure :is(span,strong,a,small,p) { white-space: normal; overflow-wrap: break-word; min-width:0; }
+  #main .period-arrow { transform: rotate(90deg); justify-self:center; }
+  #main :is(.source-node,.source-point,.context-point,.source-group,.source-boundary,.rule-period,.company-link,.answer-body,.review-answer,.planning-answer,.review-result) { padding:.5rem; }
+  #main :is(.source-node::after,.source-join::before,.source-join::after,.context-link) { display:none; }
+  #main .source-join { height:.75rem; }
+  #main .answer-sources { display:flex; flex-wrap:wrap; }
+  #main .answer-sources a { white-space:normal; }
+}
+@media (max-width: 600px) {
+  #main:is(.legal-page,.rd-page,.sc-page,.cyber-page,.hr-page) figure:not(.question-art):not(.finding-art):not(.design-art):not(.hero-illustration) {
+    width:100%;
+    padding:.6rem;
+  }
+}
+@media (max-width: 600px) {
+  body:has(main:is(.legal-page,.rd-page,.sc-page,.cyber-page,.hr-page)) .site-header { padding-inline:12px; gap:8px; }
+  body:has(main:is(.legal-page,.rd-page,.sc-page,.cyber-page,.hr-page)) .site-header .wordmark { min-width:0; font-size:24px; gap:8px; }
+  body:has(main:is(.legal-page,.rd-page,.sc-page,.cyber-page,.hr-page)) .site-header .wordmark-icon { width:40px; height:40px; flex:none; }
+  body:has(main:is(.legal-page,.rd-page,.sc-page,.cyber-page,.hr-page)) .site-header .menu-toggle { min-width:44px; }
+  body:has(main:is(.legal-page,.rd-page,.sc-page,.cyber-page,.hr-page)) .site-footer--global { width:calc(100% - 32px); }
+  body:has(main:is(.legal-page,.rd-page,.sc-page,.cyber-page,.hr-page)) :is(.site-footer-brand,.site-footer-mobile-nav) { min-width:0; max-width:100%; }
+  body:has(main:is(.legal-page,.rd-page,.sc-page,.cyber-page,.hr-page)) .site-footer-brand .wordmark { font-size:24px; gap:8px; }
+  body:has(main:is(.legal-page,.rd-page,.sc-page,.cyber-page,.hr-page)) .site-footer-brand .wordmark-icon { width:40px; height:40px; }
+}
+@media (max-width: 520px) {
+  body:has(main:is(.legal-page,.rd-page,.sc-page,.cyber-page,.hr-page)) .site-header .menu-label { display:none; }
+}
+#main .next-use { grid-column:1/-1; padding:1rem 0; border-top:1px solid #bed1c7; }
+#main .next-use h3 { margin:0 0 .5rem; font-size:1.1rem; color:#1f6b5e; }
+#main .next-use p { margin:0; font-size:1rem; line-height:1.5; max-width:65ch; }
+@container (max-width:24rem) {
+  #main .mobile-review-checks { grid-template-columns:minmax(0,1fr); }
+}
+#main .small-screen-guidance div { grid-template-columns:minmax(0,1fr); }
+#main .small-screen-guidance span { overflow-wrap:break-word; min-width:0; }
+
+/* Reserve a separate row when the category, badge and link cannot fit together. */
+@media (min-width:390px) and (max-width:900px) {
+  #main:is(.legal-page,.rd-page,.sc-page,.cyber-page,.hr-page) .use-case-hero {
+    container:case-hero / inline-size;
+  }
+}
+@container case-hero (max-width:24rem) {
+  #main .use-case-hero .back-link {
+    position:static;
+    display:block;
+    min-height:0;
+    margin:0 0 .2rem;
+    text-align:right;
+  }
+}
+
+/* Preserve reading space in ContentStudio cards when text is enlarged. */
+@media (max-width:600px) {
+  #main:is(.rd-page,.sc-page,.cyber-page,.hr-page) #contentstudio > div {
+    container-type:inline-size;
+  }
+}
+@container (max-width:12rem) {
+  #main:is(.rd-page,.sc-page,.cyber-page,.hr-page) #contentstudio figure {
+    padding-inline:0!important;
+  }
+  #main:is(.rd-page,.sc-page,.cyber-page,.hr-page) #contentstudio :is(
+    .paper-cluster,.paper-question,.paper-editorial,.paper-draft,.paper-columns>div,
+    .report-step,.report-output,.report-options>div,.report-decision,
+    .brief-step,.brief-output,.brief-evidence>div,
+    .policy-step,.policy-output,.policy-points>div
+  ) {
+    padding-inline:4px;
+  }
+}

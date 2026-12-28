@@ -1,38 +1,762 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
+
+const networkBounds = [342, 415, 2294, 1489] as const;
+const groups = [
+  { name: 'Organizational Memory', x: 656, y: 758, size: 620 },
+  { name: 'Bounded AI', x: 2279, y: 758, size: 700 },
+  { name: 'Human AI Accountability', x: 1467, y: 1624, size: 604 },
+];
+
+const results = [
+  "Applying Bounded AI to specialized tasks and agents according to discretion and control, rather than specialization",
+  "Bounded AI's responsibility-specific input and context boundaries",
+  "Bounded AI’s boundary-setting capability and conditional contribution within enterprise responsibilities",
+  "Bounded AI’s explicit-boundary capability and its reasoning-and-execution drift remit",
+  "Bounded AI’s defining capability: reducing reasoning and execution drift through explicit boundaries",
+  "How Bounded AI addresses enterprise-context insufficiency within assigned AI responsibilities",
+  "Bounded AI’s intended support for refining reusable reasoning guidance while preserving agreed responsibility and interfaces",
+  "Bounded AI’s resource-use boundaries: proportionality assessment and expected resource planning across tasks, agents and workflows.",
+  "Bounded AI's scope for preparing permitted context and governing its use",
+  "Bounded AI's resource-planning scope: assessing proportionality and supporting capacity and spending decisions",
+];
+
+// Frame a region in original screenshot pixels, scaling it with the figure.
+function frame(sourceWidth: number, x: number, y: number, width: number, height: number) {
+  return {
+    'aspect-ratio': `${width} / ${height}`,
+    '--size': `${100 * sourceWidth / width}%`,
+    '--left': `${-100 * x / width}%`,
+    '--top': `${-100 * y / height}%`,
+  };
+}
 ---
-<SiteLayout title="Inspiral App for macOS — Inspiral" description="The native macOS workspace for preparing sources, qualifying meaning, and discovering source-grounded Knowledge Clusters." currentPage="inspiral-app">
-  <main id="main" class="brief-page product-page app-page">
+
+<SiteLayout title="Inspiral App for macOS — Inspiral" description="See how Inspiral connects meanings from business documents into searchable knowledge clusters with evidence you can inspect." currentPage="inspiral-app">
+  <main id="main" class="app-story">
     <a class="brief-back" href="/">← Product overview</a>
-    <p class="brief-eyebrow">Product · Apps</p>
-    <h1>Inspiral App for macOS.</h1>
-    <p class="brief-lead">Develop knowledge from sources, inspect what the evidence supports, and keep the path back to its origin.</p>
-    <p class="product-page-intro">The native app is where source passages become reviewed Meaning and qualified Knowledge Clusters. It gives people a place to inspect the statements, relationships, conditions, and source context behind a finding.</p>
 
-    <figure class="app-capture">
-      <picture>
-        <source media="(max-width: 700px)" srcset="/knowledge-discovery-assets/cluster-list-light.webp" width="850" height="775" />
-        <img src="/knowledge-discovery-assets/cluster-detail.webp" width="1340" height="359" alt="Recorded Inspiral Knowledge Discovery views of accepted Knowledge Clusters" />
-      </picture>
-      <figcaption>Recorded Knowledge Discovery screens in the macOS app.</figcaption>
-    </figure>
+    <section class="app-view" id="workspace" aria-labelledby="workspace-heading">
+      <div class="app-copy">
+        <p class="brief-eyebrow">Inspiral App for macOS</p>
+        <h1 id="workspace-heading">Build knowledge you can trace.</h1>
+        <p class="app-lead">ShiftBy uses Inspiral to turn business documents into searchable knowledge clusters. Each cluster links a finding to the passages that support it.</p>
+      </div>
+      <figure class="network">
+        <div class="viewer" style={{ "--ratio": networkBounds[2] / networkBounds[3] }}>
+          <strong class="selection" aria-live="polite">
+            <span>Knowledge Discovery</span>
+            {groups.map(({name}) => <span hidden>{name}</span>)}
+          </strong>
+          <button type="button" id="reset-network" hidden>← Show full network</button>
+          <a class="stage" href="/inspiral-app-assets/knowledge-network.png" aria-label="Enlarge the knowledge network">
+            <span class="frame" data-bounds={networkBounds.join(",")} style={frame(2930, ...networkBounds)}>
+              <img src="/inspiral-app-assets/knowledge-network.png" width="2930" height="1962" fetchpriority="high" alt="Knowledge clusters grouped by business capability in the ShiftBy example." />
+            </span>
+            {groups.map(({name, x, y, size}) => (
+              <span hidden class="frame closeup" data-x={x} data-y={y} data-size={size} style={frame(2930, x - size / 2, y - size / 2, size, size)}>
+                <img src="/inspiral-app-assets/knowledge-network.png" width="2930" height="1962" alt={`Knowledge clusters that explain ${name}`} />
+              </span>
+            ))}
+          </a>
+        </div>
+        <figcaption>
+          <p class="hint">Select a capability to explore its clusters.</p>
+          <ul class="legend">
+            {groups.map(({name}) => (
+              <li>
+                <button type="button" aria-pressed="false" aria-label={`Zoom to ${name}`}>
+                  <span>{name}</span><span aria-hidden="true">›</span>
+                </button>
+              </li>
+            ))}
+          </ul>
+          <a href="/inspiral-app-assets/knowledge-network.png">Enlarge network</a>
+        </figcaption>
+      </figure>
+      <div class="app-next"><a href="#meaning">See how clusters form ↓</a></div>
+    </section>
 
-    <section class="product-section" aria-labelledby="app-work-heading">
-      <div class="product-section-heading"><p class="brief-eyebrow">In the app</p><h2 id="app-work-heading">From source to qualified knowledge.</h2></div>
-      <div class="brief-grid">
-        <article class="brief-card"><h3>Prepare sources</h3><p>Bring source material into the workspace, assess passages, and resolve review decisions before they are used.</p><a href="/architecture#source-readiness">See source readiness →</a></article>
-        <article class="brief-card"><h3>Qualify Meaning</h3><p>Review source-grounded statements and their conditions so later work can reuse them with context.</p><a href="/meaning">See Meaning →</a></article>
-        <article class="brief-card"><h3>Discover clusters</h3><p>Research connected meanings, inspect the supporting path, and retain a qualified finding with its lineage.</p><a href="/knowledge-discovery">See Knowledge Discovery →</a></article>
+    <section class="app-view" id="meaning" aria-labelledby="meaning-heading">
+      <div class="app-copy">
+        <p class="brief-eyebrow">Meaning</p>
+        <h2 id="meaning-heading">Start with a source passage.</h2>
+        <p>Inspiral identifies meanings such as claims, conditions and outcomes in a document. Review each meaning against the passage it came from.</p>
+      </div>
+      <figure class="lineage">
+        <a href="/meaning-assets/lineage.webp" aria-label="Open original lineage screenshot">
+          <img src="/meaning-assets/lineage.webp" width="744" height="772" loading="lazy" alt="Shiftby.sg → Organizational Memory → Passage 1, Governing theme: Understanding → Outcome" />
+        </a>
+        <figcaption>
+          <strong>Organizational Memory · Passage 1 · Outcome</strong>
+          Understanding preserves confidence as execution changes.
+          <details>
+            <summary>Read the source path</summary>
+            <ol>
+              <li>System · Shiftby.sg</li>
+              <li>Source and capability · Organizational Memory</li>
+              <li>Passage 1 · Governing theme: Understanding</li>
+              <li>Meaning · Outcome</li>
+            </ol>
+          </details>
+        </figcaption>
+      </figure>
+      <div class="app-next">
+        <a href="/meaning-assets/lineage.webp">View full lineage screenshot</a>
+        <a href="/architecture#source-readiness">Source readiness ↗</a>
+        <a href="#discovery-heading">Explore a cluster ↓</a>
       </div>
     </section>
 
+    <section class="app-view" id="discovery" aria-labelledby="discovery-heading">
+      <div class="app-copy">
+        <p class="brief-eyebrow">Knowledge Discovery</p>
+        <h2 id="discovery-heading">How does a knowledge cluster form?</h2>
+        <p>The previous passage describes an outcome. Another passage in the same document makes a claim about how AI can help. Inspiral links that claim to the Organizational Memory capability and checks whether the source supports the link. It saves the finding, its limits and the supporting passages together as a knowledge cluster.</p>
+      </div>
+      <figure>
+        <div class="compact">
+          <a class="preview" href="/knowledge-discovery-assets/cluster-detail.webp">
+            <img src="/knowledge-discovery-assets/cluster-detail.webp" loading="lazy" alt="Possible AI assistance with Organizational Memory under continuing human or organizational authority" />
+          </a>
+          <strong>Capability → Has claim → Claim</strong>
+          <a class="frame" href="/knowledge-discovery-assets/02-claim.webp" style={frame(1280, 23, 225, 526, 80)}>
+            <img src="/knowledge-discovery-assets/02-claim.webp" alt="Organizational Memory, Passage 6" loading="lazy" />
+          </a>
+        </div>
+        <a class="wide" href="/knowledge-discovery-assets/cluster-detail.webp">
+          <img src="/knowledge-discovery-assets/03-path.webp" width="1036" height="100" loading="lazy" alt="Capability → Has claim → Claim" />
+        </a>
+        <a class="wide" href="/knowledge-discovery-assets/02-claim.webp" aria-label="Open the original Passage 6 claim screenshot">
+          <img src="/knowledge-discovery-assets/02-claim.webp" width="1280" height="326" loading="lazy" alt="The selected claim and its path back to Organizational Memory, Passage 6." />
+        </a>
+        <figcaption>
+          <strong>Organizational Memory · Passage 6 · Claim</strong>
+          AI can help people spot gaps and compare information. People or the organization retain authority.
+          <details>
+            <summary>Read the full claim</summary>
+            <p>AI may assist the Organizational Memory capability through discovery, candidate extraction, semantic analysis, comparison, context assembly, reconstruction, summarisation, duplicate/conflict detection, stale-evidence detection, gap identification, monitoring, evaluation, and review preparation; these are assistance roles.</p>
+          </details>
+        </figcaption>
+      </figure>
+      <div class="app-next">
+        <a href="/knowledge-discovery-assets/02-claim.webp">View full claim screenshot</a>
+        <a href="/knowledge-discovery">Explore Knowledge Discovery ↗</a>
+        <a href="#explorer">Search for Bounded AI ↓</a>
+      </div>
+    </section>
+
+    <section class="app-view" id="explorer" aria-labelledby="explorer-heading">
+      <div class="app-copy">
+        <p class="brief-eyebrow">Knowledge Explorer</p>
+        <h2 id="explorer-heading">Search in your own words.</h2>
+        <p>Knowledge Explorer finds qualified clusters that match your question. A search for “What is Bounded AI?” leads to a cluster explaining how much control a specialized agent can exercise.</p>
+      </div>
+      <figure>
+        <a class="preview search-preview" href="/inspiral-app-assets/knowledge-search.png">
+          <span class="frame" style={frame(3438, 550, 315, 1830, 551)}>
+            <img src="/inspiral-app-assets/knowledge-search.png" width="3438" height="1970" loading="lazy" alt="Search for the definition of Bounded AI and the first three ranked clusters" />
+          </span>
+          <span class="enlarge">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="10" cy="10" r="7" /><path d="M15 15l6 6M6 10h8M10 6v8" />
+            </svg>
+            Enlarge results
+          </span>
+        </a>
+        <figcaption>
+          <div class="compact">
+            <strong>“what is the definition of bounded ai”</strong>
+            Open a match to check its definition, conditions and supporting passages.
+          </div>
+          <a class="inspect-link" href="#inspection">
+            <span class="compact">{results[0]}</span>
+            Inspect the Bounded AI cluster ↓
+          </a>
+        </figcaption>
+        <details>
+          <summary>Compare other matches</summary>
+          <ol start="2">{results.slice(1).map(title => <li>{title}</li>)}</ol>
+        </details>
+        <details>
+          <summary>How ranking works</summary>
+          <p>Inspiral’s Search API sends the question and embedding to NornicDB. It combines keyword and vector rankings. Inspiral checks eligibility. NornicDB can rerank eligible matches. If unavailable, the hybrid order stands.</p>
+        </details>
+      </figure>
+      <div class="app-next">
+        <a href="/inspiral-app-assets/knowledge-search.png">View full search screenshot</a>
+      </div>
+    </section>
+
+    <section class="app-view" id="inspection" aria-labelledby="inspection-heading">
+      <div class="app-copy">
+        <p class="brief-eyebrow">Knowledge Discovery · Bounded AI</p>
+        <h2 id="inspection-heading">What is Bounded AI?</h2>
+        <p>Bounded AI is the organizational capability to reduce drift in AI tasks, AI agents and coordinated workflows by establishing and maintaining explicit boundaries for their inputs, reasoning responsibilities, execution flow, outputs and resource use.</p>
+        <a class="capability-proof" href="/inspiral-app-assets/bounded-capability.png">
+          <span class="frame" style={frame(2938, 950, 575, 1060, 122)}>
+            <img src="/inspiral-app-assets/bounded-capability.png" loading="lazy" alt="Bounded AI cluster 8D6D21F5 with Capability selected" />
+          </span>
+          View capability definition in the app
+        </a>
+      </div>
+      <figure>
+        <strong>Who controls the next action?</strong>
+        <p>Open a search result in Knowledge Discovery and select Condition to see how a specialized agent differs from a task in a controlled workflow.</p>
+        <div class="compact">
+          <a class="frame preview" href="/inspiral-app-assets/bounded-cluster.png" style={frame(2950, 91, 340, 2804, 623)}>
+            <img src="/inspiral-app-assets/bounded-cluster.png" loading="lazy" alt="Selected Bounded AI cluster showing its qualification, condition and passage" />
+          </a>
+          <strong>Capability → Applies under → Condition</strong>
+          <a class="frame" href="/inspiral-app-assets/bounded-cluster.png" style={frame(2950, 148, 826, 421, 73)}>
+            <img src="/inspiral-app-assets/bounded-cluster.png" loading="lazy" alt="Bounded AI, Passage 3" />
+          </a>
+        </div>
+        <a class="frame wide" href="/inspiral-app-assets/bounded-cluster.png" style={frame(2950, 962, 560, 1064, 130)} aria-label="Open the original cluster detail screenshot">
+          <img src="/inspiral-app-assets/bounded-cluster.png" width="2950" height="1964" loading="lazy" alt="Capability → Applies under → Condition selected" />
+        </a>
+        <a class="frame wide" href="/inspiral-app-assets/bounded-cluster.png" style={frame(2950, 124, 823, 915, 81)}>
+          <img src="/inspiral-app-assets/bounded-cluster.png" width="2950" height="1964" loading="lazy" alt="Bounded AI → Passage 3 → Meaning object → Node 2" />
+        </a>
+        <figcaption>
+          <blockquote>Specialization does not determine autonomy: a specialized agent may choose subsequent actions within its assigned bounds, while a specialized task may return its result to a controlled workflow.</blockquote>
+          <cite>Condition · Bounded AI, Passage 3</cite>
+          <small>Cluster 8D6D21F5 · Evidence supported · Qualification sufficient</small>
+        </figcaption>
+        <a href="/inspiral-app-assets/bounded-cluster.png">View full cluster screenshot</a>
+      </figure>
+      <div class="app-next">
+        <a href="#explorer">↑ Back to search results</a>
+        <a href="#attention">Review an Inbox finding ↓</a>
+      </div>
+    </section>
+
+    <section class="app-view" id="attention" aria-labelledby="attention-heading">
+      <div class="app-copy">
+        <p class="brief-eyebrow">Working in the app</p>
+        <h2 id="attention-heading">What needs your attention?</h2>
+        <p>When semantic validation flags a meaning, Inspiral brings it to your Inbox for review.</p>
+      </div>
+      <figure>
+        <a class="finding" href="/shared-operations-assets/inbox-finding.webp">
+          <img src="/shared-operations-assets/inbox-finding.webp" width="538" height="100" loading="lazy" alt="Meaning review finding" />
+        </a>
+        <figcaption>
+          <div class="operations">
+            <a class="frame" href="/inspiral-app-assets/knowledge-search.png" style={frame(3438, 10, 754, 480, 286)}>
+              <img src="/inspiral-app-assets/knowledge-search.png" width="3438" height="1970" loading="lazy" alt="Operations in the macOS sidebar" />
+            </a>
+            <p>Track progress in <b>Runs</b>, check elapsed time in <b>Performance</b> and review spending in <b>AI FinOps</b>.</p>
+          </div>
+        </figcaption>
+      </figure>
+      <div class="app-next">
+        <p>Inspiral is ShiftBy’s non-commercial reference architecture for internal use.</p>
+        <a href="/shared-operations">Explore Shared Operations ↗</a>
+        <a href="/use-cases/shiftby">See how ShiftBy uses Inspiral ↗</a>
+      </div>
+    </section>
   </main>
+  <dialog id="app-photo" aria-label="App screenshot" aria-describedby="photo-help">
+    <div class="photo-tools">
+      <button type="button" aria-label="Zoom out">−</button>
+      <button type="button" aria-label="Zoom in">+</button>
+      <button type="button">Fit</button>
+      <button type="button" aria-label="Viewer help" popovertarget="photo-help">?</button>
+      <button type="button" autofocus>Close</button>
+    </div>
+    <div class="photo-body" tabindex="0" role="region" aria-label="Screenshot and caption">
+      <div class="canvas"><img alt="" draggable="false" /></div>
+      <div id="node-caption" hidden>
+        <strong></strong>
+        <p></p>
+      </div>
+    </div>
+    <div id="photo-groups" hidden>
+      {groups.map(({name}) => <button type="button">{name}</button>)}
+    </div>
+    <p id="photo-tip">Drag to pan</p>
+    <button id="photo-jump" type="button" hidden></button>
+    <div id="photo-help" popover>
+      <strong>Screenshot controls</strong>
+      <p>Drag or use the arrow keys to pan. Pinch or press + and − to zoom.</p>
+      <p>Choose Fit or press 0 to see the whole image. Press Escape to dismiss help, then Escape again to close the viewer.</p>
+      <button type="button" popovertarget="photo-help" popovertargetaction="hide">Done</button>
+    </div>
+  </dialog>
 </SiteLayout>
+
+<script>
+  const network = document.querySelector<HTMLElement>('.app-story .network')!;
+  const viewer = network.querySelector<HTMLElement>('.viewer')!;
+  const reset = viewer.querySelector<HTMLButtonElement>('#reset-network')!;
+  const stage = viewer.querySelector<HTMLAnchorElement>('.stage')!;
+  const choices = network.querySelectorAll('.legend button');
+  const frames = viewer.querySelectorAll<HTMLElement>('.frame');
+  const titles = viewer.querySelectorAll<HTMLElement>('.selection span');
+
+  function selectGroup(index: number) {
+    reset.hidden = index === 0;
+    choices.forEach((choice, i) => choice.setAttribute('aria-pressed', String(i + 1 === index)));
+    frames.forEach((frame, i) => {
+      frame.hidden = i !== index;
+      titles[i].hidden = i !== index;
+    });
+    stage.setAttribute('aria-label', 'Enlarge ' + titles[index].textContent);
+    (index ? reset : stage).focus({ preventScroll: true });
+    viewer.scrollIntoView({ block: 'start', behavior: 'instant' });
+  }
+  reset.addEventListener('click', () => selectGroup(0));
+  choices.forEach((choice, i) => choice.addEventListener('click', () => selectGroup(i + 1)));
+
+  const dialog = document.querySelector<HTMLDialogElement>('#app-photo')!;
+  const canvas = dialog.querySelector<HTMLElement>('.canvas')!;
+  const image = canvas.querySelector('img')!;
+  const [minus, plus, fit, , close] = dialog.querySelectorAll<HTMLButtonElement>('.photo-tools button');
+  const jump = dialog.querySelector<HTMLButtonElement>('#photo-jump')!;
+  const photoGroups = dialog.querySelector<HTMLElement>('#photo-groups')!;
+  const tip = dialog.querySelector<HTMLElement>('#photo-tip')!;
+  const caption = dialog.querySelector<HTMLElement>('#node-caption')!;
+  const photoBody = dialog.querySelector<HTMLElement>('.photo-body')!;
+  let openedWidth = 0, openedHeight = 0;
+  let readingNode = false;
+  let capability = false;
+  let origin: HTMLAnchorElement;
+  let scale = 1, minimum = 1, x = 0, y = 0;
+  const pointers = new Map<number, { x: number; y: number }>();
+
+  // Coordinates are relative to the viewer. Keep smaller images centered and
+  // stop the edges of magnified images at the edges of the visible area.
+  function constrain(offset: number, space: number) {
+    return space >= 0 ? space / 2 : Math.max(space, Math.min(0, offset));
+  }
+
+  // Save the intended center in original image pixels. A landscape viewport
+  // may temporarily clamp it against an edge. Keep it for the return trip.
+  let focusX = 0, focusY = 0, requestedScale = 0;
+
+  const [left, top, diagramWidth, diagramHeight] = frames[0].dataset.bounds!.split(',').map(Number);
+  let showingDiagram = false;
+
+  function render(remember = true) {
+    if (showingDiagram) {
+      x = constrain(x + left * scale, canvas.clientWidth - diagramWidth * scale) - left * scale;
+      y = constrain(y + top * scale, canvas.clientHeight - diagramHeight * scale) - top * scale;
+    } else {
+      x = constrain(x, canvas.clientWidth - image.naturalWidth * scale);
+      y = constrain(y, canvas.clientHeight - image.naturalHeight * scale);
+    }
+    if (remember) {
+      focusX = (canvas.clientWidth / 2 - x) / scale;
+      focusY = (canvas.clientHeight / 2 - y) / scale;
+      requestedScale = scale;
+    }
+    image.style.transform = `translate(${x}px, ${y}px) scale(${scale})`;
+  }
+
+  function resizePhoto() {
+    if (!dialog.open || !image.naturalWidth) return;
+    minimum = showingDiagram
+      ? Math.min(canvas.clientWidth / diagramWidth, canvas.clientHeight / diagramHeight)
+      : Math.min(canvas.clientWidth / image.naturalWidth, canvas.clientHeight / image.naturalHeight, 1);
+    if (!caption.hidden) {
+      focusRegion(capability ? 1480 : 1493, capability ? 637 : 627, 1060, 150);
+      return;
+    }
+    scale = Math.max(minimum, requestedScale);
+    x = canvas.clientWidth / 2 - focusX * scale;
+    y = canvas.clientHeight / 2 - focusY * scale;
+    render(false);
+  }
+
+  function expandCanvas() {
+    if (caption.hidden) return;
+    caption.hidden = true;
+    resizePhoto();
+  }
+
+  function resetPhoto() {
+    showingDiagram = false;
+    image.style.clipPath = '';
+    if (origin.closest('.network')) image.alt = frames[0].querySelector('img')!.alt;
+    caption.hidden = true;
+    readingNode = false;
+    jump.textContent = capability ? 'Show definition' : 'Show condition';
+    requestedScale = 0;
+    focusX = image.naturalWidth / 2;
+    focusY = image.naturalHeight / 2;
+    image.style.width = image.naturalWidth + 'px';
+    resizePhoto();
+  }
+
+  function focusRegion(cx: number, cy: number, width: number, height: number) {
+    scale = Math.max(minimum, Math.min(1, canvas.clientWidth / width, canvas.clientHeight / height));
+    x = canvas.clientWidth / 2 - cx * scale;
+    y = canvas.clientHeight / 2 - cy * scale;
+    render();
+  }
+
+  function showPath() {
+    caption.querySelector('strong')!.textContent = capability
+      ? 'Bounded AI · Capability'
+      : 'Bounded AI · Condition · Passage 3';
+    caption.querySelector('p')!.textContent = document.querySelector(
+      capability ? '#inspection .app-copy p:not(.brief-eyebrow)' : '#inspection blockquote'
+    )!.textContent;
+    caption.hidden = false;
+    photoBody.scrollTop = 0;
+    resizePhoto();
+  }
+
+  jump.onclick = () => {
+    readingNode = !readingNode;
+    if (readingNode) {
+      expandCanvas();
+      scale = Math.max(minimum, Math.min(1, Math.max(.7, canvas.clientWidth / 1800)));
+      x = -100 * scale;
+      y = canvas.clientHeight / 2 - (capability ? 830 : 810) * scale;
+      render();
+      jump.textContent = 'Show diagram';
+    } else {
+      showPath();
+      jump.textContent = capability ? 'Show definition' : 'Show condition';
+    }
+  };
+
+  function zoomBy(factor: number, cx = canvas.clientWidth / 2, cy = canvas.clientHeight / 2) {
+    const dx = cx - canvas.clientWidth / 2;
+    const dy = cy - canvas.clientHeight / 2;
+    expandCanvas();
+    cx = canvas.clientWidth / 2 + dx;
+    cy = canvas.clientHeight / 2 + dy;
+    const next = Math.max(minimum, Math.min(4, scale * factor));
+    x = cx - (cx - x) * next / scale;
+    y = cy - (cy - y) * next / scale;
+    scale = next;
+    render();
+  }
+
+  for (const link of document.querySelectorAll<HTMLAnchorElement>('.app-story a[href$=".png"], .app-story a[href$=".webp"]')) {
+    link.setAttribute('aria-haspopup', 'dialog');
+    link.addEventListener('click', async event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      origin = link;
+      const preview = link.querySelector('img');
+      image.alt = preview?.alt || link.innerText;
+      image.src = link.href;
+      try {
+        await image.decode();
+      } catch {
+        if (origin === link) location.assign(link.href);
+        return;
+      }
+      if (origin !== link || dialog.open) return;
+      capability = link.classList.contains('capability-proof');
+      jump.hidden = !link.closest('#inspection');
+      tip.hidden = !jump.hidden;
+      openedWidth = window.innerWidth;
+      openedHeight = window.innerHeight;
+      photoGroups.hidden = !link.closest('.network');
+      dialog.showModal();
+      resetPhoto();
+      // Tapping a selected group preserves that focal point. Fit always
+      // returns to the original macOS capture.
+      const group = link.closest('.network') && stage.querySelector<HTMLElement>('.closeup:not([hidden])');
+      if (group) {
+        image.alt = group.querySelector('img')!.alt;
+        scale = Math.min(1, canvas.clientHeight / Number(group.dataset.size));
+        x = canvas.clientWidth / 2 - Number(group.dataset.x) * scale;
+        y = canvas.clientHeight / 2 - Number(group.dataset.y) * scale;
+        render();
+      } else if (link.closest('.network')) {
+        // Fit the same diagram as the inline overview, excluding the app toolbar.
+        showingDiagram = true;
+        image.style.clipPath = `inset(${top}px ${image.naturalWidth - left - diagramWidth}px ${image.naturalHeight - top - diagramHeight}px ${left}px)`;
+        focusX = left + diagramWidth / 2;
+        focusY = top + diagramHeight / 2;
+        resizePhoto();
+      } else if (capability || link.matches('#inspection .preview, #inspection .wide[aria-label]')) {
+        showPath();
+      } else if (link.matches('#discovery .preview, #discovery .wide:has(img[src$="03-path.webp"])')) {
+        focusRegion(670, 310, 1060, 140);
+      } else if (link.matches('.lineage a')) {
+        focusRegion(362, 558, 672, 420);
+      } else if (link.matches('#explorer .preview')) {
+        // Keep the query and the beginning of result 1 together on phones.
+        scale = Math.max(minimum, Math.min(1, canvas.clientWidth / 500, canvas.clientHeight / 390));
+        x = -540 * scale;
+        y = canvas.clientHeight / 2 - 493 * scale;
+        render();
+      } else if (preview && link.classList.contains('frame')) {
+        // Open a crop at its reading position, with the entire image available to pan.
+        const ratio = image.naturalWidth / preview.offsetWidth;
+        const regionWidth = link.clientWidth * ratio;
+        const regionHeight = link.clientHeight * ratio;
+        scale = Math.max(minimum, Math.min(1, Math.max(.65, canvas.clientWidth / regionWidth)));
+        x = preview.offsetLeft * ratio * scale + Math.max(0, canvas.clientWidth - regionWidth * scale) / 2;
+        y = preview.offsetTop * ratio * scale + Math.max(0, canvas.clientHeight - regionHeight * scale) / 2;
+        render();
+      }
+    });
+  }
+
+  // Let phone users jump directly from the overview to a readable region.
+  photoGroups.querySelectorAll('button').forEach((button, index) => {
+    button.onclick = () => {
+      const group = frames[index + 1];
+      const { x, y, size } = group.dataset;
+      image.alt = group.querySelector('img')!.alt;
+      focusRegion(Number(x), Number(y), Number(size), Number(size));
+    };
+  });
+  minus.onclick = () => zoomBy(1 / 1.6);
+  plus.onclick = () => zoomBy(1.6);
+  fit.onclick = resetPhoto;
+  close.onclick = () => dialog.close();
+  new ResizeObserver(resizePhoto).observe(canvas);
+  // Rotation can hide the focused shortcut before the browser reports the resize.
+  new ResizeObserver(() => {
+    if (!dialog.open || photoGroups.hidden || photoGroups.getClientRects().length) return;
+    const active = document.activeElement;
+    if (active === document.body || photoGroups.contains(active)) {
+      photoBody.focus({ preventScroll: true });
+    }
+  }).observe(photoGroups);
+  dialog.addEventListener('close', () => {
+    pointers.clear();
+    // A responsive breakpoint can replace the trigger with another crop
+    // of the same screenshot. Return to that visible link after reflow.
+    const section = origin.closest('section')!;
+    const target = origin.getClientRects().length ? origin :
+      Array.from(section.querySelectorAll<HTMLAnchorElement>('a[aria-haspopup="dialog"]'))
+        .find(link => link.href === origin.href && link.getClientRects().length);
+    if (!target) return;
+    target.focus({ preventScroll: true });
+    if (target !== origin || openedWidth !== innerWidth || openedHeight !== innerHeight) {
+      const bounds = target.getBoundingClientRect();
+      const header = document.querySelector('.site-header')!.getBoundingClientRect().bottom;
+      const available = innerHeight - header;
+      // Keep the action visible even when the landscape preview is taller than the page area.
+      const label = target.querySelector('.enlarge')?.getBoundingClientRect();
+      const top = label && bounds.height > available
+        ? label.bottom - innerHeight + 8
+        : bounds.top + Math.min(bounds.height, available) / 2 - (header + innerHeight) / 2;
+      window.scrollBy({
+        top,
+        behavior: 'instant',
+      });
+    }
+  });
+  dialog.addEventListener('keydown', event => {
+    if (event.metaKey || event.ctrlKey || event.altKey || dialog.querySelector(':popover-open')) return;
+    if (!caption.hidden && event.key.startsWith('Arrow')) {
+      // Let the focused scroll region handle arrows natively, including at its limits.
+      if (event.target === photoBody) return;
+      if (event.key === 'ArrowUp' || event.key === 'ArrowDown') {
+        event.preventDefault();
+        photoBody.scrollBy({ top: event.key === 'ArrowDown' ? 60 : -60 });
+      }
+      return;
+    }
+    switch (event.key) {
+      case '+': case '=': zoomBy(1.6); break;
+      case '-': zoomBy(1 / 1.6); break;
+      case '0': resetPhoto(); break;
+      case 'ArrowRight': x -= 60; break;
+      case 'ArrowLeft': x += 60; break;
+      case 'ArrowUp': y += 60; break;
+      case 'ArrowDown': y -= 60; break;
+      default: return;
+    }
+    event.preventDefault();
+    if (event.key.startsWith('Arrow')) render();
+  });
+
+  function gesture() {
+    const [a, b = a] = pointers.values();
+    return { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, distance: Math.hypot(a.x - b.x, a.y - b.y) };
+  }
+  canvas.onpointerdown = event => {
+    canvas.setPointerCapture(event.pointerId);
+    pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+  };
+  canvas.onpointermove = event => {
+    if (!pointers.has(event.pointerId)) return;
+    const before = gesture();
+    pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+    const after = gesture();
+    expandCanvas();
+    const rect = canvas.getBoundingClientRect();
+    if (before.distance) zoomBy(after.distance / before.distance, before.x - rect.left, before.y - rect.top);
+    x += after.x - before.x;
+    y += after.y - before.y;
+    render();
+  };
+  canvas.onlostpointercapture = event => pointers.delete(event.pointerId);
+</script>
+
 <style>
-  .app-capture { margin: clamp(2.5rem, 6vw, 5rem) 0 0; padding: clamp(.75rem, 2vw, 1.5rem); border: 1px solid var(--line); border-radius: 1.25rem; background: #f5f7f4; }
-  .app-capture img { display: block; width: 100%; height: auto; border-radius: .45rem; }
-  .app-capture figcaption { margin-top: .8rem; color: var(--body); font-size: .85rem; }
-  .app-page .product-section .brief-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .app-page .brief-card a { font-weight: 700; }
-  @media (max-width: 800px) { .app-page .product-section .brief-grid { grid-template-columns: 1fr; } }
+  /* Keep the shrinking header from repeatedly crossing its scroll threshold. */
+  :global(html:has(.app-story)) { overflow-anchor: none; }
+  .app-story { width: min(calc(100% - 32px), var(--content-max)); margin: auto; padding-top: .4rem; container-type: inline-size; overflow-wrap: anywhere; }
+  .brief-back { margin-bottom: 0; }
+  .app-view { display: grid; grid-template-columns: minmax(0,1fr); gap: 1.1rem; align-content: center; padding-block: clamp(26px, 6vw, 68px); border-bottom: 1px solid var(--line); }
+  .app-view:nth-of-type(even) { background: #edf5f0; margin-inline: -16px; padding-inline: 16px; }
+  .app-copy, figure, .app-next { min-width: 0; }
+  h1, h2 { margin: .4rem 0 .85rem; font: 600 clamp(1.7rem, 8vw, 3.45rem)/1.03 var(--serif); letter-spacing: -.04em; text-wrap: balance; }
+  h1 { font-size: clamp(1.75rem, 10vw, 4.25rem); }
+  .app-copy p:not(.brief-eyebrow) { font-size: clamp(1.05rem, 1.6vw, 1.35rem); color: var(--body); line-height: 1.48; margin: 0; }
+  .app-next { display: flex; flex-wrap: wrap; gap: .4rem 1.4rem; }
+  a, summary { color: var(--teal); text-underline-offset: .2em; font-weight: 700; }
+  a:focus-visible, summary:focus-visible, button:focus-visible { outline: 3px solid #905bb2; outline-offset: 3px; }
+  figure { margin: 0; padding: clamp(10px, 1.4vw, 20px); border: 1px solid var(--line); border-radius: 18px; background: white; box-shadow: 0 10px 32px rgb(22 78 65 / 7%); }
+  img, figure a { display: block; width: 100%; height: auto; }
+  .frame { position: relative; overflow: clip; }
+  .frame img { position: absolute; width: var(--size); max-width: none; left: var(--left); top: var(--top); }
+  .lineage { width: min(100%, 36rem, 744px); justify-self: center; }
+  figcaption { margin: .8rem 3px .25rem; color: var(--ink); font-size: 1.075rem; line-height: 1.5; }
+  small { font-size: 1rem; }
+  #attention .finding { max-width: 538px; }
+  figcaption strong { display: block; margin-bottom: .25rem; }
+  #workspace { padding-top: .85rem; gap: .85rem; }
+  #workspace h1 { margin-bottom: .55rem; }
+  .network { container-type: inline-size; width: 100%; max-width: 960px; justify-self: center; padding: 0; border: none; box-shadow: none; background: transparent; }
+  /* Reserve the sticky header and let wrapped controls take their natural height. */
+  .viewer {
+    display: flex; flex-direction: column; align-items: flex-start;
+    max-height: calc(100svh - 4rem - 20px); scroll-margin-top: 8px;
+  }
+  @media (min-width: 601px) {
+    .viewer { scroll-margin-top: calc(8px - 1.5rem); }
+  }
+  .selection, #reset-network { flex: none; max-width: 100%; }
+  .selection { display: block; font-size: 1.075rem; line-height: 1.25; margin-bottom: .5rem; }
+  #reset-network { min-height: 44px; margin-bottom: .5rem; padding: .3em .6em; border: none; border-radius: 8px; background: var(--teal); color: white; font: inherit; font-weight: 650; cursor: pointer; }
+  .network .stage {
+    display: grid; place-items: center; width: 100%; min-height: 0; container-type: size;
+    aspect-ratio: var(--ratio); background: #fafafa; border-radius: 10px; cursor: zoom-in;
+  }
+  .stage:has(.closeup:not([hidden])) { aspect-ratio: 1; min-height: 120px; max-height: 600px; }
+  .stage .frame { width: min(100%, 100cqh * var(--ratio)); }
+  .stage .closeup { width: min(100%, 100cqh); }
+  .stage .closeup:last-child { clip-path: inset(3.7% 0); }
+  .network figcaption { margin: .5rem 0 0; font-size: 1rem; }
+  .hint { margin: 0 0 .25rem; color: var(--body); }
+  .legend { list-style: none; margin: 0; padding: 0; }
+  .legend li:first-child { --dot: #ca2cd9; }
+  .legend li:nth-child(2) { --dot: #0786ff; }
+  .legend li:last-child { --dot: #32c759; }
+  .legend button {
+    display: grid; grid-template-columns: auto minmax(0,1fr) auto; align-items: center; gap: .5em;
+    width: 100%; min-height: 44px; padding: .35em .25em; text-align: left; cursor: pointer;
+    font: inherit; color: var(--teal); background: transparent; border: none; border-bottom: 1px solid var(--line);
+  }
+  .legend button::before { content: ''; width: 11px; height: 11px; border-radius: 50%; background: var(--dot); }
+  .legend button:is(:hover,[aria-pressed=true]) { background: #edf5f0; }
+  .legend button[aria-pressed=true] { font-weight: 700; }
+  @container (max-width: 14rem) {
+    .legend button { gap: .25em; padding-inline: 0; line-height: 1.25; }
+  }
+  @container (min-width: 46rem) {
+    .legend { display: grid; grid-template-columns: auto auto auto; gap: .5rem; }
+    .legend button { height: 100%; border: 1px solid var(--line); border-radius: 8px; padding-inline: .5rem; }
+  }
+  .network figcaption a, .inspect-link, #inspection small { display: block; margin-top: .6rem; }
+  .compact .frame, .frame.compact { margin: .5rem auto; max-width: 28rem; }
+  .app-view .wide { display: none; }
+  #inspection figure p { line-height: 1.5; }
+  ol { padding: 0; list-style-position: inside; }
+  ol li::marker { font-weight: bold; color: var(--teal); }
+  .inspect-link span { display: block; margin-bottom: .45rem; color: var(--ink); }
+  .preview { margin-bottom: .75rem; border: 1px solid var(--line); border-radius: 8px; overflow: clip; }
+  .search-preview .frame { display: block; }
+  .enlarge { display: flex; justify-content: center; align-items: center; gap: .45em; padding: .4em; min-height: 44px; background: #edf5f0; color: var(--teal); }
+  .enlarge svg { flex: none; }
+  .search-preview:hover .enlarge { text-decoration: underline; }
+  .app-story a:has(img) { cursor: zoom-in; }
+  :global(html:has(#app-photo[open])) { overflow: hidden; }
+  #app-photo {
+    position: fixed; inset: 0; width: 100%; height: 100dvh; max-width: none; max-height: none;
+    margin: 0; padding: 0; border: 0; color: white; background: #132422; overflow: hidden;
+    font-family: var(--sans);
+  }
+  #app-photo[open] { display: grid; grid-template-rows: auto minmax(0, 1fr) auto auto; }
+  .capability-proof { display: block; margin-top: 1rem; }
+  .capability-proof .frame { display: block; margin-bottom: .5rem; border-radius: 8px; }
+  .photo-tools { display: flex; gap: 4px; padding: 6px; align-items: center; }
+  .photo-tools button {
+    background: #29433f; color: white; border: 1px solid #668781; border-radius: 8px;
+    min-width: 44px; min-height: 44px; padding: 4px; font: inherit; cursor: pointer;
+  }
+  .photo-tools button:last-child { margin-left: auto; background: white; color: var(--teal); }
+  .photo-tools button:focus-visible { outline: 3px solid #92dfcf; }
+  .photo-body { min-width: 0; min-height: 0; overflow: auto; }
+  .photo-body:focus-visible { outline: 3px solid var(--teal); outline-offset: -3px; }
+  .photo-body:focus-visible:has(#node-caption[hidden]) .canvas::after {
+    content: ''; position: absolute; inset: 0; pointer-events: none;
+    border: 3px solid var(--teal); box-shadow: inset 0 0 0 1px white;
+  }
+  .photo-body:has(#node-caption:not([hidden])) {
+    display: flex; flex-direction: column; background: var(--paper); color: var(--ink);
+  }
+  .photo-body:has(#node-caption:not([hidden])) .canvas {
+    flex: none; height: min(16vw, 160px); margin-top: auto; background: #fafafa;
+  }
+  #node-caption { margin: 0 auto auto; width: min(100%, 42rem); padding: 1rem; line-height: 1.5; overflow-wrap: anywhere; }
+  #node-caption p { margin: .5rem 0 0; }
+  .canvas { height: 100%; position: relative; overflow: clip; touch-action: none; cursor: grab; }
+  .canvas:active { cursor: grabbing; }
+  .canvas img { position: absolute; max-width: none; transform-origin: 0 0; pointer-events: none; }
+  #photo-jump { justify-self: center; min-height: 44px; color: white; background: none; font: inherit; border: 0; text-decoration: underline; text-underline-offset: .2em; cursor: pointer; }
+  #photo-groups { display: none; }
+  @media (max-width: 600px) and (max-aspect-ratio: 2/3) {
+    #photo-groups:not([hidden]) { display: grid; gap: 4px; padding: 0 8px; }
+    #photo-groups button { font: inherit; line-height: 1.15; padding: .125em; min-height: 44px; border-radius: 8px; background: #29433f; border: 1px solid #668781; color: white; cursor: pointer; }
+  }
+  #photo-tip { text-align: center; padding: .3em; margin: 0; font-size: .9rem; }
+  #photo-help { margin: auto; width: min(24rem, 92vw); max-height: 85dvh; overflow: auto; padding: 1rem; border: 0; border-radius: 12px; line-height: 1.45; }
+  #photo-help::backdrop { background: #08191799; }
+  #photo-help button { font: inherit; min-height: 44px; background: var(--teal); color: white; border: none; border-radius: 8px; padding: .25em .6em; }
+  @media (max-height: 32rem) { #photo-tip { display: none; } }
+  @container (min-width: 60rem) {
+    :is(#discovery, #explorer) .wide { display: block; }
+    :is(#discovery, #explorer) .compact { display: none; }
+  }
+  @container (min-width: 70rem) {
+    #inspection .wide { display: block; }
+    #inspection .compact { display: none; }
+  }
+  blockquote { margin: .75rem 0 .35rem; padding-left: .8em; border-left: 3px solid #9162bc; color: var(--ink); }
+  cite { font-style: normal; font-weight: 600; }
+  details, .operations { margin-top: .85rem; border-top: 1px solid var(--line); }
+  summary { padding-block: .75rem .35rem; cursor: pointer; }
+  details p, ol li { line-height: 1.5; }
+  ol li { margin-bottom: .65em; }
+  .operations { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem; padding-top: .85rem; }
+  .operations .frame { width: min(100%, 225px); border-radius: 8px; }
+  .operations p { flex: 1 1 12rem; margin: 0; }
+  @container (min-width: 48rem) {
+    #workspace { margin-right: clamp(-120px, calc(50cqw - 49vw), 0px); grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); column-gap: 2.5vw; padding-block: 2rem; }
+    h1 { font-size: clamp(2.4rem, 4.4cqw, 4rem); }
+    .network { width: auto; justify-self: stretch; padding: 16px; border: 1px solid var(--line); background: white; }
+
+    :is(#discovery, #explorer) { grid-template-columns: minmax(0,1fr) minmax(0,1fr); }
+    :is(#discovery, #explorer) figure { grid-area: 2 / 1 / 3 / 3; }
+    :is(#discovery, #explorer) .app-next { grid-column: 1 / -1; }
+    :is(#discovery, #explorer) .app-copy { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; column-gap: 2rem; align-items: center; }
+    :is(#discovery, #explorer) .brief-eyebrow { grid-column: 1 / -1; }
+    .app-view { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); column-gap: 4vw;  }
+    .app-copy { align-self: end; }
+
+    .app-next { align-self: start; }
+    figure { grid-area: 1 / 2 / 3 / 3; align-self: center; }
+  }
+  :global(body:has(.app-story) .site-footer), :global(body:has(.app-story) .site-footer-brand) { min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
+  @media (max-width: 800px) {
+    :global(body:has(.app-story) .site-header), :global(body:has(.app-story) .site-footer) { padding-inline: 12px; gap: 8px; }
+    :global(body:has(.app-story) .site-header .wordmark), :global(body:has(.app-story) .site-footer .wordmark) { min-width: 0; font-size: 24px; gap: 8px; }
+    :global(body:has(.app-story) .site-header .wordmark-icon), :global(body:has(.app-story) .site-footer .wordmark-icon) { width: 40px; height: 40px; }
+    :global(body:has(.app-story) .site-header .menu-label) { display: none; }
+    :global(body:has(.app-story) .site-header .menu-toggle) { width: 44px; min-width: 44px; overflow: hidden; } }
 </style>

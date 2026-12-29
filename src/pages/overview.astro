@@ -1,8 +1,9 @@
 ---
+import '../styles/resource-brief.css';
 import SiteLayout from '../layouts/SiteLayout.astro';
 ---
 <SiteLayout title="Overview — Inspiral" description="Watch Inspiral in use and explore the product story." currentPage="overview">
-  <main id="main" class="brief-page overview-page">
+  <main id="main" class="brief-page resource-brief overview-page">
     <p class="brief-eyebrow">Overview</p>
     <h1>See Inspiral in action.</h1>
 
@@ -11,12 +12,14 @@ import SiteLayout from '../layouts/SiteLayout.astro';
         <video controls playsinline preload="metadata" poster="/videos/inspiral-overview-full-story-poster.jpg" aria-label="Full Inspiral product overview, narrated, 2 minutes 39 seconds" src="/videos/inspiral-overview-full-story.mp4?v=9"></video>
       </div>
     </section>
+    <a class="walkthroughs" href="/product-videos">Explore product videos →</a>
   </main>
 </SiteLayout>
 
 <style>
   .overview-page { padding-top: clamp(1.5rem, 3vw, 2.75rem); }
   .overview-page h1 { max-width: none; margin-bottom: clamp(1.25rem, 2vw, 2rem); font-size: clamp(2.5rem, 4vw, 4.25rem); line-height: 1.05; }
+  .walkthroughs { display: inline-block; margin-top: 1rem; padding-block: .75rem; color: var(--teal); font-weight: 700; }
   .overview-video-surface { overflow: hidden; border: 1px solid #c9d8d0; border-radius: .8rem; background: #fffefa; }
   .overview-video-surface video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #fffefa; object-fit: contain; }
   @media (max-width: 850px) {

@@ -28,7 +28,7 @@ const evidence = '/quality-control-assets';
       <section class="capability-section" id="data-protection" aria-labelledby="data-protection-heading">
         <header class="quality-heading">
           <small>Security &amp; Access Control</small>
-          <h2 id="data-protection-heading">What may leave the system?</h2>
+          <h2 id="data-protection-heading">What information can AI receive?</h2>
           <p class="quality-desktop-summary">Before sending a request, Inspiral checks the destination, privacy approval and permission to use the evidence.</p>
         </header>
         <div>
@@ -39,11 +39,11 @@ const evidence = '/quality-control-assets';
       <section class="capability-section" id="bounded-execution" aria-labelledby="bounded-execution-heading">
         <header class="quality-heading">
           <small>Task boundaries</small>
-          <h2 id="bounded-execution-heading">What makes a result acceptable?</h2>
-          <p class="quality-desktop-summary">When an authorized request returns, Inspiral checks the result against its assigned task.</p>
+          <h2 id="bounded-execution-heading">Did AI follow the task requirements?</h2>
+          <p class="quality-desktop-summary">Inspiral checks the response against the assigned task before assessing its meaning.</p>
         </header>
         <div>
-          <article class="quality-card"><small>Illustration · Passage 1</small><h3>Permitted type · Problem</h3><p class="data-row">Returned type <strong>Problem ✓</strong></p><p class="data-row">Source passage <strong>Matches ✓</strong></p><p class="data-row">Required fields <strong>Present ✓</strong></p><p class="accepted">Ready for semantic assessment</p><p class="warn">An unassigned type would cause Inspiral to reject the candidate.</p></article>
+          <article class="quality-card"><small>Illustration · Passage 1</small><h3>Permitted type · Problem</h3><p class="data-row">Returned type <strong>Problem ✓</strong></p><p class="data-row">Source passage <strong>Matches ✓</strong></p><p class="data-row">Required fields <strong>Present ✓</strong></p><p class="accepted">Ready to check the meaning</p><p class="warn">An unassigned type would cause Inspiral to reject the candidate.</p></article>
           <details class="task-illustration"><summary>Inspect task controls</summary><figure class="workbench quality-card" aria-label="AI task controls">
             <div class="workbench-flow" aria-hidden="true">
               <div class="source-sheet"><span></span><span></span><span></span><span></span></div>
@@ -105,7 +105,7 @@ const evidence = '/quality-control-assets';
       <section class="capability-section" aria-labelledby="relationship-discovery">
         <header class="quality-heading">
           <small>Relationship discovery</small>
-          <h2 id="relationship-discovery">Does the source support the connection?</h2>
+          <h2 id="relationship-discovery">Does the evidence support the connection?</h2>
           <p class="quality-desktop-summary">Organizational Memory can address lost context. The evidence does not establish that it solves it.</p>
         </header>
         <div>
@@ -129,8 +129,8 @@ const evidence = '/quality-control-assets';
       <section class="capability-section quality-qualification" aria-labelledby="path-qualification">
         <header class="quality-heading">
           <small>Path qualification</small>
-          <h2 id="path-qualification">Does the whole path hold up?</h2>
-          <p class="quality-desktop-summary">Inspiral checks the explanation as a whole, then compares it with the saved description.</p>
+          <h2 id="path-qualification">What can we conclude?</h2>
+          <p class="quality-desktop-summary">Inspiral checks whether the conclusion goes beyond the evidence.</p>
         </header>
         <div>
           <article class="quality-card retained-explanation">
@@ -160,21 +160,20 @@ const evidence = '/quality-control-assets';
         <header class="quality-heading">
           <small>Human review and approval</small>
           <h2 id="human-review">What happens to a flagged meaning?</h2>
-          <p class="quality-desktop-summary">Inbox review alone cannot qualify a meaning.</p>
+          <p class="quality-desktop-summary">It stays out of Knowledge Discovery until it passes both checks.</p>
         </header>
         <div>
           <div class="review-outcomes">
             <article class="quality-card">
               <span class="outcome-icon flagged" aria-hidden="true">!</span>
-              <div><small>Flagged meaning</small><strong>Excluded from Knowledge Discovery</strong><p>It must pass structural and semantic checks.</p></div>
+              <div><small>Flagged meaning</small><strong>Check structure and meaning</strong><p>Other eligible meanings can continue.</p></div>
             </article>
-            <p>Other eligible meanings can continue.</p>
           </div>
           <figure class="capture inbox">
             <figcaption>Separate completed Meaning run · Bounded AI</figcaption>
             <img src={`${evidence}/review-inbox.webp`} width="331" height="52" alt="74 review findings → Inbox" loading="lazy" />
           </figure>
-          <p class="review-limit">The Inbox shows referrals. Their resolution remains unknown.</p>
+          <p class="review-limit">The Inbox shows referrals. Review outcomes are unknown.</p>
           <a class="review-route" href="/human-ai-accountability/#vp-04">See how a reviewer assesses a meaning →</a>
           <details>
             <summary>Inspect review requirements</summary>
@@ -193,8 +192,8 @@ const evidence = '/quality-control-assets';
         <article class="quality-card">
           <div class="check-total"><strong>6</strong> Structural rules <span>+</span> <strong>11</strong> Content judgments</div>
           <small>Inside the 11 judgments</small>
-          <p class="data-row">Passage suitability <strong>1</strong></p><p class="data-row">Meaning fidelity and type <strong>2</strong></p><p class="data-row">Relationship and verb <strong>2</strong></p><p class="data-row">Whole path <strong>5</strong></p><p class="data-row">Description fidelity <strong>1</strong></p>
-          <details><summary>Inspect the check count</summary><p>Each distinct check counts once, even when repeated. Model calls, execution controls, security checks and review decisions are counted separately.</p></details>
+          <p class="data-row">Passage suitability <strong>1</strong></p><p class="data-row">Meaning and category fit <strong>2</strong></p><p class="data-row">Connection and wording <strong>2</strong></p><p class="data-row">Full chain of evidence <strong>5</strong></p><p class="data-row">Faithful description <strong>1</strong></p>
+          <details><summary>Inspect the check count</summary><p>Inspiral checks whether the meaning matches the passage and fits its business category. It checks the connection and the verb used to describe it, then assesses the whole path and whether the description preserves it.</p><p>Each distinct check counts once, even when repeated. Model calls, execution controls, security checks and review decisions are counted separately.</p></details>
           <nav class="quality-next-links" aria-label="Related evidence"><a href="/human-ai-accountability/">Human–AI Accountability<span class="quality-link-arrow" aria-hidden="true"> →</span></a><a href="/shared-operations">Shared Operations<span class="quality-link-arrow" aria-hidden="true"> →</span></a><a href="/governance">Governance<span class="quality-link-arrow" aria-hidden="true"> →</span></a></nav>
         </article>
       </section>

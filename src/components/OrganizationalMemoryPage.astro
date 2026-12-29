@@ -1,129 +1,380 @@
 ---
-import MobileFaq from './MobileFaq.astro';
-import { recordContext as example } from './record-context';
 import SiteLayout from '../layouts/SiteLayout.astro';
-import memoryHeroDesktopUrl from '../assets/org-memory-hero-desktop.webp?url';
-import memoryHeroMobileUrl from '../assets/org-memory-hero-mobile.webp?url';
+import { recordContext as example } from './record-context';
 import '../styles/organizational-memory.css';
-
-const description = 'Organizational Memory is an organization’s ability to preserve, connect, recover and responsibly reuse significant knowledge and the context needed to understand it across time and change.';
 ---
-<SiteLayout title="Organizational Memory — Inspiral" {description} currentPage="organizational-memory">
-  <div class="om-page capability-page">
-
-    <main id="main" class="om-main">
-      <div class="om-story">
-        <section class="capability-section">
-          <div>
-            <small class="label">Organizational Memory</small>
-            <h1>Preserve knowledge and the context to reuse it.</h1>
-            <p>When teams change, people, apps and AI agents can revisit a single meaning or a knowledge cluster with its sources and limits.</p>
-            <a class="button" href="#retained-work">Inspect a retained cluster ↓</a>
-          </div>
-          <picture>
-            <source media="(max-width: 820px)" srcset={memoryHeroMobileUrl} type="image/webp" width="756" height="502" />
-            <source srcset={memoryHeroDesktopUrl} type="image/webp" />
-            <img src={memoryHeroDesktopUrl} width="756" height="502" decoding="async"
-              alt="People, apps and AI agents can trace clusters through validated meanings to their original source passages." />
-          </picture>
-        </section>
-        <section class="capability-section" id="retained-work">
-          <div>
-            <small class="label">Recorded cluster · Explain</small>
-            <h2>Recover the reasoning at handover.</h2>
-            <p>A new team can revisit the explanation from Knowledge Discovery and check what still applies.</p>
-          </div>
-          <div class="card">
-            <small>{example.source}</small>
-            <div class="path"><span class="node">Organizational Memory</span><b>addresses →</b><span class="node">Problem</span>
-            </div>
-            <h3>{example.finding}</h3>
-            <p class="limit">{example.limit}</p>
-            <div class="rule">
-              <small>Supporting source</small>
-              <p>{example.excerpt}</p>
-            </div>
-            <details>
-              <summary>Inspect the recorded basis</summary>
-              <p class="source-context">The source uses Organizational Memory to name a business capability. This page describes Inspiral’s capability for retaining and connecting knowledge.</p>
-              <p>Organizational Memory addresses the dispersal and potential loss of meaning needed to use retained records by helping preserve, connect, contextualise and recover significant organizational context across people, projects, systems and time. This supports continuity of understanding, but does not itself create understanding or guarantee correct interpretation or resolution of the problem.</p>
-              <p>Supporting sections include Governing theme: Understanding, Capability identity and state model, and Why this capability matters.</p>
-              <p>Inspiral checks the saved cluster against its graph and operational records before confirming it for reuse.</p>
-              <p class="source">Cluster {example.cluster}</p>
-            </details>
-          </div>
-        </section>
-        <section class="capability-section">
-          <div>
-            <small class="label">Knowledge Explorer · Proposed use</small>
-            <span class="status-tag">In development</span>
-            <h2>Check a claim against its evidence.</h2>
-            <p>An agent could flag an overclaim in a brief.</p>
-            <a class="button" href="/knowledge-explorer">Knowledge Explorer overview <span aria-hidden="true">→</span></a>
-          </div>
-          <div class="card">
-            <small>Draft wording</small>
-            <blockquote class="question">“Context guarantees understanding.”</blockquote>
-            <div class="rule">
-              <small>Agent flags “guarantees”</small>
-              <p>Readers still need judgment.</p>
-            </div>
-            <div class="rule">
-              <small>Suggested revision</small>
-              <p>Context <strong>can help</strong> readers interpret a record.</p>
-            </div>
-            <a href="#retained-work">Inspect the qualified path</a>
-          </div>
-        </section>
-        <section id="contentstudio" class="capability-section editorial">
-          <div>
-            <small class="label">ContentStudio · One recorded Article</small>
-            <h2>Develop content from qualified knowledge.</h2>
-            <p>The same ContentStudio engine can be configured for different outputs. This Article shows one traceable path from a Knowledge Cluster through a Brief to a reviewed draft.</p>
-            <a class="button" href="/contentstudio">Explore ContentStudio <span aria-hidden="true">→</span></a>
-          </div>
-          <div class="card">
-            <small>Article · Ready for Approval</small>
-            <h3>What the Record Said Then, What Still Applies, and What We Infer Now</h3>
-            <div class="rule">
-              <small>Lineage summary</small>
-              <p>Article → Brief → Knowledge Cluster</p>
-            </div>
-            <details>
-              <summary>Inspect all six steps</summary>
-            <ol class="article-lineage" aria-label="Recorded article lineage from ContentStudio to its Knowledge Cluster">
-              <li><span class="lineage-type">Article · Ready for Approval</span><strong>What the Record Said Then, What Still Applies, and What We Infer Now</strong></li>
-              <li><span class="lineage-type">Brief</span><strong>What Was Recorded Then, What Still Applies, and What We Infer Now</strong></li>
-              <li><span class="lineage-type">Selected audience</span><strong>Knowledge Management Leader</strong></li>
-              <li><span class="lineage-type">Opportunity</span><strong>What Was Recorded Then, What Still Applies, and What We Infer Now</strong></li>
-              <li><span class="lineage-type">Proposal</span><strong>What was known then versus what is inferred now</strong></li>
-              <li><span class="lineage-type">Knowledge Cluster</span><strong class="cluster-id">59175274-2D63-456E-9C56-55AC012427CC</strong></li>
-            </ol>
-            </details>
-          </div>
-        </section>
+<SiteLayout title="Organizational Memory — Inspiral" currentPage="organizational-memory"
+  description="See how Inspiral keeps business knowledge connected to its sources, meaning and context for people and AI.">
+<main class="om-v2" id="main">
+  <section>
+    <article>
+      <small>01 / Organizational Memory</small>
+      <h1>
+        Data readiness <em>for people and AI.</em>
+      </h1>
+      <p>
+        Inspiral keeps business knowledge connected to its sources, meaning and context so people and AI can
+        revisit it as circumstances change.
+      </p>
+      <a href="#retained">See what Inspiral retains ↓</a>
+    </article>
+    <figure>
+      <a
+        class="frame memory-hero"
+        href="/organizational-memory/layers.png"
+        aria-label="Enlarge the Organizational Memory illustration"
+      >
+        <img
+          width="1484"
+          height="1238"
+          fetchpriority="high"
+          src="/organizational-memory/layers.png"
+          alt="Organizational Memory spans sources, meanings and knowledge clusters. A highlighted path connects all three to people, apps and AI agents."
+        />
+      </a>
+    </figure>
+  </section>
+  <section id="retained">
+    <article>
+      <small>02 / What Inspiral retains today</small>
+      <h2>
+        Keep findings connected <em>to their sources.</em>
+      </h2>
+      <p>
+        Inspiral implements selected aspects of ShiftBy’s Organizational Memory capability. It keeps source
+        passages, business meanings and knowledge clusters connected so reviewers can trace findings back to
+        their sources.
+      </p>
+      <details>
+        <summary>How ShiftBy defines Organizational Memory</summary>
+        <p>
+          “Organizational Memory is the organizational capability to preserve, connect, recover,
+          distinguish, and responsibly reuse significant knowledge, context, relationships, provenance,
+          prior state, uncertainty, and learning so continuity of organizational understanding can be
+          maintained across time and change.”
+        </p>
+        <p>ShiftBy · Organizational Memory · Capability definition</p>
+        <p>
+          These examples show how ShiftBy retains and reuses selected knowledge. They do not establish a
+          complete decision history or automatic capture of lessons learned.
+        </p>
+      </details>
+      <details id="retained-work">
+        <summary>Inspect retained cluster 41495C50</summary>
+        <p>{example.source} · Explain</p>
+        <p>{example.finding} {example.limit}</p>
+        <p>Supporting source · {example.excerpt}</p>
+        <p>
+          Organizational Memory addresses the risk of losing context when records and their meaning become
+          separated. Preserving context cannot guarantee correct interpretation.
+        </p>
+        <p>Cluster {example.cluster}</p>
+      </details>
+    </article>
+    <div>
+      <div class="tabs" role="group" aria-label="Explore retained layers">
+        <button data-panel="sources">Sources</button>
+        <button data-panel="meanings">Meanings</button>
+        <button data-panel="clusters">Clusters</button>
       </div>
-
-      <section class="capability-section om-section om-faq capability-faq" aria-labelledby="om-faq-title">
-        <div class="om-section-heading">
-          <h2 id="om-faq-title">Common questions</h2>
-        </div>
-        <MobileFaq>
-          <article><h3>What does Organizational Memory retain?</h3><p>Inspiral retains supplied sources and passages, validated meanings, researched relationships and clusters with their purpose, context, qualifications, status and development references where recorded. A later task can start with an individual meaning or a cluster. Apps and AI agents can reuse selected meanings and clusters through suitable integrations.</p></article>
-          <article><h3>Can I return to the original passages?</h3><p>Yes. Retained meanings and clusters keep source references and supporting passage material available for inspection. The source and its assessment help a reader check the basis of an interpretation; they do not prove that the source claim is true or still current.</p></article>
-          <article><h3>Can retained knowledge become stale?</h3><p>Yes. Conditions, circumstances and source information can change. A person or agent must check fit for the new task and may need further research. Retention does not automatically update or requalify a cluster when a source changes.</p></article>
-          <article><h3>Can I reuse a meaning without a cluster?</h3><p>Yes. A validated meaning is a reusable starting point with its source, scope and status. Knowledge Discovery can research eligible meanings further when the task needs a cluster; it is not a prerequisite for direct inspection or reuse.</p></article>
-        </MobileFaq>
-      </section>
-      <section class="om-contact" aria-labelledby="om-contact-title">
-        <div>
-          <small class="label">Continue the conversation</small>
-          <h2 id="om-contact-title">Where could retained knowledge help your team?</h2>
-          <p>Tell us what knowledge you need to preserve or reuse.</p>
-        </div>
-        <a class="button" href="mailto:anandakrishnam@shiftby.sg?subject=Discuss%20Organizational%20Memory">Discuss your use case <span aria-hidden="true">→</span></a>
-      </section>
-    </main>
-
-  </div>
+      <figure id="sources">
+        <a
+          class="frame crop"
+          style="--iw: 1920; --x: 484; --y: 508; --w: 816; --h: 175"
+          href="/meaning-story/inventory.png"
+        >
+          <img
+            loading="lazy"
+            decoding="async"
+            src="/meaning-story/inventory.png"
+            alt="Bounded AI connects to the selected first passage"
+          />
+        </a>
+        <figcaption>
+          The Bounded AI source links to its individual source passages. Passage 1 is selected here.
+        </figcaption>
+        <a class="link" aria-haspopup="dialog" href="/meaning-story/inventory.png">
+          Inspect sources and passages ↗
+        </a>
+      </figure>
+      <figure id="meanings">
+        <figcaption>
+          <b>Bounded AI · Problem</b> <p>
+            “General domain knowledge alone is insufficient to establish an enterprise’s own definitions,
+            relationships, rules, exceptions or current operating state.”
+          </p>
+        </figcaption>
+        <a
+          class="frame crop"
+          style="--iw: 2930; --x: 1489; --y: 1051; --w: 318; --h: 53"
+          href="/meaning-story/classified-meanings.png"
+        >
+          <img
+            loading="lazy"
+            decoding="async"
+            src="/meaning-story/classified-meanings.png"
+            alt="Model and human review both marked valid. Open the original passage and recorded problem."
+          />
+        </a>
+        <a class="link" aria-haspopup="dialog" href="/meaning-story/classified-meanings.png">
+          Inspect a recorded business meaning ↗
+        </a>
+      </figure>
+      <figure id="clusters">
+        <a
+          class="frame crop"
+          style="--iw: 2938; --x: 953; --y: 551; --w: 1060; --h: 141"
+          href="/organizational-memory/cluster.png"
+        >
+          <img
+            loading="lazy"
+            decoding="async"
+            src="/organizational-memory/cluster.png"
+            alt="Capability helps examine a question"
+          />
+        </a>
+        <a
+          class="frame crop"
+          style="--iw: 2938; --x: 2218; --y: 324; --w: 666; --h: 79"
+          href="/organizational-memory/cluster.png"
+        >
+          <img
+            loading="lazy"
+            decoding="async"
+            src="/organizational-memory/cluster.png"
+            alt="Evidence supported and qualification sufficient"
+          />
+        </a>
+        <figcaption>
+          In this Organizational Memory cluster, the evidence supports a specific connection. The capability
+          helps examine a question about authority.
+        </figcaption>
+        <a class="link" aria-haspopup="dialog" href="/organizational-memory/cluster.png">
+          Inspect a recorded cluster ↗
+        </a>
+      </figure>
+    </div>
+  </section>
+  <section>
+    <article>
+      <small>03 / Recovering context</small>
+      <h2>
+        Recover context <em>before you act.</em>
+      </h2>
+      <p>
+        Imagine your team inherits restricted records. Before sharing them, you need to know which rules
+        apply and who can authorize access.
+      </p>
+      <p>Inspiral preserves the question and its source. Your organization determines who can act.</p>
+    </article>
+    <div>
+      <div class="tabs" role="group" aria-label="Inspect the same recorded cluster">
+        <button data-panel="origin">Source passage</button>
+        <button data-panel="path">Trace to source</button>
+        <button data-panel="limits">Limits</button>
+      </div>
+      <figure id="path">
+        <a
+          class="frame crop"
+          style="--iw: 1512; --x: 20; --y: 116; --w: 780; --h: 691"
+          href="/organizational-memory/lineage.png"
+        >
+          <img
+            loading="lazy"
+            decoding="async"
+            src="/organizational-memory/lineage.png"
+            alt="ShiftBy.sg, Organizational Memory, purpose Explain"
+          />
+        </a>
+        <figcaption>
+          The recorded purpose is “Explain”. The cluster identifies the source and the question it helps
+          examine.
+        </figcaption>
+        <a class="link" aria-haspopup="dialog" href="/organizational-memory/lineage.png">
+          View the source and purpose ↗
+        </a>
+      </figure>
+      <figure id="origin">
+        <a
+          class="frame crop"
+          style="--iw: 1490; --x: 29; --y: 924; --w: 956; --h: 123"
+          href="/organizational-memory/passages.png"
+        >
+          <img
+            loading="lazy"
+            decoding="async"
+            src="/organizational-memory/passages.png"
+            alt="Passage 8 asks who may review, validate, supersede, restrict or reuse preserved context"
+          />
+        </a>
+        <figcaption>
+          Source passage 8 asks who may review, validate, supersede, restrict or reuse preserved context.
+          The cluster lists supporting passages separately.
+        </figcaption>
+        <a class="link" aria-haspopup="dialog" href="/organizational-memory/passages.png">
+          Inspect the origin and supporting passages ↗
+        </a>
+      </figure>
+      <figure id="limits">
+        <a
+          class="frame crop"
+          style="--iw: 2938; --x: 953; --y: 551; --w: 1060; --h: 141"
+          href="/organizational-memory/cluster.png"
+        >
+          <img
+            loading="lazy"
+            decoding="async"
+            src="/organizational-memory/cluster.png"
+            alt="Capability helps examine a question"
+          />
+        </a>
+        <figcaption>
+          The cluster identifies no authorized person or role. The team must check the applicable rules.
+        </figcaption>
+        <a class="link" aria-haspopup="dialog" href="/organizational-memory/cluster.png">
+          Read the recorded qualifications ↗
+        </a>
+      </figure>
+    </div>
+  </section>
+  <section>
+    <article>
+      <small>04 / Reuse in practice</small>
+      <h2>
+        Keep the context <em>as knowledge is reused.</em>
+      </h2>
+      <p>
+        A researcher, an editor and an AI agent may use business knowledge differently. Each can return to
+        the supporting sources and check what applies to their task.
+      </p>
+    </article>
+    <div id="contentstudio">
+      <figure class="users">
+        <a
+          href="/organizational-memory/layers.png"
+          class="frame crop"
+          style="--iw: 1484; --x: 91; --y: 23; --w: 1302; --h: 210"
+        >
+          <img
+            loading="lazy"
+            decoding="async"
+            src="/organizational-memory/layers.png"
+            alt="People, apps and AI agents share the same foundation"
+          />
+        </a>
+      </figure>
+      <div class="tabs" role="group" aria-label="Recorded uses">
+        <button data-panel="people">People</button>
+        <button data-panel="apps">Apps</button>
+        <button data-panel="agents">AI agents</button>
+      </div>
+      <figure id="people">
+        <p class="draft">Bounded AI · Source passage 3</p>
+        <a class="frame crop" href="/inspiral-app-assets/bounded-cluster.png"
+          style="--iw: 2950; --x: 958; --y: 556; --w: 1075; --h: 132">
+          <img loading="lazy" decoding="async" src="/inspiral-app-assets/bounded-cluster.png"
+            alt="Bounded AI capability linked to the condition that specialization alone does not determine autonomy." />
+        </a>
+        <a class="frame crop" href="/inspiral-app-assets/bounded-cluster.png"
+          style="--iw: 2950; --x: 2222; --y: 335; --w: 678; --h: 72">
+          <img loading="lazy" decoding="async" src="/inspiral-app-assets/bounded-cluster.png"
+            alt="Evidence supported. Qualification sufficient." />
+        </a>
+        <figcaption>
+          This <b>Knowledge Explorer</b> result links a condition to its source. Specialization alone does not determine how independently an AI agent can act.
+        </figcaption>
+        <a class="link" aria-haspopup="dialog" href="/inspiral-app-assets/bounded-cluster.png">Inspect the cluster ↗</a>
+        <a class="link" aria-haspopup="dialog" href="/knowledge-discovery-v3/explorer.png">View ranked results ↗</a>
+        <a class="product-link" href="/inspiral-app/">Explore Inspiral App →</a>
+      </figure>
+      <figure id="apps">
+        <p class="draft">Why a Plausible AI Result Can Be Wrong for the Job</p>
+        <a
+          class="frame crop"
+          style="--iw: 3452; --x: 2245; --y: 1340; --w: 568; --h: 163"
+          href="/knowledge-discovery-v3/article.png"
+        >
+          <img
+            loading="lazy"
+            decoding="async"
+            src="/knowledge-discovery-v3/article.png"
+            alt="Linked source passage on enterprise need and consequences"
+          />
+        </a>
+        <figcaption>
+          <b>ContentStudio</b> keeps the draft linked to the Bounded AI passage so an editor can check the wording before approval.
+        </figcaption>
+        <a class="link" aria-haspopup="dialog" href="/knowledge-discovery-v3/article.png">
+          View article and evidence ↗
+        </a>
+        <a class="product-link" href="/contentstudio/">Explore ContentStudio →</a>
+      </figure>
+      <figure id="agents">
+        <a
+          class="frame crop"
+          style="--iw: 1180; --x: 44; --y: 877; --w: 1095; --h: 513"
+          href="/knowledge-discovery-v3/chatgpt.png"
+        >
+          <img
+            loading="lazy"
+            decoding="async"
+            src="/knowledge-discovery-v3/chatgpt.png"
+            alt="ChatGPT cites ShiftBy’s Organizational Memory source and identifies limits to the comparison."
+          />
+        </a>
+        <figcaption>
+          In ShiftBy’s private <b>ChatGPT</b> pilot, the answer cites its source and explains that the evidence does not establish better performance.
+        </figcaption>
+        <a class="link" aria-haspopup="dialog" href="/knowledge-discovery-v3/chatgpt.png">
+          View answer and source ↗
+        </a>
+        <a class="product-link" href="/knowledge-mcp/">Explore Knowledge MCP →</a>
+      </figure>
+    </div>
+  </section>
+  <section>
+    <article>
+      <small>05 / Continuity of understanding</small>
+      <h2>
+        Build on what your business <em>already knows.</em>
+      </h2>
+      <p>An earlier decision gives the next team a starting point.</p>
+    </article>
+    <div>
+      <small style="margin-bottom: 1rem">Illustrative handover</small>
+      <dl>
+        <dt>Previously recorded</dt>
+        <dd>Why access was restricted.</dd>
+        <dt>Still to confirm</dt>
+        <dd>Which policy applies today?</dd>
+        <dt>Next decision</dt>
+        <dd>Who can authorize access?</dd>
+      </dl>
+    </div>
+    <div class="end">
+      <p>
+        People and AI can recover earlier findings and their supporting evidence. People remain responsible
+        for deciding what still applies.
+      </p>
+      <a href="https://shiftby.sg/capabilities/organizational-memory">
+        Explore Organizational Memory at ShiftBy ↗
+      </a>
+    </div>
+  </section>
+  <dialog aria-label="Full evidence">
+    <nav aria-label="Image controls">
+      <button data-action="out" aria-label="Zoom out">−</button>
+      <button data-action="fit">Fit</button>
+      <button data-action="in" aria-label="Zoom in">+</button>
+      <button data-action="rotate">Rotate</button>
+      <button data-action="close">Close</button>
+    </nav>
+    <div id="canvas" tabindex="0" aria-label="Pan with arrow keys">
+      <div id="stage"><img draggable="false" alt="" /></div>
+    </div>
+  </dialog>
+</main>
 </SiteLayout>
+<script>
+  import '../scripts/organizational-memory';
+</script>

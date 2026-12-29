@@ -7,8 +7,8 @@ import SiteLayout from '../layouts/SiteLayout.astro';
 <section class="vp vp-1" id="vp-01" aria-labelledby="vp-01-title">
 <div class="copy">
 <p class="eyebrow">Human–AI Accountability</p>
-<h1 id="vp-01-title">Know who decided what.</h1>
-<p class="intro">Inspiral keeps AI assessments, application checks and human decisions distinguishable.</p>
+<h1 id="vp-01-title">Know who decides what.</h1>
+<p class="intro">See what AI assesses, what Inspiral checks and when a person must decide.</p>
 <a class="story-action" href="#vp-02">See who can act ↓</a>
 </div>
 <div class="visual"><div class="card">
@@ -19,7 +19,6 @@ import SiteLayout from '../layouts/SiteLayout.astro';
 <div><dt>Inspiral check</dt><dd>Holds the affected readiness work.</dd></div>
 <div><dt>Human decision</dt><dd>Awaiting acceptance or rejection.</dd></div>
 </dl>
-<p class="outcome">The flag starts a review. The reviewer decides.</p>
 </div>
 <details><summary>Inspect the review record</summary><p>This passage record illustrates three distinct contributions before a human decision is submitted. ShiftBy defines the standard, and Inspiral demonstrates the review route. A reviewer’s name alone does not establish their authority. <a href="/shared-operations#decisions">See the Passage 8 review route</a></p></details>
 </div>
@@ -48,7 +47,7 @@ import SiteLayout from '../layouts/SiteLayout.astro';
 <div class="copy">
 <p class="eyebrow">Source Readiness</p>
 <h2 id="vp-03-title">Decide on this passage.</h2>
-<p class="intro">A reviewer checks why Passage 8 was flagged before accepting or rejecting it in the source or run.</p>
+<p class="intro">Review the flag in the source or run before deciding.</p>
 </div>
 <div class="visual"><div class="card">
 <p class="card-label">Recorded example · Before submission</p>
@@ -56,8 +55,6 @@ import SiteLayout from '../layouts/SiteLayout.astro';
 <p class="pending">Waiting for review</p>
 <p>The report’s external sources had not been independently revalidated for this draft.</p>
 <p class="choices" aria-label="Available decisions in the recorded example"><span>Accept passage</span><span>Reject passage</span></p>
-<p class="card-label">Choices shown before submission</p>
-<p class="outcome">This passage waits for a decision before it can advance.</p>
 </div>
 <details><summary>Inspect the passage record</summary><p>Passage 8 is awaiting review. The draft approval message does not establish acceptance. Other passage assessments can finish while affected readiness work waits. A passage decision alone does not establish retrieval readiness. <a href="/shared-operations#decisions">See the Passage 8 example</a></p></details>
 </div>
@@ -81,13 +78,12 @@ import SiteLayout from '../layouts/SiteLayout.astro';
 <div class="copy">
 <p class="eyebrow">Knowledge Discovery</p>
 <h2 id="vp-05-title">Inspect a relationship without approving it.</h2>
-<p class="intro">Knowledge Run Detail lets a reviewer compare a proposed link with the source passages.</p>
+<p class="intro">Does every action require approval?</p>
 </div>
 <div class="visual"><div class="card">
 <p class="card-label">Illustrative relationship</p>
-<h3>Inspection only</h3>
-<div class="relationship"><div><small>From · AI autonomy</small><p>“An AI agent may exercise autonomy”</p></div><strong>↓ Proposed link · always requires ↓</strong><div><small>To · Human approval</small><p>“The agent does not necessarily need human approval for every action.”</p></div></div><p class="reason"><strong>Why review?</strong> The word “always” goes beyond what the passage supports.</p>
-<p class="outcome">Inspecting the link leaves it unconfirmed.</p>
+<h3>Compare the passages</h3>
+<div class="relationship"><div><small>From · AI autonomy</small><p>“An AI agent may exercise autonomy”</p></div><strong>↓ Proposed link · always requires ↓</strong><div><small>To · Human approval</small><p>“The agent does not necessarily need human approval for every action.”</p></div></div><p class="reason"><strong>“Always”</strong> overstates the evidence.</p>
 </div>
 <details><summary>Inspect relationship evidence</summary><p>This proposed relationship is illustrative. Its wording draws on the Bounded AI walkthrough. A reviewer can inspect the pair, predicate and available source passages in Knowledge Run Detail. Inspection does not confirm the link, and the enclosing run can continue. <a href="/knowledge-discovery">Explore Knowledge Discovery</a> · <a href="/organizational-memory#retained-work">Inspect separate qualified cluster 41495C50</a></p></details>
 </div>
@@ -115,7 +111,7 @@ import SiteLayout from '../layouts/SiteLayout.astro';
 <div class="copy">
 <p class="eyebrow">Decision traceability</p>
 <h2 id="vp-07-title">Did the decision take effect?</h2>
-<p class="intro">In Knowledge Discovery, Inspiral can retry a pending notification using the decision it already applied.</p>
+<p class="intro">A decision can take effect before work resumes.</p>
 </div>
 <div class="visual"><div class="card">
 <p class="card-label">Documented behavior</p>
@@ -129,7 +125,7 @@ import SiteLayout from '../layouts/SiteLayout.astro';
 </ol>
 <p class="outcome">Retry the notification. Keep the decision.</p>
 </div>
-<details><summary>Inspect the decision trace</summary><p>This timeline illustrates documented continuation behavior. A pending notification can be retried using the decision already applied. Check the run history to establish whether work resumed. <a href="/shared-operations#decisions">See an example of waiting work</a></p></details>
+<details><summary>Inspect the decision trace</summary><p>This timeline illustrates documented continuation behavior. A pending notification can be retried using the decision already applied. Check the run history to establish whether work resumed. <a href="/architecture#workflow">Compare a saved decision with workflow progress</a></p></details>
 </div>
 </section>
 <section class="vp vp-8" id="vp-08" aria-labelledby="vp-08-title">
@@ -198,8 +194,24 @@ if (walkthrough) {
   .vp-7 .decision-timeline li { padding-block: 8px; }
   .vp-7 .decision-timeline li::before { top: 14px; }
 }
+/* Stack the decision and its evidence when large type crowds the columns. */
+main.accountability { container-type:inline-size; }
+/* Keep the heading beside the start of a tall review record at enlarged text sizes. */
+@media (min-width: 780px) {
+  .vp-2, .vp-7 { container-type:inline-size; }
+  @container (width < 43rem) {
+    :is(.vp-2, .vp-7) > .copy { align-self:start; }
+  }
+}
+@container (780px <= width < 29rem) {
+  .accountability .vp { grid-template-columns:minmax(0,1fr); gap:1rem; min-height:0; }
+}
 .vp .rows { container-type:inline-size; }
-@container (max-width: 17rem) {
+@container (max-width: max(17rem, 17em)) {
   .vp .rows > div { grid-template-columns:1fr; gap:.25rem; }
+}
+.decision-timeline { container-type:inline-size; }
+@container (max-width: max(19rem, 19em)) {
+  .decision-timeline li { grid-template-columns:1fr; gap:.15rem; }
 }
 </style>

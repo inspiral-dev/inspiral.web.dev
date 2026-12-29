@@ -10,7 +10,7 @@ import '../styles/research-story.css';
 import '../styles/capability-layout.css';
 
 export function getStaticPaths() {
-  return ['meaning', 'knowledge-discovery', 'organizational-memory', 'quality-control', 'shared-operations']
+  return ['knowledge-discovery', 'organizational-memory', 'quality-control', 'shared-operations']
     .map((slug) => ({ params: { slug } }));
 }
 

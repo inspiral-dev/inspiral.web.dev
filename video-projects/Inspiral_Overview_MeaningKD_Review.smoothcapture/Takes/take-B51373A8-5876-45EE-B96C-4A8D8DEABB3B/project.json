@@ -1,0 +1,205 @@
+{
+  "borderEnabled" : false,
+  "audioClips" : [
+
+  ],
+  "cinematicCursorEnabled" : true,
+  "magnifyEnabled" : false,
+  "webcamContentOffset" : {
+    "x" : 0,
+    "y" : 0
+  },
+  "useEnvironmentAsBackground" : false,
+  "webcamSize" : 0.2,
+  "fireSpeed" : 0.2,
+  "magnifyScale" : 2,
+  "clickSoundEnabled" : false,
+  "webcamGap" : 0.15,
+  "clickSoundProfile" : "crisp",
+  "webcamBackgroundEffect" : "none",
+  "webcamShadowBlur" : 8,
+  "webcamCornerRadius" : 0.25,
+  "keystrokeDisappearDuration" : 0.35,
+  "motionBlurEnabled" : true,
+  "borderGradientEnabled" : false,
+  "fireIntensity" : 0.06,
+  "cropY" : 0,
+  "deviceShadowStrength" : 0.45,
+  "zoomEffects" : [
+
+  ],
+  "cropWidth" : 1,
+  "webcamBorderEnabled" : false,
+  "showCursor" : false,
+  "webcamShadowEnabled" : true,
+  "lensIntensity" : 0.3,
+  "cameraTransforms" : [
+
+  ],
+  "borderStyle" : "Solid",
+  "deviceReflectionEnabled" : false,
+  "keystrokeMaxVisibleKeys" : 3,
+  "keystrokeHoldDuration" : 1,
+  "deviceShadowEnabled" : false,
+  "recordingAudioDelay" : 0,
+  "webcamShadowOpacity" : 0.3,
+  "clickSoundVolume" : 0.05,
+  "revealFraction" : 0.08,
+  "webcamPosition" : "bottomLeft",
+  "cursorStyle" : 0,
+  "keystrokeAppearDuration" : 0.5,
+  "version" : 8,
+  "cursorFollowEnabled" : false,
+  "selectedEnvironmentImage" : "studio_cinematic.exr",
+  "fireEnabled" : false,
+  "motionBlurScreenAmount" : 0.6,
+  "cursorFollowSpringBounce" : 0,
+  "cursorSize" : 1,
+  "keystrokeDisplayEnabled" : false,
+  "environmentRotation" : 150,
+  "deviceShadowLightAzimuth" : 135,
+  "environmentTableEnabled" : false,
+  "borderWidth" : 0.01,
+  "lastModified" : "2026-12-26T18:05:44Z",
+  "webcamBorderWidth" : 0.015,
+  "bundleInfo" : {
+    "hasEmbeddedSystemAudio" : true,
+    "isIOSRecording" : false,
+    "recordingDate" : "2026-12-26T18:05:44Z",
+    "duration" : 91.93333333333334,
+    "files" : [
+      {
+        "type" : "screen",
+        "filename" : "inspiral-knowledge-discovery-story.mp4"
+      }
+    ]
+  },
+  "keystrokeAppearBounce" : 0.15,
+  "borderColor" : {
+    "x" : 1,
+    "y" : 1,
+    "z" : 1
+  },
+  "keystrokeBackgroundOpacity" : 1,
+  "cursorFollowSpringDuration" : 0.8,
+  "webcamShadowOffset" : {
+    "x" : 0,
+    "y" : -0.005
+  },
+  "effectBlocks" : [
+
+  ],
+  "videoSegments" : [
+    {
+      "sourceTakeId" : "take-1",
+      "isStillImage" : false,
+      "transitionStyle" : "cut",
+      "endTime" : 91.93333333333334,
+      "startTime" : 0,
+      "name" : "Main Segment",
+      "timelineStartTime" : 0,
+      "originalStartTime" : 0,
+      "originalEndTime" : 91.93333333333334,
+      "speed" : 1
+    }
+  ],
+  "environmentDepthOfFieldAmount" : 0.5,
+  "deviceHideNotchEnabled" : false,
+  "borderGlowEnabled" : false,
+  "keystrokePillOpacity" : 1,
+  "voicePreset" : "asRecorded",
+  "deviceShadowLightElevation" : 72,
+  "cursorVisualDelay" : 0,
+  "frameShadow" : {
+    "opacity" : 1,
+    "angle" : 90,
+    "amount" : 0.5,
+    "distance" : 1,
+    "softness" : 1
+  },
+  "webcamShape" : "square",
+  "environmentScreenLightDiffusion" : 0,
+  "projectName" : "AA4D747E-5219-4EB1-B315-9DB67E5AE89C",
+  "environmentScreenReflection" : 0,
+  "environmentTableDecor" : true,
+  "annotations" : [
+
+  ],
+  "environmentExposure" : 1,
+  "createdDate" : "2026-12-26T18:05:44Z",
+  "cursorSpringBounce" : 0.2,
+  "cropEnabled" : false,
+  "webcamBackgroundColor" : {
+    "x" : 0.09,
+    "y" : 0.11,
+    "z" : 0.16
+  },
+  "keystrokeDisappearBounce" : 0,
+  "environmentScreenLight" : 1,
+  "cropX" : 0,
+  "webcamFlipped" : false,
+  "environmentPitch" : 0,
+  "cropHeight" : 1,
+  "selectedBackgroundImage" : "",
+  "borderWidthPixels" : 4,
+  "clickRippleEnabled" : false,
+  "keystrokePosition" : "Bottom Right",
+  "caretFollowEnabled" : false,
+  "lensEnabled" : false,
+  "backgroundPadding" : 0.9,
+  "magnifyRadius" : 0.15,
+  "motionBlurCursorAmount" : 0.6,
+  "subtitleSize" : 0.08,
+  "cursorSpringEnabled" : false,
+  "cursorSpringDuration" : 0.3,
+  "motionBlurWebcamAmount" : 0.6,
+  "previewAspectRatio" : "Match Video",
+  "cameraLayouts" : [
+
+  ],
+  "cursorAutoHideEnabled" : true,
+  "deviceShadowSoftness" : 0.85,
+  "environmentStudioLights" : true,
+  "deviceFrameRect" : {
+    "height" : 1,
+    "width" : 1,
+    "x" : 0,
+    "y" : 0
+  },
+  "environmentLightingExposure" : 1,
+  "recordingAudioVolume" : 1,
+  "cursorFollowSafeZone" : 0.7,
+  "systemAudioDelay" : 0,
+  "lensRadius" : 0.1,
+  "environmentDepthOfFieldEnabled" : true,
+  "borderGradientColor2" : {
+    "x" : 0.5,
+    "y" : 0.5,
+    "z" : 1
+  },
+  "keystrokePillCornerRadius" : 0.5,
+  "backgroundCornerRadius" : 0.06,
+  "autoZoomGenerated" : false,
+  "webcamEnabled" : false,
+  "borderGradientColor1" : {
+    "x" : 1,
+    "y" : 0.5,
+    "z" : 0.5
+  },
+  "borderGlowIntensity" : 0.5,
+  "motionBlurDeviceAmount" : 0.6,
+  "systemAudioVolume" : 1,
+  "deviceReflectionStrength" : 0.35,
+  "cursorSet" : "macos",
+  "webcamBorderColor" : {
+    "x" : 1,
+    "y" : 1,
+    "z" : 1
+  },
+  "webcamShadowIntensity" : 1,
+  "keystrokeFont" : 14,
+  "webcamCustomPosition" : {
+    "x" : 0,
+    "y" : 0
+  }
+}

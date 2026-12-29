@@ -14,7 +14,7 @@ import '../../styles/use-case-hero.css';
           <a class="back-link" href="/use-cases#supply-chain">← All use cases</a>
           <p class="eyebrow">Supply Chain <span class="scope-badge">Illustrative use case</span></p>
           <h1 id="sc-title">A material is late. Can production stay on time?</h1>
-          <p>M-42 from purchase order PO-18 is late. The planner compares suppliers and routes.</p>
+          <p>A planner needs 40 more units and compares two delivery options.</p>
           <a class="text-action" href="#context">See where Inspiral fits <span aria-hidden="true">↓</span></a>
         </div>
         <figure class="question-art">
@@ -27,12 +27,12 @@ import '../../styles/use-case-hero.css';
       <div class="sc-inner sc-split">
         <div class="sc-copy">
           <p class="eyebrow">Where Inspiral helps</p>
-          <h2 id="context-title">Keep alternatives tied to requirements.</h2>
-          <p>Source requirements could be reused. Supply still needs checking.</p>
+          <h2 id="context-title">Which options meet the rules?</h2>
+          <p>Inspiral could link the required grade to approved suppliers and transport options. Stock still needs checking.</p>
         </div>
         <figure class="sources-art" aria-label="Illustrative material, supplier and transport records with their combined scope and limits">
-          <p class="art-top"><span>Source-to-context path</span><span>Illustrative records</span></p>
-          <div class="source-trio"><div class="source-node"><span>Material spec S-2</span><strong>M-42 · grade G</strong></div><div class="source-node"><span>Approved sources ASR-4</span><strong>Supplier B · M-42 grade G</strong></div><div class="source-node"><span>Handling rule HI-7</span><strong>Road or air</strong></div></div>
+          <p class="art-top"><span>Requirements in context</span><span>Illustrative records</span></p>
+          <div class="source-trio"><div class="source-node"><span>Material requirements · S-2</span><strong>M-42 · grade G</strong></div><div class="source-node"><span>Approved supplier · ASR-4</span><strong>Supplier B · M-42 grade G</strong></div><div class="source-node"><span>Permitted transport · HI-7</span><strong>Road or air</strong></div></div>
           <div class="source-join" aria-hidden="true"></div>
           <div class="context-point"><span>Eligibility in context</span><strong>Supplier B is listed for grade-G M-42; road or air is permitted.</strong><p>Supplier stock, capacity and freight booking remain unconfirmed.</p></div>
         </figure>
@@ -43,8 +43,8 @@ import '../../styles/use-case-hero.css';
       <div class="sc-inner sc-split">
         <div class="sc-copy">
           <p class="eyebrow">How the team could use it</p>
-          <h2 id="reuse-title">Compare two ways to cover the shortfall.</h2>
-          <p>Air freight only helps if the supplier can release M-42 in time.</p>
+          <h2 id="reuse-title">Which delivery could arrive in time?</h2>
+          <p>The planner compares air freight from the original supplier with road delivery from Supplier B.</p>
         </div>
         <figure class="planning-art" aria-label="Proposed planning app view comparing two unconfirmed supplier and transport paths">
           <div class="art-top"><span>Planning app view</span><span>Proposed</span></div>
@@ -59,30 +59,28 @@ import '../../styles/use-case-hero.css';
       <div class="sc-inner sc-split">
         <div class="sc-copy">
           <p class="eyebrow">ContentStudio · Illustrative supply path</p>
-          <h2 id="contentstudio-title">Turn the gap into a reviewable options report.</h2>
-          <p>From the qualified requirements, ContentStudio can develop a question about the delayed order and shape a bounded report for the planner.</p>
-          <a class="text-action" href="/contentstudio#inspiral-use-cases">More details about ContentStudio app <span aria-hidden="true">→</span></a>
+          <h2 id="contentstudio-title">List what needs confirmation.</h2>
+          <p>ContentStudio could use a knowledge cluster to outline permitted options and what the planner still needs to confirm.</p>
+          <a class="text-action" href="/contentstudio#start">Explore ContentStudio <span aria-hidden="true">→</span></a>
         </div>
         <figure class="report-art" aria-label="Illustrative path from qualified supply requirements and a delayed order to a supply options report outline">
           <div class="report-step"><small>Illustrative qualified Knowledge Cluster</small><strong>M-42 grade G · Supplier B listed for this grade · road or air permitted</strong><span>Approved source and permitted transport modes are recorded; stock and delivery timing are not.</span></div>
           <div class="report-connector" aria-hidden="true"></div>
           <div class="report-step report-question"><small>Question developed from the cluster</small><span>External context · PO-18 delayed · illustrative 40-unit gap</span><strong>Which supply paths, if any, could cover the gap by the need date?</strong></div>
           <div class="report-connector" aria-hidden="true"></div>
-          <div class="report-step report-editorial"><small>Illustrative editorial path</small><strong>Proposal → Opportunity → Brief</strong><span>For the supply planner · Compare paths and show what must be confirmed</span></div>
-          <div class="report-connector" aria-hidden="true"></div>
           <div class="report-output">
-            <div class="report-top"><small>Configured output</small><strong>Supply options report · Illustrative outline</strong></div>
+            <div class="report-top"><small>Proposed output</small><strong>Supply options report · Illustrative outline</strong></div>
             <p class="report-title">Covering the M-42 shortfall</p>
-            <div class="report-options">
+            <details class="report-details"><summary>Read the illustrative report</summary>          <div class="report-step report-editorial"><small>Illustrative editorial path</small><strong>Proposal → Opportunity → Brief</strong><span>For the supply planner · Compare paths and show what must be confirmed</span></div><div class="report-options">
               <div><small>Path A</small><strong>Original supplier + air</strong><p>Confirm release quantity, arrival date, booking, cost and estimated emissions.</p></div>
               <div><small>Path B</small><strong>Supplier B + road</strong><p>Confirm grade, available quantity, capacity, arrival date, cost and estimated emissions.</p></div>
             </div>
             <div class="report-decision"><small>Planner decision</small><p>Compare verified delivery dates and tradeoffs. If neither path covers the gap, replan production.</p></div>
-            <p class="report-limit">Neither option is presented as available or approved for this order.</p>
+                    <div class="next-use"><h3>Recheck the next sourcing decision</h3><p>For a later sourcing decision, the planner rechecks stock, capacity and delivery timing rather than carrying forward the earlier option.</p></div></details><p class="report-limit">Neither option is presented as available or approved for this order.</p>
           </div>
           <figcaption>Illustrative report outline. No supply options report is presented as generated or approved here.</figcaption>
         </figure>
-        <div class="next-use"><h3>Recheck the next sourcing decision</h3><p>For a later sourcing decision, the planner rechecks stock, capacity and delivery timing rather than carrying forward the earlier option.</p></div>
+
       </div>
     </section>
 
@@ -132,4 +130,32 @@ import '../../styles/use-case-hero.css';
   @media(min-width:390px) and (max-width:520px) and (min-height:780px){.sc-reuse .planning-art{width:80%}}
   @media(min-width:901px){.sc-section{min-height:min(800px,calc(100svh - 3.75rem));display:flex;align-items:center}.sc-section>.sc-inner{width:min(calc(100% - 2 * var(--page-gutter)),81rem)}.sc-page h1{font-size:clamp(48px,5.2vw,76px)}.sc-page h2{font-size:clamp(36px,3.65vw,52px)}}
   @media(min-width:901px) and (max-height:800px){.sc-section{padding-block:2rem}.sc-hero{min-height:calc(100svh - 5.25rem)}}
+
+  .sc-page{container-type:inline-size}
+  .report-details summary{cursor:pointer;min-height:44px;padding-block:.6rem;font-weight:600;color:#1f6b5e}
+  .report-details .report-editorial{margin-block:.7rem}
+  .sc-contentstudio .sc-split:has(details[open]){align-items:start}
+  .sc-page .text-action{max-width:100%;flex-wrap:wrap}
+  .sc-page :is(a,summary):focus-visible{outline:3px solid #196396;outline-offset:4px}
+  @container(max-width:58rem){
+    .sc-page .sc-split{grid-template-columns:minmax(0,1fr);gap:1.5rem}
+    .sc-copy{max-width:none}
+    .sc-page :is(.sources-art,.planning-art,.report-art){width:100%;max-width:40rem;margin-inline:auto;min-width:0;box-sizing:border-box}
+    .sc-page :is(.source-trio,.report-options){grid-template-columns:minmax(0,1fr)}
+    .sc-page .report-top{display:block}
+    .sc-page .planning-question{max-width:100%;overflow-wrap:anywhere;box-sizing:border-box}
+    .sc-page .option-row>div{min-width:0;overflow-wrap:anywhere}
+    .sc-page .compare-line{display:grid;grid-template-columns:1fr}
+    .sc-page .source-join::before{display:none}
+    .sc-page .sc-hero .back-link{position:static;display:block;text-align:left;margin-bottom:1rem}
+  }
+  @container(max-width:14rem){
+    #main.sc-page .sc-context .sources-art{padding:.3rem!important}
+    #main.sc-page .sc-context .source-node{padding:.25rem!important}
+
+    #main.sc-page .planning-art{padding:.35rem!important}
+    #main.sc-page .planning-answer{padding:.25rem!important}
+    .sc-page .option-row{display:grid;grid-template-columns:1fr;gap:.3rem}
+    .sc-page .planning-question{padding:.4rem}
+  }
 </style>

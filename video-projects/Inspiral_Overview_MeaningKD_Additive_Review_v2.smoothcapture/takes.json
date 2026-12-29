@@ -1,0 +1,86 @@
+{
+  "version" : 1,
+  "takes" : [
+    {
+      "transcriptFileName" : "transcript.json",
+      "id" : "take-1",
+      "name" : "inspiral-overview-full-story",
+      "createdDate" : "2026-12-26T17:46:44Z",
+      "relativePath" : "",
+      "bundleInfo" : {
+        "duration" : 168.33333333333334,
+        "isIOSRecording" : false,
+        "files" : [
+          {
+            "filename" : "inspiral-overview-full-story.mp4",
+            "type" : "screen"
+          }
+        ],
+        "recordingDate" : "2026-12-26T17:46:44Z",
+        "hasEmbeddedSystemAudio" : true
+      },
+      "settingsFileName" : "take-settings.json"
+    },
+    {
+      "transcriptFileName" : "transcript.json",
+      "id" : "take-FF2AC396-3ABE-4A1D-B628-EF21F17E3FEB",
+      "name" : "Meaning live proof after illustration",
+      "createdDate" : "2026-12-26T18:44:06Z",
+      "relativePath" : "Takes\/take-FF2AC396-3ABE-4A1D-B628-EF21F17E3FEB",
+      "bundleInfo" : {
+        "duration" : 7,
+        "isIOSRecording" : false,
+        "files" : [
+          {
+            "filename" : "Meaning_Proof_7s.mp4",
+            "type" : "screen"
+          }
+        ],
+        "recordingDate" : "2026-12-26T18:44:06Z",
+        "hasEmbeddedSystemAudio" : true
+      },
+      "settingsFileName" : "take-settings.json"
+    },
+    {
+      "transcriptFileName" : "transcript.json",
+      "id" : "take-47386B64-96E9-4520-8267-D163FB8E3DC5",
+      "name" : "Knowledge Discovery live network after illustration",
+      "createdDate" : "2026-12-26T18:44:06Z",
+      "relativePath" : "Takes\/take-47386B64-96E9-4520-8267-D163FB8E3DC5",
+      "bundleInfo" : {
+        "duration" : 3.4,
+        "isIOSRecording" : false,
+        "files" : [
+          {
+            "filename" : "KD_Network_3p4s.mp4",
+            "type" : "screen"
+          }
+        ],
+        "recordingDate" : "2026-12-26T18:44:06Z",
+        "hasEmbeddedSystemAudio" : true
+      },
+      "settingsFileName" : "take-settings.json"
+    },
+    {
+      "transcriptFileName" : "transcript.json",
+      "id" : "take-8B725969-EC93-4E89-8A34-1BEEB1C5F537",
+      "name" : "Knowledge Discovery qualified relationship proof",
+      "createdDate" : "2026-12-26T18:44:06Z",
+      "relativePath" : "Takes\/take-8B725969-EC93-4E89-8A34-1BEEB1C5F537",
+      "bundleInfo" : {
+        "duration" : 3.6,
+        "isIOSRecording" : false,
+        "files" : [
+          {
+            "filename" : "KD_Relationship_3p6s.mp4",
+            "type" : "screen"
+          }
+        ],
+        "recordingDate" : "2026-12-26T18:44:06Z",
+        "hasEmbeddedSystemAudio" : true
+      },
+      "settingsFileName" : "take-settings.json"
+    }
+  ],
+  "selectedTakeId" : "take-1"
+}

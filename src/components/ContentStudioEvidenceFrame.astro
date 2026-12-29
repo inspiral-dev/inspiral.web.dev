@@ -1,0 +1,14 @@
+---
+const { item, id } = Astro.props;
+const [left, top, width, height, sourceWidth] = item.crop;
+const crop = {
+  aspectRatio: `${width} / ${height}`,
+  '--image-width': `${100 * sourceWidth / width}%`,
+  '--left': `${-100 * left / width}%`,
+  '--top': `${-100 * top / height}%`,
+};
+---
+<figure class="evidence-frame" id={id} tabindex="0" role="button" aria-label={`Open evidence: ${item.caption}`} data-region={item.region?.join(' ')}>
+  <div class="evidence-frame-window" style={crop}><img src={item.src} alt={item.alt} loading="eager" draggable="false" /></div>
+  <figcaption class="evidence-frame-caption">{item.caption}</figcaption>
+</figure>

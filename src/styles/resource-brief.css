@@ -1,0 +1,15 @@
+.brief-page.resource-brief {
+  width: min(92%, var(--content-max));
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 640px) {
+  body:has(> .resource-brief) .site-header { padding-inline: 4vw; gap: 2vw; }
+  body:has(> .resource-brief) .site-header .wordmark { font-size: min(2rem, 8vw); gap: 2vw; }
+  body:has(> .resource-brief) .site-header .wordmark-icon { width: min(3.5rem, 14vw); height: auto; }
+  body:has(> .resource-brief) .menu-toggle { flex: none; min-width: 44px; }
+  body:has(> .resource-brief) .site-footer--global { width: 92%; overflow-wrap: anywhere; }
+  body:has(> .resource-brief) .site-footer-brand { min-width: 0; }
+  body:has(> .resource-brief) .site-footer-brand .wordmark { font-size: min(2rem, 8vw); gap: 2vw; }
+  body:has(> .resource-brief) .site-footer-brand .wordmark-icon { width: min(3rem, 14vw); height: auto; }
+}

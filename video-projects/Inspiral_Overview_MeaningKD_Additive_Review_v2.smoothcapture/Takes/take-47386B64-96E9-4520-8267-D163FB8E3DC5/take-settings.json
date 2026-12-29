@@ -1,0 +1,35 @@
+{
+  "cursorSize" : 1,
+  "cropHeight" : 1,
+  "cropY" : 0,
+  "systemDelay" : 0,
+  "cropX" : 0,
+  "cursorStyle" : 0,
+  "environmentTableDecor" : true,
+  "micDelay" : 0,
+  "cropWidth" : 1,
+  "backgroundPadding" : 0.9,
+  "cropEnabled" : false,
+  "deviceFrameRect" : {
+    "height" : 1,
+    "x" : 0,
+    "width" : 1,
+    "y" : 0
+  },
+  "revealFraction" : 0.08,
+  "environmentTableEnabled" : false,
+  "selectedBackgroundImage" : "",
+  "previewAspectRatio" : "Match Video",
+  "backgroundCornerRadius" : 0.06,
+  "frameShadow" : {
+    "opacity" : 1,
+    "angle" : 90,
+    "amount" : 0.5,
+    "distance" : 1,
+    "softness" : 1
+  },
+  "showCursor" : false,
+  "micVolume" : 1,
+  "systemVolume" : 1,
+  "cursorSet" : "macos"
+}

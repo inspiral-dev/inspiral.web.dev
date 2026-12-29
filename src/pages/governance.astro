@@ -79,7 +79,7 @@ const domains = [
           <h2 id="standards-title">Nine standards guide the work.</h2>
         </div>
         <div class="art">
-          <p class="linkage"><b>Can this task spend more?</b> AI FinOps checks the <a href="#operations">spending limit</a>. Human–AI Accountability defines who can approve more.</p>
+          <p class="linkage">AI FinOps checks the <a href="#operations">spending limit</a>. Human–AI Accountability defines who can raise it.</p>
           <div class="rail">
             <details class="std">
               <summary><b>Knowledge</b><span>Organizational Memory &amp; Reuse</span><span>Quality &amp; Qualification</span><span>Lineage &amp; Traceability</span>
@@ -112,7 +112,7 @@ const domains = [
           <div class="ey">Data &amp; Knowledge Governance
           </div>
           <h2 id="knowledge-title">Keep the evidence with the claim.</h2>
-          <p>Trace a claim to its source and see when it applies.</p>
+          <p>Readers can check when a claim applies.</p>
         </div>
         <div class="art">
           <div class="paper"><small><i class="glyph"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3h10l5 5v13H5zM14 3v6h6M8 13h9M8 17h6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.55"/></svg></i> Source · Organizational Memory</small>
@@ -121,7 +121,7 @@ const domains = [
           <div class="paper second"><small>Validated meaning · Problem</small>
             <p>Records can survive even as their context becomes scattered.</p>
           </div>
-          <div class="pair relation"><b>Organizational<br />Memory</b><em>addresses →</em><b>Loss of<br />context</b>
+          <div class="pair relation"><b>Organizational<br />Memory</b><em>addresses</em><b>Loss of<br />context</b>
           </div><svg class="fork rev" viewBox="0 0 320 25" preserveAspectRatio="none" aria-hidden="true"><path d="M160 0v5 Q160 12 151 12H90Q80 12 80 22v3M160 5Q160 12 169 12H230Q240 12 240 22v3" stroke="#578b80" stroke-width="1.5" fill="none"/></svg>
           <div class="bar"><small>Knowledge cluster · Qualified for Explain</small>
             <p>Preserving context <mark>can help</mark> people interpret records. Judgment still matters.</p>
@@ -142,7 +142,7 @@ const domains = [
           <div class="ey">AI Governance — Bounded AI
           </div>
           <h2 id="bounded-ai-title">Give AI a defined task.</h2>
-          <p>For a Meaning task, Inspiral sets the limits and checks what the agent returns.</p>
+          <p>Inspiral defines what AI may use, do and return.</p>
         </div>
         <div class="art">
           <div class="center"><small>Inputs</small>
@@ -253,16 +253,16 @@ const domains = [
           <div class="ey">Risk, Compliance &amp; Assurance
           </div>
           <h2 id="evidence-title">Inspect the evidence behind AI work.</h2>
-          <p>Inspiral records what happened. ShiftBy assesses risk by checking which controls ran, what they flagged and what still needs review.</p>
+          <p>ShiftBy uses Inspiral’s records to see which controls ran and what they flagged.</p>
         </div>
         <div class="art">
           <div class="panel">
             <small><a href="/shared-operations/#run-record">Recorded run · Bounded AI · Meaning</a></small>
-            <div class="metric"><strong>Processing complete</strong></div>
-            <p>Findings went to the Inbox. This record does not show whether reviewers resolved them.</p>
+            <div class="metric"><strong>74 findings sent for review</strong></div>
+            <p>Processing finished. The record does not show whether reviewers resolved the findings.</p>
             <details>
               <summary>Inspect run totals</summary>
-              <p>591 of 591 objects processed. 74 findings sent for review.</p>
+              <p>Inspiral processed 591 of 591 objects and sent 74 findings to the Inbox.</p>
             </details>
           </div>
           <div class="evidence-summary">
@@ -376,6 +376,12 @@ const domains = [
   .second p,.bar p { margin-top:5px; font-weight:500; color:#203833}
   .relation { grid-template-columns:1fr auto .85fr; align-items:center; gap:5px; margin-top:17px}
   .relation em { font-style:normal; font-size:.84em; color:var(--t); font-weight:700}
+  .relation em::after { content:" →" }
+  .art { container-type:inline-size }
+  @container (max-width: 18em) {
+    .pair.relation { grid-template-columns:1fr; text-align:center; gap:0 }
+    .relation em::after { content:" ↓" }
+  }
   @media (max-width:480px) {
     #knowledge .wrap { gap:18px }
     #knowledge .paper { padding-block:10px }
@@ -424,6 +430,11 @@ const domains = [
   .coord { margin:12px 0; padding:15px 10px 10px; border:1.5px solid var(--t); border-radius:16px; text-align:center; background:#e9f3ef}
   .coord p { margin:4px 0 13px}
   .checks { display:grid; grid-template-columns:1fr 1fr; gap:8px}
+  @container (max-width: 16em) {
+    .split,.duo,.checks { grid-template-columns:minmax(0,1fr) }
+    .split>div+div { border-left:0; border-top:1px solid var(--l); margin-top:8px; padding-top:8px }
+    .fork:not(.rev) { display:none }
+  }
   .unit { padding:12px 6px}
   .unit b { display:block; margin:5px auto}
   .panel { background:white; border:1px solid var(--l); color:var(--ink)}
@@ -434,6 +445,9 @@ const domains = [
   .panel .note { text-align:left; font-weight:400}
   #faq details { margin:0}
   #faq h2 { margin-bottom:1rem}
+  @media (max-width: 480px) {
+    #faq h2:not([id]) { font-size:min(2rem, 16vw) }
+  }
   @media(min-width:54rem) {
   .wrap { grid-template-columns: .92fr 1.08fr; column-gap:7%; min-height:min(75svh,46rem)}
   #start .wrap { min-height:min(82svh,50rem)}

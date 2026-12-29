@@ -13,8 +13,8 @@ import '../../styles/use-case-hero.css';
         <div class="cyber-copy">
           <a class="back-link" href="/use-cases#cybersecurity">← All use cases</a>
           <p class="eyebrow">Cybersecurity <span class="scope-badge">Illustrative use case</span></p>
-          <h1 id="cyber-title">New partner portal. Which security requirements apply?</h1>
-          <p>The team proposes partner access to customer order records.</p>
+          <h1 id="cyber-title">Can partners see customer orders?</h1>
+          <p>A security architect checks the access rules for a proposed partner portal.</p>
           <a class="text-action" href="#context">See where Inspiral fits <span aria-hidden="true">↓</span></a>
         </div>
         <figure class="design-art">
@@ -27,15 +27,15 @@ import '../../styles/use-case-hero.css';
       <div class="cyber-inner cyber-split">
         <div class="cyber-copy">
           <p class="eyebrow">Where Inspiral helps</p>
-          <h2 id="context-title">Keep requirements tied to their scope.</h2>
-          <p>Inspiral could retain each rule with its source and scope.</p>
+          <h2 id="context-title">Does the old exception apply?</h2>
+          <p>Inspiral could show that the earlier exception covered an internal service only.</p>
         </div>
         <figure class="sources-art" aria-label="Two requirements to check for partner access, and an earlier exception limited to an internal service">
           <p class="art-top"><span>Rules with their scope</span><span>Illustrative records</span></p>
           <div class="source-group">
             <p class="source-label">Requirements to check</p>
-            <div class="source-row"><span>DC-2 · v2</span><strong>Approved purpose + scope</strong></div>
-            <div class="source-row"><span>AS-4 · v3</span><strong>Named identity + audit</strong></div>
+            <div class="source-row"><span>DC-2 · v2</span><strong>Which records partners may access</strong></div>
+            <div class="source-row"><span>AS-4 · v3</span><strong>Who signs in and how access is recorded</strong></div>
           </div>
           <div class="source-boundary">
             <div class="source-row"><span>SR-8 · v1</span><strong>Earlier exception · internal service only</strong></div>
@@ -49,8 +49,8 @@ import '../../styles/use-case-hero.css';
       <div class="cyber-inner cyber-split">
         <div class="cyber-copy">
           <p class="eyebrow">How the team could use it</p>
-          <h2 id="review-title">Request evidence for partner access.</h2>
-          <p>A review app could link each rule to evidence the architect needs.</p>
+          <h2 id="review-title">Who can see which orders?</h2>
+          <p>A review app could show which roles, sign-in checks and access logs the architect needs to verify.</p>
         </div>
         <figure class="review-art" aria-label="Proposed review view showing partner access, relevant source rules and evidence for the architect to check">
           <div class="art-top"><span>Partner access review</span><span>Proposed</span></div>
@@ -70,30 +70,28 @@ import '../../styles/use-case-hero.css';
       <div class="cyber-inner cyber-split">
         <div class="cyber-copy">
           <p class="eyebrow">ContentStudio · Illustrative security path</p>
-          <h2 id="contentstudio-title">Turn scoped rules into an assessment.</h2>
-          <p>A qualified Knowledge Cluster could surface what the architect must establish for partner access. ContentStudio could shape a source-grounded assessment for that review.</p>
-          <a class="text-action" href="/contentstudio#inspiral-use-cases">More details about ContentStudio app <span aria-hidden="true">→</span></a>
+          <h2 id="contentstudio-title">Prepare a security brief.</h2>
+          <p>ContentStudio could use a knowledge cluster to outline the evidence needed for a security review.</p>
+          <a class="text-action" href="/contentstudio#start">Explore ContentStudio <span aria-hidden="true">→</span></a>
         </div>
         <figure class="brief-art" aria-label="Illustrative ContentStudio path from scoped security rules and a proposed partner portal to an architect assessment">
           <div class="brief-step"><small>Illustrative qualified Knowledge Cluster</small><strong>DC-2 purpose and scope · AS-4 identity and audit</strong><span>SR-8 is an earlier internal-service exception; it does not extend to this portal.</span></div>
           <div class="brief-connector" aria-hidden="true"></div>
           <div class="brief-step brief-question"><small>Question developed from the cluster</small><span>External context · proposed partner portal · customer order records</span><strong>What evidence is needed before partner access can be approved?</strong></div>
           <div class="brief-connector" aria-hidden="true"></div>
-          <div class="brief-step brief-editorial"><small>Illustrative editorial path</small><strong>Proposal → Opportunity → Brief</strong><span>For the security architect · Identify required evidence and the exception boundary</span></div>
-          <div class="brief-connector" aria-hidden="true"></div>
           <div class="brief-output">
-            <div class="brief-top"><small>Configured output</small><strong>Partner access assessment · Illustrative outline</strong></div>
+            <div class="brief-top"><small>Proposed output</small><strong>Partner access assessment · Illustrative outline</strong></div>
             <p class="brief-title">Reviewing the proposed portal</p>
-            <div class="brief-evidence">
+            <details class="assessment-details"><summary>Read the illustrative assessment</summary>          <div class="brief-step brief-editorial"><small>Illustrative editorial path</small><strong>Proposal → Opportunity → Brief</strong><span>For the security architect · Identify required evidence and the exception boundary</span></div><div class="brief-evidence">
               <div><small>DC-2 · Purpose and scope</small><p>Request the approved purpose and which partner roles may see which order records.</p></div>
               <div><small>AS-4 · Identity and audit</small><p>Request named partner identities, the sign-in design, and evidence that order-record access can be audited.</p></div>
               <div class="brief-boundary"><small>SR-8 · Earlier exception</small><p>Record why its internal-service scope does not authorize this partner portal.</p></div>
             </div>
-            <p class="brief-limit">The architect must review the evidence. This outline does not approve partner access.</p>
+                    <div class="next-use"><h3>Carry the evidence into architecture review</h3><p>A security architect carries the scoped requirements into the portal architecture review, where the responsible owner must approve access before use.</p></div></details><p class="brief-limit">The architect must review the evidence. This outline does not approve partner access.</p>
           </div>
           <figcaption>Illustrative assessment outline. No security assessment is presented as generated or approved here.</figcaption>
         </figure>
-        <div class="next-use"><h3>Carry the evidence into architecture review</h3><p>A security architect carries the scoped requirements into the portal architecture review, where the responsible owner must approve access before use.</p></div>
+
       </div>
     </section>
 
@@ -177,4 +175,26 @@ import '../../styles/use-case-hero.css';
   }
   @media(min-width:801px){.cyber-section{min-height:min(clamp(626px,calc(87vw - 70px),800px),calc(100svh - 3.75rem));display:flex;align-items:center}.cyber-section>.cyber-inner{width:min(calc(100% - 2 * var(--page-gutter)),81rem)}.cyber-page h1{font-size:clamp(48px,5.2vw,76px)}.cyber-page h2{font-size:clamp(36px,3.65vw,52px)}}
   @media(min-width:801px) and (max-height:800px){.cyber-section{padding-block:2rem}.cyber-hero{min-height:calc(100svh - 5.25rem)}}
+
+  .cyber-page{container-type:inline-size}
+  .assessment-details summary{cursor:pointer;min-height:44px;padding-block:.65rem;color:#1f6b5e;font-weight:600}
+  .assessment-details .brief-editorial{margin-block:.7rem}
+  .cyber-contentstudio .cyber-split:has(details[open]){align-items:start}
+  .cyber-page .text-action{max-width:100%;flex-wrap:wrap}
+  .cyber-page :is(a,summary):focus-visible{outline:3px solid #196396;outline-offset:4px}
+  @container(max-width:58rem){
+    .cyber-page .cyber-split{grid-template-columns:minmax(0,1fr);gap:1.5rem}
+    .cyber-copy{max-width:none}
+    .cyber-page :is(.sources-art,.review-art,.brief-art){width:100%;max-width:40rem;margin-inline:auto;min-width:0;box-sizing:border-box}
+    .cyber-page .brief-evidence{grid-template-columns:minmax(0,1fr)}
+    .cyber-page .brief-top{display:block}
+    .cyber-page .proposed-access{max-width:100%;box-sizing:border-box;overflow-wrap:anywhere}
+    .cyber-page .review-check{display:grid;grid-template-columns:1fr}
+    .cyber-page .cyber-hero .back-link{position:static;display:block;text-align:left;margin-bottom:1rem}
+  }
+  @container(max-width:14rem){
+    #main.cyber-page :is(.sources-art,.review-art){padding:.35rem!important}
+    #main.cyber-page :is(.source-group,.source-boundary,.review-result){padding:.25rem!important}
+    .cyber-page :is(.source-row,.rule-line){display:grid;grid-template-columns:minmax(0,1fr);gap:.3rem}
+  }
 </style>

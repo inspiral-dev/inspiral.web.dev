@@ -1,151 +1,1389 @@
 ---
-import MobileFaq from './MobileFaq.astro';
 import SiteLayout from '../layouts/SiteLayout.astro';
-import { recordContext as example } from './record-context';
-const captures = [
-  ['cluster-list-light', 850, 775, 'Cluster list with the third row selected'],
-  ['selected-cluster-row', 811, 169, 'Accepted AI assistance cluster'],
-
-  ['03-path', 1036, 100, 'Capability has Claim path'],
-  ['03-capability', 1280, 310, 'Capability definition'],
-  ['02-claim', 1280, 326, 'Claim from passage 6'],
-] as const;
-const asset = '/knowledge-discovery-assets';
-const clusterTitle = 'Possible AI assistance with Organizational Memory under continuing human or organizational authority';
 ---
-<SiteLayout title="Knowledge Discovery — Inspiral" description="Discover what connected business meanings support. Explore a selected cluster, trace its sources and inspect its qualifications." currentPage="knowledge-discovery">
-<div class="kd-page capability-page"><main id="main" class="kd-main research-story">
-<section class="capability-section kd-hero" aria-labelledby="kd-title">
-  <div>
-    <small>Knowledge Discovery</small>
-    <h1 id="kd-title">Research how meanings connect.</h1>
-    <p>AI agents investigate how Organizational Memory can help recover lost context.</p>
-    <a class="story-button" href="#recorded-finding">Follow the evidence ↓</a>
-  </div>
-  <figure class="cluster-art">
-    <figcaption>From two meanings to a knowledge cluster</figcaption>
-    <div class="cluster-scene">
-      <div class="cluster-inputs">
-        <div>
-          <svg width="38" height="34" viewBox="0 0 38 34" fill="none" stroke="#3474a6" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
-            <path d="m2 10 17-8 17 8-17 8Z" fill="#e2effb"/><path d="m2 17 17 8 17-8M2 24l17 8 17-8"/>
-          </svg>
-          <small>Capability</small><strong>Organizational Memory</strong>
-        </div>
-        <div>
-          <svg width="38" height="34" viewBox="0 0 38 34" fill="none" stroke="#865ba0" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
-            <path d="M13 14l-7 7a6 6 0 0 0 9 9l7-7M16 11l7-7a6 6 0 0 1 9 9l-7 7M6 7l4 4M15 2v4M28 24l4 4M23 28v4"/>
-          </svg>
-          <small>Problem</small><strong>Loss of context</strong>
-        </div>
-      </div>
-      <div class="cluster-join">
-        <svg viewBox="0 0 360 70" preserveAspectRatio="none" aria-hidden="true">
-          <path d="M80 0C80 60 180 35 180 70M280 0C280 60 180 35 180 70" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="5 4"/>
-        </svg>
-        <span>addresses →</span>
-      </div>
-      <div class="cluster-output">
-        <svg width="38" height="36" viewBox="0 0 38 36" fill="#fff" stroke="#21695e" stroke-width="2" aria-hidden="true">
-          <path d="M19 6 6 27h26Z"/><circle cx="19" cy="6" r="5" fill="#b5dbd0"/><circle cx="6" cy="27" r="5" fill="#c2ddf9"/><circle cx="32" cy="27" r="5" fill="#dfd2f0"/>
-        </svg>
-        <span>Knowledge cluster<small>Explain · Accepted</small></span>
-      </div>
+
+<SiteLayout title="Knowledge Discovery — Inspiral" description="Trace how source-grounded business meanings become qualified knowledge clusters." currentPage="knowledge-discovery">
+  <main id="main" class="knowledge-discovery-v3">
+
+    <section id="view-1">
+    <article><small>01 / Knowledge Discovery</small>
+    <h1>Discover how business meanings <em>connect.</em></h1>
+    <p>Inspiral investigates relationships between validated business meanings and brings supported findings together in knowledge clusters.</p><a href="#view-2">See how knowledge is discovered ↓</a></article>
+    <div class="proof">
+    <figure>
+    <div class="focus" role="group" aria-label="Network views">
+<button aria-pressed="true">Overview</button>
+<button aria-pressed="false">Organizational Memory</button>
+<button aria-pressed="false">Bounded AI</button>
+<button aria-pressed="false">Human AI Accountability</button>
+</div><button class="shot" aria-label="Enlarge Network of Organizational Memory, Bounded AI and Human AI Accountability" style="aspect-ratio:2410/1491"><img style="width:121.82572614107883%;left:-8.879668049792532%;top:-28.23608316566063%" src="/knowledge-discovery-v3/network.png" alt="Network of Organizational Memory, Bounded AI and Human AI Accountability"></button>
+    <figcaption>Three capabilities in the Inspiral network. Select a view to inspect its clusters.</figcaption><button class="open">View full screen ↗</button></figure></div>
+    </section>
+    <section id="view-2">
+    <article><small>02 / From Meaning</small>
+    <h2>How do we connect <em>what we know?</em></h2><h3 style="font-size:1.1em;line-height:1.3;color:#0a685e;margin:.8em 0 0">Example · Why did we change suppliers?</h3>
+    <p>One buyer recalls late deliveries. Another has an email about pricing.</p>
+    <p>Inspiral investigates which business meanings are connected and whether the evidence supports those connections.</p></article>
+    <div class="proof">
+    <figure><button class="shot" aria-label="Enlarge Passage 2 and the Problem about dispersed context" style="aspect-ratio:681/455"><img style="width:105.43318649045521%;left:-2.790014684287812%;top:-81.0989010989011%" src="/knowledge-discovery-v3/problem.png" alt="Passage 2 and the Problem about dispersed context"></button>
+    <figcaption>Meaning lineage · Passage 2, “Why this capability matters”</figcaption><button class="open">View full screen ↗</button></figure>
+    <details><summary>Read the Problem as text</summary>
+    <p>The meaning that makes organizational records usable is often dispersed across people, informal conversations, workarounds, systems and historical experience rather than preserved with the records.</p></details></div>
+    </section>
+    <section id="view-3">
+    <article><small>03 / Discovery purpose</small>
+    <h2>What should discovery <em>explain?</em></h2>
+    <p>How can a team recover the reasons behind a supplier change?</p></article>
+    <div class="proof">
+    <figure><button class="shot" aria-label="Enlarge Organizational Memory and its Explain purpose" style="aspect-ratio:445/225"><img style="width:661.5730337078652%;left:-79.7752808988764%;top:-197.33333333333334%" src="/knowledge-discovery-v3/purpose.png" alt="Organizational Memory and its Explain purpose"></button>
+    <figcaption>“Explain” guides which connections Inspiral investigates.</figcaption><button class="open">View full screen ↗</button></figure></div>
+    </section>
+    <section id="view-4">
+    <article><small>04 / Relationship discovery</small>
+    <h2>Could Organizational Memory <em>help recover lost context?</em></h2>
+    <p>Inspiral uses the discovery purpose to narrow the search and identify business meanings that may be related.</p></article>
+    <div class="proof">
+    <aside><small>Candidate relationship</small>
+    <div class="node"><small>Capability</small>Organizational Memory</div>
+    <div class="link">Could this address the problem?</div>
+    <div class="node end"><small>Problem</small>Dispersed context behind records</div>
+    <p>Each proposed relationship requires supporting evidence.</p></aside>
+    <details><summary>How are candidates selected?</summary>
+    <p>The catalogue allows a capability to address a Problem. The rules for Explain determine whether Discovery can follow that direction. Inspiral ranks eligible meanings from the selected source by similarity.</p></details></div>
+    </section>
+    <section id="view-5">
+    <article><small>05 / Relationship assessment</small>
+    <h2>Does the evidence <em>support this connection?</em></h2>
+    <p>AI checks whether the source passages support the proposed connection.</p></article>
+    <div class="proof">
+    <aside><small>Recorded relationship · Explain</small>
+    <div class="row"><b>Problem · Passage 2</b>“Records may remain while meaning fades.”</div>
+    <div class="row"><b>Capability · Definition</b>Organizational Memory helps preserve, connect and recover significant context.</div>
+    <div class="verdict">
+      <small>✓ Supported relationship</small>
+      <strong>Organizational Memory addresses the risk of losing context when information is scattered.</strong>
     </div>
-  </figure>
-</section>
-<section class="capability-section" id="recorded-finding" aria-labelledby="kd-finding-title">
-  <div>
-    <h2 id="kd-finding-title">What the connection explains.</h2>
-    <p>Discovery checks what the source supports and where the evidence ends.</p>
+    <details><summary>What if the evidence is unclear?</summary>
+    <p>Unsupported and unresolved relationships cannot extend a path. Competing interpretations remain available for review.</p></details></aside></div>
+    </section>
+    <section id="view-6">
+    <article><small>06 / Knowledge paths</small>
+    <h2>How far can discovery <em>follow a connection?</em></h2>
+    <p>Inspiral follows a confirmed relationship from one business meaning to another. It can investigate further connections when the purpose allows.</p></article>
+    <div class="proof">
+    <aside><small>Recorded knowledge path · Explain</small>
+    <ol class="confirmed-path">
+      <li><small>Capability</small>Organizational Memory
+        <span class="path-label">Addresses</span>
+      </li>
+      <li><small>Problem</small>Dispersed context behind records</li>
+    </ol>
+    <p>Two business meanings, connected by one confirmed relationship.</p></aside>
+    <details><summary>How does discovery continue?</summary>
+    <p>Inspiral verifies each saved relationship before following it. From the next meaning, it can investigate another connection allowed by the discovery purpose.</p>
+    <figure><button class="shot" aria-label="Enlarge Organizational Memory discovery status, 1 of 16 scopes processed and 15 retained for future discovery" style="aspect-ratio:831/123"><img style="width:109.50661853188929%;left:-9.50661853188929%;top:-563.4146341463414%" src="/knowledge-discovery-v3/workflow.png" alt="Organizational Memory discovery status, 1 of 16 scopes processed and 15 retained for future discovery"></button>
+    <figcaption>A separate Organizational Memory run.</figcaption><button class="open">View full screen ↗</button></figure>
+    <div class="stats"><div><strong>1 of 16</strong> scopes processed</div><div><strong>15</strong> retained for later</div></div>
+    <p>A scope defines which meanings and relationships Inspiral can investigate at a point on a path. The 15 remaining scopes are available for later investigation. Each may or may not yield a qualified path.</p></details></div>
+    </section>
+    <section id="view-7">
+    <article><small>07 / Path qualification</small>
+    <h2>What can the evidence <em>explain?</em></h2>
+    <p>AI evaluates whether the connected meanings support an explanation, including its conditions and limitations.</p></article>
+    <div class="proof">
+    <aside><small>Organizational Memory · Explain</small>
+    <div class="row"><b>Supported</b>Preserved context can help explain a decision.</div>
+    <div class="row"><b>Conditions</b>What to preserve depends on the significance, sensitivity and likely future use.</div>
+    <div class="row"><b>Beyond the evidence</b>The evidence does not establish that late deliveries caused the supplier change.</div><strong class="status">✓ Qualified for Explain</strong></aside></div>
+    </section>
+    <section id="view-8">
+    <article><small>08 / Knowledge clusters</small>
+    <h2>What makes knowledge <em>reusable?</em></h2>
+    <p>Inspiral brings a qualified path, its explanation, conditions and supporting evidence together in a knowledge cluster.</p></article>
+    <div class="proof">
+    <aside><small>Organizational Memory · Knowledge cluster</small>
+    <div class="row"><b>What it explains</b>Preserving context can help future teams understand earlier decisions.</div>
+    <div class="row"><b>Relationship</b>Organizational Memory → ADDRESSES → Dispersed context behind records</div>
+    <div class="row"><b>Origin of the Problem</b>Organizational Memory · Passage 2</div>
+    <details><summary>Read the recorded explanation</summary><blockquote>“It helps capture, preserve, connect and recover significant surrounding context so continuity of organizational understanding can be maintained across time and change.”</blockquote></details></aside></div>
+    <details class="evidence"><summary>Inspect the supporting evidence</summary>
+
+    <h3>Four excerpts from Organizational Memory</h3>
+
+    <div class="passages">
+    <div class="passage"><b>§1 · Governing theme</b>
+
+    <p>“It preserves connected, recoverable organizational context so understanding can survive changes in people, projects, systems, suppliers, operating conditions, and time.”</p></div>
+    <div class="passage"><b>§3.1 · Organizational problem</b>
+
+    <p>“Records may remain while meaning fades. Future teams may not recover why a practice exists, what conditions shaped it, what evidence supported it, what changed afterward, or whether material is current, superseded, provisional, disputed, incomplete, or no longer fit for use.”</p></div>
+    <div class="passage"><b>§4 · What to preserve</b>
+
+    <p>“Preservation depth should be proportionate to consequence, uncertainty, reversibility, sensitivity, and likely future reliance.”</p></div>
+    <div class="passage"><b>§5.3 · Decision authority</b>
+
+    <p>“it does not itself establish decision authority, approve decisions, or own the organization’s decision-governance process.”</p></div></div>
+
+    <h3>Recorded qualifications for Explain</h3>
+    <ul><li>Scope concerns significant organizational meaning and surrounding context, not retention of every artefact.</li><li>Context preservation or connection is subject to significance and proportionality; depth should reflect consequence, uncertainty, reversibility, sensitivity and likely future reliance.</li><li>The capability helps preserve and recover usable context but does not guarantee correct interpretation or complete resolution.</li><li>The connection concerns continuity and recoverability across time and change.</li><li>No particular actor attribution or organization-specific implementation is asserted.</li></ul>
+
+    <details><summary>Cluster and relationship IDs</summary>
+
+    <p>Cluster <code>8D7F2412-126B-4592-B820-7FDCD858C4D6</code></p>
+
+    <p>Relationship <code>D76FFE5B-5FD2-4C34-8746-6692E8F92E80</code></p></details>
+    <a href="#view-2">Return to the original Problem ↑</a></details>
+    <details><summary>How does qualified knowledge become searchable?</summary>
+    <p>Inspiral checks the summary against the accepted explanation, then verifies the saved cluster against the graph and operational record. Publication makes the qualified path searchable.</p>
+    <div class="checks">
+    <figure><button class="shot" aria-label="Enlarge path qualification, clustering and confirmation" style="aspect-ratio:425/374"><img style="width:214.11764705882354%;left:-9.647058823529411%;top:-219.7860962566845%" src="/knowledge-discovery-v3/workflow.png" alt="path qualification, clustering and confirmation"></button>
+    <figcaption>The Organizational Memory run in view 06 confirmed one cluster.</figcaption><button class="open">View full screen ↗</button></figure>
+    <figure><button class="shot" aria-label="Enlarge search publication status for Human AI Accountability" style="aspect-ratio:548/219"><img style="width:261.3138686131387%;left:-4.562043795620438%;top:-548.8584474885845%" src="/knowledge-discovery-v3/publication.png" alt="search publication status for Human AI Accountability"></button>
+    <figcaption>A separate Human AI Accountability run shows the qualified path is searchable.</figcaption><button class="open">View full screen ↗</button></figure></div></details>
+    </section>
+    <section id="view-9">
+    <article><small>09 / Results and possibilities</small>
+    <h2><strong>59</strong> <em>knowledge clusters</em></h2>
+    <p>As of 29 December 2026, ShiftBy’s knowledge discovery spans three business capabilities, one purpose and a single relationship per path.</p></article>
+    <div class="proof">
+    <div class="groups" role="group" aria-label="Focus the network screenshot"><button type="button" aria-pressed="true" data-x="590" data-y="466"><strong>19</strong>Organizational Memory</button><button type="button" aria-pressed="false" data-x="2254" data-y="466"><strong>25</strong>Bounded AI</button><button type="button" aria-pressed="false" data-x="1422" data-y="1408"><strong>15</strong>Human AI Accountability</button></div>
+    <figure><button class="shot" aria-label="Enlarge Organizational Memory group in the three-source network" style="aspect-ratio:398/409"><img style="width:737.6884422110553%;left:-98.24120603015075%;top:-112.71393643031784%" src="/knowledge-discovery-v3/network.png" alt="Organizational Memory group in the three-source network"></button>
+    <figcaption>Organizational Memory · 19 clusters.</figcaption><button class="open">View full screen ↗</button></figure></div>
+    <div class="future">
+    <details><summary>How much more could discovery uncover?</summary>
+    <p>Additional sources, longer knowledge paths, other business purposes and connections across capabilities could reveal further knowledge.</p>
+    <div class="depth"><small>Observed · 1 hop · 2 nodes</small>
+    <div class="track" aria-hidden="true"><i></i><i></i></div><small>Limit · 5 hops · 6 nodes</small>
+    <div class="track" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <p>The configured limit is five hops. Each extra connection needs evidence. The whole path must still qualify.</p></div>
+    <p>These results used <b>Explain</b>. Future investigations could use <b>Diagnose</b>, <b>Decide</b> or <b>Assure</b>, start with a business problem or explore connections across clusters.</p></details></div>
+    </section>
+    <section id="view-10">
+    <article><small>10 / Knowledge in use</small>
+    <h2>Find it. <span>Ask about it.</span> <em>Create with it.</em></h2>
+    <p>People and AI agents can use the same qualified knowledge in different ways.</p></article>
+    <div class="proof">
+    <div class="uses" role="group" aria-label="Examples of reuse">
+      <button aria-pressed="true" aria-controls="use-0">Knowledge Explorer<span>Search and inspect relevant knowledge</span></button>
+      <button aria-pressed="false" aria-controls="use-1">ChatGPT<span>Ask questions and check sources</span></button>
+      <button aria-pressed="false" aria-controls="use-2">ContentStudio<span>Create content grounded in business knowledge</span></button>
+    </div>
+    <div class="example" id="use-0">
+    <figure><button class="shot" aria-label="Enlarge Knowledge Explorer query “what is the definition of bounded ai” and full ranked results" style="aspect-ratio:500/96"><img style="width:687.6%;left:-109.0%;top:-312.5%" src="/knowledge-discovery-v3/explorer.png" alt="Knowledge Explorer query “what is the definition of bounded ai” and full ranked results"></button>
+    <figcaption><strong>First of 10 results</strong>Applying Bounded AI to specialized tasks and agents according to discretion and control, rather than specialization</figcaption><button class="open">View ranked results full screen ↗</button></figure></div>
+    <div class="example" id="use-1" hidden>
+    <figure><button class="shot" aria-label="Enlarge ChatGPT cites a source and explains how an agent can judge whether a result applies" style="aspect-ratio:1106/435"><img style="width:106.69077757685352%;left:-3.3453887884267632%;top:-325.0574712643678%" src="/knowledge-discovery-v3/chatgpt.png" alt="ChatGPT cites a source and explains how an agent can judge whether a result applies"></button>
+    <figcaption>Ask a business question and check the source behind the answer.</figcaption><button class="open">View answer and source full screen ↗</button></figure></div>
+    <div class="example" id="use-2" hidden>
+    <figure><button class="shot" aria-label="Enlarge Article draft and its linked Bounded AI evidence" style="aspect-ratio:1490/143"><img style="width:231.6778523489933%;left:-14.630872483221477%;top:-164.33566433566435%" src="/knowledge-discovery-v3/article.png" alt="Article draft and its linked Bounded AI evidence"></button>
+    <figcaption>Review the article alongside its supporting evidence before approval.</figcaption><button class="open">View full screen ↗</button></figure>
+    <details><summary>Inspect the linked passage</summary>
+    <figure><button class="shot" aria-label="Enlarge Linked condition evidence for the article" style="aspect-ratio:573/169"><img style="width:602.4432809773124%;left:-390.2268760907504%;top:-786.9822485207101%" src="/knowledge-discovery-v3/article.png" alt="Linked condition evidence for the article"></button>
+    <figcaption>Bounded AI · Enterprise need and consequences</figcaption><button class="open">View full screen ↗</button></figure></details></div></div>
+    </section>
+    <section id="view-11">
+    <article><small>11 / Knowledge in context</small>
+    <h2>Use business knowledge <em>in context.</em></h2>
+    <div class="row"><b>Source-grounded</b>See what supports the answer.</div>
+    <div class="row"><b>Traceable</b>Trace the answer back to its sources.</div>
+    <div class="row"><b>Qualified</b>Understand where it applies and its limitations.</div></article>
+    <div class="proof"><img class="architecture" src="/knowledge-discovery-v3/architecture.svg" alt="Knowledge clusters connect AI agents and applications for people."></div>
+    <div class="closing">
+    <p>Assess whether the knowledge fits the task and how much confidence to place in the answer.</p><b>What happens when circumstances change?</b> <a href="/organizational-memory">Explore Organizational Memory →</a></div>
+    </section>
+<dialog aria-label="Full screenshot">
+  <nav aria-label="Image controls">
+    <button aria-label="Zoom out">−</button>
+    <button>Fit</button>
+    <button aria-label="Zoom in">+</button>
+    <button aria-keyshortcuts="R">Rotate</button>
+    <button>Close</button>
+  </nav>
+  <div id="view" tabindex="0" aria-label="Pan with arrow keys">
+    <div class="stage"><img draggable="false" alt=""></div>
   </div>
-  <div class="story-evidence">
-    <figure class="qualified-path">
-      <figcaption>{example.source}</figcaption>
-      <div class="finding">
-        <small><span class="verified" aria-hidden="true">✓</span> Supported explanation</small>
-        <strong>{example.finding}</strong>
-      </div>
-      <div class="finding-limit"><small>Limit</small>Correct interpretation still depends on judgment.</div>
-      <div class="path-nodes"><strong>Capability</strong><span>addresses →</span><strong>Problem</strong></div>
-    </figure>
-    <details>
-      <summary>Inspect the qualified path</summary>
-      <p><strong>Problem</strong> · {example.problem}</p>
-      <p><strong>Capability</strong> · Organizational Memory helps recover context as teams change.</p>
-      <p>Organizational Memory → addresses → Problem · Sufficient</p>
-      <p>For Explain, the path must give a coherent explanation, support its connections and preserve the limits of the evidence. This path was accepted. A separate check assesses whether the description preserves the finding and its limits.</p>
-      <p>Supporting sections include Governing theme, Capability identity and state model, and Why this capability matters.</p>
-      <p>Cluster · {example.cluster}</p>
-    </details>
-  </div>
-</section>
-<section class="capability-section" aria-labelledby="kd-retention-title">
-  <div>
-    <h2 id="kd-retention-title">Carry the finding into a handover.</h2>
-    <p>A new team can review the original reasons and judge whether they still apply.</p>
-    <a class="story-button" href="/organizational-memory#retained-work">Revisit this cluster →</a>
-  </div>
-  <div class="story-evidence">
-    <figure class="reuse-example">
-      <figcaption>Illustrative handover · Supplier change</figcaption>
-      <dl>
-        <div><dt>Decision</dt><dd>We changed suppliers.</dd></div>
-        <div><dt>Old note</dt><dd>The supplier missed deliveries.</dd></div>
-      </dl>
-      <strong>Do those delivery issues still apply?</strong>
-    </figure>
-    <details>
-      <summary>Another recorded cluster · AI assistance</summary>
-      <figure class="recorded-cluster">
-        <figcaption>Second example · AI assistance</figcaption>
-        <div class="mobile-claim">
-          <div class="path-nodes"><strong>Capability</strong><span>has claim →</span><strong>Claim</strong></div>
-          <strong>AI assistance under human oversight</strong>
-          <small>Explain · Accepted</small>
-        </div>
-        <a class="cluster-detail-link" href={asset + '/cluster-detail.webp'} target="_blank" rel="noopener">
-          <img src={asset + '/cluster-detail.webp'} width="1340" height="359" loading="lazy" alt={clusterTitle + '. Capability has Claim. Open full-size capture.'} />
-          <span>Open recorded capture ↗</span>
-        </a>
-      </figure>
-      <p><strong>{clusterTitle}</strong></p>
-      <p>Explain · Accepted · Sufficient</p>
-      <p>The source describes how AI may help compare and assemble context. People or the organization retain responsibility.</p>
-      <details class="kd-lineage"><summary>View cluster lineage</summary><div class="kd-detail-copy"><p>Shiftby.sg → Organizational Memory → Explain</p><p><strong>Knowledge Cluster Run</strong><br />27875359-F219-4BCC-8779-6AA0617F2074</p><p><strong>Cluster</strong><br />{clusterTitle}</p><p><strong>Meaning origins</strong><br />Capability · Capability definition<br />Claim · Passage 6</p><p>The relationship catalogue permits <strong>HAS CLAIM</strong> from Capability to Claim. Traversal rules govern which permitted connections Discovery can follow.</p><p><strong>Selected supporting passages</strong><br />2 · Capability identity and state model<br />6 · AI / agentic-AI transformation lens</p></div></details>
-      <details>
-      <summary>View qualification details</summary>
-      <p>Whole-path qualification checks interpretation support, compatibility, and whether the path meets the three Explain criteria: a coherent explanation, supported connections, and visible limits.</p>
-      <p id="kd-recorded-qualifications"><strong>Five recorded qualifications</strong></p>
-      <ol aria-labelledby="kd-recorded-qualifications">
-        <li>The assistance claim is attributed to the Organizational Memory source, not independently endorsed as effective.</li>
-        <li>AI may assist; actual deployment, successful performance, and capability attainment are not established.</li>
-        <li>The listed roles concern assistance with Organizational Memory work, not AI replacing or constituting the capability.</li>
-        <li>Human or organizational authority and responsibility remain in place; AI assistance confers no independent authority or permission for consequential action.</li>
-        <li>No specific timing is supplied.</li>
-      </ol>
-    </details>
-      <details>
-        <summary>Inspect the original captures</summary>
-        {captures.map(([file, width, height, label]) => (
-          <a class="story-capture" href={asset + '/' + file + '.webp'} target="_blank" rel="noopener">
-            <img src={asset + '/' + file + '.webp'} {width} {height} loading="lazy" decoding="async" alt={label} />
-            {label} ↗
-          </a>
-        ))}
-      </details>
-    </details>
-    <details class="kd-workflow-detail"><summary>Separate workflow capture</summary><div class="kd-evidence-scroll"><img src={`${asset}/05-workflow.webp`} width="1000" height="800" loading="lazy" alt="Separate Organizational Memory workflow showing traversal, one path qualified and one cluster confirmed." /></div><p>This recorded run qualified one path and confirmed one cluster.</p><p>It processed 0 of 162 scopes; 162 were retained for future discovery.</p><a href={`${asset}/05-workflow.webp`} target="_blank" rel="noopener">Open full-size capture</a></details>
-  </div>
-</section>
-<section class="capability-section kd-section kd-questions capability-faq" aria-labelledby="kd-faq-title">
-  <h2 id="kd-faq-title">Common questions</h2>
-  <MobileFaq>
-    <article><h3>What does a cluster tell me about its connections?</h3><p>A cluster shows what its connected meanings support for a particular purpose, under what conditions, and where the evidence stops.</p></article>
-    <article><h3>When can I reuse a cluster?</h3><p>Check whether its purpose, sources, and qualifications still fit your task.</p></article>
-    <article><h3>How does lineage help me check a relationship?</h3><p>The relationship shows how two meanings connect. Lineage lets you trace each one back to its source.</p></article>
-    <article><h3>What does Discovery research today?</h3><p>The current workflow uses Explain to research eligible meanings from one selected source. Cross-source research is a future direction.</p></article>
-  </MobileFaq>
-</section>
-</main>
-</div></SiteLayout>
+</dialog>
+
+  </main>
+  <script is:inline>
+  (() => {
+    const root = document.querySelector('.knowledge-discovery-v3');
+
+    const d = root.querySelector('dialog'),
+      v = root.querySelector('#view'),
+      stage = v.querySelector('.stage'),
+      i = v.querySelector('img');
+    let z = 1,
+      turns = 0,
+      viewportWidth,
+      viewportHeight,
+      drag,
+      origin,
+      anchor,
+      last;
+    function size(n) {
+      z = Math.min(12, Math.max(1, n));
+      if (z === 1) anchor = [...origin];
+      viewportWidth = v.clientWidth;
+      viewportHeight = v.clientHeight;
+      const { naturalWidth: w, naturalHeight: h } = i;
+      const [width, height] = turns % 2 ? [h, w] : [w, h];
+      const scale = z * Math.min(viewportWidth / width, viewportHeight / height);
+      stage.style.width = width * scale + 'px';
+      stage.style.height = height * scale + 'px';
+      i.style.width = w * scale + 'px';
+      i.style.transform = 'translate(-50%, -50%) rotate(' + turns * 90 + 'deg)';
+      v.scrollTo(
+        anchor[0] * stage.clientWidth - viewportWidth / 2,
+        anchor[1] * stage.clientHeight - viewportHeight / 2,
+      );
+      last = [v.scrollLeft, v.scrollTop];
+    }
+    root.querySelectorAll('figure .shot,figure .open').forEach(
+      (b) =>
+        (b.onclick = async () => {
+          b.focus({ preventScroll: true });
+          const a = b.closest('figure').querySelector('img'),
+            box = a.parentElement;
+          origin = [
+            (box.clientWidth / 2 - a.offsetLeft) / a.offsetWidth,
+            (box.clientHeight / 2 - a.offsetTop) / a.offsetHeight,
+          ];
+          i.src = a.src;
+          i.alt = a.alt;
+          await i.decode();
+          turns = 0;
+          d.showModal();
+          size(1);
+          v.focus();
+        }),
+    );
+    function rotate() {
+      // Keep the selected crop and pan position in the rotated image coordinates.
+      turns = (turns + 1) % 4;
+      origin = [1 - origin[1], origin[0]];
+      anchor = [1 - anchor[1], anchor[0]];
+      size(z);
+    }
+    const acts = [
+      () => size(z / 1.6),
+      () => size(1),
+      () => size(z * 1.6),
+      rotate,
+      () => d.close(),
+    ];
+    d.querySelectorAll('button').forEach((b, j) => (b.onclick = acts[j]));
+    d.onkeydown = (e) => {
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      if (e.key.toLowerCase() === 'r') {
+        e.preventDefault();
+        rotate();
+      }
+      if (e.key.startsWith('Arrow')) {
+        e.preventDefault();
+        v.scrollBy(
+          ...{
+            ArrowLeft: [-60, 0],
+            ArrowRight: [60, 0],
+            ArrowDown: [0, 60],
+            ArrowUp: [0, -60],
+          }[e.key],
+        );
+      }
+      if (['+', '=', '-', '0'].includes(e.key))
+        acts[e.key === '0' ? 1 : e.key === '-' ? 0 : 2]();
+    };
+    v.onscroll = () => {
+      if (!d.open || !last || viewportWidth !== v.clientWidth || viewportHeight !== v.clientHeight) return;
+      if (last[0] !== v.scrollLeft)
+        anchor[0] = (v.scrollLeft + v.clientWidth / 2) / stage.clientWidth;
+      if (last[1] !== v.scrollTop)
+        anchor[1] = (v.scrollTop + v.clientHeight / 2) / stage.clientHeight;
+      last = [v.scrollLeft, v.scrollTop];
+    };
+    new ResizeObserver(() => {
+      if (d.open && (viewportWidth !== v.clientWidth || viewportHeight !== v.clientHeight)) size(z);
+    }).observe(v);
+    v.onpointerdown = (e) => {
+      if (e.pointerType === 'mouse') {
+        drag = [e.clientX + v.scrollLeft, e.clientY + v.scrollTop];
+        v.setPointerCapture(e.pointerId);
+      }
+    };
+    v.onpointermove = (e) => {
+      if (drag) v.scrollTo(drag[0] - e.clientX, drag[1] - e.clientY);
+    };
+    v.onlostpointercapture = () => (drag = null);
+    const groups = root.querySelector('.groups'),
+      photo = root.querySelector('#view-9 figure img'),
+      caption = photo.closest('figure').querySelector('figcaption');
+    caption.setAttribute('aria-live', 'polite');
+    for (const btn of groups.children)
+      btn.onclick = () => {
+        for (const el of groups.children)
+          el.setAttribute('aria-pressed', String(el === btn));
+        const name = btn.lastChild.textContent;
+        photo.style.left = (-(btn.dataset.x - 199) * 100) / 398 + '%';
+        photo.style.top = (-(btn.dataset.y - 5) * 100) / 409 + '%';
+        photo.alt = name + ' group in the three-source network';
+        photo.parentElement.setAttribute('aria-label', 'Enlarge ' + photo.alt);
+        caption.textContent =
+          name + ' · ' + btn.firstChild.textContent + ' clusters.';
+      };
+
+    const hero = root.querySelector('#view-1 figure'),
+      frame = hero.querySelector('.shot'),
+      map = frame.querySelector('img'),
+      description = hero.querySelector('figcaption'),
+      choices = hero.querySelectorAll('.focus button');
+    const original = [
+      frame.style.cssText,
+      map.style.cssText,
+      map.alt,
+      description.textContent,
+    ];
+    description.setAttribute('aria-live', 'polite');
+    choices.forEach(
+      (choice, index) =>
+        (choice.onclick = () => {
+          choices.forEach((b) =>
+            b.setAttribute('aria-pressed', String(b === choice)),
+          );
+          if (index) {
+            const group = groups.children[index - 1],
+              name = choice.textContent;
+            frame.dataset.focus = name;
+            frame.style.aspectRatio = '398/409';
+            map.style.width = (100 * map.naturalWidth) / 398 + '%';
+            map.style.left = (-(group.dataset.x - 199) * 100) / 398 + '%';
+            map.style.top = (-(group.dataset.y - 5) * 100) / 409 + '%';
+            map.alt = name + ' in the Inspiral network';
+            description.textContent =
+              name + ' · ' + group.firstChild.textContent + ' clusters.';
+          } else {
+            delete frame.dataset.focus;
+            frame.style.cssText = original[0];
+            map.style.cssText = original[1];
+            map.alt = original[2];
+            description.textContent = original[3];
+          }
+          frame.setAttribute('aria-label', 'Enlarge ' + map.alt);
+        }),
+    );
+    const uses = root.querySelectorAll('.uses button');
+    uses.forEach(
+      (btn) =>
+        (btn.onclick = () =>
+          uses.forEach((el) => {
+            el.setAttribute('aria-pressed', String(el === btn));
+            document.getElementById(el.getAttribute('aria-controls')).hidden =
+              el !== btn;
+          })),
+    );
+  })();
+</script>
+</SiteLayout>
+
+<style>
+  /* Keep room for the shared menu at enlarged text sizes on narrow screens. */
+  @media (max-width: 640px) {
+    :global(body:has(.knowledge-discovery-v3) .site-header) {
+      padding-inline: min(1.5rem, 5vw);
+      gap: min(1rem, 3vw);
+    }
+    :global(body:has(.knowledge-discovery-v3) .menu-toggle) {
+      gap: min(.55rem, 2vw);
+    }
+    :global(body:has(.knowledge-discovery-v3) .site-footer--global) {
+      width: 90%;
+      overflow-wrap: anywhere;
+      grid-template-columns: minmax(0, 1fr);
+    }
+    :global(body:has(.knowledge-discovery-v3) .site-footer-mobile-nav a) {
+      flex-wrap: wrap;
+    }
+    :global(body:has(.knowledge-discovery-v3) .site-footer-brand .wordmark),
+    :global(body:has(.knowledge-discovery-v3) .site-header .wordmark) {
+      font-size: min(2rem, 10vw);
+      gap: min(0.75rem, 3vw);
+    }
+    :global(body:has(.knowledge-discovery-v3) .site-footer-brand .wordmark-icon),
+    :global(body:has(.knowledge-discovery-v3) .site-header .wordmark-icon) {
+      width: min(3.5rem, 15vw);
+      height: auto;
+    }
+  }
+
+  * {
+    box-sizing: border-box;
+    min-width: 0;
+  }
+  main {
+    container: discovery / inline-size;
+    margin: auto;
+    width: 91%;
+    max-width: 1340px;
+    background: #fffefa;
+    color: #172525;
+    --discovery-heading: clamp(2rem, 1.5rem + 2vw, 3.65rem);
+    font:
+      1rem/1.52 'DM Sans',
+      sans-serif;
+    overflow-wrap: anywhere;
+  }
+  section {
+    border-bottom: 1px solid #ded8e2;
+  }
+  small {
+    display: block;
+    font-weight: 750;
+    color: #785387;
+    font-size: 0.78rem;
+    letter-spacing: 0.105em;
+    text-transform: uppercase;
+  }
+
+  section:last-of-type {
+    border-bottom: 0;
+  }
+  section {
+    display: grid;
+    align-items: center;
+    gap: 1.3rem;
+    padding: 2.25rem 0;
+  }
+  article small:before {
+    content: '';
+    width: 1.5rem;
+    display: inline-block;
+    border-top: 2px solid #a981c5;
+    vertical-align: middle;
+    margin-right: 0.65em;
+  }
+
+  h1,
+  h2 {
+    font-family: var(--serif);
+    max-width: none;
+    color: inherit;
+    font-size: var(--discovery-heading);
+    line-height: 1.07;
+    letter-spacing: -0.036em;
+    font-weight: 600;
+    margin: 0.65rem 0;
+    text-wrap: balance;
+  }
+  em {
+    font: inherit;
+    color: #116857;
+  }
+  blockquote {
+    font:
+      1.025em/1.05 Newsreader,
+      Georgia,
+      serif;
+    color: #0d6a60;
+    letter-spacing: -0.04em;
+  }
+  p {
+    margin: 0.8em 0;
+    color: #514e60;
+  }
+  p:last-child {
+    margin-bottom: 0;
+  }
+  b,
+  .status {
+    color: #0a685e;
+  }
+  a,
+  summary,
+  .open {
+    font: 700 0.95rem 'DM Sans';
+    color: #663c91;
+    cursor: pointer;
+    min-height: 44px;
+    padding: 0.75em 0;
+  }
+  a {
+    color: var(--teal-dark);
+    display: inline-block;
+  }
+  .open {
+    display: block;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+  button {
+    font: inherit;
+    cursor: pointer;
+    border: 0;
+    background: none;
+    padding: 0;
+  }
+  figure {
+    margin: 0;
+  }
+  figure:before {
+    content: '';
+    display: block;
+    height: 0;
+  }
+  button.shot {
+    width: 96%;
+    margin: 3% 2% 5%;
+    position: relative;
+    overflow: hidden;
+    display: block;
+    background: white;
+    box-shadow:
+      0 0 0 1px #3a24532b,
+      0 12px 30px #30194019;
+    border-radius: 12px;
+    transform: rotate(-1deg);
+    cursor: zoom-in;
+  }
+  img {
+    display: block;
+    max-width: none;
+  }
+  .shot img {
+    position: absolute;
+  }
+  figcaption {
+    font-size: 0.92rem;
+    color: #56516a;
+  }
+  aside,
+  .future {
+    padding: clamp(1rem, 4vw, 2.2rem);
+    border-radius: 1.2rem;
+    background: #f3eff9;
+  }
+  section:nth-child(odd) aside {
+    background: #e8f4f0;
+  }
+  blockquote {
+    font-size: 1.65em;
+    margin: 0.7em 0;
+    line-height: 1.14;
+  }
+  .node {
+    background: #fff;
+    border: 1px solid #c3b2d8;
+    border-radius: 0.8em;
+    padding: 0.85em;
+    font-weight: 700;
+    font-size: 1.17em;
+  }
+  .node small {
+    margin-bottom: 0.4em;
+  }
+  aside > small {
+    margin-bottom: 1.3em;
+  }
+  .end {
+    border-color: #94c8b7;
+  }
+  .link {
+    margin-left: 1em;
+    padding: 1.1em;
+    border-left: 2px dashed #8967ae;
+    font-weight: 700;
+    color: #694193;
+  }
+  #view-5 .verdict {
+    border: 0;
+    border-left: .25rem solid var(--teal);
+    border-radius: .2rem .7rem .7rem .2rem;
+    margin-block: .6rem 1rem;
+  }
+  .confirmed-path {
+    padding: 0;
+    margin: 0;
+    list-style: none;
+    counter-reset: step;
+  }
+  .confirmed-path li {
+    position: relative;
+    counter-increment: step;
+    padding-left: 2.9rem;
+    font-weight: 700;
+    line-height: 1.35;
+  }
+  .confirmed-path li::before {
+    content: counter(step);
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 2rem;
+    height: 2rem;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    color: white;
+    background: #51326b;
+  }
+  .confirmed-path li:last-child::before {
+    background: var(--teal);
+  }
+  .confirmed-path li:first-child::after {
+    content: "";
+    position: absolute;
+    inset: 2rem auto 0 calc(1rem - 1px);
+    border-left: 2px solid var(--teal);
+  }
+  .path-label {
+    display: block;
+    padding-block: 1.2rem;
+    color: var(--teal-dark);
+    font-size: .9rem;
+  }
+  .row {
+    padding: 0.9em 0;
+    border-top: 1px solid #32255022;
+  }
+  .row b {
+    display: block;
+    margin-bottom: 0.2em;
+  }
+  .status {
+    display: block;
+    padding-top: 0.7em;
+  }
+  .future {
+    background: #fff9ed;
+    border: 1px dashed #a38755;
+  }
+  .future small {
+    color: #815617;
+  }
+  .future blockquote {
+    font-size: 1.35em;
+  }
+  details {
+    border-top: 1px solid #32255022;
+  }
+  details p {
+    font-size: 0.95rem;
+  }
+  summary {
+    line-height: 1.5;
+  }
+  #view-9 .proof {
+    display: contents;
+  }
+  #view-9 figure {
+    grid-row: 2;
+  }
+  #view-9 .future {
+    margin-bottom: 1em;
+  }
+
+  @media (min-width: 44em) {
+    main {
+      font-size: 1.13rem;
+    }
+    section {
+      padding: 4rem 0;
+    }
+    figure,
+    aside {
+      max-width: 38rem;
+      margin: auto;
+    }
+    button.shot {
+      max-width: 100%;
+    }
+  }
+
+  @container discovery (min-width: 55rem) {
+    section {
+      grid-template-columns: 42% 52%;
+      gap: 6%;
+      row-gap: 2em;
+      padding: 5vw 0;
+    }
+    section:nth-child(even) .proof {
+      grid-column: 1;
+      grid-row: 1;
+    }
+    section:nth-child(even) {
+      grid-template-columns: 52% 42%;
+    }
+    #view-9 figure {
+      grid-area: 1/1/3/2;
+    }
+    #view-9 .future {
+      grid-column: 2;
+      margin: 0;
+    }
+    #view-9 article {
+      grid-column: 2;
+    }
+    #view-9 {
+      align-items: center;
+    }
+    aside {
+      font-size: 1.1em;
+    }
+  }
+
+  :focus-visible {
+    outline: 3px solid #955300;
+    outline-offset: 3px;
+  }
+
+  dialog {
+    background: #141224;
+    color: white;
+    border: 0;
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+  }
+  dialog[open] {
+    display: flex;
+    flex-direction: column;
+  }
+  :global(body:has(.knowledge-discovery-v3 dialog[open])) {
+    overflow: hidden;
+  }
+  nav {
+    max-height: 45dvh;
+    overflow: auto;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 8px;
+  }
+  nav button {
+    color: white;
+    background: #37334b;
+    min-width: 44px;
+    min-height: 44px;
+    border-radius: 0.45rem;
+    padding: 0.25em 0.45em;
+    font-size: 0.95rem;
+  }
+  #view {
+    flex: 1;
+    min-height: 0;
+    overflow: auto;
+    cursor: grab;
+    display: flex;
+    outline-offset: -4px;
+  }
+  #view .stage {
+    position: relative;
+    overflow: hidden;
+    margin: auto;
+    flex: none;
+  }
+  #view .stage, #view img {
+    transition: none !important;
+  }
+  #view img {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    max-width: none;
+    height: auto;
+    user-select: none;
+  }
+  dialog :focus-visible {
+    outline-color: #fcd185;
+  }
+
+  .verdict,
+  .depth {
+    background: white;
+    border-radius: 1rem;
+    padding: 1em;
+    border: 1px solid #aed4cc;
+  }
+
+  .verdict > * {
+    display: block;
+  }
+  .verdict small {
+    color: #106953;
+    margin-bottom: 0.65em;
+  }
+
+
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5em), 1fr));
+    gap: 0.6em;
+    margin: 1em 0;
+  }
+  .stats div {
+    padding: 1em;
+    background: #eef5f3;
+    border-radius: 0.8em;
+  }
+  .stats strong {
+    display: block;
+    font-size: 1.55em;
+    color: #0a685e;
+  }
+
+  #view-8 blockquote {
+    font-size: 1.37em;
+    line-height: 1.2;
+  }
+
+  #view-9 .proof {
+    display: block;
+  }
+
+  #view-9 figure {
+    max-width: 26rem;
+    margin: auto;
+  }
+
+  #view-9 .future {
+    margin: 1em 0 0;
+    grid-column: 1/-1;
+  }
+
+  .groups {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4em;
+    justify-content: center;
+    margin-bottom: 1em;
+  }
+
+  .groups button {
+    border: 1px solid #c7bbd2;
+    border-radius: 0.65em;
+    font-size: 0.9em;
+    min-height: 44px;
+    padding: 0.45em 0.75em;
+    text-align: left;
+  }
+
+  .groups button[aria-pressed='true'] {
+    background: #402957;
+    color: white;
+  }
+
+  .groups strong {
+    margin-right: 0.6em;
+  }
+
+  .depth {
+    margin-top: 1.3em;
+  }
+  .depth p {
+    font-size: 0.91em;
+  }
+  .depth small:first-child {
+    color: #006859;
+  }
+
+  .track {
+    display: flex;
+    align-items: center;
+    margin: 0.8em 0 1.3em;
+    max-width: 24rem;
+  }
+
+  .track i {
+    display: flex;
+    align-items: center;
+    flex: 1;
+  }
+
+  .track i:before {
+    content: '';
+    flex: none;
+    height: 12px;
+    width: 12px;
+    border: 2px solid #795499;
+    background: white;
+    border-radius: 50%;
+  }
+
+  .track i:last-child {
+    flex: none;
+  }
+
+  .track i:not(:last-child):after {
+    content: '';
+    border-top: 2px dashed #795499;
+    flex: 1;
+  }
+
+  .track:first-of-type {
+    width: calc(20% + 13px);
+    max-width: calc(4.8rem + 13px);
+  }
+
+  .track:first-of-type i:before {
+    background: #006859;
+    border-color: #006859;
+  }
+
+  .track:first-of-type i:first-child:after {
+    border-top: 3px solid #006859;
+  }
+
+  @container discovery (min-width: 55rem) {
+    #view-9 .proof {
+      grid-area: 1/1/3/2;
+    }
+    #view-9 .future {
+      grid-area: 2/2;
+      padding: 1.3em;
+      margin: 0;
+    }
+    #view-9 {
+      row-gap: 1em;
+    }
+  }
+
+  #view-8 .evidence {
+    grid-column: 1/-1;
+  }
+
+  #view-8 h3 {
+    font-size: 1.25em;
+    line-height: 1.2;
+    margin: 1em 0 0.7em;
+    letter-spacing: -0.025em;
+  }
+
+  #view-8 .passages {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 26em), 1fr));
+    gap: 0.85em;
+  }
+
+  #view-8 .passage {
+    padding: 1em;
+    background: #f5f2fa;
+    border-radius: 0.8em;
+  }
+
+  #view-8 .passage p {
+    font-size: 1em;
+    color: #352d45;
+    margin-top: 0.45em;
+  }
+
+  #view-8 ul {
+    padding-left: 1.25em;
+    max-width: 70ch;
+  }
+
+  #view-8 li {
+    margin: 0.6em 0;
+  }
+
+  #view-8 li::marker {
+    color: #0a685e;
+  }
+
+  #view-8 code {
+    font-size: 0.9em;
+  }
+
+  #view-8 {
+    row-gap: 1rem;
+    container-type: inline-size;
+  }
+  #view-8 article {
+    container-type: inline-size;
+  }
+  #view-8 h2 {
+    max-inline-size: 100%;
+    font-size: min(18cqi, var(--discovery-heading));
+  }
+
+  @container (max-width:12rem) {
+    #view-8 h2 {
+      font-size: 1.72rem;
+    }
+
+    #view-8 aside,
+    #view-8 .passage {
+      padding-inline: 0.45rem;
+    }
+
+    #view-8 blockquote {
+      font-size: 1.1rem;
+    }
+
+    #view-8 aside small {
+      letter-spacing: 0.04em;
+    }
+
+    #view-8 h3 {
+      font-size: 1.1rem;
+    }
+
+    #view-8 ul {
+      padding-left: 0.85em;
+    }
+  }
+
+  #view-1 article,
+  #view-2 article {
+    container-type: inline-size;
+  }
+
+  #view-1 h1 {
+    font-size: min(18cqi, clamp(2.55rem, 1.9rem + 3vw, 5rem));
+  }
+
+  #view-2 h2 {
+    font-size: min(18cqi, var(--discovery-heading));
+  }
+
+  #view-1 .shot {
+    margin: 1% auto 4%;
+    width: 100%;
+  }
+
+  #view-1 .shot[data-focus] {
+    width: min(97%, 25rem);
+  }
+
+  .focus {
+    display: flex;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+    margin: 0.75rem 0;
+  }
+
+  .focus button {
+    border-radius: 0.6em;
+    border: 1px solid #c7bbd2;
+    padding: 0.4em 0.65em;
+    min-height: 44px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #352d45;
+  }
+
+  .focus button[aria-pressed='true'] {
+    color: white;
+    background: #402957;
+  }
+
+  .focus button:not(:first-child):before {
+    content: '';
+    display: inline-block;
+    width: 0.6em;
+    height: 0.6em;
+    background: #c624db;
+    border-radius: 50%;
+    margin-right: 0.45em;
+  }
+
+  .focus button:nth-child(3):before {
+    background: #1485ed;
+  }
+
+  .focus button:nth-child(4):before {
+    background: #27bc64;
+  }
+
+  @media (max-width: 43.99em) {
+    #view-1 {
+      padding: 1.4rem 0 2rem;
+      gap: 1rem;
+    }
+    #view-1 a {
+      padding-bottom: 0;
+    }
+  }
+
+  #view-1 h1 em {
+    display: block;
+    text-wrap: balance;
+  }
+
+  #view-1 .proof {
+    container-type: inline-size;
+  }
+
+  @container (min-width:24rem) {
+    .focus {
+      display: grid;
+      grid-template-columns: 1fr 1.6fr;
+    }
+  }
+
+  section {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  section article,
+  .proof,
+  aside {
+    container-type: inline-size;
+  }
+
+  #view-1,
+  #view-10 {
+    align-items: start;
+  }
+
+  #view-1 .proof,
+  #view-10 .proof {
+    align-self: start;
+  }
+
+  #view-1 .shot {
+    max-width: 100%;
+  }
+
+  #view-8 > details {
+    grid-column: 1/-1;
+  }
+
+  .checks {
+    display: grid;
+    gap: 1em;
+    align-items: start;
+  }
+
+  .checks figure {
+    width: 100%;
+    max-width: 425px;
+    margin: 0 auto;
+  }
+
+  #view-6 figure {
+    max-width: 554px;
+  }
+
+  #view-6 .shot,
+  .checks .shot,
+  #view-10 .shot {
+    transform: none;
+  }
+
+  .uses {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.45em;
+    margin: 0 0 1em;
+  }
+
+  .uses button {
+    text-align: left;
+    overflow-wrap: anywhere;
+    border: 1px solid #c7bbd2;
+    border-radius: 0.6em;
+    padding: 0.4em 0.65em;
+    font-size: 0.9rem;
+    min-height: 44px;
+    font-weight: 650;
+  }
+
+  .uses button span {
+    display: block;
+    font-weight: 400;
+    margin-top: .12em;
+  }
+  .uses button[aria-pressed='true'] {
+    background: #402957;
+    color: white;
+  }
+
+  .architecture {
+    display: block;
+    width: 100%;
+    max-width: 640px;
+    margin: auto;
+  }
+
+  @container discovery (min-width: 55rem) {
+    section,
+    #view-9 {
+      grid-template-columns: 42% 52%;
+    }
+
+    #view-9 article {
+      grid-column: 1;
+    }
+
+    #view-9 .proof {
+      grid-area: 1/2/3/3;
+    }
+
+    #view-9 .future {
+      grid-area: 2/1;
+    }
+
+    .checks {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  @container (max-width:17rem) {
+    article h2 {
+      font-size: min(16cqi, 2rem);
+    }
+
+    aside {
+      padding-inline: 0.4rem;
+      font-size: 1rem;
+    }
+
+    .node,
+    .verdict {
+      font-size: 1rem;
+      padding: 0.55em 0.25em;
+    }
+
+    .link {
+      padding: 0.6em 0.25em;
+      margin-left: 0.3em;
+    }
+
+    aside small {
+      letter-spacing: 0.025em;
+    }
+  }
+
+  @container (max-width:12rem) {
+    .node,
+    .verdict {
+      font-size: 0.94rem;
+    }
+
+    .node small,
+    .verdict small {
+      font-size: 0.74rem;
+    }
+  }
+
+  #view-4 h2 {
+    font-size: min(13.8cqi, var(--discovery-heading));
+  }
+  #view-10 h2 span {
+    display: inline-block;
+  }
+  #view-10 h2 em {
+    display: block;
+  }
+
+  .reading b {
+    display: block;
+  }
+  .reading {
+    display: block;
+    font-size: 1rem;
+    margin: 0.8em 0;
+    padding-left: 0.8em;
+    border-left: 3px solid #ac89c8;
+  }
+
+  .future blockquote {
+    text-wrap: pretty;
+  }
+
+  #view-10 .example .shot {
+    transform: none;
+  }
+
+  #use-0 figure {
+    max-width: 420px;
+  }
+
+  #use-0 figcaption strong {
+    display: block;
+  }
+
+  #use-1 figure {
+    max-width: 490px;
+  }
+
+  #use-2 details figure {
+    max-width: 420px;
+  }
+
+  #view-11 h2 {
+    font-size: min(16cqi, var(--discovery-heading));
+  }
+
+  #view-11 h2 em {
+    display: block;
+  }
+
+  #view-11 .closing {
+    grid-column: 1/-1;
+    border-top: 1px solid #32255022;
+  }
+
+  #view-11 .closing b {
+    display: block;
+  }
+
+  @container discovery (min-width: 55rem) {
+    #view-11 .closing {
+      text-align: center;
+    }
+  }
+
+  #view-9 h2 {
+    margin: 0.25em 0;
+    line-height: 1.1;
+  }
+
+  #view-9 h2 strong {
+    font-size: 1.6em;
+    vertical-align: baseline;
+    letter-spacing: -0.08em;
+  }
+
+  #view-9 .future {
+    padding: min(1em, 4vw);
+  }
+  #view-9 .depth {
+    padding: min(1em, 3vw);
+  }
+
+  #view-9 .future blockquote {
+    margin: 0.45em 0;
+  }
+
+  #view-9 .groups {
+    gap: 0.3em;
+    margin-bottom: 0.55em;
+  }
+
+  #view-9 .groups button {
+    padding: 0.3em 0.6em;
+  }
+
+  #view-9 .groups button strong {
+    color: inherit;
+  }
+
+  #view-6 figure {
+    max-width: 608px;
+  }
+
+  #view-10 #use-0 .shot {
+    transform: none;
+  }
+
+  #view-8 aside details {
+    border: 0;
+  }
+
+  #view-8 aside small {
+    margin-bottom: 0.4em;
+  }
+</style>

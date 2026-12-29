@@ -23,13 +23,13 @@ const maps = {
   readiness: [
     [['doc', 'Source passage']],
     [['gate', 'Apple Foundation Models', 'Assess suitability on device']],
-    [['graph', 'Ready', 'Embed passage'], ['person', 'Needs review', 'Pause for a reviewer']],
+    [['graph', 'Ready', 'Prepare for search'], ['person', 'Needs review', 'Pause for a reviewer']],
   ],
   finding: [
-    [['graph', 'OpenAI assists', 'Extract meanings from the passage']],
-    [['gate', 'Inspiral validates', 'Check the source and qualify connections']],
-    [['db', 'NornicDB', 'Store qualified knowledge']],
-    [['search', 'Vector search', 'Find candidates'], ['graph', 'Graph traversal', 'Trace to source']],
+    [['graph', 'AI proposes meanings']],
+    [['gate', 'Inspiral checks the connections']],
+    [['db', 'Inspiral stores qualified knowledge']],
+    [['search', 'Find matches'], ['graph', 'Trace evidence']],
   ],
 };
 const layers = maps[view];
@@ -39,27 +39,27 @@ const layers = maps[view];
     <div class="actors">
       {([['person','People'], ['app','Apps'], ['graph','AI agents']]).map(([icon,label]) => <div class="unit"><svg class={icon} viewBox="0 0 48 48" aria-hidden="true"><path d={shapes[icon]}/></svg><div><strong>{label}</strong></div></div>)}
     </div>
-    <div class="hub"><div class="unit"><svg class="shield" viewBox="0 0 48 48" aria-hidden="true"><path d={shapes.shield}/></svg><div><strong>Inspiral workflows</strong><small>Bound AI tasks · check drafts against sources</small></div></div></div>
+    <div class="hub"><div class="unit"><svg class="shield" viewBox="0 0 48 48" aria-hidden="true"><path d={shapes.shield}/></svg><div><strong>Inspiral workflows</strong><small>Develop knowledge · control AI tasks</small></div></div></div>
     <div class="units">
-      {([['graph','Models','Apple · OpenAI'],['db','NornicDB','Knowledge'],['db','SwiftData','Local state'],['run','Temporal','Execution']]).map(([icon,title,caption]) => <div class="unit"><svg class={icon} viewBox="0 0 48 48" aria-hidden="true"><path d={shapes[icon]}/></svg><div><strong>{title}</strong><small>{caption}</small></div></div>)}
+      {([['graph','AI models','Assist with tasks'],['db','Knowledge','Keep evidence'],['db','Decisions','Save locally'],['run','Workflows','Track progress']]).map(([icon,title,caption]) => <div class="unit"><svg class={icon} viewBox="0 0 48 48" aria-hidden="true"><path d={shapes[icon]}/></svg><div><strong>{title}</strong><small>{caption}</small></div></div>)}
     </div>
   </div>
 ) : view === 'uses' ? (
-  <div class="drawing uses-drawing" role="img" aria-label="Qualified knowledge in NornicDB passes through Inspiral identity and scope checks to the Inspiral App, ContentStudio, or scoped internal ChatGPT access.">
-    <div class="origin"><div class="unit"><svg class="db" viewBox="0 0 48 48" aria-hidden="true"><path d={shapes.db}/></svg><div><strong>NornicDB</strong><small>Qualified knowledge</small></div></div></div>
+  <div class="drawing uses-drawing" role="img" aria-label="Inspiral checks access to knowledge clusters of validated meanings and relationships. People develop and inspect knowledge in the Inspiral App, draft and review content in ContentStudio, or ask questions in ChatGPT for internal use.">
+    <div class="origin"><div class="unit"><svg class="db" viewBox="0 0 48 48" aria-hidden="true"><path d={shapes.db}/></svg><div><strong>Knowledge clusters</strong><small>Validated meanings and relationships</small></div></div></div>
     <div class="hub"><div class="unit"><svg class="shield" viewBox="0 0 48 48" aria-hidden="true"><path d={shapes.shield}/></svg><div><strong>Inspiral checks identity and scope</strong></div></div></div>
     <div class="branches">
-      <div class="unit"><svg class="search" viewBox="0 0 48 48" aria-hidden="true"><path d={shapes.search}/></svg><div><strong>Inspect</strong><small>Inspiral App</small></div></div>
-      <div class="unit"><svg class="pen" viewBox="0 0 48 48" aria-hidden="true"><path d={shapes.pen}/></svg><div><strong>Draft</strong><small>ContentStudio</small></div></div>
-      <div class="unit"><svg class="chat" viewBox="0 0 48 48" aria-hidden="true"><path d={shapes.chat}/></svg><div><strong>Ask</strong><small>ChatGPT · internal MCP read access</small></div></div>
+      <div class="unit"><svg class="search" viewBox="0 0 48 48" aria-hidden="true"><path d={shapes.search}/></svg><div><strong>Develop &amp; inspect</strong><small>Inspiral App</small></div></div>
+      <div class="unit"><svg class="pen" viewBox="0 0 48 48" aria-hidden="true"><path d={shapes.pen}/></svg><div><strong>Draft &amp; review</strong><small>ContentStudio</small></div></div>
+      <div class="unit"><svg class="chat" viewBox="0 0 48 48" aria-hidden="true"><path d={shapes.chat}/></svg><div><strong>Ask</strong><small>ChatGPT · Internal use</small></div></div>
     </div>
   </div>
 ) : view === 'review' ? (
   <div class="drawing review-drawing" role="img" aria-label="A reviewer saves an illustrative passage decision in SwiftData; Temporal run history must separately confirm whether execution resumed.">
     <div class="legend">Source Readiness · Illustrative review</div>
     <div class="compare">
-      <div class="unit"><svg class="db" viewBox="0 0 48 48" aria-hidden="true"><path d={shapes.db}/></svg><div><strong>Decision saved</strong><small>SwiftData records acceptance</small></div></div>
-      <div class="unit"><svg class="run" viewBox="0 0 48 48" aria-hidden="true"><path d={shapes.run}/></svg><div><strong>Resumption unconfirmed</strong><small>Check this run’s Temporal history</small></div></div>
+      <div class="unit"><svg class="db" viewBox="0 0 48 48" aria-hidden="true"><path d={shapes.db}/></svg><div><strong>Decision saved</strong><small>Reviewer accepted the passage</small></div></div>
+      <div class="unit"><svg class="run" viewBox="0 0 48 48" aria-hidden="true"><path d={shapes.run}/></svg><div><strong>Work may still be paused</strong><small>Check the run history</small></div></div>
     </div>
   </div>
 ) : view === 'adapt' ? (

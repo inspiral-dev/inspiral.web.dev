@@ -1,0 +1,93 @@
+---
+import { readFileSync } from 'node:fs';
+import SiteLayout from '../layouts/SiteLayout.astro';
+import '../styles/meaning-v2.css';
+
+const captions = '/videos/inspiral-meaning-story.vtt';
+const transcript = readFileSync('public' + captions, 'utf8')
+  .trim()
+  .split(/\r?\n\s*\r?\n/)
+  .filter(cue => cue.includes('-->'))
+  .map(cue => cue.slice(cue.indexOf('\n', cue.indexOf('-->')) + 1).trim());
+---
+<SiteLayout title="Meaning — Inspiral" description="See how Inspiral turns source passages into checked business meaning with evidence and lineage." currentPage="meaning">
+<main id="main" class="mv2">
+<section aria-labelledby="meaning-heading"><article><small>01 / Meaning</small><h1 id="meaning-heading">Make business meaning <em>explicit.</em></h1><p>Inspiral uses your business taxonomy to identify claims, conditions, risks and outcomes in source passages.</p><a href="#prepare">See how it works ↓</a></article>
+<figure><div class="focus" role="group" aria-label="Focus the Meaning inventory screenshot"><button type="button" aria-pressed="true">Overview</button><button type="button" aria-pressed="false">Business sources</button><button type="button" aria-pressed="false">Source passages</button><button type="button" aria-pressed="false">Business meanings</button></div><button class="pic inventory-shot"><span class="clip inventory"><img src="/meaning-story/inventory.png" alt="Meaning application showing three business sources, 30 source passages and classified meanings"></span></button><a class="see" href="/meaning-story/inventory.png" target="_blank" rel="noopener">View full image ↗</a><figcaption>3 business sources · 30 source passages · 2,369 identified meanings. Recorded results from ShiftBy’s business sources.</figcaption></figure></section>
+<section id=prepare><article><small>02 / Source readiness</small><h2>What can a record <em>leave out?</em></h2><blockquote>“We changed suppliers.”</blockquote><p>The decision is recorded. The reasons may be scattered across emails, conversations and operational records.</p><p>Inspiral prepares source passages and checks whether they retain the relevant context.</p></article>
+<figure><small class="workflow-example">Recorded workflow · Bounded AI</small><button class=pic><span class="clip ready"><img src="/meaning-story/ready.png" alt="Bounded AI source preparation complete and passage assessment in progress"></span></button><a class=see href="/meaning-story/ready.png" target="_blank" rel="noopener">View full image ↗</a><figcaption>Passage assessment is in progress. Human review is pending.</figcaption></figure></section>
+<section><article><small>03 / Business taxonomy</small><h2>How does AI recognize <em>business meaning?</em></h2>
+  <p>A missing explanation can signal a problem.</p>
+  <p>Your business taxonomy helps Inspiral distinguish problems from risks and conditions.</p>
+</article>
+<figure>
+  <small class="workflow-example">Bounded AI · Source passage 1</small>
+  <button class=pic><span class="clip classified"><img src="/meaning-story/classified-meanings.png" alt="Bounded AI source passage with 115 classified business meanings and selected Problem"></span></button><a class=see href="/meaning-story/classified-meanings.png" target="_blank" rel="noopener">View full image ↗</a>
+  <figcaption><b>115 business meanings across 13 categories</b>
+    <p>Problem · Industry knowledge alone cannot establish company rules.</p>
+  </figcaption>
+  <details><summary>Read the recorded Problem</summary><p>General domain knowledge alone is insufficient to establish an enterprise’s own definitions, relationships, rules, exceptions or current operating state.</p></details></figure></section>
+<section><article><small>04 / Validation and human review</small><h2>Faithful to the source. <em>Category under review.</em></h2><p>A statement can reflect the source accurately and still be misclassified. A reviewer checks the flagged category against the source passage.</p><a href="/quality-control/#source-fidelity">Inspect the checks →</a></article>
+<figure>
+  <small class="workflow-example">Human–AI Accountability</small>
+  <button class="pic review-preview">
+    <span class="clip assessment">
+      <span class="assessment-status"><img src="/meaning-story/human-review.png" alt="The model found the statement faithful to the source but unsuitable for its assigned category. Human review is pending."></span>
+      <span class="assessment-fit"><img src="/meaning-story/human-review.png" alt=""></span>
+    </span>
+  </button>
+  <a class=see href="/meaning-story/human-review.png" target="_blank" rel="noopener">View full image ↗</a><figcaption><b>Category flagged · Human decision pending</b></figcaption><details><summary>Why was this meaning flagged?</summary><p>The statement distinguishes privacy management from Human–AI Accountability. The source supports that distinction, but the assigned category requires a different kind of information.</p></details><details><summary>What does Inspiral validate?</summary><p><b>Structural validation</b> checks required information, source references and permitted categories. <b>Semantic validation</b> checks the interpretation against the source passage and business definition. <b>Human review</b> allows a reviewer to assess findings and document a decision.</p></details></figure></section>
+<section>
+  <article>
+    <small>05 / Source traceability</small>
+    <h2>Where did this meaning <em>come from?</em></h2>
+    <blockquote>“Records may remain while meaning fades.”</blockquote>
+    <p>Trace this problem to the source passage about context scattered across people and systems.</p>
+    <details>
+      <summary>Trace another business meaning</summary>
+      <p><b>Passage 1</b><br>“Execution changes. Understanding preserves confidence.”</p><p><b>Recorded Outcome</b><br><span id="outcome-wording">Understanding preserves confidence as execution changes.</span></p><button class=pic><span class="clip passages"><img src="/meaning-assets/passage-rows.webp" alt="Organizational Memory passage list with Governing theme selected"></span></button><a class=see href="/meaning-assets/passage-rows.webp" target="_blank" rel="noopener">View full image ↗</a><button class=pic><span class="clip outcome"><img src="/meaning-assets/retained-outcome.webp" alt="Retained Outcome marked Valid with a Lineage link in the full image"></span></button><a class=see href="/meaning-assets/retained-outcome.webp" target="_blank" rel="noopener">View full image ↗</a>
+      <button class=pic><span class="clip lineage"><img src="/meaning-assets/lineage.webp" alt="Shiftby.sg to Organizational Memory to Passage 1 to Outcome"></span></button><a class=see href="/meaning-assets/lineage.webp" target="_blank" rel="noopener">View full image ↗</a>
+    </details>
+  </article>
+  <figure>
+    <small class="workflow-example">Recorded example · Organizational Memory</small>
+    <button class="pic"><span class="clip lineage"><img src="/meaning-story/problem.png" alt="Lineage from Shiftby.sg through Organizational Memory and Passage 2 to the recorded Problem about dispersed context."></span></button>
+    <a class="see" href="/meaning-story/problem.png" target="_blank" rel="noopener">View full image ↗</a>
+    <figcaption>Source passage 2 · “Why this capability matters”</figcaption>
+  </figure>
+</section>
+<section class="business-application">
+  <article>
+    <small>06 / Business application</small>
+    <h2>Put business meaning <em>to work.</em></h2>
+    <p>People and AI agents can identify what is known, what is missing and what needs investigation.</p>
+  </article>
+  <aside>
+    <small>Illustrative handover</small>
+    <b>What the team knows</b>
+    <blockquote>“We changed suppliers.”</blockquote>
+    <hr>
+    <b>What remains unanswered</b>
+    <blockquote>Why did we change suppliers?</blockquote>
+    <p>The answer still requires evidence from the original decision.</p>
+  </aside>
+  <div class="discovery-next">
+    <p>Knowledge Discovery examines how business meanings connect and whether the evidence supports those connections.</p>
+    <a href="/knowledge-discovery/">Explore Knowledge Discovery →</a>
+  </div>
+</section>
+<section id="meaning-video" class="meaning-video"><div><small>Recorded workflow</small><h2>See Meaning in action.</h2><p>The narrated Bounded AI recording follows source preparation, passage assessment and Meaning checks.</p></div><video controls playsinline preload="metadata" poster="/videos/inspiral-meaning-story-poster.jpg" aria-label="Narrated Meaning demonstration" src="/videos/inspiral-meaning-story.mp4"><track kind="captions" src={captions} srclang="en" label="English" default /></video>
+  <details>
+    <summary>Read the video transcript</summary>
+    {transcript.map(line => <p>{line}</p>)}
+  </details>
+</section>
+<footer><strong>Common questions</strong><a href="#prepare">Return to Source Readiness ↑</a></footer>
+<details><summary>Can I reuse one meaning?</summary><p>Yes, when its source, type and qualifications fit the task. Knowledge Discovery examines how eligible meanings connect.</p></details>
+<details><summary>What happens after extraction?</summary><p>Inspiral checks structure, then assesses the wording against the passage and the assigned definition. Findings may need review.</p></details>
+<details><summary>Does validation prove the source is true?</summary><p>No. The checks assess whether the interpretation fits the supplied evidence.</p></details>
+<details><summary>Will every idea be captured?</summary><p>Coverage depends on the source, the configured categories and the scope of review.</p></details>
+<dialog aria-label="Recorded evidence"><nav><button aria-label="Zoom out">−</button><button>Fit</button><button aria-label="Zoom in">+</button><button>Rotate</button><button>Close</button></nav><div id=view tabindex=0><div class="stage"><img alt=""></div></div><p id="reading" tabindex="0" hidden></p></dialog>
+</main>
+<script is:inline src="/meaning-story/viewer.js"></script>
+</SiteLayout>

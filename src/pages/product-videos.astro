@@ -37,6 +37,7 @@ const videos = [
 ];
 ---
 <SiteLayout title="Product Videos — Inspiral" description="Explore narrated walkthroughs for Meaning, Knowledge Discovery, ContentStudio and Inspiral Knowledge." currentPage="product-videos">
+  <link rel="preload" as="image" href={videos[0].poster} fetchpriority="high" />
   <main id="main" class="brief-page video-library">
     <header class="library-heading">
       <p class="brief-eyebrow">Resources</p>

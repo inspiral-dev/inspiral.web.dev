@@ -27,7 +27,10 @@ document.querySelectorAll('figure').forEach((f,i)=>{
  shot.style.aspectRatio='1/'+ratio
  shot.innerHTML='<span class=crop style="width:94%;left:3%;top:'+50*pad/ratio+'%;aspect-ratio:'+w+'/'+h+'"><img alt="" style="width:'+100*size/w+'%;left:'+-100*l/w+'%;top:'+-100*t/h+'%"></span>'
  shot.href=photos[id]
- shot.querySelector('img').src=shot.href
+ const preview=shot.querySelector('img')
+ preview.loading=i===0?'eager':'lazy'
+ preview.decoding='async'
+ if(i===0){preview.fetchPriority='high';preview.src=shot.href}else{preview.dataset.src=shot.href}
  if(i===1){
  const marker=document.createElement('span')
  marker.style.cssText='position:absolute;left:0;width:100%;border-left:5px solid #137364;background:#16836515;top:'+100*[83,183,483][idx]/583+'%;height:17.15%'
@@ -80,7 +83,7 @@ document.querySelectorAll('figure').forEach((f,i)=>{
    if(!dlg.open || version!==loadVersion)return
    controls.forEach(button=>button.disabled=false)
    const preview=shot.querySelector('img')
-   if(!preview.naturalWidth)preview.src=photos[id]
+   if(!preview.naturalWidth)preview.src=preview.dataset.src||photos[id]
  if(mark){
    let [a,b,c,d]=mark
    Object.assign(highlight.style,{left:a/img.naturalWidth*100+'%',top:b/img.naturalHeight*100+'%',width:c/img.naturalWidth*100+'%',height:d/img.naturalHeight*100+'%'})

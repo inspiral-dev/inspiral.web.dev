@@ -38,9 +38,13 @@ import { scenes, results, clusterID, passage } from '../data/inspiral-app';
                     const Frame = minWidth ? 'div' : 'a'
                     return (
                       <Frame class:list={['row', {pan: minWidth}]} href={minWidth ? undefined : src}
-                        tabindex={minWidth ? 0 : -1} aria-label={minWidth ? 'Scroll horizontally to inspect ' + name : 'Enlarge ' + name}>
+                        tabindex={minWidth ? 0 : -1} role={minWidth ? 'region' : undefined} aria-label={minWidth ? 'Scroll horizontally to inspect ' + name : 'Enlarge ' + name}>
                         <span class="frame" style={{aspectRatio: String(ratio), minWidth: minWidth ? minWidth+'px' : undefined, maxWidth: ratio*(previewHeight ?? (frames.length>1 ? 180 : 400))+'px'}}>
-                          <img src={src} alt="" width={width} height={height} fetchpriority={index===0?'high':'auto'}
+                          <img src={index===0 && k===0 ? src.replace('.webp','-800.webp') : undefined}
+                            data-src={index===0 && k===0 ? undefined : src}
+                            srcset={index===0 && k===0 ? `${src.replace('.webp','-800.webp')} 800w, ${src.replace('.webp','-1600.webp')} 1600w, ${src} ${width}w` : undefined}
+                            sizes={index===0 && k===0 ? '(max-width: 739px) 100vw, 1600px' : undefined}
+                            alt="" width={width} height={height} loading={index===0 && k===0?'eager':'lazy'} fetchpriority={index===0 && k===0?'high':'auto'}
                             style={{width:100/w+'%', left:-100*x/w+'%', top:-100*y/h+'%'}} />
                         </span>
                       </Frame>

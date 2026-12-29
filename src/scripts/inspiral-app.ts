@@ -3,6 +3,19 @@ const dialog = document.querySelector<HTMLDialogElement>('#app-photo')!
 const canvas = dialog.querySelector<HTMLElement>('.canvas')!
 const image = canvas.querySelector('img')!
 
+const deferred = [...root.querySelectorAll<HTMLImageElement>('img[data-src]')]
+const loadDeferred = (img: HTMLImageElement) => {
+  if (!img.dataset.src) return
+  img.src = img.dataset.src
+  delete img.dataset.src
+}
+if ('IntersectionObserver' in window) {
+  const observer = new IntersectionObserver(entries => entries.forEach(entry => {
+    if (entry.isIntersecting) { loadDeferred(entry.target as HTMLImageElement); observer.unobserve(entry.target) }
+  }), { rootMargin: '120px 0px' })
+  deferred.forEach(img => observer.observe(img))
+} else deferred.forEach(loadDeferred)
+
 root.querySelectorAll('figure').forEach(figure => {
   const options = figure.querySelectorAll<HTMLButtonElement>('.choices button')
   const panels = figure.querySelectorAll<HTMLElement>('.panel')
@@ -12,6 +25,7 @@ root.querySelectorAll('figure').forEach(figure => {
         item.setAttribute('aria-pressed', String(index === k))
         panels[k].hidden = index !== k
       })
+      panels[index].querySelectorAll<HTMLImageElement>('img[data-src]').forEach(loadDeferred)
       panels[index].querySelector('.pan')?.scrollTo(0, 0)
     })
   })

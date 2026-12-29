@@ -1,4 +1,16 @@
 const root = document.querySelector<HTMLElement>(".om-v2")!;
+const deferred = [...root.querySelectorAll<HTMLImageElement>("img[data-src]")];
+const loadDeferred = (img: HTMLImageElement) => {
+  if (!img.dataset.src) return;
+  img.src = img.dataset.src;
+  delete img.dataset.src;
+};
+if ("IntersectionObserver" in window) {
+  const observer = new IntersectionObserver((entries) => entries.forEach((entry) => {
+    if (entry.isIntersecting) { loadDeferred(entry.target as HTMLImageElement); observer.unobserve(entry.target); }
+  }), { rootMargin: "120px 0px" });
+  deferred.forEach((img) => observer.observe(img));
+} else deferred.forEach(loadDeferred);
 for (const group of root.querySelectorAll<HTMLElement>(".tabs")) {
   const buttons = group.querySelectorAll<HTMLButtonElement>("button");
   for (const button of buttons) {
@@ -9,6 +21,7 @@ for (const group of root.querySelectorAll<HTMLElement>(".tabs")) {
         option.setAttribute("aria-pressed", String(selected));
         document.getElementById(option.dataset.panel!)!.hidden = !selected;
       }
+      document.getElementById(button.dataset.panel!)?.querySelectorAll<HTMLImageElement>("img[data-src]").forEach(loadDeferred);
     });
   }
   buttons[0].click();
@@ -61,7 +74,7 @@ function render() {
 }
 
 for (const link of root.querySelectorAll<HTMLAnchorElement>(
-  'a[href$=".png"]',
+  'a[href$=".webp"]',
 )) {
   link.addEventListener("click", async (event) => {
     if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey)
@@ -69,8 +82,10 @@ for (const link of root.querySelectorAll<HTMLAnchorElement>(
     event.preventDefault();
     link.focus({ preventScroll: true });
     image.src = link.href;
+    const preview = link.closest("figure")?.querySelector<HTMLImageElement>(`img[src="${link.pathname}"], img[data-src="${link.pathname}"]`);
+    if (preview) loadDeferred(preview);
     image.alt =
-      link.closest("figure")?.querySelector<HTMLImageElement>(`img[src="${link.pathname}"]`)?.alt ||
+      preview?.alt ||
       link.textContent?.trim() ||
       "Full screenshot";
     try {

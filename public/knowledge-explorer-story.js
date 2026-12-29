@@ -1,5 +1,5 @@
 
-const photos=['/inspiral-app-assets/knowledge-search.png','/inspiral-app-assets/bounded-capability.png','/inspiral-app-assets/bounded-cluster.png']
+const photos=['/inspiral-app-assets/knowledge-search.webp','/inspiral-app-assets/bounded-capability.webp','/inspiral-app-assets/bounded-cluster.webp']
 const views=[
 [['Knowledge Explorer',0,[510,158,800,609],[502,120,1810,1047]]],
 [['Control',0,[552,503,969,165],[552,495,1695,175],'Applying Bounded AI to specialized tasks and agents according to discretion and control, rather than specialization'],['Inputs',0,[552,663,1035,108],[552,663,1076,108],'Bounded AI’s responsibility-specific input and context boundaries'],['Definition',0,[552,966,970,104],[552,966,1210,104],'Bounded AI’s defining capability: reducing reasoning and execution drift through explicit boundaries']],

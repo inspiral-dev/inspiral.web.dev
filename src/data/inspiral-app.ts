@@ -18,8 +18,8 @@ type Scene = {
   views: View[]
 }
 
-const workspace: View['image'] = ['/inspiral-app-assets/workspace.png', 3426, 1952]
-const search: View['image'] = ['/inspiral-app-assets/knowledge-search.png', 3438, 1970]
+const workspace: View['image'] = ['/inspiral-app-assets/workspace.webp', 3426, 1952]
+const search: View['image'] = ['/inspiral-app-assets/knowledge-search.webp', 3438, 1970]
 const network: Frame = [.204, .21, .706, .765]
 const relationship: Frame = [.318, .28, .38, .07]
 
@@ -60,11 +60,11 @@ export const scenes: Scene[] = [
     next: 'Explore the clusters',
     views: [
       {
-        label: 'Meaning', image: ['/meaning-story/inventory.png', 1920, 1492],
+        label: 'Meaning', image: ['/meaning-story/inventory.webp', 1920, 1492],
         frames: [[.52, .34, .47, .34]], caption: 'Bounded AI · Passage 1',
       },
       {
-        label: 'Discovery', image: ['/knowledge-discovery-v3/workflow.png', 910, 1196],
+        label: 'Discovery', image: ['/knowledge-discovery-v3/workflow.webp', 910, 1196],
         frames: [[0, .46, 1, .54]], caption: 'Separate example · Organizational Memory discovery run',
       },
       { label: 'Clusters', image: workspace, frames: [network], caption: 'Clusters grouped by capability' },
@@ -107,12 +107,12 @@ export const scenes: Scene[] = [
     next: 'See how people review findings',
     views: [
       {
-        label: 'Condition', image: ['/inspiral-app-assets/bounded-cluster.png', 2950, 1964],
+        label: 'Condition', image: ['/inspiral-app-assets/bounded-cluster.webp', 2950, 1964],
         frames: [relationship, [.043, .357, .83, .108, 1390]],
         caption: 'Bounded AI · Passage 3', transcript: ['Read the condition', condition],
       },
       {
-        label: 'Capability', image: ['/inspiral-app-assets/bounded-capability.png', 2938, 1974],
+        label: 'Capability', image: ['/inspiral-app-assets/bounded-capability.webp', 2938, 1974],
         frames: [relationship, [.043, .357, .925, .124, 1390]],
         caption: 'Bounded AI · Capability selected',
         transcript: ['Read the capability', 'Bounded AI is the organizational capability to reduce drift in AI tasks, AI agents and coordinated workflows by establishing and maintaining explicit boundaries for their inputs, reasoning responsibilities, execution flow, outputs and resource use.'],
@@ -126,7 +126,7 @@ export const scenes: Scene[] = [
     next: 'Explore Shared Operations',
     views: [
       {
-        label: 'Human review', image: ['/meaning-story/human-review.png', 1470, 1522],
+        label: 'Human review', image: ['/meaning-story/human-review.webp', 1470, 1522],
         frames: [[0, 0, .71, .20], [0, .662, .40, .331]],
         previewHeight: 280,
         caption: 'Separate example · Privacy management · Decision pending',

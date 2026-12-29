@@ -4,7 +4,7 @@ import LinkedPhrase from '../components/LinkedPhrase.astro';
 import '../styles/contentstudio-v5.css';
 import { scenes } from '../data/contentstudio-v5';
 
-const imageUrl = (id: string | number) => `/contentstudio-media/v5/${id}.${typeof id === 'number' ? 'png' : 'webp'}`;
+const imageUrl = (id: string | number) => `/contentstudio-media/v5/${id}.webp`;
 const displayName = (name: string) => name === 'Source map' ? 'Lineage' : name;
 ---
 <SiteLayout title="ContentStudio — Inspiral" description="See how ContentStudio develops source-grounded articles from qualified knowledge, reviews them and records human approval." currentPage="contentstudio">
@@ -35,7 +35,18 @@ const displayName = (name: string) => name === 'Source map' ? 'Lineage' : name;
                   <details open={position === 0}>
                     <summary>{displayName(name)}</summary>
                     <a href={imageUrl(id)}>
-                      <img src={imageUrl(id)} alt={note} loading={index ? 'lazy' : 'eager'} />
+                      {index === 0 && position === 0 ? (
+                        <img
+                          src={imageUrl(id).replace('.webp', '-800.webp')}
+                          srcset={`${imageUrl(id).replace('.webp', '-800.webp')} 800w, ${imageUrl(id).replace('.webp', '-1600.webp')} 1600w, ${imageUrl(id)} 3452w`}
+                          sizes="(max-width: 739px) 100vw, 1600px"
+                          alt={note}
+                          loading="eager"
+                          fetchpriority="high"
+                        />
+                      ) : (
+                        <img data-src={imageUrl(id)} alt={note} loading="lazy" />
+                      )}
                       View original screenshot ↗
                     </a>
                   {!labeledScreenshot && !(hideFirstCaption && position === 0) && <p>{note}</p>}

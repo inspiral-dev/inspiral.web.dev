@@ -1,7 +1,12 @@
-const $=s=>document.querySelector(s),url=id=>'/contentstudio-media/v5/'+id+(typeof id==='number'?'.png':'.webp'),wide=matchMedia('(min-width:740px)')
+const $=s=>document.querySelector(s),url=id=>'/contentstudio-media/v5/'+id+'.webp',wide=matchMedia('(min-width:740px)')
+const loadImage=img=>{if(!img) return;if(img.dataset.srcset){img.srcset=img.dataset.srcset;img.removeAttribute('data-srcset')}if(img.dataset.sizes){img.sizes=img.dataset.sizes;img.removeAttribute('data-sizes')}if(img.dataset.src){img.src=img.dataset.src;img.removeAttribute('data-src')}}
+let loadNow=true
 const layer=([id,[x,y,w,h],m,d])=>{
 let [l,t,width,r]=wide.matches?d:m
-return '<span class="layer" style="left:'+l+'%;top:'+t*(wide.matches?1.47:1)+'%;width:'+width+'%;aspect-ratio:'+w+'/'+h+';transform:rotate('+r+'deg)"><img alt="" draggable="false" src="'+url(id)+'" style="width:'+60000/w+'%;left:'+-100*x/w+'%;top:'+-100*y/h+'%"></span>'}
+const srcset=`${url(id).replace('.webp','-800.webp')} 800w, ${url(id).replace('.webp','-1600.webp')} 1600w, ${url(id)} 3452w`
+const base=url(id).replace('.webp',wide.matches?'-1600.webp':'-800.webp')
+const image=loadNow?'src="'+base+'" srcset="'+srcset+'" sizes="(max-width: 739px) 100vw, 1600px"':'data-src="'+base+'" data-srcset="'+srcset+'" data-sizes="(max-width: 739px) 100vw, 1600px"'
+return '<span class="layer" style="left:'+l+'%;top:'+t*(wide.matches?1.47:1)+'%;width:'+width+'%;aspect-ratio:'+w+'/'+h+';transform:rotate('+r+'deg)"><img alt="" draggable="false" '+image+' style="width:'+60000/w+'%;left:'+-100*x/w+'%;top:'+-100*y/h+'%"></span>'}
 // One frame per panel keeps controls in place when switching evidence.
 const shapes={
  hero:[1.2,1.52], start:[2.55,1.05], reader:[1,1.45],
@@ -17,7 +22,9 @@ const controls=figure.querySelector('template').content.cloneNode(true)
 if(!i)controls.querySelector('.under').before(controls.querySelector('.art'))
 figure.prepend(controls)
 let art=el.querySelector('.art'),opts=[...el.querySelectorAll('.options button')],idx=0
+art.setAttribute('aria-label','View full screen. '+items[0][2])
 function paint(){
+loadNow=i===0||el.dataset.loaded==='true'
 let [name,id,note,c,m,d,extra]=items[idx]
 opts.forEach((o,k)=>o.setAttribute('aria-pressed',idx===k))
 art.setAttribute('aria-label','View full screen. '+note)
@@ -94,6 +101,7 @@ caption.textContent=name==='Overview'
 }
 opts.forEach((o,k)=>o.onclick=()=>{
  idx=k
+ el.dataset.loaded='true'
  paint()
  if(key==='questions'&&k>0){
   // Reveal the composer without scrolling the selected control out of view.
@@ -112,9 +120,21 @@ art.onclick=el.querySelector('.open').onclick=e=>{
  const trigger=e.target.closest('button')
  if(trigger)openFrame(item,trigger,inset)
 }
-renderers.push(paint);paint()
+renderers.push(paint);if(!i)paint()
 figure.querySelector('.recordings').remove()
 })
+const sections=[...document.querySelectorAll('[data-story-scenes] section')]
+if('IntersectionObserver' in window){
+ const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{
+  if(!entry.isIntersecting)return
+  const index=sections.indexOf(entry.target)
+  if(index>0)renderers[index]()
+  entry.target.dataset.loaded='true'
+  entry.target.querySelectorAll('img[data-src]').forEach(loadImage)
+  observer.unobserve(entry.target)
+ }),{rootMargin:'240px 0px'})
+ sections.slice(1).forEach(section=>observer.observe(section))
+}else sections.slice(1).forEach((section,index)=>{renderers[index+1]();section.dataset.loaded='true';section.querySelectorAll('img[data-src]').forEach(loadImage)})
 wide.onchange=()=>renderers.forEach(fn=>fn())
 const dlg=$('dialog'),stage=$('#stage'),img=$('#stage img'),note=$('#note')
 

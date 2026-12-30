@@ -1,24 +1,66 @@
 const menuButton = document.querySelector<HTMLButtonElement>('.menu-toggle');
 const navigation = document.querySelector<HTMLElement>('#site-navigation');
 const siteHeader = document.querySelector<HTMLElement>('.site-header');
-const updateHeader = () => siteHeader?.classList.toggle('is-scrolled', window.scrollY > 80);
-window.addEventListener('scroll', updateHeader, { passive: true });
-updateHeader();
 const menuTriggers = [...document.querySelectorAll<HTMLButtonElement>('[data-menu-trigger]')];
 const menuPanels = [...document.querySelectorAll<HTMLElement>('.mega-panel')];
 let activeMenu: string | null = null;
+
+// Position relative to the sticky header, allowing centred panels into the outer gutter.
+function positionPanel() {
+  if (!activeMenu || !siteHeader || menuButton?.offsetWidth) return;
+  const trigger = menuTriggers.find(button => button.dataset.menuTrigger === activeMenu);
+  const panel = document.getElementById(activeMenu + '-panel');
+  if (!trigger || !panel) return;
+  const button = trigger.getBoundingClientRect();
+  const width = panel.getBoundingClientRect().width;
+  const space = button.width - width;
+  let offset = activeMenu === 'resources' ? space : space / 2;
+  if (activeMenu === 'use-cases') {
+    // Align the labels even when the current-section dot precedes Use Cases.
+    const firstLink = panel.querySelector('a');
+    if (trigger.firstChild && firstLink?.firstChild) {
+      const label = document.createRange();
+      label.selectNodeContents(trigger.firstChild);
+      const labelInset = label.getBoundingClientRect().left - button.left;
+      label.selectNodeContents(firstLink.firstChild);
+      const linkInset = label.getBoundingClientRect().left - panel.getBoundingClientRect().left;
+      offset = labelInset - linkInset;
+    }
+  }
+  const edge = 24;
+  const x = Math.max(edge, Math.min(button.left + offset, document.documentElement.clientWidth - width - edge));
+  const left = x - siteHeader.getBoundingClientRect().left - siteHeader.clientLeft;
+  panel.style.setProperty('--panel-left', left + 'px');
+}
+
+function updateHeader() {
+  const scrolled = window.scrollY > 80;
+  if (!siteHeader || siteHeader.classList.contains('is-scrolled') === scrolled) return;
+  siteHeader.classList.toggle('is-scrolled', scrolled);
+  positionPanel();
+}
+window.addEventListener('scroll', updateHeader, { passive: true });
+updateHeader();
+
+if (siteHeader && navigation) {
+  const observer = new ResizeObserver(positionPanel);
+  observer.observe(siteHeader);
+  observer.observe(navigation);
+  observer.observe(document.documentElement, { box: 'border-box' });
+}
 
 function showPanel(name: string | null) {
   activeMenu = name;
   menuTriggers.forEach((trigger) => trigger.setAttribute('aria-expanded', String(trigger.dataset.menuTrigger === name)));
   menuPanels.forEach((panel) => { panel.hidden = panel.id !== `${name}-panel`; });
-  siteHeader?.classList.toggle('mega-menu-open', name !== null);
+  positionPanel();
 }
 
 function closeMenu() {
   if (!menuButton || !navigation) return;
   menuButton.setAttribute('aria-expanded', 'false');
-  menuButton.querySelector('.sr-only')!.textContent = 'Open navigation';
+  menuButton.setAttribute('aria-label', 'Open navigation');
+  menuButton.querySelector('.menu-label')!.textContent = 'Open navigation';
   navigation.classList.remove('is-open');
   siteHeader?.classList.remove('mobile-nav-open');
   showPanel(null);
@@ -28,7 +70,8 @@ menuButton?.addEventListener('click', () => {
   const open = menuButton.getAttribute('aria-expanded') !== 'true';
   if (!open) { closeMenu(); return; }
   menuButton.setAttribute('aria-expanded', String(open));
-  menuButton.querySelector('.sr-only')!.textContent = open ? 'Close navigation' : 'Open navigation';
+  menuButton.setAttribute('aria-label', 'Close navigation');
+  menuButton.querySelector('.menu-label')!.textContent = 'Close navigation';
   navigation?.classList.toggle('is-open', open);
   siteHeader?.classList.toggle('mobile-nav-open', open);
   showPanel(null);
@@ -48,7 +91,18 @@ document.addEventListener('click', (event) => {
   if (menuButton?.getAttribute('aria-expanded') === 'true') closeMenu();
   else if (activeMenu) showPanel(null);
 });
-window.matchMedia('(min-width: 1100px)').addEventListener('change', closeMenu);
+// The compact layout also responds to enlarged text and available header space.
+if (menuButton) {
+  let compact = menuButton.offsetWidth > 0;
+  new ResizeObserver(() => {
+    const next = menuButton.offsetWidth > 0;
+    if (next !== compact) closeMenu();
+    compact = next;
+  }).observe(menuButton);
+}
+document.addEventListener('focusin', (event) => {
+  if (!siteHeader?.contains(event.target as Node) && (activeMenu || navigation?.classList.contains('is-open'))) closeMenu();
+});
 document.addEventListener('keydown', (event) => {
   if (event.key !== 'Escape') return;
   if (menuButton?.getAttribute('aria-expanded') === 'true') {

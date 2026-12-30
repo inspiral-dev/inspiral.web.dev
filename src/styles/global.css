@@ -275,7 +275,10 @@ h1 { max-width: 12ch; margin-bottom: .25rem; color: #141c1f; font-family: 'Newsr
   }
   .controls-section .operations-capabilities { grid-template-columns: repeat(2, max-content); }
   .site-header { width: min(83.75rem, 90%); height: 3.5rem; min-height: 3.5rem; margin: 1.75rem auto 0; padding: 0; }
-  .site-header.is-scrolled { height: 3.25rem; min-height: 3.25rem; padding-inline: .875rem; border: 1px solid var(--line); border-radius: .875rem; }
+  /* Inset the controls without shrinking the navigation query container on scroll. */
+  .site-header.is-scrolled { height: 3.25rem; min-height: 3.25rem; border: 0; outline: 1px solid var(--line); outline-offset: -1px; border-radius: .875rem; }
+  .site-header.is-scrolled > .wordmark { margin-inline-start: .875rem; }
+  .site-header.is-scrolled > :is(.menu-toggle, .site-nav:not(.is-open)) { margin-inline-end: .875rem; }
   .site-footer--global { width: min(83.75rem, 90%); }
   .menu-toggle { display: none; }
   .site-nav, .site-nav.is-open { position: static; display: flex; align-items: center; justify-content: flex-end; gap: clamp(1rem, 2.5vw, 2.5rem); max-height: none; overflow: visible; padding: 0; background: transparent; border: 0; border-radius: 0; box-shadow: none; }

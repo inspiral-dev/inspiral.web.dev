@@ -1,4 +1,6 @@
 ---
+import { navigation } from '../data/navigation';
+import NavigationItems from './NavigationItems.astro';
 type CurrentPage = 'home' | 'meaning' | 'knowledge-discovery' | 'organizational-memory' | 'quality-control' | 'shared-operations' | 'inspiral-app' | 'knowledge-explorer' | 'knowledge-mcp' | 'contentstudio' | 'use-cases' | 'architecture' | 'inside-inspiral' | 'governance' | 'human-ai-accountability' | 'overview' | 'product-videos' | 'roadmap' | 'about';
 interface Props { currentPage?: CurrentPage }
 const { currentPage = 'home' } = Astro.props;
@@ -6,50 +8,22 @@ const isHome = currentPage === 'home';
 ---
 <header class="site-header">
   <a class="wordmark" href="/" aria-label="Inspiral home" aria-current={isHome ? 'page' : undefined}><img class="wordmark-icon" src="/favicon.svg" alt="" aria-hidden="true" /> <span>Inspiral</span></a>
-  <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-navigation">
-    <span class="menu-label">Menu</span><span class="sr-only">Open navigation</span><span class="menu-icon" aria-hidden="true"></span>
+  <button class="menu-toggle" aria-label="Open navigation" type="button" aria-expanded="false" aria-controls="site-navigation">
+    <span class="menu-label">Open navigation</span><span class="menu-icon" aria-hidden="true"></span>
   </button>
   <nav id="site-navigation" class="site-nav mega-nav" aria-label="Main navigation">
-    <button class="mega-trigger" type="button" data-menu-trigger="product" aria-expanded="false" aria-controls="product-panel">Product <svg class="nav-chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m4 6 4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg></button>
-    <div id="product-panel" class="mega-panel" hidden>
-      <div class="mega-panel-head"><strong>Product</strong><button type="button" data-menu-close aria-label="Close Product menu">×</button></div>
-      <div class="mega-columns">
-        <section class="mega-column" aria-labelledby="develop-menu-heading">
-          <h2 id="develop-menu-heading">Develop Knowledge</h2>
-          <a class="mega-item" href="/meaning" aria-current={currentPage === 'meaning' ? 'page' : undefined}><strong>Meaning</strong><span class="mega-description">Qualify meaning from a source passage.</span></a>
-          <a class="mega-item" href="/knowledge-discovery" aria-current={currentPage === 'knowledge-discovery' ? 'page' : undefined}><strong>Knowledge Discovery</strong><span class="mega-description">Research source-grounded relationships.</span></a>
-          <a class="mega-item" href="/organizational-memory" aria-current={currentPage === 'organizational-memory' ? 'page' : undefined}><strong>Organizational Memory</strong><span class="mega-description">Keep validated understanding in context.</span></a>
-        </section>
-        <section class="mega-column mega-column--use" aria-labelledby="use-menu-heading">
-          <h2 id="use-menu-heading">Use the Knowledge</h2>
-          <h3>Apps</h3>
-          <a class="mega-item" href="/inspiral-app" aria-current={currentPage === 'inspiral-app' ? 'page' : undefined}><span class="mega-item-line"><strong>Inspiral App (macOS)</strong></span><span class="mega-description">Develop and inspect source-grounded knowledge.</span></a>
-          <a class="mega-item" href="/contentstudio" aria-current={currentPage === 'contentstudio' ? 'page' : undefined}><span class="mega-item-line"><strong>ContentStudio</strong></span><span class="mega-description">Discover questions and develop source-grounded content.</span></a>
-          <a class="mega-item mega-item--child" href="/contentstudio/#questions"><strong>Bounded AI agents</strong></a>
-          <h3 class="mega-integrations">Integrations</h3>
-          <a class="mega-item mega-item--mcp" href="/knowledge-mcp" aria-current={currentPage === 'knowledge-mcp' ? 'page' : undefined}><span class="mega-item-line"><strong>Knowledge MCP</strong><small class="mega-badge">Internal use</small></span><span class="mega-integration-note">ChatGPT integration</span></a>
-        </section>
-        <section class="mega-column" aria-labelledby="operate-menu-heading">
-          <h2 id="operate-menu-heading">Control and Operate</h2>
-          <a class="mega-item" href="/quality-control" aria-current={currentPage === 'quality-control' ? 'page' : undefined}><strong>Quality &amp; Control</strong><span class="mega-description">Defined tasks, evidence checks, and human decisions.</span><span class="mega-features"><small>Bounded AI execution</small><small>Validation &amp; qualification</small><small>Human review</small></span></a>
-          <a class="mega-item" href="/shared-operations" aria-current={currentPage === 'shared-operations' ? 'page' : undefined}><strong>Shared Operations</strong><span class="mega-description">Track runs, usage, recovery, and decisions.</span><span class="mega-features"><small>Durable workflows</small><small>AI FinOps</small><small>Run recovery</small></span></a>
-        </section>
-      </div>
-    </div>
-    <a class="mega-top-link" href="/use-cases" aria-current={currentPage === 'use-cases' ? 'page' : undefined}>Use Cases</a>
-    <button class="mega-trigger" type="button" data-menu-trigger="resources" aria-expanded="false" aria-controls="resources-panel">Resources <svg class="nav-chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m4 6 4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg></button>
-    <div id="resources-panel" class="mega-panel mega-panel--resources" hidden>
-      <div class="mega-panel-head"><strong>Resources</strong><button type="button" data-menu-close aria-label="Close Resources menu">×</button></div>
-      <div class="mega-resource-list">
-        <a class="mega-item" href="/overview" aria-current={currentPage === 'overview' ? 'page' : undefined}><strong>Overview</strong><span class="mega-description">Watch Inspiral in use and explore the product story.</span></a>
-        <a class="mega-item" href="/product-videos" aria-current={currentPage === 'product-videos' ? 'page' : undefined}><strong>Product Videos</strong><span class="mega-description">Explore individual Inspiral capability walkthroughs.</span></a>
-        <a class="mega-item" href="/architecture" aria-current={currentPage === 'architecture' ? 'page' : undefined}><strong>Architecture</strong><span class="mega-description">How Inspiral's technologies work together.</span></a>
-        <a class="mega-item mega-item--child" href="/inside-inspiral" aria-current={currentPage === 'inside-inspiral' ? 'page' : undefined}><strong>Inside Inspiral</strong></a>
-        <a class="mega-item mega-item--child" href="/governance" aria-current={currentPage === 'governance' ? 'page' : undefined}><strong>Governance by Design &amp; Standards</strong></a>
-        <a class="mega-item mega-item--child" href="/human-ai-accountability" aria-current={currentPage === 'human-ai-accountability' ? 'page' : undefined}><strong>Human–AI Accountability</strong></a>
-        <a class="mega-item" href="/roadmap" aria-current={currentPage === 'roadmap' ? 'page' : undefined}><strong>Roadmap</strong><span class="mega-description">What can be explored now and what is planned.</span></a>
-      </div>
-    </div>
+    {navigation.map(group => (
+      <>
+        <button class="mega-trigger" type="button" data-menu-trigger={group.id} aria-expanded="false" aria-controls={group.id + '-panel'}>
+          {group.label}
+          <svg class="nav-chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m4 6 4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        </button>
+        <div id={group.id + '-panel'} class="mega-panel" hidden>
+          <button type="button" data-menu-close aria-label={'Close ' + group.label + ' menu'}>×</button>
+          <NavigationItems group={group} />
+        </div>
+      </>
+    ))}
     <a class="mega-top-link" href="/about" aria-current={currentPage === 'about' ? 'page' : undefined}>About</a>
   </nav>
 </header>

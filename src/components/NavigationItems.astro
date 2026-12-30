@@ -1,0 +1,20 @@
+---
+import type { NavigationGroup } from '../data/navigation';
+interface Props { group: NavigationGroup; placement?: 'header' | 'desktop-footer' | 'mobile-footer' }
+const { group, placement = 'header' } = Astro.props;
+const SectionHeading = placement === 'desktop-footer' ? 'h3' : 'span';
+const path = Astro.url.pathname.replace(/\/$/, '');
+---
+<div class:list={['nav-items', { 'nav-columns': placement === 'header' && group.sections.length > 1 }]}>
+  {group.sections.map(({heading, links}) => (
+    <div>
+      {heading && <SectionHeading class="nav-heading">{heading}</SectionHeading>}
+      {links.map(({label, href, child, badge}) => (
+        <a class:list={['nav-entry', { 'nav-child': child }]} href={href} aria-current={path === href ? 'page' : undefined}>
+          {label}{badge && <small>{badge}</small>}
+          {href === '/use-cases' && <span aria-hidden="true">→</span>}
+        </a>
+      ))}
+    </div>
+  ))}
+</div>

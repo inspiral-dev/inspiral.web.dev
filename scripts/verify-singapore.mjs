@@ -16,6 +16,8 @@ for (let attempt = 1; attempt <= 3; attempt++) {
   });
   const data = await response.json().catch(() => ({}));
   const results = data.results ?? [];
+  console.log('Observed routes and cache states', [...new Set(results.map(r =>
+    [r.regions?.join('::') || r.edge, r.cache].join(' ')))]);
   const hits = new Set(results.filter(r => r.edge === 'sin1' && r.cache === 'HIT').map(r => r.path));
   const missing = paths.filter(path => !hits.has(path));
   const misses = results.filter(r => r.initial === 'MISS').length;

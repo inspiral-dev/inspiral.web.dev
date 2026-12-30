@@ -1,20 +1,29 @@
 import { timingSafeEqual } from 'node:crypto';
+import { get } from 'node:https';
 
 const origin = 'https://inspiral.dev';
 
-async function request(path) {
-  const response = await fetch(origin + path, {
-    redirect: 'error',
-    signal: AbortSignal.timeout(8000),
-    headers: { 'User-Agent': 'Inspiral-Cache-Warmer/1.0' },
+function request(path) {
+  // Use a standalone HTTPS request to measure the public CDN response.
+  return new Promise((resolve, reject) => {
+    get(origin + path, {
+      signal: AbortSignal.timeout(8000),
+      headers: { 'User-Agent': 'Inspiral-Cache-Warmer/1.0' },
+    }, response => {
+      let bytes = 0;
+      response.on('error', reject);
+      response.on('data', chunk => { bytes += chunk.length; });
+      response.on('end', () => {
+        if (response.statusCode !== 200 || !bytes) return reject(new Error('Unexpected response'));
+        const regions = (response.headers['x-vercel-id'] || '').split('::').slice(0, -1);
+        resolve({
+          edge: regions[0] || 'unknown',
+          regions,
+          cache: response.headers['x-vercel-cache'] || 'unknown',
+        });
+      });
+    }).on('error', reject);
   });
-  if (response.status !== 200 || !(await response.arrayBuffer()).byteLength) {
-    throw new Error(`Unexpected response for ${path}`);
-  }
-  return {
-    edge: response.headers.get('x-vercel-id')?.split(':')[0],
-    cache: response.headers.get('x-vercel-cache'),
-  };
 }
 
 export default async function handler(req, res) {

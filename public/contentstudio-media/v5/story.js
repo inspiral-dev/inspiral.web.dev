@@ -30,6 +30,8 @@ loadNow=i===0||el.dataset.loaded==='true'
 let [name,id,note,c,m,d,extra]=items[idx]
 opts.forEach((o,k)=>o.setAttribute('aria-pressed',idx===k))
 art.setAttribute('aria-label','View full screen. '+note)
+// The first Review is already rendered with responsive layers.
+if(!i && !idx && art.querySelector('.initial-review'))return
 art.style.setProperty('--ratio',key==='questions'?c[2]/c[3]:key==='start'&&name==='Create Asset'?(wide.matches?'2.1':'1.55'):key==='trace'&&name==='Source'?(wide.matches?'1.6':'1.12'):key==='start'&&name==='Handoff'?(wide.matches?'1.55':'1.15'):key==='start'&&name==='Proposal'?(wide.matches?'1.3':'1.15'):key==='approval'&&name==='Approval'?(wide.matches?'1.5':'1.55'):!wide.matches&&key==='approval'&&name==='References'?'1.1':shapes[key][wide.matches?1:0])
 if(!wide.matches){
  if(name==='Handoff')c=[4,32,217,169]

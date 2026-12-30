@@ -36,6 +36,9 @@ const displayName = (name: string) => name === 'Source map' ? 'Lineage' : name;
                     <summary>{displayName(name)}</summary>
                     <a href={imageUrl(id)}>
                       {index === 0 && position === 0 ? (
+                        <picture>
+                          <source media="(max-width:739px) and (scripting:enabled)" sizes="100vw"
+                            srcset={`/previews/review-phone.webp 800w, ${imageUrl(id).replace('.webp', '-1600.webp')} 1600w, ${imageUrl(id)} 3452w`} />
                         <img
                           src={imageUrl(id).replace('.webp', '-800.webp')}
                           srcset={`${imageUrl(id).replace('.webp', '-800.webp')} 800w, ${imageUrl(id).replace('.webp', '-1600.webp')} 1600w, ${imageUrl(id)} 3452w`}
@@ -45,6 +48,7 @@ const displayName = (name: string) => name === 'Source map' ? 'Lineage' : name;
                           loading="eager"
                           fetchpriority="high"
                         />
+                        </picture>
                       ) : (
                         <img data-src={imageUrl(id)} alt={note} loading="lazy" />
                       )}
@@ -77,16 +81,19 @@ const displayName = (name: string) => name === 'Source map' ? 'Lineage' : name;
                     const figure = document.currentScript.closest('figure');
                     const controls = figure.querySelector('template').content.cloneNode(true);
                     const recordings = figure.querySelector('.recordings');
-                    const preview = recordings.querySelector('img');
+                    const preview = recordings.querySelector('picture');
+                    const description = preview.querySelector('img').alt;
                     const art = controls.querySelector('.art');
                     controls.querySelector('.under').before(art);
-                    controls.querySelector('figcaption').textContent = preview.alt;
+                    controls.querySelector('figcaption').textContent = description;
                     controls.querySelector('.options button').setAttribute('aria-pressed', 'true');
-                    art.setAttribute('aria-label', preview.alt);
+                    art.setAttribute('aria-label', description);
                     // Match the two Review crops used by story.js while it loads.
-                    for (const image of [preview, preview.cloneNode()]) {
+                    for (const image of [preview, preview.cloneNode(true)]) {
                       const layer = document.createElement('span');
                       layer.className = 'layer initial-review';
+                      image.querySelector('img').alt = '';
+                      image.querySelector('img').draggable = false;
                       layer.append(image);
                       art.append(layer);
                     }
@@ -110,5 +117,5 @@ const displayName = (name: string) => name === 'Source map' ? 'Lineage' : name;
     </div>
     <dialog aria-label="Recorded product screen"><div id="stage" tabindex="0" aria-label="Drag or use arrows to pan. Plus and minus zoom, R rotates, 0 fits."><img alt="" /></div><div class="bar"><button aria-label="Zoom out">−</button><button aria-label="Zoom in">+</button><button>Fit</button><button>Rotate</button><button>Close</button></div><details id="caption" open><summary>Caption</summary><p id="note" tabindex="0"></p></details></dialog>
   </main>
-  <script is:inline src="/contentstudio-media/v5/story.js"></script>
+  <script is:inline defer src="/contentstudio-media/v5/story.js"></script>
 </SiteLayout>

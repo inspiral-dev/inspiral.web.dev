@@ -1,0 +1,370 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+---
+<SiteLayout
+  title="Bounded AI — Inspiral"
+  description="How Inspiral bounds AI inputs, tasks, execution, outputs and resource use, with people responsible for decisions."
+  currentPage="bounded-ai"
+>
+  <main id="main" class="bounded-ai">
+    <section class="viewport intro" id="boundaries" aria-labelledby="bounded-title">
+      <div class="copy">
+        <p class="eyebrow">BOUNDED AI</p>
+        <h1 id="bounded-title">Keep AI work within agreed limits.</h1>
+        <p class="lead">Inspiral limits which sources AI can use and which actions it can take. People remain responsible for decisions.</p>
+        <p><a href="https://shiftby.sg" rel="external">ShiftBy</a> built and uses Inspiral. The Singapore-based firm advises organizations on enterprise knowledge and AI.</p>
+        <nav class="boundary-nav" aria-label="Five AI boundaries">
+          <a href="#inputs">Inputs</a><a href="#reasoning">Reasoning</a><a href="#execution">Execution</a><a href="#outputs">Outputs</a><a href="#resources">Resources</a>
+        </nav>
+      </div>
+      <article class="evidence">
+        <p class="eyebrow">CONTENTSTUDIO</p>
+        <h2>38 article source checks</h2>
+        <button class="image-open" type="button" data-src="/bounded-ai/grounding.webp" aria-label="Enlarge source check screenshot">
+          <img src="/bounded-ai/grounding.webp" alt="Recorded ContentStudio source grounding check completed" width="720" height="390" fetchpriority="high" />
+        </button>
+        <div class="outcomes" aria-label="Outcomes across 38 article source checks">
+          <p><strong>29</strong><span>eligible for human approval</span></p>
+          <p><strong>7</strong><span>held for review</span></p>
+          <p><strong>2</strong><span>failed</span></p>
+        </div>
+        <p class="caption">The screenshot illustrates a source check. Publication requires a separate human decision.</p>
+      </article>
+    </section>
+
+    <section class="viewport inputs" aria-labelledby="inputs-title">
+      <div class="copy" id="inputs">
+        <p class="eyebrow">01 · INPUTS</p>
+        <h2 id="inputs-title">What information can AI use?</h2>
+        <p class="lead">Knowledge Foundation works from assigned passages. ContentStudio starts from a selected knowledge cluster.</p>
+      </div>
+      <article class="evidence">
+        <div class="switcher" role="group" aria-label="Choose the recorded input example">
+          <button type="button" data-input="passage" aria-pressed="true">Source passage</button>
+          <button type="button" data-input="cluster" aria-pressed="false">Knowledge cluster</button>
+        </div>
+        <div data-input-panel="passage">
+          <p class="eyebrow">KNOWLEDGE FOUNDATION</p>
+          <h3>Trace a finding to its passage.</h3>
+          <button class="image-open" type="button" data-src="/meaning-assets/lineage.webp" aria-label="Enlarge source lineage screenshot">
+            <img src="/meaning-assets/lineage.webp" alt="Lineage view connecting a finding to its original source passage" width="744" height="772" loading="lazy" />
+          </button>
+          <p class="caption">The finding links to passage 1 on understanding.</p>
+          <a class="text-link" href="/meaning">Explore Meaning →</a>
+        </div>
+        <div data-input-panel="cluster" data-inactive>
+          <p class="eyebrow">CONTENTSTUDIO</p>
+          <h3>Start from the selected cluster.</h3>
+          <button class="image-open" type="button" data-src="/bounded-ai/cluster.webp" aria-label="Enlarge selected knowledge cluster screenshot">
+            <img src="/bounded-ai/cluster.webp" alt="Recorded ContentStudio selection of a knowledge cluster for an article workflow" width="405" height="403" loading="lazy" />
+          </button>
+          <p class="caption">ContentStudio records the selected cluster and verifies the handoff.</p>
+          <a class="text-link" href="/contentstudio">Explore ContentStudio →</a>
+        </div>
+      </article>
+    </section>
+
+    <section class="viewport" aria-labelledby="reasoning-title">
+      <div class="copy" id="reasoning">
+        <p class="eyebrow">02 · REASONING RESPONSIBILITIES</p>
+        <h2 id="reasoning-title">Give each AI task a clear responsibility.</h2>
+        <dl>
+          <dt>Meaning extraction</dt>
+          <dd>Which business meanings fit the passage?</dd>
+          <dt>Semantic validation</dt>
+          <dd>Does the passage support that interpretation?</dd>
+        </dl>
+        <p>A claim can match its source and still be factually wrong.</p>
+        <a class="text-link" href="/contentstudio/#questions">Meet the agents <span aria-hidden="true">→</span></a>
+      </div>
+      <article class="evidence">
+        <p class="eyebrow">CONTENTSTUDIO · EXPLAIN AGENT</p>
+        <h3>Explain a saved record from its evidence.</h3>
+        <button class="image-open" type="button" data-src="/bounded-ai/explain.webp" aria-label="Enlarge Explain Agent screenshot">
+          <img src="/bounded-ai/explain.webp" alt="ContentStudio Explain Agent view with a saved article, checks, lineage and evidence references" width="760" height="326" loading="lazy" />
+        </button>
+        <p class="caption">The agent’s explanation refers to the saved record and its linked evidence.</p>
+      </article>
+    </section>
+
+    <section class="viewport" aria-labelledby="execution-title">
+      <div class="copy" id="execution">
+        <p class="eyebrow">03 · EXECUTION FLOW</p>
+        <h2 id="execution-title">What happens when a check fails?</h2>
+        <p class="lead">ContentStudio can return a draft for correction and repeat the checks.</p>
+        <p>If it still fails after the last allowed correction, that workflow stops.</p>
+        <a class="text-link" href="/contentstudio#review">See the article review <span aria-hidden="true">→</span></a>
+      </div>
+      <article class="evidence">
+        <p class="eyebrow">CONTENTSTUDIO · FACTUAL CHECK</p>
+        <h3>A correction can change the check result.</h3>
+          <button class="image-open compact-shot" type="button" data-src="/bounded-ai/revision.webp" aria-label="Enlarge factual check before and after screenshots">
+          <img src="/bounded-ai/revision.webp" alt="Recorded factual check flags a draft and then passes after correction" width="368" height="354" loading="lazy" />
+        </button>
+        <p class="caption">This revised draft passed the factual check. It still needs source review and human approval.</p>
+      </article>
+    </section>
+
+    <section class="viewport" aria-labelledby="outputs-title">
+      <div class="copy" id="outputs">
+        <p class="eyebrow">04 · OUTPUTS</p>
+        <h2 id="outputs-title">Does the result meet the requirements?</h2>
+        <p class="lead">A response can have the right format and still change the meaning. Knowledge Foundation checks structure and meaning separately.</p>
+        <a class="text-link" href="/quality-control">Explore Quality &amp; Control <span aria-hidden="true">→</span></a>
+      </div>
+      <article class="evidence">
+        <p class="eyebrow">KNOWLEDGE FOUNDATION · RECORDED MEANING RUN</p>
+        <h3>74 findings went to review.</h3>
+        <button class="image-open compact-shot" type="button" data-src="/bounded-ai/validation.webp" aria-label="Enlarge validation evidence screenshots">
+          <img src="/bounded-ai/validation.webp" alt="591 objects validated, 91 semantic validation calls completed and 74 findings sent to the Inbox" width="358" height="280" loading="lazy" />
+        </button>
+        <p class="caption">The run record does not show how reviewers resolved those findings.</p>
+      </article>
+    </section>
+
+    <section class="viewport" aria-labelledby="resources-title">
+      <div class="copy" id="resources">
+        <p class="eyebrow">05 · RESOURCE USE</p>
+        <h2 id="resources-title">Keep AI work within resource limits.</h2>
+        <p class="lead">Inspiral applies task-specific limits to response size, execution time and retries.</p>
+        <div class="limits" aria-label="ContentStudio maximum tokens per response">
+          <p class="eyebrow">CONTENTSTUDIO · MAXIMUM TOKENS PER RESPONSE</p>
+          <p><strong>Article writing</strong><span>8,000 tokens</span></p>
+          <p><strong>Semantic review</strong><span>2,200 tokens</span></p>
+        </div>
+        <p>ContentStudio records token usage without calculating cost.</p>
+        <a class="text-link" href="/shared-operations#run-record">Inspect a recorded run <span aria-hidden="true">→</span></a>
+      </div>
+      <article class="evidence">
+        <p class="eyebrow">KNOWLEDGE FOUNDATION · ONE RECORDED RUN</p>
+        <h3>AI usage for the 591-object Meaning run.</h3>
+        <button class="image-open compact-shot" type="button" data-src="/bounded-ai/usage.webp" aria-label="Enlarge AI usage screenshot">
+          <img src="/bounded-ai/usage.webp" alt="Recorded Meaning run usage showing 131 calls, 732,725 tokens and US$2.95 calculated cost" width="315" height="130" loading="lazy" />
+        </button>
+        <p class="caption">Knowledge Foundation calculated US$2.95 for this Meaning run. Actual billing may differ.</p>
+      </article>
+    </section>
+
+    <section class="viewport final" aria-labelledby="accountability-title">
+      <div class="copy" id="accountability">
+        <p class="eyebrow">PEOPLE MAKE THE DECISION</p>
+        <h2 id="accountability-title">AI prepares the work. People decide.</h2>
+        <p class="lead">After checks pass, an editor reviews the article and decides whether to publish.</p>
+        <a class="text-link" href="/human-ai-accountability">Explore Human–AI Accountability <span aria-hidden="true">→</span></a>
+      </div>
+      <article class="evidence">
+        <p class="eyebrow">CONTENTSTUDIO · READY FOR A DECISION</p>
+        <h3>Approval is still pending.</h3>
+        <button class="image-open" type="button" data-src="/contentstudio-media/v4/approval.webp" data-approval aria-label="Enlarge approval and supporting passage screenshot">
+          <img src="/bounded-ai/approval.webp" alt="ContentStudio approval remains pending with the supporting passage and approval controls visible" width="1206" height="600" loading="lazy" />
+        </button>
+        <p class="caption">The editor can inspect the linked passage, “Enterprise need and consequences,” before deciding.</p>
+      </article>
+    </section>
+
+    <dialog class="evidence-viewer" aria-labelledby="viewer-title">
+      <h2 id="viewer-title" class="sr-only">Evidence screenshot viewer</h2>
+      <div class="viewer-bar" aria-label="Screenshot controls">
+        <button type="button" data-zoom="out" aria-label="Zoom out">−</button>
+        <button type="button" data-zoom="in" aria-label="Zoom in">+</button>
+        <button type="button" data-fit>Fit</button>
+        <button type="button" data-rotate>Rotate</button>
+        <button type="button" data-close>Close</button>
+      </div>
+      <div class="viewer-stage" tabindex="0" aria-label="Screenshot. Drag to pan. Use arrow keys to pan, plus or minus to zoom, R to rotate, and zero to fit.">
+        <div class="image-frame"><img alt="" draggable="false" /></div>
+      </div>
+      <p class="viewer-help">Drag or use arrow keys to pan. Press + or − to zoom, R to rotate, 0 to fit, or Escape to close.</p>
+    </dialog>
+  </main>
+</SiteLayout>
+
+<style>
+  .bounded-ai {
+    --page-gutter: clamp(1.25rem, 6vw, 6rem);
+    --evidence-bg: #edf5f1;
+    color: var(--ink, #182221);
+    container-type: inline-size;
+    overflow-wrap: anywhere;
+    hyphens: auto;
+    padding-inline: var(--page-gutter);
+  }
+  .bounded-ai .viewport {
+    min-height: 76svh;
+    padding-block: clamp(3rem, 8vw, 7rem);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-content: center;
+    align-items: center;
+    gap: clamp(1.5rem, 5vw, 5rem);
+    border-bottom: 1px solid var(--line, #d3ddda);
+  }
+  /* Offset the global scroll padding while keeping the section label below the sticky header. */
+  .bounded-ai .copy[id] { scroll-margin-top: -1.75rem; }
+  .bounded-ai .viewport > * { min-width: 0; }
+  .bounded-ai .intro { min-height: 88svh; row-gap: 1.5rem; }
+  .bounded-ai .eyebrow { margin: 0 0 1rem; color: var(--teal-dark, #176e60); font-size: .8rem; font-weight: 750; letter-spacing: .09em; line-height: 1.35; text-transform: uppercase; }
+  .bounded-ai h1, .bounded-ai h2, .bounded-ai h3 { color: var(--ink, #182221); }
+  .bounded-ai h1, .bounded-ai .copy h2 { margin: .2em 0 .35em; font-family: var(--display, Georgia, serif); font-size: clamp(2.35rem, 5.1vw, 5.15rem); font-weight: 600; letter-spacing: -.035em; line-height: 1.04; }
+  .bounded-ai .copy h2 { font-size: clamp(2rem, 4vw, 3.85rem); }
+  .bounded-ai .evidence h2 { font-size: clamp(1.6rem, 2.2vw, 2.2rem); line-height: 1.16; margin: .15em 0 .7em; }
+  .bounded-ai .evidence h3 { margin: .2em 0 .8em; font-size: clamp(1.2rem, 2vw, 1.65rem); line-height: 1.25; }
+  .bounded-ai p { max-width: 42rem; line-height: 1.55; }
+  .bounded-ai .lead { color: var(--muted, #596463); font-size: clamp(1.12rem, 1.55vw, 1.4rem); }
+  .bounded-ai .evidence { padding: clamp(1.25rem, 3vw, 2.25rem); border: 1px solid #d5e4dc; border-radius: 1.25rem; background: var(--evidence-bg); }
+  .bounded-ai .evidence > img, .bounded-ai .evidence .image-open img { display: block; width: 100%; height: auto; border-radius: .5rem; }
+  .bounded-ai .image-open { display: block; width: 100%; padding: 0; border: 0; border-radius: .5rem; background: transparent; cursor: zoom-in; }
+  .bounded-ai .evidence .compact-shot img { width: min(100%, 24rem); margin-inline: auto; }
+  .bounded-ai .outcomes { display: grid; gap: .5rem; margin-top: 1rem; }
+  .bounded-ai .outcomes p { display: grid; grid-template-columns: 1.6em 1fr; align-items: baseline; gap: .8rem; margin: 0; }
+  .bounded-ai .outcomes strong { white-space: nowrap; font-size: 1.25rem; color: #176e60; }
+  .bounded-ai dt { font-weight: 700; margin-top: 1rem; }
+  .bounded-ai dd { margin: .25rem 0 0; }
+  .bounded-ai .image-open::after { content: 'Enlarge screenshot ↗'; display: block; margin-top: .65rem; color: #155d51; text-align: left; font: 700 .9rem/1.5 var(--sans, sans-serif); text-decoration: underline; }
+  .bounded-ai .image-open { min-height: 44px; }
+  .bounded-ai .inputs .switcher { margin-top: 0; }
+  .bounded-ai [data-inactive] { display: none; }
+  @media (min-width: 1024px) {
+    .bounded-ai .inputs { grid-template-columns: 1fr 2fr; }
+    .bounded-ai .inputs .evidence { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 2vw; }
+    .bounded-ai .inputs .switcher { display: none; }
+    .bounded-ai [data-input-panel] { display: grid; grid-row: span 5; grid-template-rows: subgrid; row-gap: 0; }
+  }
+  .bounded-ai .caption { margin: 1rem 0 0; color: #52605d; font-size: .96rem; }
+  .bounded-ai .boundary-nav, .bounded-ai .switcher { display: flex; flex-wrap: wrap; gap: .55rem; margin-block: 1.5rem; }
+  .bounded-ai .boundary-nav a, .bounded-ai .switcher button { min-height: 2.75rem; padding: .55rem .9rem; border: 1px solid #cbd9d4; border-radius: 999px; background: #fffefa; color: var(--teal-dark, #176e60); font: inherit; font-size: .95rem; font-weight: 700; text-decoration: none; }
+  .bounded-ai .switcher button[aria-pressed="true"] { background: var(--teal-dark, #176e60); color: white; }
+  .bounded-ai [hidden] { display: none !important; }
+  .bounded-ai .limits { margin-block: 1.5rem; padding: 1rem 1.1rem; border-left: 3px solid #9fcabe; background: #f2f7f4; }
+  .bounded-ai .limits .eyebrow { font-size: .72rem; }
+  .bounded-ai .limits p:not(.eyebrow) { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 1rem; margin: .45rem 0; }
+  .bounded-ai .text-link { display: inline-flex; flex-wrap: wrap; align-items: center; gap: .55rem; max-width: 100%; margin-top: 1rem; color: var(--teal-dark, #176e60); font-weight: 700; text-underline-offset: .18em; }
+  .bounded-ai :focus-visible { outline: 3px solid #1769aa; outline-offset: 4px; }
+  .bounded-ai .evidence-viewer { box-sizing: border-box; width: min(72rem, calc(100vw - 2rem)); max-width: none; max-height: calc(100svh - 2rem); padding: 1rem; border: 1px solid #b9c9c3; border-radius: 1rem; background: #fffefa; color: var(--ink, #182221); }
+  .bounded-ai .evidence-viewer::backdrop { background: rgb(18 32 29 / 78%); }
+  .bounded-ai .viewer-bar { display: flex; flex-wrap: wrap; gap: .5rem; }
+  .bounded-ai .viewer-bar button { min-width: 44px; min-height: 44px; padding: 4px 8px; border: 1px solid #cbd9d4; border-radius: .5rem; background: white; color: #155d51; font: inherit; font-weight: 700; }
+  .bounded-ai .evidence-viewer[open] { display: flex; flex-direction: column; padding: 12px; width: min(72rem, 96vw); max-height: 96dvh; }
+
+  .bounded-ai .viewer-stage { flex: 1 0 auto; height: min(60dvh, 52rem); touch-action: none; user-select: none; margin-top: .75rem; overflow: auto; overscroll-behavior: contain; cursor: grab; background: #edf2ef; }
+  .bounded-ai .viewer-stage:active { cursor: grabbing; }
+  .bounded-ai .image-frame { position: relative; overflow: clip; margin: auto; }
+  .bounded-ai .viewer-stage img { position: absolute; left: 50%; top: 50%; max-width: none; max-height: none; height: auto; }
+  .bounded-ai .viewer-stage { display: flex; flex-direction: column; }
+  .bounded-ai .image-frame { flex: none; }
+  .bounded-ai .viewer-help { margin: .6rem 0 0; color: #586460; font-size: .9rem; }
+  .bounded-ai .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+  @media (max-width: 760px) {
+    .bounded-ai .copy[id] { scroll-margin-top: -.5rem; }
+    .bounded-ai { --page-gutter: min(1.25rem, 5vw); }
+    .bounded-ai .viewport, .bounded-ai .intro { min-height: 0; padding-block: 3.25rem; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+
+    .bounded-ai h1 { font-size: clamp(2.45rem, 11vw, 3.8rem); }
+    .bounded-ai .copy h2 { font-size: clamp(2.1rem, 9vw, 3rem); }
+    .bounded-ai .lead { font-size: 1.12rem; }
+    .bounded-ai .evidence { padding: min(1.1rem, 4vw); border-radius: 1rem; }
+    .bounded-ai .viewer-stage { max-height: 68svh; }
+  }
+  @media (min-width: 761px) and (max-width: 1023px) { .bounded-ai .viewport { grid-template-columns: minmax(0, 1fr); min-height: 0; } }
+  @container (max-width: 48rem) {
+    .bounded-ai .viewport, .bounded-ai .inputs { grid-template-columns: minmax(0, 1fr); }
+    .bounded-ai .inputs .evidence { grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); }
+  }
+  @container (max-width: 15rem) {
+    .bounded-ai .outcomes p { grid-template-columns: 1fr; gap: 0; }
+    .bounded-ai .eyebrow { letter-spacing: .025em; }
+    .bounded-ai .switcher button, .bounded-ai .boundary-nav a { max-width: 100%; padding-inline: .35rem; }
+    .bounded-ai .limits { padding-inline: .4rem; }
+  }
+  @media (prefers-reduced-motion: reduce) { .bounded-ai *, .bounded-ai *::before, .bounded-ai *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+</style>
+
+<script>
+  const page = document.querySelector<HTMLElement>('.bounded-ai');
+  if (page) {
+    const inputButtons = [...page.querySelectorAll<HTMLButtonElement>('[data-input]')];
+    const inputPanels = [...page.querySelectorAll<HTMLElement>('[data-input-panel]')];
+    inputButtons.forEach((button) => button.addEventListener('click', () => {
+      const choice = button.dataset.input;
+      inputButtons.forEach((item) => item.setAttribute('aria-pressed', String(item === button)));
+      inputPanels.forEach(panel => panel.toggleAttribute('data-inactive', panel.dataset.inputPanel !== choice));
+    }));
+
+    const dialog = page.querySelector<HTMLDialogElement>('.evidence-viewer');
+    const stage = dialog?.querySelector<HTMLElement>('.viewer-stage');
+    const image = stage?.querySelector<HTMLImageElement>('img');
+    let opener: HTMLButtonElement | null = null;
+    // Use the approval row as the initial frame. Fit always restores the full screen.
+    let zoom: number | null = 1;
+    let currentZoom = 1;
+    let rotation = 0;
+    const frame = stage?.querySelector<HTMLElement>('.image-frame');
+    // Reserve the rotated bounds so both scroll axes start at the image edge.
+    const renderImage = () => {
+      if (!frame || !image || !stage || !dialog?.open || !image.naturalWidth) return;
+      const sideways = rotation % 180 !== 0;
+      const width = sideways ? image.naturalHeight : image.naturalWidth;
+      const height = sideways ? image.naturalWidth : image.naturalHeight;
+      const fit = Math.min(stage.clientWidth / width, stage.clientHeight / height);
+      // The approval row occupies x=423…1629 at the bottom of the 1920px original.
+      currentZoom = zoom ?? Math.max(1, stage.clientWidth / (1206 * fit));
+      const scale = currentZoom * fit;
+      frame.style.width = width * scale + 'px';
+      frame.style.height = height * scale + 'px';
+      image.style.width = image.naturalWidth * scale + 'px';
+      image.style.transform = `translate(-50%, -50%) rotate(${rotation}deg)`;
+      const approval = opener?.hasAttribute('data-approval') && rotation === 0;
+      stage.scrollLeft = (approval ? 1026 : width / 2) * scale - stage.clientWidth / 2;
+      stage.scrollTop = approval ? stage.scrollHeight : (stage.scrollHeight - stage.clientHeight) / 2;
+    };
+    image?.addEventListener('load', renderImage);
+    if (stage) new ResizeObserver(renderImage).observe(stage);
+    page.querySelectorAll<HTMLButtonElement>('.image-open').forEach((button) => button.addEventListener('click', () => {
+      if (!dialog || !image) return;
+      opener = button;
+
+      image.src = button.dataset.src ?? '';
+      image.alt = button.querySelector('img')?.alt ?? 'Evidence screenshot';
+      zoom = button.hasAttribute('data-approval') ? null : 1;
+      rotation = 0;
+      if (stage) { stage.scrollTop = 0; stage.scrollLeft = 0; }
+      dialog.showModal();
+      dialog.scrollTop = 0;
+      renderImage();
+      dialog.querySelector<HTMLButtonElement>('[data-close]')?.focus();
+    }));
+    dialog?.querySelector('[data-close]')?.addEventListener('click', () => dialog.close());
+    dialog?.querySelector('[data-zoom="in"]')?.addEventListener('click', () => { zoom = Math.min(currentZoom * 1.5, 12); renderImage(); });
+    dialog?.querySelector('[data-zoom="out"]')?.addEventListener('click', () => { zoom = Math.max(currentZoom / 1.5, 1); renderImage(); });
+    dialog?.querySelector('[data-fit]')?.addEventListener('click', () => {
+      zoom = 1; rotation = 0; renderImage();
+      if (stage) { stage.scrollTop = 0; stage.scrollLeft = 0; }
+    });
+    dialog?.querySelector('[data-rotate]')?.addEventListener('click', () => { zoom = currentZoom; rotation = (rotation + 90) % 360; renderImage(); });
+    dialog?.addEventListener('close', () => opener?.focus());
+    dialog?.addEventListener('keydown', (event) => {
+      if (!stage || event.ctrlKey || event.metaKey || event.altKey) return;
+      if (event.key === '+' || event.key === '=') { zoom = Math.min(currentZoom * 1.5, 12); renderImage(); }
+      else if (event.key === '-') { zoom = Math.max(currentZoom / 1.5, 1); renderImage(); }
+      else if (event.key.toLowerCase() === 'r') { zoom = currentZoom; rotation = (rotation + 90) % 360; renderImage(); }
+      else if (event.key === '0') { zoom = 1; rotation = 0; renderImage(); stage.scrollTop = 0; stage.scrollLeft = 0; }
+      else if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(event.key)) {
+        event.preventDefault();
+        stage.scrollBy({ left: event.key === 'ArrowRight' ? 80 : event.key === 'ArrowLeft' ? -80 : 0, top: event.key === 'ArrowDown' ? 80 : event.key === 'ArrowUp' ? -80 : 0 });
+      }
+    });
+    let drag: { x: number; y: number; left: number; top: number } | null = null;
+    stage?.addEventListener('pointerdown', (event) => {
+      if (event.button !== 0 || !stage || !event.isPrimary) return;
+      drag = { x: event.clientX, y: event.clientY, left: stage.scrollLeft, top: stage.scrollTop };
+      stage.setPointerCapture(event.pointerId);
+    });
+    stage?.addEventListener('pointermove', (event) => {
+      if (!drag || !stage) return;
+      stage.scrollLeft = drag.left - (event.clientX - drag.x);
+      stage.scrollTop = drag.top - (event.clientY - drag.y);
+    });
+    stage?.addEventListener('pointerup', () => { drag = null; });
+    stage?.addEventListener('pointercancel', () => { drag = null; });
+  }
+</script>

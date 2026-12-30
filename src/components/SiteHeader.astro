@@ -1,7 +1,7 @@
 ---
 import { navigation } from '../data/navigation';
 import NavigationItems from './NavigationItems.astro';
-type CurrentPage = 'home' | 'meaning' | 'knowledge-discovery' | 'organizational-memory' | 'quality-control' | 'shared-operations' | 'inspiral-app' | 'knowledge-explorer' | 'knowledge-mcp' | 'contentstudio' | 'use-cases' | 'architecture' | 'inside-inspiral' | 'governance' | 'human-ai-accountability' | 'overview' | 'product-videos' | 'roadmap' | 'about';
+type CurrentPage = 'home' | 'meaning' | 'knowledge-discovery' | 'organizational-memory' | 'quality-control' | 'shared-operations' | 'inspiral-app' | 'knowledge-explorer' | 'knowledge-mcp' | 'contentstudio' | 'use-cases' | 'architecture' | 'inside-inspiral' | 'governance' | 'bounded-ai' | 'human-ai-accountability' | 'overview' | 'product-videos' | 'roadmap' | 'about';
 interface Props { currentPage?: CurrentPage }
 const { currentPage = 'home' } = Astro.props;
 const isHome = currentPage === 'home';

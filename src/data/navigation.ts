@@ -42,8 +42,7 @@ export const navigation: NavigationGroup[] = [
     sections: [
       { heading: 'Principles & accountability', links: [
         { label: 'Governance by Design', href: '/governance' },
-        // Temporary destination until the dedicated Bounded AI page is available.
-        { label: 'Bounded AI', href: '/governance#bounded-ai' },
+        { label: 'Bounded AI', href: '/bounded-ai' },
         { label: 'Human–AI Accountability', href: '/human-ai-accountability' },
       ] },
       { heading: 'Controls & operations', links: [

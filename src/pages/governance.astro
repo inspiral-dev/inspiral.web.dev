@@ -1,4 +1,5 @@
 ---
+import { recordContext as example } from '../components/record-context';
 import '../styles/governance-story.css';
 import SiteLayout from '../layouts/SiteLayout.astro';
 import heroSvg from '../assets/hero-master.svg?url';
@@ -27,7 +28,7 @@ const domains = [
 ];
 ---
 <SiteLayout
-  title="Governance by Design & Standards — Inspiral"
+  title="Governance by Design — Inspiral"
   description="See how Inspiral applies ShiftBy’s governance standards to knowledge, AI tasks, human decisions and operations."
   currentPage="governance"
 >
@@ -35,10 +36,10 @@ const domains = [
     <section id="start" aria-labelledby="start-title">
       <div class="wrap">
         <div class="intro">
-          <div class="ey">Governance by Design &amp; Standards
+          <div class="ey">Governance by Design
           </div>
-          <h1 id="start-title">Set limits on AI work.</h1>
-          <p>ShiftBy sets the governance standards. Inspiral checks what AI can use, what it can do and when people must decide.</p><a class="cta" href="#responsibilities">See the four domains ↓</a>
+          <h1 id="start-title">AI controls built into daily work.</h1>
+          <p>ShiftBy advises organizations on knowledge and AI. Inspiral applies ShiftBy’s standards to evidence, AI tasks and human decisions.</p><a class="cta" href="#responsibilities">Explore governance&nbsp;↓</a>
         </div>
         <figure class="art"><img src={heroSvg} width="726" height="570" alt="Knowledge clusters connect to AI agents and apps for people." />
           <figcaption>Inspiral is ShiftBy’s non-commercial reference architecture.</figcaption>
@@ -48,10 +49,10 @@ const domains = [
     <section id="responsibilities" aria-labelledby="responsibilities-title">
       <div class="wrap">
         <div class="intro">
-          <div class="ey">Governance domains
+          <div class="ey">Governance in practice
           </div>
-          <h2 id="responsibilities-title">Four domains. Shared responsibility.</h2>
-          <p>Each domain answers a different question about the same AI task.</p>
+          <h2 id="responsibilities-title">Five governance perspectives. Shared responsibility.</h2>
+          <p>Four domains guide the work. Risk and assurance apply across all four.</p>
         </div>
         <div class="art">
           <div class="bar">Risk, Compliance &amp; Assurance
@@ -79,28 +80,28 @@ const domains = [
           <h2 id="standards-title">Nine standards guide the work.</h2>
         </div>
         <div class="art">
-          <p class="linkage">AI FinOps checks the <a href="#operations">spending limit</a>. Human–AI Accountability defines who can raise it.</p>
+          <p class="linkage">In Knowledge Foundation, AI FinOps checks the <a href="#operations">spending limit</a>. Human–AI Accountability defines who can raise it.</p>
           <div class="rail">
             <details class="std">
-              <summary><b>Knowledge</b><span>Organizational Memory &amp; Reuse</span><span>Quality &amp; Qualification</span><span>Lineage &amp; Traceability</span>
+              <summary><b>Knowledge and quality</b><span>Organizational Memory &amp; Reuse</span><span>Quality &amp; Qualification</span><span>Lineage &amp; Traceability</span>
               </summary>
               <p><b>Organizational Memory &amp; Reuse</b><br />Keep purpose, conditions and source context with the retained finding.</p>
               <p><b>Quality &amp; Qualification</b><br />Assess source fit, connection and suitability for the intended purpose.</p>
               <p><b>Lineage &amp; Traceability</b><br />Follow a meaning back to its passage and a relationship back to its supporting meanings.</p>
             </details>
             <details class="std">
-              <summary><b>AI and authority</b><span>Bounded Agentic Standard (BAS)</span><span>Human–AI Accountability</span><span>Security &amp; Access Control</span>
+              <summary><b>AI and authority</b><span>Bounded Agentic Standard (BAS)</span><span>Human–AI Accountability</span><span>AI FinOps</span>
               </summary>
               <p><b>Bounded Agentic Standard (BAS)</b><br />Define permitted evidence, reasoning responsibility, execution, output and resource limits.</p>
               <p><b>Human–AI Accountability</b><br />Distinguish assessment, application eligibility, authorized decisions and their effects.</p>
-              <p><b>Security &amp; Access Control</b><br />Check who may inspect a path or read a passage. A reference can remain visible when access to the passage is denied.</p>
+              <p><b>AI FinOps</b><br />Knowledge Foundation checks budgets before requests and retries, reserves an allowance and reconciles usage. Calculated costs can differ from invoices.</p>
             </details>
             <details class="std">
-              <summary><b>Architecture and operations</b><span>macOS Central Mechanism</span><span>Flow Execution &amp; Observability</span><span>AI FinOps</span>
+              <summary><b>Engineering and operations</b><span>macOS Central Mechanism</span><span>Flow Execution &amp; Observability</span><span>Security &amp; Access Control</span>
               </summary>
               <p><b>macOS Central Mechanism</b><br />Apply shared execution rules to registered tasks through the native Swift implementation. BAS is provider-neutral. This implementation is platform-specific.</p>
               <p><b>Flow Execution &amp; Observability</b><br />Retain progress and inspect waits, retries and recovery.</p>
-              <p><b>AI FinOps</b><br />Check spending before dispatch, reserve allowance and reconcile usage.</p>
+              <p><b>Security &amp; Access Control</b><br />Check who may inspect a path or read a passage. A reference can remain visible when access to the passage is denied.</p>
             </details>
           </div>
         </div>
@@ -119,12 +120,12 @@ const domains = [
             <p class="quote">“Records <mark>may</mark> remain while meaning fades.”</p>
           </div>
           <div class="paper second"><small>Validated meaning · Problem</small>
-            <p>Records can survive even as their context becomes scattered.</p>
+            <p>{example.problem}</p>
           </div>
           <div class="pair relation"><b>Organizational<br />Memory</b><em>addresses</em><b>Loss of<br />context</b>
           </div><svg class="fork rev" viewBox="0 0 320 25" preserveAspectRatio="none" aria-hidden="true"><path d="M160 0v5 Q160 12 151 12H90Q80 12 80 22v3M160 5Q160 12 169 12H230Q240 12 240 22v3" stroke="#578b80" stroke-width="1.5" fill="none"/></svg>
           <div class="bar"><small>Knowledge cluster · Qualified for Explain</small>
-            <p>Preserving context <mark>can help</mark> people interpret records. Judgment still matters.</p>
+            <p>Preserving context <mark>can help</mark> people interpret records. {example.limit}</p>
           </div>
           <details>
             <summary>Inspect the retained finding
@@ -142,7 +143,7 @@ const domains = [
           <div class="ey">AI Governance — Bounded AI
           </div>
           <h2 id="bounded-ai-title">Give AI a defined task.</h2>
-          <p>Inspiral defines what AI may use, do and return.</p>
+          <p><a href="/bounded-ai">Bounded AI</a> defines what each task may use, do and return.</p>
         </div>
         <div class="art">
           <div class="center"><small>Inputs</small>
@@ -169,7 +170,7 @@ const domains = [
           <details>
             <summary>Inspect the task checks
             </summary>
-            <p>Application rules check the response format and permitted types. Semantic checks assess whether the passage supports the meaning and its classification.</p><a href="/quality-control#bounded-execution-heading">Explore bounded execution →</a>
+            <p>Application rules check the response format and permitted types. Semantic checks assess whether the passage supports the meaning and its classification.</p><a href="/quality-control#bounded-execution-heading">Inspect task checks in Quality &amp; Control →</a>
           </details>
         </div>
       </div>
@@ -207,7 +208,7 @@ const domains = [
           <div class="ey">Technology &amp; Architecture Governance
           </div>
           <h2 id="operations-title">Can the task go ahead?</h2>
-          <p>Before an AI task starts, Inspiral checks its spending limit.</p>
+          <p>Knowledge Foundation checks the available budget before sending a request that incurs a cost.</p>
         </div>
         <div class="art">
           <div class="center">
@@ -360,7 +361,7 @@ const domains = [
   .std[open] summary { border-bottom:1px solid var(--l); margin-bottom:12px}
   .linkage,.side { font-size:.92em; padding:12px; background:var(--m); border-radius:10px; margin-top:14px}
   .split b { display:block; color:var(--t)}
-  #start .cta { background:var(--t); color:white; border-radius:2rem; padding:.85rem 1.25rem; margin-top:1.25rem }
+  #start .cta { background:var(--t); color:white; border-radius:2rem; padding:.85rem min(1.25rem, 5vw); text-align:center; margin-top:1.25rem }
   #start .cta:hover { background:#124e45 }
   .linkage { margin:0 0 1rem }
   @media (max-height:700px) and (max-width:480px) {

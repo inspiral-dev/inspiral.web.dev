@@ -21,7 +21,7 @@ const evidence = '/quality-control-assets';
         </div>
         <article class="quality-card">
           <img class="claim" src={lensUrl} width="520" height="258" alt="The evidence supports saying that preserving context can help people interpret records. A guarantee of understanding goes beyond it." />
-          <strong class="quality-count-signal">17 quality checks across the Explain workflow</strong>
+          <strong class="quality-count-signal">Knowledge Foundation · 17 checks for Explain</strong>
         </article>
       </section>
 
@@ -56,10 +56,10 @@ const evidence = '/quality-control-assets';
             </div>
             <figcaption class="task-labels"><span>Assigned evidence</span><span>Bounded AI task</span><span>Checked result</span></figcaption>
           </figure>
-              <p>A Meaning task receives its assigned passage and permitted business types. The response must match the expected format and pass application checks. Semantic assessments check what the evidence supports.</p>
+              <p><a href="/bounded-ai#execution">Bounded AI</a> limits how the task runs. A Meaning task receives its assigned passage and permitted business types. The response must match the expected format and pass application checks. Semantic assessments check what the evidence supports.</p>
               <p><strong>8 shared execution control families</strong> cover task registration, input admission, prepared-request verification, token and context limits, attempt limits, deadlines, response format, and output acceptance.</p>
-              <p><strong>6 AI roles across four flows.</strong> Apple Foundation Models assesses passages on device. The reviewed OpenAI route handles five roles: extract meanings, validate meanings, assess relationships, qualify whole paths, and describe clusters while checking fidelity to the qualified path.</p>
-              <p><strong>4 AI embedding uses.</strong> Inspiral embeds source passages and admitted Meaning statements for retrieval, discovery queries to find candidates, and confirmed paths for search. Each embedding call counts as an AI call.</p>
+              <p><strong>6 AI roles across four Knowledge Foundation workflows.</strong> Apple Foundation Models assesses passages on device. The reviewed OpenAI route handles five roles: extract meanings, validate meanings, assess relationships, qualify whole paths, and describe clusters while checking fidelity to the qualified path.</p>
+              <p><strong>4 embedding uses in Knowledge Foundation.</strong> Inspiral embeds source passages and admitted Meaning statements for retrieval, discovery queries to find candidates, and confirmed paths for search. Each embedding call counts as an AI call.</p>
           </details>
         </div>
       </section>
@@ -136,7 +136,7 @@ const evidence = '/quality-control-assets';
           <article class="quality-card retained-explanation">
             <small>Retained explanation · Explain</small>
             <p>Preserving context <strong>can help</strong> people interpret records.</p>
-            <p>Readers still need judgment.</p>
+            <p>{example.limit}</p>
             <a class="cluster-source" href="/organizational-memory#retained-work">Inspect cluster 41495C50 ↗</a>
             <div class="qualification-cards">
             <span>
@@ -185,7 +185,7 @@ const evidence = '/quality-control-assets';
       </section>
       <section class="capability-section explain-summary" aria-labelledby="explain-summary-heading">
         <header class="quality-heading">
-          <small>Explain workflow</small>
+          <small>Knowledge Foundation · Explain</small>
           <h2 id="explain-summary-heading">17 checks behind an explanation.</h2>
           <p class="quality-desktop-summary">These checks establish what the evidence supports. People still judge whether the source is accurate and current.</p>
         </header>
@@ -194,7 +194,7 @@ const evidence = '/quality-control-assets';
           <small>Inside the 11 judgments</small>
           <p class="data-row">Passage suitability <strong>1</strong></p><p class="data-row">Meaning and category fit <strong>2</strong></p><p class="data-row">Connection and wording <strong>2</strong></p><p class="data-row">Full chain of evidence <strong>5</strong></p><p class="data-row">Faithful description <strong>1</strong></p>
           <details><summary>Inspect the check count</summary><p>Inspiral checks whether the meaning matches the passage and fits its business category. It checks the connection and the verb used to describe it, then assesses the whole path and whether the description preserves it.</p><p>Each distinct check counts once, even when repeated. Model calls, execution controls, security checks and review decisions are counted separately.</p></details>
-          <nav class="quality-next-links" aria-label="Related evidence"><a href="/human-ai-accountability/">Human–AI Accountability<span class="quality-link-arrow" aria-hidden="true"> →</span></a><a href="/shared-operations">Shared Operations<span class="quality-link-arrow" aria-hidden="true"> →</span></a><a href="/governance">Governance<span class="quality-link-arrow" aria-hidden="true"> →</span></a></nav>
+          <nav class="quality-next-links" aria-label="Related evidence"><a href="/human-ai-accountability/">Human–AI Accountability<span class="quality-link-arrow" aria-hidden="true"> →</span></a><a href="/shared-operations">Shared Operations<span class="quality-link-arrow" aria-hidden="true"> →</span></a><a href="/governance">Governance by Design<span class="quality-link-arrow" aria-hidden="true"> →</span></a></nav>
         </article>
       </section>
       <section class="capability-section quality-faq capability-faq" aria-labelledby="quality-faq-title">

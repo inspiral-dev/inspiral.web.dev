@@ -12,7 +12,7 @@ import SiteLayout from '../layouts/SiteLayout.astro';
         <p class="eyebrow">BOUNDED AI</p>
         <h1 id="bounded-title">Keep AI work within agreed limits.</h1>
         <p class="lead">Inspiral limits which sources AI can use and which actions it can take. People remain responsible for decisions.</p>
-        <p><a href="https://shiftby.sg" rel="external">ShiftBy</a> built and uses Inspiral. The Singapore-based firm advises organizations on enterprise knowledge and AI.</p>
+        <p><a href="https://shiftby.sg" rel="external">ShiftBy</a> built and uses Inspiral. The Singapore-based advisory firm applies <a href="/governance">Governance by Design</a> to its own AI work.</p>
         <nav class="boundary-nav" aria-label="Five AI boundaries">
           <a href="#inputs">Inputs</a><a href="#reasoning">Reasoning</a><a href="#execution">Execution</a><a href="#outputs">Outputs</a><a href="#resources">Resources</a>
         </nav>
@@ -28,15 +28,19 @@ import SiteLayout from '../layouts/SiteLayout.astro';
           <p><strong>7</strong><span>held for review</span></p>
           <p><strong>2</strong><span>failed</span></p>
         </div>
-        <p class="caption">The screenshot illustrates a source check. Publication requires a separate human decision.</p>
+        <p class="caption">The screenshot shows one check. An editor decides whether to publish.</p>
+        <details class="check-scope">
+          <summary>How the 38 checks were counted</summary>
+          <p>Each check represents one ContentStudio run from 16–28 December 2026 (Singapore time). Two runs were blocked without an article. Of the <a href="/use-cases/shiftby#checks-and-approval">36 generated articles</a>, 29 were eligible for approval and seven needed further review.</p>
+        </details>
       </article>
     </section>
 
     <section class="viewport inputs" aria-labelledby="inputs-title">
       <div class="copy" id="inputs">
         <p class="eyebrow">01 · INPUTS</p>
-        <h2 id="inputs-title">What information can AI use?</h2>
-        <p class="lead">Knowledge Foundation works from assigned passages. ContentStudio starts from a selected knowledge cluster.</p>
+        <h2 id="inputs-title">What can AI use?</h2>
+        <p class="lead">Knowledge Foundation works from assigned passages. ContentStudio, a separately governed extension, starts from a selected knowledge cluster.</p>
       </div>
       <article class="evidence">
         <div class="switcher" role="group" aria-label="Choose the recorded input example">
@@ -67,7 +71,7 @@ import SiteLayout from '../layouts/SiteLayout.astro';
     <section class="viewport" aria-labelledby="reasoning-title">
       <div class="copy" id="reasoning">
         <p class="eyebrow">02 · REASONING RESPONSIBILITIES</p>
-        <h2 id="reasoning-title">Give each AI task a clear responsibility.</h2>
+        <h2 id="reasoning-title">Give AI a clear task.</h2>
         <dl>
           <dt>Meaning extraction</dt>
           <dd>Which business meanings fit the passage?</dd>
@@ -108,7 +112,7 @@ import SiteLayout from '../layouts/SiteLayout.astro';
     <section class="viewport" aria-labelledby="outputs-title">
       <div class="copy" id="outputs">
         <p class="eyebrow">04 · OUTPUTS</p>
-        <h2 id="outputs-title">Does the result meet the requirements?</h2>
+        <h2 id="outputs-title">Does the result meet the brief?</h2>
         <p class="lead">A response can have the right format and still change the meaning. Knowledge Foundation checks structure and meaning separately.</p>
         <a class="text-link" href="/quality-control">Explore Quality &amp; Control <span aria-hidden="true">→</span></a>
       </div>
@@ -180,6 +184,17 @@ import SiteLayout from '../layouts/SiteLayout.astro';
 </SiteLayout>
 
 <style>
+  /* Keep the compact wordmark size when the header becomes sticky. */
+  @container (width < 26rem) {
+    :global(body:has(main.bounded-ai) .site-header.is-scrolled .wordmark) {
+      font-size: min(1.5rem, 9vw);
+    }
+    :global(body:has(main.bounded-ai) .site-header.is-scrolled .wordmark-icon) {
+      width: min(2.5rem, 13vw);
+      height: auto;
+    }
+  }
+
   .bounded-ai {
     --page-gutter: clamp(1.25rem, 6vw, 6rem);
     --evidence-bg: #edf5f1;
@@ -230,6 +245,7 @@ import SiteLayout from '../layouts/SiteLayout.astro';
     .bounded-ai .inputs .switcher { display: none; }
     .bounded-ai [data-input-panel] { display: grid; grid-row: span 5; grid-template-rows: subgrid; row-gap: 0; }
   }
+  .bounded-ai .check-scope summary { cursor: pointer; color: var(--teal-dark); font-weight: 700; padding-block: .75rem; }
   .bounded-ai .caption { margin: 1rem 0 0; color: #52605d; font-size: .96rem; }
   .bounded-ai .boundary-nav, .bounded-ai .switcher { display: flex; flex-wrap: wrap; gap: .55rem; margin-block: 1.5rem; }
   .bounded-ai .boundary-nav a, .bounded-ai .switcher button { min-height: 2.75rem; padding: .55rem .9rem; border: 1px solid #cbd9d4; border-radius: 999px; background: #fffefa; color: var(--teal-dark, #176e60); font: inherit; font-size: .95rem; font-weight: 700; text-decoration: none; }
@@ -270,7 +286,12 @@ import SiteLayout from '../layouts/SiteLayout.astro';
     .bounded-ai .viewport, .bounded-ai .inputs { grid-template-columns: minmax(0, 1fr); }
     .bounded-ai .inputs .evidence { grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); }
   }
+  .bounded-ai :is(h1, h2, h3, a, summary) { hyphens: none; }
   @container (max-width: 15rem) {
+    .bounded-ai .viewport { padding-block: 1.75rem; }
+    .bounded-ai h1 { font-size: 1.65rem; }
+    .bounded-ai .copy h2 { font-size: 1.5rem; }
+    .bounded-ai .evidence h2 { font-size: 1.35rem; }
     .bounded-ai .outcomes p { grid-template-columns: 1fr; gap: 0; }
     .bounded-ai .eyebrow { letter-spacing: .025em; }
     .bounded-ai .switcher button, .bounded-ai .boundary-nav a { max-width: 100%; padding-inline: .35rem; }
@@ -282,6 +303,19 @@ import SiteLayout from '../layouts/SiteLayout.astro';
 <script>
   const page = document.querySelector<HTMLElement>('.bounded-ai');
   if (page) {
+    // The first layout can precede the final size of the evidence above a deep link.
+    const boundary = page.querySelector<HTMLElement>('.copy:target');
+    if (boundary) {
+      const alignBoundary = async () => {
+        await new Promise(resolve => requestAnimationFrame(resolve));
+        await document.fonts.ready;
+        requestAnimationFrame(() => {
+          if (boundary.matches(':target')) boundary.scrollIntoView({ block: 'start', behavior: 'instant' });
+        });
+      };
+      if (document.readyState === 'complete') alignBoundary();
+      else window.addEventListener('load', alignBoundary, { once: true });
+    }
     const inputButtons = [...page.querySelectorAll<HTMLButtonElement>('[data-input]')];
     const inputPanels = [...page.querySelectorAll<HTMLElement>('[data-input-panel]')];
     inputButtons.forEach((button) => button.addEventListener('click', () => {

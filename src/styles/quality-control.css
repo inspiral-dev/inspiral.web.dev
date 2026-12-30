@@ -9,6 +9,7 @@
   gap: 5vw;
   min-height: 100svh;
   padding-block: 84px 40px;
+  padding-inline: 18px;
   border-bottom: 1px solid var(--line);
   font-size: clamp(1rem, 1.4vw, 1.25rem);
   line-height: 1.45;
@@ -284,6 +285,12 @@
   }
 
   .quality-page .quality-qualification > * { grid-column: auto; }
+}
+
+@media (min-width: 780px) {
+  .quality-page main .capability-section {
+    padding-inline: max(5vw, calc((100% - 1340px) / 2));
+  }
 }
 
 @media (max-width: 820px) {

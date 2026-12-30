@@ -1,9 +1,8 @@
 @scope (.cs-v5){
-@font-face{font-family:CS-DM;src:url(/contentstudio-media/v5/dm-sans-latin.woff2)}@font-face{font-family:CS-News;src:url(/contentstudio-media/v5/newsreader-latin-600.woff2)}
 
 
 *{box-sizing:border-box}
- .cs-v5{margin:0;color:#211d31;font:1rem/1.5 CS-DM,sans-serif;background:#fffefa;overflow-wrap:anywhere;--purple:#674299;--teal:#12685d;--rule:#dedbe1}
+ .cs-v5{margin:0;color:#211d31;font:1rem/1.5 var(--sans),sans-serif;background:#fffefa;overflow-wrap:anywhere;--purple:#674299;--teal:#12685d;--rule:#dedbe1}
 header,section{margin:auto;width:min(91%,1500px)}
 header,nav,.under,.options,.brand{display:flex;align-items:center;flex-wrap:wrap;gap:8px 18px}
 header,.under{justify-content:space-between}
@@ -19,7 +18,7 @@ section:first-child{padding-top:32px}
 .eyebrow{display:flex;align-items:center;gap:10px}.eyebrow:before{content:'';width:24px;flex:none;border-top:2px solid #a47cc2}
 h1,h2{margin:10px 0 12px;font-size:clamp(2.25rem,5vw,4.65rem);letter-spacing:-.064em;font-weight:560;line-height:1.04;text-wrap:balance}
 h1{font-size:clamp(2.7rem,5.1vw,5rem)}
-em{font:600 1.04em/.96 CS-News,serif;color:var(--teal);letter-spacing:-.048em}
+em{font:600 1.04em/.96 var(--serif),serif;color:var(--teal);letter-spacing:-.048em}
 p{margin:0;color:#504e5b;font-size:clamp(1rem,1.3vw,1.25rem);max-width:48ch}
 #questions article p + p{margin-top:.75rem}
 /* Keep the portrait capture independent of text zoom. Let the controls reflow. */
@@ -136,9 +135,9 @@ body:has(.cs-v5 dialog[open]){overflow:hidden}
 @scope (.cs-v5){.cs-v5{display:block;width:100%;max-width:none;padding:0;overflow:hidden}.cs-v5 section{scroll-margin-top:5rem}.cs-v5 dialog{margin:0}.cs-v5 button{line-height:inherit}.cs-v5 h1,.cs-v5 h2{max-width:none}}
 /* Measure the two-column breakpoint against the story's actual text size. */
 .cs-v5 [data-story-scenes] { container: cs-story / inline-size; }
-.cs-v5 h1,.cs-v5 h2{font-family:CS-DM,Arial,sans-serif;font-weight:560}
-.cs-v5 .brand{font-family:CS-DM,Arial,sans-serif}
-.cs-v5{container-type:inline-size;font-family:CS-DM,Arial,sans-serif;color:#211d31;background:#fffefa;overflow-wrap:anywhere;--purple:#674299;--teal:#12685d;--rule:#dedbe1}
+.cs-v5 h1,.cs-v5 h2{font-family:var(--sans),Arial,sans-serif;font-weight:560}
+.cs-v5 .brand{font-family:var(--sans),Arial,sans-serif}
+.cs-v5{container-type:inline-size;font-family:var(--sans),Arial,sans-serif;color:#211d31;background:#fffefa;overflow-wrap:anywhere;--purple:#674299;--teal:#12685d;--rule:#dedbe1}
 
 /* Cap illustrations in the one-column layout, including enlarged text. */
 .cs-v5 section figure { width:min(100%,clamp(544px,70vw,900px));justify-self:center }

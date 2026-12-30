@@ -1,7 +1,7 @@
 ---
 import { readFileSync } from 'node:fs';
 import SiteLayout from '../layouts/SiteLayout.astro';
-import '../styles/meaning-v2.css';
+import meaningStyles from '../styles/meaning-v2.css?inline';
 
 const captions = '/videos/inspiral-meaning-story.vtt';
 const transcript = readFileSync('public' + captions, 'utf8')
@@ -11,6 +11,7 @@ const transcript = readFileSync('public' + captions, 'utf8')
   .map(cue => cue.slice(cue.indexOf('\n', cue.indexOf('-->')) + 1).trim());
 ---
 <SiteLayout title="Meaning — Inspiral" description="See how Inspiral turns source passages into checked business meaning with evidence and lineage." currentPage="meaning">
+<style slot="head" is:inline set:html={meaningStyles}></style>
 <main id="main" class="mv2">
 <section aria-labelledby="meaning-heading"><article><small>01 / Meaning</small><h1 id="meaning-heading">Make business meaning <em>explicit.</em></h1><p>Inspiral uses your business taxonomy to identify claims, conditions, risks and outcomes in source passages.</p><a href="#prepare">See how it works ↓</a></article>
 <figure><div class="focus" role="group" aria-label="Focus the Meaning inventory screenshot"><button type="button" aria-pressed="true">Overview</button><button type="button" aria-pressed="false">Business sources</button><button type="button" aria-pressed="false">Source passages</button><button type="button" aria-pressed="false">Business meanings</button></div><button class="pic inventory-shot"><span class="clip inventory"><img src="/meaning-story/inventory.webp" srcset="/previews/inventory.webp 800w, /meaning-story/inventory.webp 1920w" sizes="(max-width: 739px) 90vw, 1920px" alt="Meaning application showing three business sources, 30 source passages and classified meanings" width="1920" height="1492" loading="eager" fetchpriority="high" decoding="async"></span></button><a class="see" href="/meaning-story/inventory.webp" target="_blank" rel="noopener">View full image ↗</a><figcaption>3 business sources · 30 source passages · 2,369 identified meanings. Recorded results from ShiftBy’s business sources.</figcaption></figure></section>
@@ -89,7 +90,7 @@ const transcript = readFileSync('public' + captions, 'utf8')
 <details><summary>Will every idea be captured?</summary><p>Coverage depends on the source, the configured categories and the scope of review.</p></details>
 <dialog aria-label="Recorded evidence"><nav><button aria-label="Zoom out">−</button><button>Fit</button><button aria-label="Zoom in">+</button><button>Rotate</button><button>Close</button></nav><div id=view tabindex=0><div class="stage"><img alt=""></div></div><p id="reading" tabindex="0" hidden></p></dialog>
 </main>
-<script is:inline src="/meaning-story/viewer.js"></script>
+<script is:inline defer src="/meaning-story/viewer.js"></script>
 <script is:inline>
   (() => {
     const video = document.querySelector('#meaning-video video[data-poster]');

@@ -18,9 +18,11 @@ document.querySelectorAll('[data-story-scenes] section').forEach((el,i)=>{
 const key=el.id,items=JSON.parse(el.dataset.items)
 const detailName=key==='start'?'Workflow map':key==='approval'?'Recorded evidence':null
 const figure=el.querySelector('figure')
-const controls=figure.querySelector('template').content.cloneNode(true)
-if(!i)controls.querySelector('.under').before(controls.querySelector('.art'))
-figure.prepend(controls)
+if(!figure.querySelector('.art')){
+ const controls=figure.querySelector('template').content.cloneNode(true)
+ if(!i)controls.querySelector('.under').before(controls.querySelector('.art'))
+ figure.prepend(controls)
+}
 let art=el.querySelector('.art'),opts=[...el.querySelectorAll('.options button')],idx=0
 art.setAttribute('aria-label','View full screen. '+items[0][2])
 function paint(){
@@ -121,7 +123,7 @@ art.onclick=el.querySelector('.open').onclick=e=>{
  if(trigger)openFrame(item,trigger,inset)
 }
 renderers.push(paint);if(!i)paint()
-figure.querySelector('.recordings').remove()
+figure.querySelector('.recordings')?.remove()
 })
 const sections=[...document.querySelectorAll('[data-story-scenes] section')]
 if('IntersectionObserver' in window){

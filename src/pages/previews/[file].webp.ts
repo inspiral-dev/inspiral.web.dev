@@ -5,6 +5,7 @@ type Preview = {
   file: string;
   source: string;
   width: number;
+  quality?: number;
   crop?: { left: number; top: number; width: number; height: number };
 };
 
@@ -17,9 +18,12 @@ const previews: Preview[] = [
   { file: 'inventory', source: 'meaning-story/inventory', width: 800 },
   { file: 'layers', source: 'organizational-memory/layers', width: 800 },
   { file: 'condition', source: 'knowledge-mcp-media/qualified-path-condition', width: 800 },
+  { file: 'legal-phone', source: 'legal-matter-hero', width: 672, quality: 88 },
   { file: 'legal', source: 'legal-matter-hero', width: 800 },
   ...['overview-full', 'meaning', 'knowledge-discovery', 'contentstudio', 'knowledge-conversation'].map(name => ({
-    file: 'inspiral-' + name + '-story', source: 'videos/inspiral-' + name + '-story-poster', width: 800,
+    file: 'inspiral-' + name + '-story', source: 'videos/inspiral-' + name + '-story-poster',
+    // The library switches to the original poster at 740 CSS pixels.
+    width: name === 'meaning' || name === 'knowledge-discovery' ? 740 : 800,
   })),
 ];
 
@@ -28,11 +32,11 @@ export function getStaticPaths() {
 }
 
 export const GET: APIRoute = async ({ props }) => {
-  const { source, width, crop } = props as Preview;
+  const { source, width, crop, quality = 92 } = props as Preview;
   const image = sharp('public/' + source + '.webp');
   const output = crop
     ? image.extract(crop).webp({ lossless: true })
-    : image.resize({ width, withoutEnlargement: true }).webp({ quality: 92, effort: 6 });
+    : image.resize({ width, withoutEnlargement: true }).webp({ quality, effort: 6 });
   return new Response(new Uint8Array(await output.toBuffer()), {
     headers: { 'Content-Type': 'image/webp' },
   });

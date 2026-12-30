@@ -40,6 +40,7 @@ const displayName = (name: string) => name === 'Source map' ? 'Lineage' : name;
                           src={imageUrl(id).replace('.webp', '-800.webp')}
                           srcset={`${imageUrl(id).replace('.webp', '-800.webp')} 800w, ${imageUrl(id).replace('.webp', '-1600.webp')} 1600w, ${imageUrl(id)} 3452w`}
                           sizes="(max-width: 739px) 100vw, 1600px"
+                          width="3452" height="2006"
                           alt={note}
                           loading="eager"
                           fetchpriority="high"
@@ -69,6 +70,30 @@ const displayName = (name: string) => name === 'Source map' ? 'Lineage' : name;
                 {grouped ? <div class="art" role="group"></div> : <button class="art"></button>}
                 {!labeledScreenshot && <figcaption aria-live="polite" data-hide-first={hideFirstCaption || undefined}></figcaption>}
               </template>
+              {!index && (
+                <script is:inline>
+                  // Reserve the final controls and caption before the viewer bundle arrives.
+                  (() => {
+                    const figure = document.currentScript.closest('figure');
+                    const controls = figure.querySelector('template').content.cloneNode(true);
+                    const recordings = figure.querySelector('.recordings');
+                    const preview = recordings.querySelector('img');
+                    const art = controls.querySelector('.art');
+                    controls.querySelector('.under').before(art);
+                    controls.querySelector('figcaption').textContent = preview.alt;
+                    controls.querySelector('.options button').setAttribute('aria-pressed', 'true');
+                    art.setAttribute('aria-label', preview.alt);
+                    // Match the two Review crops used by story.js while it loads.
+                    for (const image of [preview, preview.cloneNode()]) {
+                      const layer = document.createElement('span');
+                      layer.className = 'layer initial-review';
+                      layer.append(image);
+                      art.append(layer);
+                    }
+                    recordings.replaceWith(controls);
+                  })();
+                </script>
+              )}
               {!index && <a class="start" href="#start">Follow the Bounded AI story ↓</a>}
               {key === 'trace' && (
                 <div>

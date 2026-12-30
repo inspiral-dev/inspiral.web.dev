@@ -1,3 +1,23 @@
+/* Subset of public/fonts/newsreader-latin-600.woff2 for “Publish with approval.”
+   Keep the emphasized headline in its final typeface from the first paint. */
+@font-face {
+  font-family: "ContentStudio heading";
+  src: url("./contentstudio-heading.woff2?inline") format("woff2");
+  font-weight: 600;
+}
+.cs-v5 #hero h1 em { font-family: "ContentStudio heading", var(--serif), serif }
+.cs-v5 #hero .art { --ratio: 1.2 }
+@media (min-width:740px) { .cs-v5 #hero .art { --ratio: 1.52 } }
+
+/* Initial Review crop coordinates use the same 600-unit capture as story.js. */
+#hero .initial-review { left:3%; top:7%; width:94%; --x:36; --y:32; --w:300; --h:115; aspect-ratio:var(--w)/var(--h) }
+#hero .initial-review + .initial-review { left:10%; top:35%; width:85%; --x:385; --y:182; --w:171; --h:106 }
+#hero .initial-review img { width:calc(60000% / var(--w)); left:calc(-100% * var(--x) / var(--w)); top:calc(-100% * var(--y) / var(--h)) }
+@media (min-width:740px) {
+  #hero .initial-review { left:4%; top:7.35%; width:70%; --w:345; --h:315 }
+  #hero .initial-review + .initial-review { left:48%; top:30.87%; width:48% }
+}
+
 @scope (.cs-v5){
 
 

@@ -1,12 +1,18 @@
 ---
 import SiteLayout from '../../layouts/SiteLayout.astro';
-import '../../styles/use-case-hero.css';
+import heroStyles from '../../styles/use-case-hero.css?inline';
+const heroSrcset = '/previews/legal-phone.webp 672w, /previews/legal.webp 800w, /legal-matter-hero.webp 1448w';
+const heroSizes = '(max-width: 739px) 90vw, 1448px';
 ---
 <SiteLayout
   title="Legal & Policy — Use Cases — Inspiral"
   description="An illustrative legal research use case: connect legislation, judgments and authorised firm knowledge while keeping their authority and limits visible."
   currentPage="use-cases"
 >
+  <Fragment slot="head">
+    <link rel="preload" as="image" imagesrcset={heroSrcset} imagesizes={heroSizes} fetchpriority="high" />
+    <style is:inline set:html={heroStyles}></style>
+  </Fragment>
   <main id="main" class="legal-page">
     <section class="legal-section legal-hero use-case-hero" aria-labelledby="legal-title">
       <div class="legal-inner legal-split">
@@ -18,7 +24,7 @@ import '../../styles/use-case-hero.css';
           <a class="text-action" href="#sources">See where Inspiral fits <span aria-hidden="true">↓</span></a>
         </div>
         <figure class="question-art">
-          <img src="/legal-matter-hero.webp" srcset="/previews/legal.webp 800w, /legal-matter-hero.webp 1448w" sizes="(max-width: 739px) 90vw, 1448px" width="1448" height="1086" loading="eager" fetchpriority="high" decoding="async" alt="An open legal matter file with an unresolved question, a law book, court judgment and locked firm memo nearby" />
+          <img src="/legal-matter-hero.webp" srcset={heroSrcset} sizes={heroSizes} width="1448" height="1086" loading="eager" fetchpriority="high" decoding="async" alt="An open legal matter file with an unresolved question, a law book, court judgment and locked firm memo nearby" />
         </figure>
       </div>
     </section>

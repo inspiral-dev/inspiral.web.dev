@@ -5,9 +5,19 @@ import '../styles/contentstudio-v5.css';
 import { scenes } from '../data/contentstudio-v5';
 
 const imageUrl = (id: string | number) => `/contentstudio-media/v5/${id}.webp`;
+const hero = imageUrl(scenes[0][5][0][1]);
+const phoneMedia = '(max-width:739px) and (scripting:enabled)';
+const heroSizes = '(max-width: 739px) 100vw, 1600px';
+const largeImages = `${hero.replace('.webp', '-1600.webp')} 1600w, ${hero} 3452w`;
+const phoneImages = `/previews/review-phone.webp 800w, ${largeImages}`;
+const heroImages = `${hero.replace('.webp', '-800.webp')} 800w, ${largeImages}`;
 const displayName = (name: string) => name === 'Source map' ? 'Lineage' : name;
 ---
 <SiteLayout title="ContentStudio — Inspiral" description="See how ContentStudio develops source-grounded articles from qualified knowledge, reviews them and records human approval." currentPage="contentstudio">
+  <link slot="head" rel="preload" as="image" fetchpriority="high"
+    media={phoneMedia} imagesrcset={phoneImages} imagesizes="100vw" />
+  <link slot="head" rel="preload" as="image" fetchpriority="high"
+    media={`not all and ${phoneMedia}`} imagesrcset={heroImages} imagesizes={heroSizes} />
   <main id="main" class="cs-v5">
     <div data-story-scenes>
       {scenes.map(([key, label, title, body, quote, items], index) => {
@@ -37,12 +47,11 @@ const displayName = (name: string) => name === 'Source map' ? 'Lineage' : name;
                     <a href={imageUrl(id)}>
                       {index === 0 && position === 0 ? (
                         <picture>
-                          <source media="(max-width:739px) and (scripting:enabled)" sizes="100vw"
-                            srcset={`/previews/review-phone.webp 800w, ${imageUrl(id).replace('.webp', '-1600.webp')} 1600w, ${imageUrl(id)} 3452w`} />
+                          <source media={phoneMedia} sizes="100vw" srcset={phoneImages} />
                         <img
-                          src={imageUrl(id).replace('.webp', '-800.webp')}
-                          srcset={`${imageUrl(id).replace('.webp', '-800.webp')} 800w, ${imageUrl(id).replace('.webp', '-1600.webp')} 1600w, ${imageUrl(id)} 3452w`}
-                          sizes="(max-width: 739px) 100vw, 1600px"
+                          src={hero.replace('.webp', '-800.webp')}
+                          srcset={heroImages}
+                          sizes={heroSizes}
                           width="3452" height="2006"
                           alt={note}
                           loading="eager"

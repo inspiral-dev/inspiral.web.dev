@@ -3,6 +3,7 @@ import '../styles/resource-brief.css';
 import SiteLayout from '../layouts/SiteLayout.astro';
 ---
 <SiteLayout title="Roadmap — Inspiral" description="Explore current Inspiral capability pages and planned product experiences." currentPage="roadmap">
+  <link slot="head" rel="preload" as="font" href="/fonts/dm-sans-latin.woff2" type="font/woff2" crossorigin />
   <main id="main" class="brief-page resource-brief">
     <a class="brief-back" href="/overview">← Product overview</a>
     <p class="brief-eyebrow">Resources</p>
@@ -39,4 +40,8 @@ import SiteLayout from '../layouts/SiteLayout.astro';
   .architecture-overview dt { color:var(--ink); font-weight:700; }
   .architecture-overview dd { margin:.25rem 0 0; color:var(--body); line-height:1.55; }
   @media (max-width:600px) { .architecture-overview dl { grid-template-columns:1fr; } }
+  @media (max-width:600px) {
+    /* Reserve the wrapped card copy before the web font settles. */
+    .brief-card p { min-height:9.5rem; }
+  }
 </style>

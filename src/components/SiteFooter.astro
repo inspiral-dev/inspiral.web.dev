@@ -5,7 +5,10 @@ import NavigationItems from './NavigationItems.astro';
 <footer class="site-footer site-footer--global content-wrap">
   <div class="site-footer-brand">
     <a class="wordmark" href="/" aria-label="Inspiral home"><img class="wordmark-icon" src="/favicon.svg" alt="" aria-hidden="true" /><span>Inspiral</span></a>
-    <span>Reusable business knowledge for people and AI agents.</span>
+    <span>
+      Reusable business knowledge for people and AI agents.<br />
+      Built and used by <a href="https://shiftby.sg">ShiftBy</a>.
+    </span>
     <div class="footer-contact">
       <a class="footer-about" href="/about" aria-current={Astro.url.pathname.replace(/\/$/, '') === '/about' ? 'page' : undefined}>About</a>
       <a href="mailto:anandakrishnam@shiftby.sg">Contact Ananda</a>

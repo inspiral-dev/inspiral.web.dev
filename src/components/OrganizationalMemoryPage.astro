@@ -2,9 +2,14 @@
 import SiteLayout from '../layouts/SiteLayout.astro';
 import { recordContext as example } from './record-context';
 import '../styles/organizational-memory.css';
+
+const heroSrcset = '/previews/layers.webp 800w, /organizational-memory/layers.webp 1484w';
+const heroSizes = '(max-width: 739px) 90vw, 1484px';
 ---
 <SiteLayout title="Organizational Memory — Inspiral" currentPage="organizational-memory"
   description="See how Inspiral keeps business knowledge connected to its sources, meaning and context for people and AI.">
+  <link slot="head" rel="preload" as="image" fetchpriority="high"
+    imagesrcset={heroSrcset} imagesizes={heroSizes} />
 <main class="om-v2" id="main">
   <section>
     <article>
@@ -29,7 +34,7 @@ import '../styles/organizational-memory.css';
           height="1238"
           fetchpriority="high"
           decoding="async"
-          src="/organizational-memory/layers.webp" srcset="/previews/layers.webp 800w, /organizational-memory/layers.webp 1484w" sizes="(max-width: 739px) 90vw, 1484px"
+          src="/organizational-memory/layers.webp" srcset={heroSrcset} sizes={heroSizes}
           alt="Organizational Memory spans sources, meanings and knowledge clusters. A highlighted path connects all three to people, apps and AI agents."
         />
       </a>

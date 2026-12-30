@@ -1,5 +1,6 @@
 ---
 import '../styles/resource-brief.css';
+import VideoPosters from '../components/VideoPosters.astro';
 import SiteLayout from '../layouts/SiteLayout.astro';
 ---
 <SiteLayout title="Overview — Inspiral" description="Watch Inspiral in use and explore the product story." currentPage="overview">
@@ -16,7 +17,7 @@ import SiteLayout from '../layouts/SiteLayout.astro';
     </section>
     <a class="walkthroughs" href="/product-videos">Explore product videos →</a>
   </main>
-  <script>import '../scripts/posters';</script>
+  <VideoPosters />
 </SiteLayout>
 
 <style>

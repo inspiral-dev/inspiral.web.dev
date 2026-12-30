@@ -1,4 +1,5 @@
 ---
+import VideoPosters from '../components/VideoPosters.astro';
 import SiteLayout from '../layouts/SiteLayout.astro';
 
 const videos = [
@@ -65,17 +66,16 @@ const videos = [
     </section>
     <p class="library-overview">Looking for the complete story? <a href="/overview">Watch the Inspiral overview →</a></p>
   </main>
+  <VideoPosters />
 </SiteLayout>
 
 <script>
-  import { attachPoster } from '../scripts/posters';
   const params = new URLSearchParams(window.location.search);
   if (params.get('video') === 'contentstudio') {
     const seconds = Number(params.get('t'));
     const card = document.getElementById('video-title-2')?.closest('.video-card');
     const player = card?.querySelector('video');
     if (player && Number.isFinite(seconds) && seconds >= 0) {
-      attachPoster(player);
       player.preload = 'metadata';
       player.addEventListener('loadedmetadata', () => {
         player.currentTime = Math.min(seconds, player.duration || seconds);

@@ -15,9 +15,11 @@ function request(path) {
       response.on('data', chunk => { bytes += chunk.length; });
       response.on('end', () => {
         if (response.statusCode !== 200 || !bytes) return reject(new Error('Unexpected response'));
-        const regions = (response.headers['x-vercel-id'] || '').split('::').slice(0, -1);
+        // Nested requests include the caller's ingress, e.g. pdx1:sin1::request-id.
+        const route = (response.headers['x-vercel-id'] || '').split('::')[0];
+        const regions = route.split(':').filter(Boolean);
         resolve({
-          edge: regions[0] || 'unknown',
+          edge: regions.at(-1) || 'unknown',
           regions,
           cache: response.headers['x-vercel-cache'] || 'unknown',
         });

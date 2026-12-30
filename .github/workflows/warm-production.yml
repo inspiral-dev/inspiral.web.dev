@@ -24,4 +24,10 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - run: python3 scripts/warm-production.py
+      - id: discover
+        run: python3 scripts/warm-production.py
+      - name: Warm and verify Singapore
+        env:
+          SIN1_WARM_TOKEN: ${{ secrets.SIN1_WARM_TOKEN }}
+          WARM_PATHS: ${{ steps.discover.outputs.paths }}
+        run: node scripts/verify-singapore.mjs

@@ -1,4 +1,5 @@
 """Warm the production edge serving this runner. No credentials or cache purges."""
+import json
 import os
 import time
 from collections import Counter
@@ -28,9 +29,9 @@ class CriticalAssets(HTMLParser):
         elif tag in ("img", "source") and a.get("loading") != "lazy":
             keys = ("srcset", "src")
         elif tag == "video":
-            # The first two posters can both be above the fold on desktop.
+            # The desktop video grid loads the first three posters.
             self.videos += 1
-            keys = ("poster", "data-small", "data-poster") if self.videos <= 2 else ()
+            keys = ("poster", "data-small", "data-poster") if self.videos <= 3 else ()
         else:
             return
         for key in keys:
@@ -77,6 +78,9 @@ def main():
     if not routes:
         raise RuntimeError("No pages discovered")
     assets = {"/fonts/dm-sans-latin.woff2", "/fonts/newsreader-latin-600.woff2"}
+    # ContentStudio's viewer requests the next scene at desktop widths.
+    if "/contentstudio/" in routes:
+        assets.add("/contentstudio-media/v5/3-1600.webp")
     counts = Counter()
     with ThreadPoolExecutor(max_workers=4) as pool:
         for data, status in pool.map(fetch, sorted(routes)):
@@ -86,6 +90,9 @@ def main():
             assets.update(parser.paths)
         for _, status in pool.map(fetch, sorted(assets)):
             counts[status] += 1
+    if os.getenv("GITHUB_OUTPUT"):
+        with open(os.environ["GITHUB_OUTPUT"], "a") as out:
+            print("paths=" + json.dumps(sorted(routes) + sorted(assets)), file=out)
     summary = f"Fetched {len(routes)} pages and {len(assets)} assets. " + ", ".join(
         f"{edge} {state} {count}" for (edge, state), count in counts.items()
     )

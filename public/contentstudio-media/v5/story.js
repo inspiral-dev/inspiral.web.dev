@@ -24,22 +24,45 @@ if(!figure.querySelector('.art')){
  figure.prepend(controls)
 }
 let art=el.querySelector('.art'),opts=[...el.querySelectorAll('.options button')],idx=0
-art.setAttribute('aria-label','View full screen. '+items[0][2])
-function paint(){
+function sizeFrame(name,c){
+ const large=wide.matches
+ let ratio=shapes[key]?.[large?1:0]
+ if(key==='questions')ratio=c[2]/c[3]
+ if(key==='start'&&name==='Create Asset')ratio=large?2.1:1.55
+ if(key==='start'&&name==='Handoff')ratio=large?1.55:1.15
+ if(key==='start'&&name==='Proposal')ratio=large?1.3:1.15
+ if(key==='trace'&&name==='Source')ratio=large?1.6:1.12
+ if(!large&&key==='trace'&&name!=='Source')ratio=.9*c[2]/c[3]
+ if(key==='approval'&&name==='Approval')ratio=large?1.5:1.55
+ if(!large&&key==='approval'&&name==='References')ratio=1.1
+ if(!large&&key==='context'&&name==='Context')ratio=1.55
+ if(!large&&key==='article')ratio=1.48
+ art.style.setProperty('--ratio',ratio)
+}
+function paint(reserveOnly=false){
 loadNow=i===0||el.dataset.loaded==='true'
 let [name,id,note,c,m,d,extra]=items[idx]
 opts.forEach((o,k)=>o.setAttribute('aria-pressed',idx===k))
 art.setAttribute('aria-label','View full screen. '+note)
 // The first Review is already rendered with responsive layers.
 if(!i && !idx && art.querySelector('.initial-review'))return
-art.style.setProperty('--ratio',key==='questions'?c[2]/c[3]:key==='start'&&name==='Create Asset'?(wide.matches?'2.1':'1.55'):key==='trace'&&name==='Source'?(wide.matches?'1.6':'1.12'):key==='start'&&name==='Handoff'?(wide.matches?'1.55':'1.15'):key==='start'&&name==='Proposal'?(wide.matches?'1.3':'1.15'):key==='approval'&&name==='Approval'?(wide.matches?'1.5':'1.55'):!wide.matches&&key==='approval'&&name==='References'?'1.1':shapes[key][wide.matches?1:0])
+// Set the selected control, caption and final crop geometry before lazy loading.
+// The selected Approval control also determines the mobile frame width.
+const caption=figure.querySelector('figcaption:not(.screenshot-label)')
+if(caption){
+ caption.hidden=idx===0 && caption.hasAttribute('data-hide-first')
+ const text=name==='Overview'
+  ? wide.matches?'The recorded path runs through meaning, knowledge clusters and downstream content. View full screen to inspect the complete network.':'The recorded path continues from proposals to articles. View full screen and pan to inspect the complete network.'
+  : note
+ if(caption.textContent!==text)caption.textContent=text
+}
 if(!wide.matches){
  if(name==='Handoff')c=[4,32,217,169]
  if(key==='hero'&&name==='Passage')m=[14,6,72,-2]
  if(key==='hero'&&name==='Source map')m=[8,5,84,-2]
  if(key==='hero'&&name==='Review'){c=[36,32,300,115];m=[3,7,94,0];extra=[210,[385,182,171,106],[10,35,85,0],[48,21,48,0]]}
  if(key==='reader'&&name==='Audience'){c=[221,95,73,100];m=[15,1,70,-2]}
- if(key==='context'&&name==='Context'){c=[389,132,114,67];m=[2,5,96,0];art.style.setProperty('--ratio','1.55')}
+ if(key==='context'&&name==='Context'){c=[389,132,114,67];m=[2,5,96,0]}
  if(key==='approval'&&name==='Approval'){
   c=[383,311,177,35];m=[1,6,98,0]
   extra=[380,[170,291,110,37],[5,44,90,1]]
@@ -58,21 +81,23 @@ if(key==='article'){
  c=name==='Article v3'?[0,0,324,184]:[52,0,512,304]
  if(!wide.matches){
   c=name==='Article v3'?[0,0,301,184]:[68,36,439,270]
-  art.style.setProperty('--ratio','1.48')
  }
 }
 if(key==='trace'&&!wide.matches){
  if(name==='Lineage')c=[0,320,380,129]
  if(name==='Cluster')c=[0,94,305,114]
  if(name==='Article'){c=[0,0,442,164];m=[3,0,94,-1]}
- if(name!=='Source')art.style.setProperty('--ratio',String(.9*c[2]/c[3]))
 }
+sizeFrame(name,c)
 if(key==='questions'&&name==='Explain Agent'&&!wide.matches){
- // Only Explain uses excerpts. Both chat screens include the complete composer.
+ // Reserve both grid rows and their gap. The images keep data-src until visible.
  const excerpts=[[438,38,158,53],[438,174,158,82]]
  art.innerHTML=excerpts.map(frame=>layer([id,frame,m,d])).join('')
  art.style.aspectRatio='auto'
-}else if(key==='start'&&name==='Overview'){
+ return
+}
+if(reserveOnly)return
+if(key==='start'&&name==='Overview'){
  // Focus the downstream path in the page; Fit retains the complete recorded network.
  art.innerHTML=wide.matches
   ?layer([id,[200,143,340,190],[3,7,94,-1.5],[3,5,94,-1.5]])
@@ -96,12 +121,6 @@ if(detailName){
   part.replaceWith(button)
  })
 }
-if(el.querySelector('.screenshot-label'))return
-const caption=el.querySelector('figcaption')
-caption.hidden=idx===0 && caption.hasAttribute('data-hide-first')
-caption.textContent=name==='Overview'
- ? wide.matches?'The recorded path runs through meaning, knowledge clusters and downstream content. View full screen to inspect the complete network.':'The recorded path continues from proposals to articles. View full screen and pan to inspect the complete network.'
- : note
 }
 opts.forEach((o,k)=>o.onclick=()=>{
  idx=k
@@ -124,7 +143,8 @@ art.onclick=el.querySelector('.open').onclick=e=>{
  const trigger=e.target.closest('button')
  if(trigger)openFrame(item,trigger,inset)
 }
-renderers.push(paint);if(!i)paint()
+renderers.push(paint)
+paint(i>0)
 figure.querySelector('.recordings')?.remove()
 })
 const sections=[...document.querySelectorAll('[data-story-scenes] section')]

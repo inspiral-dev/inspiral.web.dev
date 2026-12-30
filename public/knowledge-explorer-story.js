@@ -10,8 +10,12 @@ const frame=document.querySelector('#frame'),highlight=document.querySelector('#
 const failure=dlg.querySelector('#image-error')
 const retry=failure.querySelector('button')
 const controls=dlg.querySelectorAll('.tools button')
+function loadPreview(shot){
+ const image=shot.querySelector('img')
+ if(image && !image.src)image.src=shot.href
+}
 const previewObserver='IntersectionObserver' in window?new IntersectionObserver(entries=>entries.forEach(entry=>{
- if(entry.isIntersecting){const preview=entry.target;if(!preview.src&&preview.dataset.src)preview.src=preview.dataset.src;previewObserver.unobserve(preview)}
+ if(entry.isIntersecting){loadPreview(entry.target);previewObserver.unobserve(entry.target)}
 }),{rootMargin:'300px'}):null
 let loadVersion=0
 const ranks=[1,2,5]
@@ -19,27 +23,33 @@ let mq=matchMedia('(min-width:740px)')
 document.querySelectorAll('figure').forEach((f,i)=>{
  const shot=f.querySelector('.shot'),nav=f.querySelector('nav'),row=document.createElement('div')
  row.className='row';row.innerHTML='<b>App screenshot</b><button class=open>View full screen ↗</button>';shot.after(row)
- let idx=0
- if(nav)views[i].forEach(([name],j)=>{let b=document.createElement('button');b.textContent=name;b.onclick=()=>{idx=j;paint()};nav.append(b)})
+ let idx=0,ready=i===0||!previewObserver
+ function activate(){ready=true;previewObserver?.unobserve(shot);loadPreview(shot)}
+ shot.addEventListener('focus',activate)
+ row.lastChild.addEventListener('focus',activate)
+ if(nav)views[i].forEach(([name],j)=>{let b=document.createElement('button');b.textContent=name;b.onclick=()=>{ready=true;idx=j;paint()};nav.append(b)})
  function paint(){
  let [name,id,m,d,caption]=views[i][idx],rect=mq.matches?d:m,[l,t,w,h]=rect
  if(i===1)rect=mq.matches?[552,485,1700,583]:[552,485,685,583]
  ;[l,t,w,h]=rect
  let size=[3418,2938,2950][id],pad=i===0?0.07:0.10
  let ratio=h/w*.94+pad
+ shot.href=photos[id]
+ if(i!==0){
+ ready=ready||!!shot.querySelector('img')?.getAttribute('src')
  shot.style.aspectRatio='1/'+ratio
  shot.innerHTML='<span class=crop style="width:94%;left:3%;top:'+50*pad/ratio+'%;aspect-ratio:'+w+'/'+h+'"><img alt="" style="width:'+100*size/w+'%;left:'+-100*l/w+'%;top:'+-100*t/h+'%"></span>'
- shot.href=photos[id]
  const preview=shot.querySelector('img')
- preview.loading=i===0?'eager':'lazy'
  preview.decoding='async'
- if(i===0){preview.fetchPriority='high';preview.src=shot.href}else{preview.dataset.src=shot.href;if(previewObserver)previewObserver.observe(preview)}
+ if(ready)loadPreview(shot)
+ else previewObserver.observe(shot)
  if(i===1){
  const marker=document.createElement('span')
  marker.style.cssText='position:absolute;left:0;width:100%;border-left:5px solid #137364;background:#16836515;top:'+100*[83,183,483][idx]/583+'%;height:17.15%'
  shot.firstChild.append(marker)
  }
  shot.firstChild.style.maskImage=(!mq.matches&&i<2)?'linear-gradient(90deg,black 84%,transparent)':'none'
+ }
  const label=i===1?'Rank '+ranks[idx]:i===2?(idx?'Condition · Node 2':'Capability · Node 1'):name
  if(nav){row.firstChild.textContent=label;[...nav.children].forEach((b,j)=>b.setAttribute('aria-pressed',idx===j));f.querySelector('p').textContent=caption}
  shot.setAttribute('aria-label','Enlarge '+name+' screenshot')
@@ -85,8 +95,7 @@ document.querySelectorAll('figure').forEach((f,i)=>{
    }
    if(!dlg.open || version!==loadVersion)return
    controls.forEach(button=>button.disabled=false)
-   const preview=shot.querySelector('img')
-   if(!preview.naturalWidth)preview.src=preview.dataset.src||photos[id]
+   if(i!==0)activate()
  if(mark){
    let [a,b,c,d]=mark
    Object.assign(highlight.style,{left:a/img.naturalWidth*100+'%',top:b/img.naturalHeight*100+'%',width:c/img.naturalWidth*100+'%',height:d/img.naturalHeight*100+'%'})
@@ -101,12 +110,6 @@ document.querySelectorAll('figure').forEach((f,i)=>{
  }
  mq.addEventListener('change',paint);paint()
 })
-const loadVisiblePreviews=()=>document.querySelectorAll('.shot img[data-src]').forEach(preview=>{
- const rect=preview.getBoundingClientRect()
- if(rect.bottom>-300&&rect.top<innerHeight+300&&!preview.src)preview.src=preview.dataset.src
-})
-addEventListener('scroll',loadVisiblePreviews,{passive:true})
-requestAnimationFrame(loadVisiblePreviews)
 // Keep the requested centre in image coordinates. Only constrain the rendered offset.
 let centerX=0,centerY=0,alignEvidence=false
 function reset(crop=false){

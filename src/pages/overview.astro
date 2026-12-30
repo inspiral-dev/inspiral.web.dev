@@ -3,17 +3,20 @@ import '../styles/resource-brief.css';
 import SiteLayout from '../layouts/SiteLayout.astro';
 ---
 <SiteLayout title="Overview — Inspiral" description="Watch Inspiral in use and explore the product story." currentPage="overview">
+  <link rel="preload" as="image" media="(width < 740px)" href="/previews/inspiral-overview-full-story.webp" fetchpriority="high" />
+  <link rel="preload" as="image" media="(min-width:740px)" href="/videos/inspiral-overview-full-story-poster.webp" fetchpriority="high" />
   <main id="main" class="brief-page resource-brief overview-page">
     <p class="brief-eyebrow">Overview</p>
     <h1>See Inspiral in action.</h1>
 
     <section class="overview-videos" aria-label="Inspiral product overview">
       <div class="overview-video-surface">
-        <video controls playsinline preload="metadata" poster="/videos/inspiral-overview-full-story-poster.webp" aria-label="Full Inspiral product overview, narrated, 2 minutes 39 seconds" src="/videos/inspiral-overview-full-story.mp4?v=9"></video>
+        <video controls playsinline preload="none" data-small="/previews/inspiral-overview-full-story.webp" data-poster="/videos/inspiral-overview-full-story-poster.webp" aria-label="Full Inspiral product overview, narrated, 2 minutes 39 seconds" src="/videos/inspiral-overview-full-story.mp4?v=9"></video>
       </div>
     </section>
     <a class="walkthroughs" href="/product-videos">Explore product videos →</a>
   </main>
+  <script>import '../scripts/posters';</script>
 </SiteLayout>
 
 <style>

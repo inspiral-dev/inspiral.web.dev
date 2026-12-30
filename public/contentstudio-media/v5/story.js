@@ -127,13 +127,14 @@ const sections=[...document.querySelectorAll('[data-story-scenes] section')]
 if('IntersectionObserver' in window){
  const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{
   if(!entry.isIntersecting)return
-  const index=sections.indexOf(entry.target)
+  const section=entry.target.closest("section")
+  const index=sections.indexOf(section)
   if(index>0)renderers[index]()
-  entry.target.dataset.loaded='true'
+  section.dataset.loaded='true'
   entry.target.querySelectorAll('img[data-src]').forEach(loadImage)
   observer.unobserve(entry.target)
- }),{rootMargin:'240px 0px'})
- sections.slice(1).forEach(section=>observer.observe(section))
+ }),{rootMargin:'180px 0px'})
+ sections.slice(1).forEach(section=>observer.observe(section.querySelector(".art")))
 }else sections.slice(1).forEach((section,index)=>{renderers[index+1]();section.dataset.loaded='true';section.querySelectorAll('img[data-src]').forEach(loadImage)})
 wide.onchange=()=>renderers.forEach(fn=>fn())
 const dlg=$('dialog'),stage=$('#stage'),img=$('#stage img'),note=$('#note')

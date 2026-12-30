@@ -89,7 +89,22 @@ box.onpointermove=e=>{
 }
 box.onlostpointercapture=()=>{drag=null;box.style.cursor='grab'}
 modal.onclose=()=>{drag=null}
+function loadPreview(button){
+ for(const img of button.querySelectorAll('img[data-src]')){
+  img.src=img.dataset.src
+  delete img.dataset.src
+ }
+}
+const previews='IntersectionObserver' in window?new IntersectionObserver(entries=>{
+ for(const entry of entries)if(entry.isIntersecting){
+  loadPreview(entry.target)
+  previews.unobserve(entry.target)
+ }
+},{rootMargin:'120px 0px'}):null
 for(const b of document.querySelectorAll('.pic')){
+if(previews)previews.observe(b)
+else loadPreview(b)
+b.addEventListener('focus',()=>loadPreview(b))
 const i=b.querySelector('img')
 const link=b.nextElementSibling
 link.textContent='View full screen ↗'
@@ -107,14 +122,16 @@ function failed(){
  link.textContent='Open original image ↗'
 }
 i.addEventListener('error',failed)
-if(i.complete&&!i.naturalWidth)failed()
+if(i.hasAttribute("src")&&i.complete&&!i.naturalWidth)failed()
 const open=async e=>{
  if(e.currentTarget===link&&(!error.hidden||e.ctrlKey||e.metaKey||e.shiftKey))return
  e.preventDefault()
+ loadPreview(b)
  photo.src=i.src
  photo.alt=i.alt
  try{await photo.decode()}catch{failed();return}
  if(!error.hidden){
+   i.removeAttribute('srcset')
    i.src=photo.src
    link.textContent='View full screen ↗'
    if(document.activeElement===retry)b.focus({preventScroll:true})
@@ -163,6 +180,7 @@ if (inventoryFocus && inventoryImage) {
   inventoryFocus.querySelectorAll('button').forEach((button, index) => {
     button.addEventListener('click', () => {
       inventoryFocus.querySelectorAll('button').forEach(item => item.setAttribute('aria-pressed', String(item === button)))
+      if(index)inventoryImage.removeAttribute('srcset')
       inventoryImage.parentElement.dataset.region=String(index)
       caption.textContent=descriptions[index]
     })

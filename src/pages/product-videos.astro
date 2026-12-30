@@ -37,7 +37,8 @@ const videos = [
 ];
 ---
 <SiteLayout title="Product Videos — Inspiral" description="Explore narrated walkthroughs for Meaning, Knowledge Discovery, ContentStudio and Inspiral Knowledge." currentPage="product-videos">
-  <link rel="preload" as="image" href={videos[0].poster} fetchpriority="high" />
+  <link rel="preload" as="image" media="(width < 740px)" href={'/previews/' + videos[0].file + '.webp'} fetchpriority="high" />
+  <link rel="preload" as="image" media="(min-width:740px)" href={videos[0].poster} fetchpriority="high" />
   <main id="main" class="brief-page video-library">
     <header class="library-heading">
       <p class="brief-eyebrow">Resources</p>
@@ -48,7 +49,7 @@ const videos = [
     <section class="video-grid" aria-label="Capability walkthroughs">
       {videos.map(({ title, description, duration, file, poster, page }, index) => (
         <article class="video-card" id={file} aria-labelledby={'video-title-' + index}>
-          <video controls playsinline preload="none" {...(index === 0 ? { poster } : { 'data-poster': poster })} aria-label={title + ' narrated walkthrough'}>
+          <video controls playsinline preload="none" data-poster={poster} data-small={'/previews/' + file + '.webp'} aria-label={title + ' narrated walkthrough'}>
             <source src={'/videos/' + file + '.mp4'} type="video/mp4" />
             <track kind="captions" src={'/videos/' + file + '.vtt'} srclang="en" label="English" />
             Your browser does not support video playback. <a href={'/videos/' + file + '.mp4'}>Open video</a>.
@@ -67,22 +68,7 @@ const videos = [
 </SiteLayout>
 
 <script>
-  const lazyPosters = [...document.querySelectorAll('.video-card video[data-poster]')];
-  const attachPoster = (video) => {
-    if (!video.poster) video.poster = video.dataset.poster;
-  };
-  if ('IntersectionObserver' in window) {
-    const posterObserver = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          attachPoster(entry.target);
-          posterObserver.unobserve(entry.target);
-        }
-      });
-    }, { rootMargin: '400px' });
-    lazyPosters.forEach(video => posterObserver.observe(video));
-  } else lazyPosters.forEach(attachPoster);
-
+  import { attachPoster } from '../scripts/posters';
   const params = new URLSearchParams(window.location.search);
   if (params.get('video') === 'contentstudio') {
     const seconds = Number(params.get('t'));

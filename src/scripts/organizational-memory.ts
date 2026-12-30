@@ -7,24 +7,31 @@ const loadDeferred = (img: HTMLImageElement) => {
 };
 if ("IntersectionObserver" in window) {
   const observer = new IntersectionObserver((entries) => entries.forEach((entry) => {
-    if (entry.isIntersecting) { loadDeferred(entry.target as HTMLImageElement); observer.unobserve(entry.target); }
+    if (entry.isIntersecting) {
+      const target = entry.target;
+      if (target instanceof HTMLImageElement) loadDeferred(target);
+      else target.querySelectorAll<HTMLImageElement>("img[data-src]").forEach(loadDeferred);
+      observer.unobserve(target);
+    }
   }), { rootMargin: "120px 0px" });
-  deferred.forEach((img) => observer.observe(img));
+  deferred.forEach((img) => observer.observe(img.closest(".frame") ?? img));
 } else deferred.forEach(loadDeferred);
 for (const group of root.querySelectorAll<HTMLElement>(".tabs")) {
   const buttons = group.querySelectorAll<HTMLButtonElement>("button");
   for (const button of buttons) {
     button.setAttribute("aria-controls", button.dataset.panel!);
-    button.addEventListener("click", () => {
+    const select = (initial = false) => {
       for (const option of buttons) {
         const selected = option === button;
         option.setAttribute("aria-pressed", String(selected));
         document.getElementById(option.dataset.panel!)!.hidden = !selected;
       }
+      if (initial) return;
       document.getElementById(button.dataset.panel!)?.querySelectorAll<HTMLImageElement>("img[data-src]").forEach(loadDeferred);
-    });
+    };
+    button.addEventListener("click", () => select());
+    if (button === buttons[0]) select(true);
   }
-  buttons[0].click();
   group.dataset.ready = "";
 }
 

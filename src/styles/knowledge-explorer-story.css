@@ -44,3 +44,10 @@ body:has(.ke-story) .site-footer--global > *{min-width:0}
 body:has(.ke-story) .site-footer-brand .wordmark{font-size:clamp(1.5rem,2.35vw,2.35rem)}
 .ke-story h1,.ke-story h2{font-family:var(--sans),Arial,sans-serif;font-weight:700}
 .ke-story h1 em{font-family:var(--serif),Georgia,serif;font-weight:600}
+.ke-story .search-shot { aspect-ratio: 1 / .785575; }
+.ke-story .search-preview { width: 94%; left: 3%; top: 4.455%; aspect-ratio: 800 / 609; mask-image: linear-gradient(90deg,black 84%,transparent); }
+.ke-story .search-preview img { width: 100%; height: 100%; }
+@media (min-width:740px) {
+  .ke-story .search-shot { aspect-ratio: 1 / .613746; }
+  .ke-story .search-preview { top: 5.703%; aspect-ratio: 1810 / 1047; mask-image: none; }
+}

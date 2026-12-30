@@ -1,13 +1,12 @@
-.ke-story{margin:0 auto;width:91%;max-width:1340px;font:1rem/1.52 dm,sans-serif;color:#182526;background:#fffefa;overflow-wrap:anywhere}
+.ke-story{margin:0 auto;width:91%;max-width:1340px;font:1rem/1.52 var(--sans),sans-serif;color:#182526;background:#fffefa;overflow-wrap:anywhere}
 @scope (.ke-story) {
 
-@font-face{font-family:dm;src:url(/contentstudio-media/v5/dm-sans-latin.woff2)}@font-face{font-family:news;src:url(/contentstudio-media/v5/newsreader-latin-600.woff2)}
 *{box-sizing:border-box}
 header,nav,.row,.tools{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}header{padding:1rem 0;justify-content:space-between;border-bottom:1px solid #d6dfdd}header b{display:flex;align-items:center;gap:.5rem;font-size:1.4rem;letter-spacing:-.05em}
 small{font-size:.76rem;letter-spacing:.1em;text-transform:uppercase;font-weight:750;color:#65517f}
 section{display:grid;grid-template-columns:minmax(0,1fr);align-items:center;gap:1.4rem;padding:2.5rem 0;border-bottom:1px solid #d6dfdd}
 h1,h2{margin:.7rem 0 1rem;font-size:clamp(1.55rem,1.1rem + 2.7vw,3.8rem);letter-spacing:-.055em;line-height:1.06;text-wrap:balance}h1{font-size:clamp(1.8rem,1.3rem + 3.5vw,4.6rem)}
-em{font:normal 1.06em/.99 news,serif;color:#10695e;display:block;margin-top:.12em}
+em{font:normal 1.06em/.99 var(--serif),serif;color:#10695e;display:block;margin-top:.12em}
 p{color:#48595a;max-width:48ch;margin:.7rem 0 0}article p{font-size:1.08rem}figure{margin:0;min-width:0}a,.open{color:#10695e;text-underline-offset:5px;font-weight:700}article a{display:inline-block;margin-top:1rem}
 button{font:inherit;cursor:pointer;color:inherit;background:white;border:1px solid #b8caca;border-radius:.55rem;padding:.55rem .78rem;min-height:44px;font-weight:650;max-width:100%;overflow-wrap:anywhere}
 [aria-pressed=true],button:hover{background:#115e55;color:white}button:focus-visible,a:focus-visible{outline:3px solid #9962bf;outline-offset:3px}
@@ -43,5 +42,5 @@ body:has(.ke-story dialog[open]){overflow:hidden}
 body:has(.ke-story) .site-footer--global{overflow-wrap:anywhere}
 body:has(.ke-story) .site-footer--global > *{min-width:0}
 body:has(.ke-story) .site-footer-brand .wordmark{font-size:clamp(1.5rem,2.35vw,2.35rem)}
-.ke-story h1,.ke-story h2{font-family:dm,Arial,sans-serif;font-weight:700}
-.ke-story h1 em{font-family:news,Georgia,serif;font-weight:600}
+.ke-story h1,.ke-story h2{font-family:var(--sans),Arial,sans-serif;font-weight:700}
+.ke-story h1 em{font-family:var(--serif),Georgia,serif;font-weight:600}

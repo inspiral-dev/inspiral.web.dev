@@ -10,6 +10,9 @@ const frame=document.querySelector('#frame'),highlight=document.querySelector('#
 const failure=dlg.querySelector('#image-error')
 const retry=failure.querySelector('button')
 const controls=dlg.querySelectorAll('.tools button')
+const previewObserver='IntersectionObserver' in window?new IntersectionObserver(entries=>entries.forEach(entry=>{
+ if(entry.isIntersecting){const preview=entry.target;if(!preview.src&&preview.dataset.src)preview.src=preview.dataset.src;previewObserver.unobserve(preview)}
+}),{rootMargin:'300px'}):null
 let loadVersion=0
 const ranks=[1,2,5]
 let mq=matchMedia('(min-width:740px)')
@@ -30,7 +33,7 @@ document.querySelectorAll('figure').forEach((f,i)=>{
  const preview=shot.querySelector('img')
  preview.loading=i===0?'eager':'lazy'
  preview.decoding='async'
- if(i===0){preview.fetchPriority='high';preview.src=shot.href}else{preview.dataset.src=shot.href}
+ if(i===0){preview.fetchPriority='high';preview.src=shot.href}else{preview.dataset.src=shot.href;if(previewObserver)previewObserver.observe(preview)}
  if(i===1){
  const marker=document.createElement('span')
  marker.style.cssText='position:absolute;left:0;width:100%;border-left:5px solid #137364;background:#16836515;top:'+100*[83,183,483][idx]/583+'%;height:17.15%'
@@ -98,6 +101,12 @@ document.querySelectorAll('figure').forEach((f,i)=>{
  }
  mq.addEventListener('change',paint);paint()
 })
+const loadVisiblePreviews=()=>document.querySelectorAll('.shot img[data-src]').forEach(preview=>{
+ const rect=preview.getBoundingClientRect()
+ if(rect.bottom>-300&&rect.top<innerHeight+300&&!preview.src)preview.src=preview.dataset.src
+})
+addEventListener('scroll',loadVisiblePreviews,{passive:true})
+requestAnimationFrame(loadVisiblePreviews)
 // Keep the requested centre in image coordinates. Only constrain the rendered offset.
 let centerX=0,centerY=0,alignEvidence=false
 function reset(crop=false){

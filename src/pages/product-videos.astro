@@ -48,7 +48,7 @@ const videos = [
     <section class="video-grid" aria-label="Capability walkthroughs">
       {videos.map(({ title, description, duration, file, poster, page }, index) => (
         <article class="video-card" id={file} aria-labelledby={'video-title-' + index}>
-          <video controls playsinline preload="none" poster={poster} aria-label={title + ' narrated walkthrough'}>
+          <video controls playsinline preload="none" {...(index === 0 ? { poster } : { 'data-poster': poster })} aria-label={title + ' narrated walkthrough'}>
             <source src={'/videos/' + file + '.mp4'} type="video/mp4" />
             <track kind="captions" src={'/videos/' + file + '.vtt'} srclang="en" label="English" />
             Your browser does not support video playback. <a href={'/videos/' + file + '.mp4'}>Open video</a>.
@@ -67,12 +67,29 @@ const videos = [
 </SiteLayout>
 
 <script>
+  const lazyPosters = [...document.querySelectorAll('.video-card video[data-poster]')];
+  const attachPoster = (video) => {
+    if (!video.poster) video.poster = video.dataset.poster;
+  };
+  if ('IntersectionObserver' in window) {
+    const posterObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          attachPoster(entry.target);
+          posterObserver.unobserve(entry.target);
+        }
+      });
+    }, { rootMargin: '400px' });
+    lazyPosters.forEach(video => posterObserver.observe(video));
+  } else lazyPosters.forEach(attachPoster);
+
   const params = new URLSearchParams(window.location.search);
   if (params.get('video') === 'contentstudio') {
     const seconds = Number(params.get('t'));
     const card = document.getElementById('video-title-2')?.closest('.video-card');
     const player = card?.querySelector('video');
     if (player && Number.isFinite(seconds) && seconds >= 0) {
+      attachPoster(player);
       player.preload = 'metadata';
       player.addEventListener('loadedmetadata', () => {
         player.currentTime = Math.min(seconds, player.duration || seconds);

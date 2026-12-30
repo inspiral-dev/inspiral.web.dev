@@ -1,0 +1,27 @@
+name: Warm production cache
+on:
+  status:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: warm-inspiral-production
+  cancel-in-progress: false
+
+jobs:
+  warm:
+    if: >-
+      github.ref == 'refs/heads/main' &&
+      (github.event_name == 'workflow_dispatch' ||
+       (github.event.context == 'Vercel' && github.event.state == 'success' &&
+        github.event.sha == github.sha &&
+        startsWith(github.event.target_url, 'https://vercel.com/manandakrishnas-projects/inspiral-web-dev/')))
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 scripts/warm-production.py

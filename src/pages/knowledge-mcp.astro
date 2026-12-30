@@ -2,9 +2,14 @@
 import SiteLayout from '../layouts/SiteLayout.astro';
 import LinkedPhrase from '../components/LinkedPhrase.astro';
 import '../styles/knowledge-mcp.css';
+
+const heroSrcset = '/previews/condition.webp 800w, /knowledge-mcp-media/qualified-path-condition.webp 1782w';
+const heroSizes = '(max-width: 739px) 90vw, 1782px';
 ---
 
 <SiteLayout title="Inspiral for AI agents — Inspiral" description="Connect AI agents to business knowledge with its context and supporting evidence. Internal ChatGPT integration." currentPage="knowledge-mcp">
+  <link slot="head" rel="preload" as="image" fetchpriority="high"
+    imagesrcset={heroSrcset} imagesizes={heroSizes} />
   <main id="main" class="km-page">
     <section class="km-scene km-hero" aria-labelledby="km-title">
       <div class="km-wrap km-hero-grid">
@@ -15,7 +20,7 @@ import '../styles/knowledge-mcp.css';
           <p class="km-status">ChatGPT · Internal use only</p>
         </div>
         <figure class="km-media km-cluster-hero">
-          <img src="/knowledge-mcp-media/qualified-path-condition.webp" srcset="/previews/condition.webp 800w, /knowledge-mcp-media/qualified-path-condition.webp 1782w" sizes="(max-width: 739px) 90vw, 1782px" width="1782" height="1438" loading="eager" fetchpriority="high" decoding="async" alt="Inspiral Knowledge qualified path showing a capability relationship, qualification, and linked supporting passages." />
+          <img src="/knowledge-mcp-media/qualified-path-condition.webp" srcset={heroSrcset} sizes={heroSizes} width="1782" height="1438" loading="eager" fetchpriority="high" decoding="async" alt="Inspiral Knowledge qualified path showing a capability relationship, qualification, and linked supporting passages." />
           <button class="km-image-button" type="button" data-lightbox="chatgpt" data-src="/knowledge-mcp-media/qualified-path-condition.webp">Enlarge screenshot</button>
         </figure>
       </div>

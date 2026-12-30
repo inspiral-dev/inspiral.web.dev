@@ -4,8 +4,8 @@ import VideoPosters from '../components/VideoPosters.astro';
 import SiteLayout from '../layouts/SiteLayout.astro';
 ---
 <SiteLayout title="Overview — Inspiral" description="Watch Inspiral in use and explore the product story." currentPage="overview">
-  <link rel="preload" as="image" media="(width < 740px)" href="/previews/inspiral-overview-full-story.webp" fetchpriority="high" />
-  <link rel="preload" as="image" media="(min-width:740px)" href="/videos/inspiral-overview-full-story-poster.webp" fetchpriority="high" />
+  <link slot="head" rel="preload" as="image" media="(width < 740px)" href="/previews/inspiral-overview-full-story.webp" fetchpriority="high" />
+  <link slot="head" rel="preload" as="image" media="(min-width:740px)" href="/videos/inspiral-overview-full-story-poster.webp" fetchpriority="high" />
   <main id="main" class="brief-page resource-brief overview-page">
     <p class="brief-eyebrow">Overview</p>
     <h1>See Inspiral in action.</h1>
